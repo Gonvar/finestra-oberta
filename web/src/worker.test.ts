@@ -1,8 +1,9 @@
 // Una crida MCP de veritat al Worker, amb uns fitxers sintètics en lloc dels de la web.
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { cataleg, trossos } from './mcp/dades.ts';
-import worker, { llancaFotoTransport } from './worker.ts';
+import worker, { llancaWorkflow, WORKFLOWS } from './worker.ts';
 
 const procedencia = { data_consulta: '2026-11-23', fitxers: { 'govern.json': 'a'.repeat(64) } };
 const govern = {
@@ -119,12 +120,16 @@ test('la resta de la web no passa pel servidor MCP', async () => {
   assert.equal((await resposta.json()).font, 'Relació d’alts càrrecs');
 });
 
-test('el cron llança el workflow del transport a main, amb el token', async () => {
+test('el cron llança el workflow a main, amb el token', async () => {
   const crides: { url: string; init: RequestInit }[] = [];
-  await llancaFotoTransport(async (url, init) => {
-    crides.push({ url: String(url), init: init as RequestInit });
-    return new Response(null, { status: 204 });
-  }, 'token-de-prova');
+  await llancaWorkflow(
+    async (url, init) => {
+      crides.push({ url: String(url), init: init as RequestInit });
+      return new Response(null, { status: 204 });
+    },
+    'token-de-prova',
+    'transport.yml',
+  );
   assert.equal(crides.length, 1);
   const [{ url, init }] = crides;
   assert.equal(
@@ -136,11 +141,23 @@ test('el cron llança el workflow del transport a main, amb el token', async () 
   assert.deepEqual(JSON.parse(String(init.body)), { ref: 'main' });
 });
 
+test('cada cron de wrangler.jsonc llança un workflow que existeix', () => {
+  const config = readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8');
+  const crons = JSON.parse(/"crons": (\[[^\]]*\])/.exec(config)![1]!) as string[];
+  assert.deepEqual(crons.sort(), Object.keys(WORKFLOWS).sort());
+  for (const workflow of Object.values(WORKFLOWS))
+    assert.ok(
+      existsSync(new URL(`../../.github/workflows/${workflow}`, import.meta.url)),
+      workflow,
+    );
+});
+
 test('si GitHub no accepta la crida, el cron falla i no ho amaga', async () => {
   await assert.rejects(
-    llancaFotoTransport(
+    llancaWorkflow(
       async () => new Response('{"message":"Bad credentials"}', { status: 401 }),
       'token-dolent',
+      'transport.yml',
     ),
     /401 .*Bad credentials/,
   );

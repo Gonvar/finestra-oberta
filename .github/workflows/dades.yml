@@ -5,20 +5,20 @@ name: Dades del Govern, del Parlament, dels ajuntaments, de l'activitat del Parl
 # ningú: les escriu aquesta tasca, i cada actualització queda signada amb una atestació de GitHub
 # que diu quin workflow i quin commit de main les han generat. Vegeu docs/institucions.md.
 # Si una font no respon, se'n mantenen les dades anteriors amb un avís, i les altres s'actualitzen.
-# Si no se'n pot mantenir res o una comprovació no quadra, la tasca falla, GitHub ho notifica i la
-# branca `dades` es queda com estava.
+# Si no se'n pot mantenir res o una comprovació no quadra, la tasca falla, s'obre una issue (avisa.yml)
+# i la branca `dades` es queda com estava.
 #
 # Qui pot escriure a `dades` no ho decideix aquest fitxer, que qualsevol branca pot canviar, sinó
 # GitHub: el ruleset de `dades` només deixa fer-hi push a la clau de desplegament, i la clau és un
 # secret de l'entorn `dades`, que només s'obre per a execucions de main.
 on:
-  schedule:
-    - cron: '0 5 * * *'
   # Quan canvia la manera de llegir les fonts, la web necessita les dades amb la forma nova, i no
   # pot esperar a l'endemà.
   push:
     branches: [main]
     paths: ['src/**', 'fonts/**', '!src/**/*.test.ts']
+  # Cada dia a les 5 (UTC) el llança el cron del Worker de la web (web/wrangler.jsonc): el `schedule`
+  # de GitHub s'hi disparava amb fins a 10 hores de retard.
   workflow_dispatch:
 
 permissions: {}
@@ -220,3 +220,15 @@ jobs:
           # compilacions, per això és un secret.
           HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
         run: curl -fsS --retry 3 -X POST "$HOOK" > /dev/null
+
+  avisa:
+    name: Avís
+    needs: [genera, publica, web]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    uses: ./.github/workflows/avisa.yml
+    permissions:
+      issues: write
+    with:
+      titol: La lectura de les dades falla
+      # Un job cancel·lat no ha publicat res: no ha de tancar la issue.
+      resultat: ${{ contains(needs.*.result, 'failure') && 'failure' || contains(needs.*.result, 'cancelled') && 'cancelled' || 'success' }}

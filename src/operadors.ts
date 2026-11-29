@@ -9,7 +9,9 @@ export const RENFE_RT = 'https://gtfsrt.renfe.com';
 
 export const TMB = 'https://api.tmb.cat/v1';
 
-export type RenfeFeed<E> = { header: { timestamp: string }; entity: E[] };
+// En JSON, GTFS Realtime omet els camps repetits buits: quan no circula cap tren, com cada nit, el
+// feed arriba sense `entity`.
+export type RenfeFeed<E> = { header: { timestamp: string }; entity?: E[] };
 
 export type TripUpdate = {
   id: string;

@@ -92,7 +92,7 @@ export function construeixFoto(
   const feed = json<RenfeFeed<TripUpdate>>(resposta('rodalies'), 'rodalies');
   const rodalies: Record<string, { retards: Record<string, number | null>; cancellats: string[] }> =
     {};
-  for (const e of feed.entity) {
+  for (const e of feed.entity ?? []) {
     const id = e.tripUpdate.trip.tripId;
     if (nucli(id) !== NUCLI_RODALIES) continue;
     const l = (rodalies[liniaViatge(id).linia] ??= { retards: {}, cancellats: [] });

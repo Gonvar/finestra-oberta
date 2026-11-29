@@ -1,0 +1,54 @@
+name: Avís de tasca que falla
+
+# Una tasca programada que falla obre una issue, i la tanca la primera execució que torna a anar bé.
+# Així una font que falla tota una nit avisa un cop, i no amb un correu per execució, i l'execució
+# continua sortint en vermell a Actions. El criden transport.yml i dades.yml.
+on:
+  workflow_call:
+    inputs:
+      titol:
+        description: El títol de la issue, que n'identifica la tasca.
+        required: true
+        type: string
+      resultat:
+        description: El resultat de la tasca (success, failure, cancelled o skipped).
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  issue:
+    name: Obre o tanca la issue
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    # D'una en una per tasca: dues fallades alhora, com la del push i la del cron, obririen dues issues.
+    concurrency:
+      group: avisa-${{ inputs.titol }}
+      cancel-in-progress: false
+    permissions:
+      issues: write
+    steps:
+      # El text arriba per l'entorn, no dins de l'ordre, perquè no es pugui executar.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITOL: ${{ inputs.titol }}
+          RESULTAT: ${{ inputs.resultat }}
+          EXECUCIO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # L'API REST i no la cerca, que triga a veure una issue acabada de crear.
+          obertes=$(gh api --paginate "repos/$GH_REPO/issues?state=open&per_page=100" \
+            --jq '.[] | select(.pull_request == null and .title == env.TITOL) | .number')
+          case "$RESULTAT" in
+            failure)
+              if [ -z "$obertes" ]; then
+                gh issue create --title "$TITOL" --body "Ha fallat l'execució $EXECUCIO. El registre diu per què. Aquesta issue es tanca sola quan una execució torna a anar bé."
+              fi
+              ;;
+            success)
+              for n in $obertes; do
+                gh issue close "$n" --comment "Torna a anar bé: $EXECUCIO"
+              done
+              ;;
+          esac

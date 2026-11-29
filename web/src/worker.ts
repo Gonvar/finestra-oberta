@@ -1,6 +1,6 @@
 // El Worker de la web: Cloudflare serveix els fitxers que genera Astro sense passar per aquí, i només
 // /mcp, el servidor MCP de les dades publicades, arriba a aquest codi (run_worker_first a
-// wrangler.jsonc). El cron del Worker llança cada mitja hora la foto del transport.
+// wrangler.jsonc). Els crons del Worker llancen la foto del transport i la lectura diària de les dades.
 import { createMcpHandler, type McpHttpHandler } from '@modelcontextprotocol/server';
 import { creaDades } from './mcp/dades.ts';
 import { creaServidor } from './mcp/servidor.ts';
@@ -11,16 +11,21 @@ type Env = {
   GITHUB_TOKEN: string;
 };
 
-const WORKFLOW_TRANSPORT =
-  'https://api.github.com/repos/Gonvar/finestra-oberta/actions/workflows/transport.yml/dispatches';
+/** Cada cron de wrangler.jsonc i el workflow que llança. */
+export const WORKFLOWS: Record<string, string> = {
+  '7,37 * * * *': 'transport.yml',
+  '0 5 * * *': 'dades.yml',
+};
 
 /**
- * Llança el workflow que fa la foto del transport. El fa Cloudflare i no el `schedule` de GitHub,
- * que no s'ha disparat mai en aquest repositori. Si GitHub no l'accepta, l'error queda als registres
- * del Worker i aquella foto falta: no es torna a provar, perquè la següent arriba al cap de mitja hora.
+ * Llança un workflow a main. El fa Cloudflare i no el `schedule` de GitHub, que en aquest repositori
+ * o no s'ha disparat mai (el del transport) o ho ha fet amb fins a 10 hores de retard (el de les
+ * dades). Si GitHub no l'accepta, l'error queda als registres del Worker i aquella execució falta: no
+ * es torna a provar, perquè la següent arriba sola.
  */
-export async function llancaFotoTransport(fetchImpl: typeof fetch, token: string) {
-  const resposta = await fetchImpl(WORKFLOW_TRANSPORT, {
+export async function llancaWorkflow(fetchImpl: typeof fetch, token: string, workflow: string) {
+  const adreca = `https://api.github.com/repos/Gonvar/finestra-oberta/actions/workflows/${workflow}/dispatches`;
+  const resposta = await fetchImpl(adreca, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${token}`,
@@ -35,7 +40,7 @@ export async function llancaFotoTransport(fetchImpl: typeof fetch, token: string
   // El cos diu per què: un 404 pot ser un token sense accés al repositori o un workflow que ja no hi és.
   if (resposta.status !== 204)
     throw new Error(
-      `GitHub no ha llançat la foto del transport: ${resposta.status} ${(await resposta.text()).slice(0, 300)}`,
+      `GitHub no ha llançat ${workflow}: ${resposta.status} ${(await resposta.text()).slice(0, 300)}`,
     );
 }
 
@@ -60,9 +65,11 @@ export default {
     return handler.fetch(request);
   },
 
-  async scheduled(_controller: unknown, env: Env) {
+  async scheduled(controller: { cron: string }, env: Env) {
     // Un secret que no s'ha creat arriba com a undefined, i GitHub respondria amb un 401 que no diu per què.
     if (!env.GITHUB_TOKEN) throw new Error('Falta el secret GITHUB_TOKEN del Worker.');
-    await llancaFotoTransport(fetch, env.GITHUB_TOKEN);
+    const workflow = WORKFLOWS[controller.cron];
+    if (workflow === undefined) throw new Error(`Cap workflow per al cron ${controller.cron}.`);
+    await llancaWorkflow(fetch, env.GITHUB_TOKEN, workflow);
   },
 };

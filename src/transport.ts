@@ -96,7 +96,7 @@ export async function retardsRodalies(fetchImpl: Fetch) {
     string,
     { trens: number; cancellats: number; sense_retard_publicat: number; retards: number[] }
   >();
-  for (const e of feed.entity) {
+  for (const e of feed.entity ?? []) {
     if (nucli(e.tripUpdate.trip.tripId) !== NUCLI_RODALIES) continue;
     const { linia } = liniaViatge(e.tripUpdate.trip.tripId);
     const l = perLinia.get(linia) ?? {
@@ -211,7 +211,7 @@ export async function avisosRodalies(fetchImpl: Fetch) {
       textos: string[];
     }
   >();
-  for (const { id, alert } of feed.entity) {
+  for (const { id, alert } of feed.entity ?? []) {
     const linies: string[] = [];
     const estacionsAvís: string[] = [];
     for (const ent of alert.informedEntity ?? []) {

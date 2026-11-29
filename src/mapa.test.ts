@@ -2,7 +2,7 @@
 // els límits són inventats.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { Fetch } from './comun.ts';
+import { FontNoRespon, type Fetch } from './comun.ts';
 import { CAPA, construirMapa } from './mapa.ts';
 
 const CODIS = new Set(['089999', '179998']);
@@ -59,9 +59,12 @@ test('falla si el mapa i Municat no tenen els mateixos municipis', async () => {
   await assert.rejects(construirMapa(fetchImpl, CODIS, '2026-11-23'), /falten 089999; sobren cap/);
 });
 
-test('falla si l’ICGC torna el mapa sense cap municipi', async () => {
+test('un mapa sense cap municipi és una font que no respon, perquè es mantingui el publicat', async () => {
   const { fetchImpl } = fake([]);
-  await assert.rejects(construirMapa(fetchImpl, CODIS, '2026-11-23'), /sense cap municipi/);
+  await assert.rejects(
+    construirMapa(fetchImpl, CODIS, '2026-11-23'),
+    (error) => error instanceof FontNoRespon && /sense cap municipi/.test(error.message),
+  );
 });
 
 test('falla si un municipi surt dues vegades', async () => {
