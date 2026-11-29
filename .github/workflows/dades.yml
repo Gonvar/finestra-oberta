@@ -230,4 +230,5 @@ jobs:
       issues: write
     with:
       titol: La lectura de les dades falla
-      resultat: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+      # Un job cancel·lat no ha publicat res: no ha de tancar la issue.
+      resultat: ${{ contains(needs.*.result, 'failure') && 'failure' || contains(needs.*.result, 'cancelled') && 'cancelled' || 'success' }}

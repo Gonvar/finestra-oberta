@@ -22,6 +22,10 @@ jobs:
     name: Obre o tanca la issue
     runs-on: ubuntu-latest
     timeout-minutes: 2
+    # D'una en una per tasca: dues fallades alhora, com la del push i la del cron, obririen dues issues.
+    concurrency:
+      group: avisa-${{ inputs.titol }}
+      cancel-in-progress: false
     permissions:
       issues: write
     steps:
@@ -33,17 +37,18 @@ jobs:
           RESULTAT: ${{ inputs.resultat }}
           EXECUCIO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          oberta=$(gh issue list --state open --search "in:title \"$TITOL\"" --json number,title \
-            --jq 'map(select(.title == env.TITOL)) | first | .number // empty')
+          # L'API REST i no la cerca, que triga a veure una issue acabada de crear.
+          obertes=$(gh api --paginate "repos/$GH_REPO/issues?state=open&per_page=100" \
+            --jq '.[] | select(.pull_request == null and .title == env.TITOL) | .number')
           case "$RESULTAT" in
             failure)
-              if [ -z "$oberta" ]; then
+              if [ -z "$obertes" ]; then
                 gh issue create --title "$TITOL" --body "Ha fallat l'execució $EXECUCIO. El registre diu per què. Aquesta issue es tanca sola quan una execució torna a anar bé."
               fi
               ;;
             success)
-              if [ -n "$oberta" ]; then
-                gh issue close "$oberta" --comment "Torna a anar bé: $EXECUCIO"
-              fi
+              for n in $obertes; do
+                gh issue close "$n" --comment "Torna a anar bé: $EXECUCIO"
+              done
               ;;
           esac
