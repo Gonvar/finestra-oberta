@@ -224,6 +224,12 @@ test('una resposta que no és UTF-8 és un error, no un caràcter canviat', () =
   assert.throws(() => decodifica(new Uint8Array([0x7b, 0xff, 0x7d]), 'fgc'), /no és UTF-8/);
 });
 
+test('de nit, sense cap tren de Rodalies, el feed arriba sense entity i la foto es fa igual', () => {
+  const r = respostes([], []);
+  r.rodalies = JSON.stringify({ header: { timestamp: '1795420800' } });
+  assert.deepEqual(construeixFoto(r, '2026-11-29T00:07:00Z', null).rodalies.linies, {});
+});
+
 test('si FGC no ha respost, la foto es fa igual, ho diu i es pot tornar a fer', async () => {
   const totes = respostes([viatge('5126L1R2N', 600)], [{ id: 'a', lin: 'S1', en_hora: 'False' }]);
   const { fgc, 'fgc-metadades': _, ...sense } = totes;

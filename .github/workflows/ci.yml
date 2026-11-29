@@ -72,23 +72,40 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+        with:
+          fetch-depth: 2
+      # Una pull request que no toca res del que fa servir la web no la torna a construir. El job surt
+      # igualment en verd, perquè és obligatori per fusionar. A main es construeix sempre.
+      - name: Mira si la pull request toca la web
+        id: toca
+        working-directory: .
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && git diff --quiet HEAD^1 HEAD -- web src fonts .nvmrc .github/workflows/ci.yml; then
+            echo "::notice::La pull request no toca la web, src/ ni fonts/: no cal construir la web."
+            echo "web=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "web=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.toca.outputs.web == 'true'
+        uses: actions/setup-node@v7
         id: node
         with:
           node-version-file: .nvmrc
-      - uses: actions/cache@v5
+      - if: steps.toca.outputs.web == 'true'
+        uses: actions/cache@v5
         id: dependencies
         with:
           path: web/node_modules
           key: web-node-modules-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ hashFiles('web/package.json', 'web/package-lock.json') }}
-      - if: steps.dependencies.outputs.cache-hit != 'true'
+      - if: steps.toca.outputs.web == 'true' && steps.dependencies.outputs.cache-hit != 'true'
         run: npm ci
       # La web es construeix amb les dades que genera el codi d'aquesta pull request, no amb les
       # publicades a la branca dades, que surten del codi de main i poden tenir una altra forma. El codi
       # nou es fa passar per les còpies de les fonts publicades, sense consultar-les: dona el mateix en
       # segons, i no depèn de si una font respon. Només si el codi demana altres URL que les de les
       # còpies, o no sap llegir alguna còpia (el codi 3), cal consultar les fonts.
-      - name: Genera les dades amb el codi de la pull request
+      - if: steps.toca.outputs.web == 'true'
+        name: Genera les dades amb el codi de la pull request
         run: |
           git clone --depth 1 --branch dades "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" ../publicades
           node ../src/reprodueix-dades.ts ../publicades ../dades || {
@@ -100,10 +117,13 @@ jobs:
           # Els resums no surten de les fonts sinó del job que publica (vegeu docs/resums.md): la web
           # mostra els publicats.
           cp ../publicades/resums.json ../dades/
-      - run: npm test
-      - run: npm run build
+      - if: steps.toca.outputs.web == 'true'
+        run: npm test
+      - if: steps.toca.outputs.web == 'true'
+        run: npm run build
       # Cloudflare no publica cap fitxer de més de 25 MiB, i ho diu en desplegar, després de fusionar.
-      - name: Cap fitxer de la web passa de 20 MiB
+      - if: steps.toca.outputs.web == 'true'
+        name: Cap fitxer de la web passa de 20 MiB
         run: |
           grans=$(find dist -type f -size +20M)
           if [ -n "$grans" ]; then
@@ -120,23 +140,41 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+        with:
+          fetch-depth: 2
+      # Una pull request que no toca res del que fa servir la web no la torna a construir. El job surt
+      # igualment en verd, perquè és obligatori per fusionar. A main es construeix sempre.
+      - name: Mira si la pull request toca la web
+        id: toca
+        working-directory: .
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && git diff --quiet HEAD^1 HEAD -- web src fonts .nvmrc .github/workflows/ci.yml; then
+            echo "::notice::La pull request no toca la web, src/ ni fonts/: no cal construir la web."
+            echo "web=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "web=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.toca.outputs.web == 'true'
+        uses: actions/setup-node@v7
         id: node
         with:
           node-version-file: .nvmrc
-      - uses: actions/cache@v5
+      - if: steps.toca.outputs.web == 'true'
+        uses: actions/cache@v5
         id: dependencies
         with:
           path: web/node_modules
           key: web-node-modules-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ hashFiles('web/package.json', 'web/package-lock.json') }}
-      - if: steps.dependencies.outputs.cache-hit != 'true'
+      - if: steps.toca.outputs.web == 'true' && steps.dependencies.outputs.cache-hit != 'true'
         run: npm ci
       # Cloudflare construeix la web amb la branca dades tal com està publicada, que el workflow de
       # dades només actualitza després de fusionar. La web ha de funcionar amb aquestes dades, encara
       # que no tinguin els camps nous de la pull request. El prebuild les clona.
-      - run: npm run build
+      - if: steps.toca.outputs.web == 'true'
+        run: npm run build
       # Cloudflare no publica cap fitxer de més de 25 MiB, i ho diu en desplegar, després de fusionar.
-      - name: Cap fitxer de la web passa de 20 MiB
+      - if: steps.toca.outputs.web == 'true'
+        name: Cap fitxer de la web passa de 20 MiB
         run: |
           grans=$(find dist -type f -size +20M)
           if [ -n "$grans" ]; then

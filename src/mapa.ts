@@ -1,7 +1,7 @@
 // Els límits de cada municipi, de l'Institut Cartogràfic i Geològic de Catalunya (ICGC), per al mapa
 // de la web. No és un servidor MCP: src/dades.ts ho desa a la branca `dades`. La geometria es desa tal
 // com la dona l'ICGC: qui la dibuixi la pot simplificar, però el fitxer no.
-import { getJson, SourceError, type Fetch } from './comun.ts';
+import { FontNoRespon, getJson, SourceError, type Fetch } from './comun.ts';
 
 const WFS = 'https://geoserveis.icgc.cat/servei/catalunya/divisions-administratives/wfs';
 // La capa més generalitzada, a escala 1:1.000.000: n'hi ha prou per a un mapa de tot Catalunya.
@@ -63,9 +63,11 @@ export async function construirMapa(fetchImpl: Fetch, codis: Set<string>, avui: 
   );
   if (dades.type !== 'FeatureCollection' || !Array.isArray(dades.features))
     throw new SourceError('El servei de l’ICGC no ha tornat una col·lecció de municipis.');
-  // Un mapa buit faria llistar tots els municipis de Municat com a absents, i amagaria la causa.
+  // Un mapa buit faria llistar tots els municipis de Municat com a absents, i amagaria la causa. El
+  // servei a vegades el torna amb un 200 i a l'intent següent torna a anar bé: és una font que ara
+  // no respon, i es manté el mapa publicat, com amb un 5xx.
   if (dades.features.length === 0)
-    throw new SourceError('El servei de l’ICGC ha tornat el mapa sense cap municipi.');
+    throw new FontNoRespon('El servei de l’ICGC ha tornat el mapa sense cap municipi.');
 
   const municipis = new Map<string, { nom: string; geometria: Geometria }>();
   for (const feature of dades.features as unknown[]) {
