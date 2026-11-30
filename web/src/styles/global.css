@@ -523,6 +523,13 @@ html {
   }
 }
 
+/* Per a les barres que creixen amb una entrada coreografiada del seu component (portada, pressupost). */
+@keyframes creix {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 /* Les barres creixen des de zero una sola vegada, quan hi arribes (components/Moviment.astro). Sense
    JavaScript o amb el moviment reduït, el script no posa .moviment i les barres surten plenes. */
 .moviment .barra[data-apareix]:not([data-vist]) > span {
