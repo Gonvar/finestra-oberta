@@ -8,10 +8,10 @@
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/mcp"] },
   "routes": [{ "pattern": "finestraoberta.cat", "custom_domain": true }],
   "observability": { "enabled": true },
-  // La foto del transport als minuts 7 i 37 de cada hora, i les dades cada dia a les 5 (UTC): el Worker
-  // llança els workflows de WORKFLOWS a src/worker.ts. Necessita el secret GITHUB_TOKEN (wrangler
+  // Les dades cada dia a les 5 i la foto del transport a les 5:01 (UTC), les 6 o les 7 a Barcelona segons
+  // l'horari d'hivern o d'estiu: el Worker llança els workflows de WORKFLOWS a src/worker.ts. Necessita el secret GITHUB_TOKEN (wrangler
   // secret put GITHUB_TOKEN).
-  "triggers": { "crons": ["7,37 * * * *", "0 5 * * *"] },
+  "triggers": { "crons": ["1 5 * * *", "0 5 * * *"] },
   // Workers Builds publica cada branca i cada pull request com a previsualització amb `wrangler preview`.
   "previews": {},
 }
