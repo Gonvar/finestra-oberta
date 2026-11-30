@@ -135,13 +135,13 @@ async function pintaText({ trossos, tipus, mida, espaiat, interlineat, maxLinies
   );
 }
 
-/** Els quatre vidres de la finestra (DESIGN.md §3, Navegació), sobre un quadrat de `mida` px. */
-function logotip(mida: number, colorQuart: string = COLOR.ink) {
+/** Els quatre vidres de la finestra, com a la barra de navegació (DESIGN.md §3, Navegació), sobre un quadrat de `mida` px. */
+function logotip(mida: number) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${mida}" height="${mida}" viewBox="0 0 20 20">
     <rect x="0" y="0" width="9" height="9" rx="2" fill="${COLOR.gov}"/>
     <rect x="11" y="0" width="9" height="9" rx="2" fill="${COLOR.par}"/>
-    <rect x="0" y="11" width="9" height="9" rx="2" fill="${COLOR.dad}"/>
-    <rect x="11" y="11" width="9" height="9" rx="2" fill="${colorQuart}"/>
+    <rect x="0" y="11" width="9" height="9" rx="2" fill="${COLOR.mun}"/>
+    <rect x="11" y="11" width="9" height="9" rx="2" fill="${COLOR.dad}"/>
   </svg>`;
 }
 
