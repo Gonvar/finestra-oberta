@@ -261,6 +261,9 @@ async function divideix(procedencia: Procedencia, llegeix: Llegeix, fonts: Fonts
   );
   let seguent = 0;
   for (const nom of noves) {
+    // Les fonts noves que queden quan ja s'han repartit totes les còpies no venen del grup antic:
+    // no tenen cap versió publicada.
+    if (seguent === antic.captures.length) break;
     const inici = seguent;
     let desquadre: DesquadreError | undefined;
     const reproduit: Fetch = async (input, init) => {

@@ -112,7 +112,11 @@ jobs:
             estat=$?
             if [ "$estat" -ne 3 ]; then exit "$estat"; fi
             echo "::notice::Les còpies publicades no serveixen per al codi d'aquesta pull request: es consulten les fonts."
-            node ../src/dades.ts ../dades
+            # Sobre una còpia de les publicades, com fa el workflow de dades: una font que avui no respon,
+            # o que respon amb dades que no quadren (el codi 4), en manté la versió publicada si el codi de
+            # la pull request la pot reproduir, en lloc d'aturar la compilació de la web.
+            rm -rf ../dades && cp -R ../publicades ../dades
+            node ../src/dades.ts ../dades || [ $? -eq 4 ]
           }
           # Els resums no surten de les fonts sinó del job que publica (vegeu docs/resums.md): la web
           # mostra els publicats.
