@@ -17,7 +17,7 @@ try {
   for (const [nom, g] of grups)
     if (g.fallada !== null)
       console.log(
-        `${nom} no respon des del ${g.fallada.data} (${g.fallada.missatge}): les seves dades són del ${g.data_consulta}.`,
+        `${nom} no s'actualitza des del ${g.fallada.data} (${g.fallada.missatge}): les seves dades són del ${g.data_consulta}.`,
       );
 } catch (error) {
   if (!(error instanceof DesquadreError || error instanceof SourceError)) throw error;

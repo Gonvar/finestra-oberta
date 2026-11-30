@@ -39,7 +39,7 @@ Les dades del Govern, del Parlament, dels ajuntaments, dels municipis, de les el
 L'històric del transport públic segueix les mateixes regles, però es publica a `historic.finestraoberta.cat` i no a la branca `dades`, perquè es fa una foto cada dia. El genera el [workflow de transport](.github/workflows/transport.yml), amb una còpia de cada resposta durant 30 dies i una atestació de GitHub (vegeu [docs/transport.md](docs/transport.md)).
 
 - **Cap pull request no pot afegir ni canviar fitxers a `dades/`.** La CI ho comprova i falla.
-- **El codi no pot corregir la font.** Res de taules que reescriguin un nom, un càrrec, un grup, un partit, un escó o una xifra que la font dona d'una altra manera. Si la font s'equivoca, es demana a l'organisme que la corregeixi, i mentrestant es mostra tal com és, o l'script s'atura.
+- **El codi no pot corregir la font.** Res de taules que reescriguin un nom, un càrrec, un grup, un partit, un escó o una xifra que la font dona d'una altra manera. Si la font s'equivoca, es demana a l'organisme que la corregeixi, i mentrestant es mostra tal com és, o no se'n publica la versió nova: es manté l'última que quadrava, amb el dia i el motiu a `procedencia.json`, i s'obre una issue. Les altres fonts s'actualitzen igual.
 - **Transformar no és editar.** Es pot canviar el format (posar accents a un nom en majúscules, formar «Consellera de Salut» a partir del sexe i el departament), sempre que el resultat surti de la font, la regla estigui documentada i el valor original es conservi al costat.
 - **Filtrar només amb criteris objectius.** Es pot deixar fora una fila amb un criteri documentat i igual per a tothom (per exemple, una fila que la font marca com a buida), mai per qui és o per què diu.
 

@@ -2,13 +2,6 @@
 // src/dades.ts les desa en JSON a la branca `dades` perquè la web les pugui mostrar sense consultar les fonts.
 // Abans de tornar res, cada funció comprova que el que ha llegit quadra. Si la font canvia de forma,
 // val més aturar-se que publicar una composició incompleta.
-import { readFile } from 'node:fs/promises';
-import { construirAgenda } from './agenda.ts';
-import { construirAjuntaments } from './ajuntaments.ts';
-import { construirEleccionsMunicipals } from './eleccions.ts';
-import { construirDiputats } from './diputats.ts';
-import { construirMapa } from './mapa.ts';
-import { construirMunicipis } from './municipis.ts';
 import {
   comprovaCodificacio,
   dia,
@@ -708,32 +701,5 @@ export async function construirTransparencia(fetchImpl: Fetch, membres: Membre[]
     viatges: font(metaViatges, VIATGES),
     nota: 'L’agenda i els viatges compten des del nomenament de cada persona en el càrrec actual. Les despeses dels viatges es publiquen quan s’han validat, i sense_despeses diu quants viatges encara no en tenen. Segons la relació, l’import d’un viatge pot incloure el de la comitiva. Qui encara no surt a l’agenda, que es publica per trimestres, no té el camp agenda. darrera_entrada és el dia de la fila més recent de cada persona, també si és «-».',
     persones,
-  };
-}
-
-/** Tot el que es publica, pel nom del fitxer, en un ordre fix: l'ordre de les crides es reprodueix. */
-export async function construirInstitucions(fetchImpl: Fetch, avui: string, pausaMs: number) {
-  // govern.cat no respon als scripts: les fitxes es copien a mà (NEUTRALITAT.md §2).
-  const perfils = llegirPerfils(await readFile(PERFILS_GOVERN, 'utf8'));
-  const govern = await construirGovern(fetchImpl, perfils);
-  const transparencia = await construirTransparencia(fetchImpl, [
-    govern.president,
-    ...govern.consellers,
-  ]);
-  const { parlament, fitxes } = await construirParlament(fetchImpl, avui, pausaMs);
-  const diputats = await construirDiputats(fetchImpl, fitxes, avui, pausaMs);
-  const agenda = await construirAgenda(fetchImpl, avui, pausaMs);
-  const ajuntaments = await construirAjuntaments(fetchImpl);
-  const codis = new Set(ajuntaments.municipis.map((m) => m.codi));
-  return {
-    'govern.json': govern,
-    'transparencia.json': transparencia,
-    'parlament.json': parlament,
-    'diputats.json': diputats,
-    'agenda.json': agenda,
-    'ajuntaments.json': ajuntaments,
-    'municipis.json': await construirMunicipis(fetchImpl, codis),
-    'eleccions-municipals.json': await construirEleccionsMunicipals(fetchImpl, codis),
-    'mapa-municipis.json': await construirMapa(fetchImpl, codis, avui),
   };
 }
