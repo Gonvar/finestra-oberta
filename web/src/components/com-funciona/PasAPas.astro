@@ -1,14 +1,13 @@
 ---
 // Del teu vot al Govern, pas a pas. Cada pas té el seu color d'institució i una peça amb les dades.
-// La via de l'esquerra s'omple amb el desplaçament i arriba a cada número just quan aquest apareix: és el
-// camí del vot, i es llegeix al ritme de qui baixa. Sense suport o amb el moviment reduït, ja és plena.
+// La via de l'esquerra s'omple amb el desplaçament i arriba al número de cada pas: és el camí del vot, i es
+// llegeix al ritme de qui baixa. Sense suport o amb el moviment reduït, ja és plena.
 import { dia, nombre, slug } from '../../dades/institucions.ts';
 import { diners, governAra, parlamentAra } from '../../dades/com-funciona.ts';
 import Explica from './Explica.astro';
 import Hemicicle from './Hemicicle.astro';
 import { ELECCIONS, ESTATUT } from './termes.ts';
 
-const maxCircumscripcio = Math.max(...parlamentAra.circumscripcions.map((c) => c.escons));
 const president = governAra.president;
 ---
 
@@ -38,7 +37,7 @@ const president = governAra.president;
                 <span class="n">{nombre(c.escons)}</span>
               </span>
               <span class="barra c-par" aria-hidden="true">
-                <span style={`width: ${(c.escons / maxCircumscripcio) * 100}%`} />
+                <span style={`width: ${((c.escons / parlamentAra.escons) * 100).toFixed(1)}%`} />
               </span>
             </li>
           ))
@@ -62,7 +61,7 @@ const president = governAra.president;
           nombre(parlamentAra.grups.length)
         }.
       </p>
-      <p>La majoria absoluta és la meitat dels escons més un: {nombre(parlamentAra.majoria)}.</p>
+      <p>La majoria absoluta és més de la meitat dels escons: {nombre(parlamentAra.majoria)}.</p>
       <Explica id="grup-parlamentari" paraula="grup parlamentari" color="par" />
       <p class="mes"><a href="/parlament/">Qui seu a cada escó</a></p>
     </div>
@@ -194,31 +193,19 @@ const president = governAra.president;
     display: none;
   }
 
-  /* Cada tros de via creix mentre el seu pas puja de la part de baix de la pantalla fins al 60 %, i el
-     número del pas següent apareix quan la via hi arriba. L'avanç va lligat al desplaçament: si tornes
-     enrere, la via no es torna a dibuixar, només marca fins on has arribat. */
+  /* Cada tros de via creix mentre el seu pas puja de la part de baix de la pantalla fins al 60 %, i arriba
+     al número del pas següent. L'avanç va lligat al desplaçament: si tornes enrere, la via no es torna a
+     dibuixar, només marca fins on has arribat. El número no es mou: si anés lligat al desplaçament, en
+     aturar-se a mig camí quedaria mig transparent, i el blanc sobre el color no es llegiria. */
   @supports (animation-timeline: view()) {
     .baula {
       view-timeline: --pas block;
-    }
-
-    .baula::before {
-      animation: marca linear both;
-      animation-timeline: --pas;
-      animation-range: entry-crossing 25vh entry-crossing 40vh;
     }
 
     .baula::after {
       animation: via linear both;
       animation-timeline: --pas;
       animation-range: entry-crossing 40vh entry-crossing calc(100% + 40vh);
-    }
-  }
-
-  @keyframes marca {
-    from {
-      transform: scale(0.7);
-      opacity: 0;
     }
   }
 
@@ -355,7 +342,6 @@ const president = governAra.president;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .baula::before,
     .baula::after {
       animation: none;
     }

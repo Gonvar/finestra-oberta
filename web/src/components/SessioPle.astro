@@ -13,6 +13,9 @@ const tractats = temes(s, 5);
 const mes = s.fetes.length > 0 ? s.altres : tractats.mes;
 const resum = resumDe(s);
 // Totes les sessions mostren les mateixes primeres decisions, en l'ordre de la font; la resta, plegades.
+// Cada barra del recompte és la part de les decisions de la sessió que va acabar amb aquell resultat.
+// Totes van en el mateix gris: el text ja diu quin és, i un color podria semblar que en jutja un de bo
+// i un de dolent.
 const VISIBLES = 3;
 const resultats = recompte(s.fetes);
 ---
@@ -26,7 +29,12 @@ const resultats = recompte(s.fetes);
     resultats.length > 0 && (
       <ul class="recompte" aria-label="Resultats">
         {resultats.map((r) => (
-          <li class="xip">{resultatEnPlural(r)}</li>
+          <li>
+            <span class="quants">{resultatEnPlural(r)}</span>
+            <span class="barra" aria-hidden="true">
+              <span style={`width: ${((r.quants / s.fetes.length) * 100).toFixed(1)}%`} />
+            </span>
+          </li>
         ))}
       </ul>
     )
@@ -122,16 +130,22 @@ const resultats = recompte(s.fetes);
     list-style: none;
     margin: 0.875rem 0 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
+    display: grid;
+    gap: 0.25rem;
+    max-width: 28rem;
+    --color: var(--ink-3);
   }
 
-  /* Són etiquetes, no botons: més baixes que un xip que es pot tocar. */
-  .recompte .xip {
-    min-height: 0;
-    padding: 0.25rem 0.75rem;
-    background: var(--bg-2);
+  .recompte li {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .quants {
+    font-size: 0.9375rem;
+    color: var(--ink-2);
     font-variant-numeric: tabular-nums;
   }
 

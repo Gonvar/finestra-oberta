@@ -8,7 +8,7 @@ import { govern, parlament } from './institucions.ts';
 import { ajuntaments, eleccions } from './municipis.ts';
 import { despesa, milions, pressupost, seccionsGeneralitat } from './pressupost.ts';
 
-/** La meitat dels escons més un. */
+/** Més de la meitat dels escons: la meitat arrodonida cap avall, més un. */
 export const majoriaAbsoluta = (escons: number) => Math.floor(escons / 2) + 1;
 
 /** Quants escons tria cada circumscripció, comptats de les persones diputades, per ordre alfabètic. */
@@ -25,7 +25,9 @@ type Diputat = { nom: string; grup: string; esco: number; posicio: { x: number; 
 
 /**
  * Cada escó on el situa el mapa del Parlament, amb el color del grup que dona la font. Van per l'ordre
- * dels grups de la font i, dins de cada grup, pel número d'escó: és l'ordre en què apareixen.
+ * dels grups de la font i, dins de cada grup, pel número d'escó, perquè l'hemicicle els agrupa per grup.
+ * `ordre` és la posició de l'escó al mapa de la font: l'hemicicle s'omple en aquest ordre, que no posa
+ * cap grup davant dels altres.
  */
 export function seients(diputats: Diputat[], grups: Grup[]) {
   for (const d of diputats)
@@ -35,7 +37,14 @@ export function seients(diputats: Diputat[], grups: Grup[]) {
     diputats
       .filter((d) => d.grup === g.nom)
       .sort((a, b) => a.esco - b.esco)
-      .map((d) => ({ x: d.posicio.x, y: d.posicio.y, color: g.color, grup, nom: d.nom })),
+      .map((d) => ({
+        x: d.posicio.x,
+        y: d.posicio.y,
+        color: g.color,
+        grup,
+        nom: d.nom,
+        ordre: diputats.indexOf(d),
+      })),
   );
 }
 

@@ -2,7 +2,7 @@
 // s'actualitza cada matí i la web només es compila un cop al dia.
 // Cada operador té la seva secció: Rodalies i FGC no fan servir el mateix criteri i no s'han de
 // llegir com si es poguessin comparar.
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useState, type CSSProperties } from 'react';
 import { interval } from '../dades/agenda.ts';
 import {
   ambArticle,
@@ -14,6 +14,7 @@ import {
   nomDia,
   nomDiaCurt,
   percentatge,
+  POCS_TRENS,
   sumaLinies,
   totals,
   ultimsDies,
@@ -37,12 +38,6 @@ const PERIODES: { dies: Dies; nom: string }[] = [
 const elDia = (dia: string) => (dia === avui() ? 'Avui' : majuscula(ambArticle(nomDia(dia))));
 
 const majuscula = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-
-/**
- * Amb pocs trens, un percentatge exagera: 2 de 2 és un 100 % que pesa més a la vista que 5 de 22.
- * Per sota d'aquest nombre només es diuen els trens, sense barra.
- */
-export const POCS_TRENS = 10;
 
 const nomTrens = (n: number) => (n === 1 ? 'tren' : 'trens');
 /** «de 131 trens», «d’1 tren». */
@@ -74,9 +69,23 @@ export default function Transport() {
   if (estat.tipus === 'error')
     return (
       <div className="transport seccio">
-        <p className="estat-carrega" role="alert">
-          Ara no es poden carregar les dades. Torna-ho a provar d'aquí a una estona.
-        </p>
+        <div className="estat-carrega" role="alert">
+          <p>Ara no es poden carregar les dades. Torna-ho a provar d'aquí a una estona.</p>
+          <p>Mentrestant, l'estat del servei és al web de cada operador:</p>
+          <ul className="operadors-web">
+            <li>
+              <a href="https://rodalies.gencat.cat/ca/alteracions_del_servei/">Rodalies</a>
+            </li>
+            <li>
+              <a href="https://www.fgc.cat/ca/">FGC</a>
+            </li>
+            <li>
+              <a href="https://www.tmb.cat/ca/transport-barcelona/estat-xarxa-metro">
+                Metro de TMB
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     );
 
@@ -97,7 +106,7 @@ export default function Transport() {
         <p className="secundari subtitol">
           Els trens que circulaven en aquell moment i els avisos del metro.
         </p>
-        <ul className="operadors">
+        <ul className="operadors" ref={apareix} data-apareix>
           <li>
             <a className="targeta operador" href="#rodalies-titol">
               <span className="nom-operador">Rodalies</span>
@@ -139,7 +148,7 @@ export default function Transport() {
         <p className="font-dada">
           Fonts: <a href="https://data.renfe.com/dataset/horarios-viaje-cercanias">Renfe</a>,{' '}
           <a href="https://dadesobertes.fgc.cat/explore/dataset/posicionament-dels-trens/">FGC</a> i{' '}
-          <a href="https://developer.tmb.cat">TMB</a>. Darrera foto {momentDe(ara.consultat)}.
+          <a href="https://developer.tmb.cat">TMB</a>, consultades {momentDe(ara.consultat)}.
         </p>
       </section>
 
@@ -240,10 +249,29 @@ export default function Transport() {
 function Proporcio({ part, total }: { part: number; total: number }) {
   if (total < POCS_TRENS) return null;
   return (
-    <span className="barra c-dad" aria-hidden="true">
+    <span className="barra c-ciu" aria-hidden="true">
       <span style={{ width: `${(part / total) * 100}%` }} />
     </span>
   );
+}
+
+/**
+ * Com `data-apareix` de Moviment.astro, que no arriba a l'illa: les dades es pinten després de llegir
+ * l'històric. Sense `.moviment` (moviment reduït o sense observador) el CSS ja ho mostra tot.
+ */
+// Sense cap neteja (amb el moviment aturat), React torna a cridar la funció amb null en desmuntar.
+function apareix(el: HTMLElement | null): void | (() => void) {
+  if (el === null || !document.documentElement.classList.contains('moviment')) return;
+  const observa = new IntersectionObserver(
+    (entrades) => {
+      if (!entrades.some((e) => e.isIntersecting)) return;
+      observa.disconnect();
+      el.dataset.vist = '';
+    },
+    { rootMargin: '0px 0px -12% 0px' },
+  );
+  observa.observe(el);
+  return () => observa.disconnect();
 }
 
 function Periode(props: { dies: Dies; setDies: (d: Dies) => void; periode: Dia[] }) {
@@ -282,11 +310,11 @@ type Fila = { linia: string; part: number; total: number; nota: string };
 /** Una fila per línia: el codi, la barra i la xifra. Amb pocs trens, només la xifra. */
 function Linies({ linies }: { linies: Fila[] }) {
   return (
-    <ol className="linies">
-      {linies.map(({ linia, part, total, nota }) => {
+    <ol className="linies" ref={apareix} data-apareix>
+      {linies.map(({ linia, part, total, nota }, i) => {
         const pocs = total < POCS_TRENS;
         return (
-          <li key={linia}>
+          <li key={linia} style={{ '--i': i } as CSSProperties}>
             <span className="codi-linia">
               <span className="visualment-amagat">Línia </span>
               {linia}
@@ -294,7 +322,7 @@ function Linies({ linies }: { linies: Fila[] }) {
             {pocs ? (
               <span className="pocs">Pocs trens</span>
             ) : (
-              <span className="barra c-dad" aria-hidden="true">
+              <span className="barra c-ciu" aria-hidden="true">
                 <span style={{ width: `${(part / total) * 100}%` }} />
               </span>
             )}
@@ -326,14 +354,14 @@ function Columnes(props: {
   return (
     <figure className="columnes">
       <figcaption className="titol-bloc">{props.titol}</figcaption>
-      <div className="marc-grafic" aria-hidden="true">
+      <div className="marc-grafic" aria-hidden="true" ref={apareix} data-apareix>
         <div className="grafic">
           <span className="referencia" style={{ bottom: '50%' }}>
             <span>50&nbsp;%</span>
           </span>
           <div className="eix">
-            {files.map(({ d, part, total }) => (
-              <span key={d.dia} className="columna">
+            {files.map(({ d, part, total }, i) => (
+              <span key={d.dia} className="columna" style={{ '--i': i } as CSSProperties}>
                 {total >= POCS_TRENS && (
                   <span className="ple" style={{ height: `${(part / total) * 100}%` }} />
                 )}

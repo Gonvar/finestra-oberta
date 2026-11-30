@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  ambArticle,
   companys,
   delPresident,
   elPresident,
@@ -8,6 +9,8 @@ import {
   forquilla,
   inicials,
   organigrama,
+  perPressupost,
+  percentatgeFi,
   pressupostDe,
   veins,
 } from './govern-organigrama.ts';
@@ -91,4 +94,51 @@ test('l’article del càrrec segueix el que diu la font', () => {
 test('amb les dades publicades, cada departament té la seva secció del pressupost', () => {
   assert.equal(organigrama.consellers.length, govern.consellers.length);
   for (const c of organigrama.consellers) assert.ok(c.pressupost, c.membre.departament);
+});
+
+test('els departaments van de més a menys pressupost, una fila per departament', () => {
+  const persones = [
+    { nom: 'A', departament: 'Departament de Cultura' },
+    { nom: 'B', departament: 'Departament de Salut' },
+    { nom: 'C', departament: 'Departament de Salut' },
+    { nom: 'D', departament: 'Departament d’Esports' },
+    { nom: 'E', departament: 'Departament de Justícia' },
+  ];
+  const files = perPressupost(persones, [
+    seccio('CU', 'Cultura', 50),
+    seccio('SA', 'Salut', 200),
+    seccio('JU', 'Justícia', 50),
+  ]);
+  assert.deepEqual(
+    files.map((f) => [f.persona.nom, f.partDelMaxim]),
+    // Cultura i Justícia empaten i queden en l'ordre de la font; Esports no té secció i va al final.
+    [
+      ['B', 1],
+      ['A', 0.25],
+      ['E', 0.25],
+      ['D', 0],
+    ],
+  );
+  assert.equal(files.at(-1)!.pressupost, undefined);
+});
+
+test('una part petita no s’arrodoneix a zero', () => {
+  assert.equal(percentatgeFi(0.0016), '0,2\u00a0%');
+  assert.equal(percentatgeFi(0.26), '26\u00a0%');
+  assert.equal(percentatgeFi(0.0004), 'menys del 0,1\u00a0%');
+});
+
+test('l’article del percentatge segueix com es llegeix el número', () => {
+  assert.equal(ambArticle('80 %'), 'el 80 %');
+  assert.equal(ambArticle('10 %'), 'el 10 %');
+  assert.equal(ambArticle('1 %'), "l'1 %");
+  assert.equal(ambArticle('11 %'), "l'11 %");
+  assert.equal(ambArticle('1,6 %'), "l'1,6 %");
+  assert.equal(ambArticle('111 %'), 'el 111 %');
+  assert.equal(ambArticle('menys del 0,1 %'), 'menys del 0,1 %');
+});
+
+test('amb les dades publicades, el gràfic té tots els departaments i la suma no passa del total', () => {
+  assert.equal(organigrama.perPressupost.length, organigrama.departaments);
+  assert.ok(organigrama.pressupost.departaments <= organigrama.pressupost.total);
 });

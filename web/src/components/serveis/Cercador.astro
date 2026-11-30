@@ -3,7 +3,6 @@
 // files, tal com les ha pintat el servidor; el formulari i el botó per veure'n més surten amb el script.
 type Props = {
   id: string;
-  color: 'dad' | 'ciu';
   titol: string;
   /** Com es diu la llista per al lector de pantalla. */
   nomLlista: string;
@@ -12,10 +11,10 @@ type Props = {
   /** L'estat abans que arribi el script: quantes en surten de quantes n'hi ha. */
   estat: string;
 };
-const { id, color, titol, nomLlista, etiquetaCerca, exempleCerca, estat } = Astro.props;
+const { id, titol, nomLlista, etiquetaCerca, exempleCerca, estat } = Astro.props;
 ---
 
-<section class={`seccio cercador-serveis c-${color}`} id={id} aria-labelledby={`${id}-titol`}>
+<section class="seccio cercador-serveis c-ciu" id={id} aria-labelledby={`${id}-titol`}>
   <h2 class="titol-seccio" id={`${id}-titol`}>{titol}</h2>
   <form class="filtres" data-filtres role="search" aria-label={titol} hidden>
     <div class="camp-cerca">

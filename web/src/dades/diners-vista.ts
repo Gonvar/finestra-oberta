@@ -23,7 +23,8 @@ export function deCada100(
   nomResta: (quantes: number) => string,
 ): Grup[] {
   const total = parts.reduce((s, p) => s + p.euros, 0);
-  if (!(total > 0)) throw new Error('No es pot repartir de cada 100 euros un total que no és positiu.');
+  if (!(total > 0))
+    throw new Error('No es pot repartir de cada 100 euros un total que no és positiu.');
   const ordenades = parts.filter((p) => p.euros > 0).sort((a, b) => b.euros - a.euros);
   const soles = ordenades.filter((p) => p.euros / total >= minim);
   const altres = ordenades.filter((p) => p.euros / total < minim);
@@ -77,3 +78,9 @@ export function organismes(files: Fila[]): Organisme[] {
   }
   return [...per.values()].sort((a, b) => b.import - a.import || a.nom.localeCompare(b.nom, 'ca'));
 }
+
+/**
+ * Si la font escriu el nom amb alguna paraula escurçada amb un punt, com «Particip.». La pàgina ho
+ * avisa una vegada, perquè el nom no s'allarga: no hi ha cap regla publicada per fer-ho.
+ */
+export const teAbreviatura = (nom: string) => /\p{L}\.(?=\s|,|$)/u.test(nom);

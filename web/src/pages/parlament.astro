@@ -24,25 +24,22 @@ import { nombre, parlament } from '../dades/institucions.ts';
       </p>
     </section>
 
-    <section class="seccio hemicicle-seccio entra" style="--ordre: 4" aria-labelledby="escons-titol">
+    <section class="seccio hemicicle-seccio" aria-labelledby="escons-titol">
       <h2 class="visualment-amagat" id="escons-titol">Els escons</h2>
       <Hemicicle />
     </section>
 
     <section class="seccio" aria-labelledby="fa-titol">
-      <p class="avantitol c-par">Les feines</p>
       <h2 class="titol-seccio" id="fa-titol">Què fa el Parlament</h2>
       <QueFa />
     </section>
 
     <section class="seccio" aria-labelledby="tria-titol">
-      <p class="avantitol c-ciu">Qui tria qui</p>
       <h2 class="titol-seccio" id="tria-titol">Del teu vot al Govern</h2>
       <QuiTriaQui />
     </section>
 
     <section class="seccio" aria-labelledby="diputats-titol">
-      <p class="avantitol c-par">Les persones</p>
       <h2 class="titol-seccio" id="diputats-titol">Els {nombre(parlament.diputats.length)} diputats i diputades</h2>
       <p class="entradeta mitjana">
         Cada nom porta a la fitxa de la persona: on treballa, la seva agenda i què ha cobrat del Parlament.
@@ -68,15 +65,10 @@ import { nombre, parlament } from '../dades/institucions.ts';
     align-items: center;
     min-height: 44px;
     font-weight: 600;
-    color: var(--par);
   }
 
   .hemicicle-seccio {
     margin-top: 2.5rem;
-  }
-
-  .titol-seccio {
-    margin-top: 0.5rem;
   }
 
   .mitjana {

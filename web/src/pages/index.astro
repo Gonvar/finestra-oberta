@@ -380,7 +380,8 @@ const ordreVull = (i: number) => (2 + 1.1 * i - 0.08 * i * i).toFixed(2);
      fila la línia es dibuixa just abans que hi arribi la peça. Al Govern i els diners, la línia que
      els uneix surt quan el Govern ja arriba, i la barra del que s'ha gastat creix amb els diners.
      Sense JavaScript o amb el moviment reduït, Moviment.astro no posa `.moviment` i tot hi és des
-     del principi. */
+     del principi. Si el focus del teclat arriba a una peça abans que rebi data-vist (a la franja de
+     baix de la pantalla), la peça es mostra: un enllaç amb el focus no pot ser invisible. */
   .mapa > :global(.peca) {
     --t-linia: 0ms;
     --t-carta: 120ms;
@@ -398,16 +399,16 @@ const ordreVull = (i: number) => (2 + 1.1 * i - 0.08 * i * i).toFixed(2);
     }
   }
 
-  :global(.moviment) .mapa > .tu[data-apareix]:not([data-vist]),
-  :global(.moviment) .mapa > :global(.peca[data-apareix]:not([data-vist])) :global(.carta) {
+  :global(.moviment) .mapa > .tu[data-apareix]:not([data-vist], :focus-within),
+  :global(.moviment) .mapa > :global(.peca[data-apareix]:not([data-vist], :focus-within)) :global(.carta) {
     opacity: 0;
   }
 
-  :global(.moviment) .mapa > :global(.peca[data-apareix]:not([data-vist]))::before {
+  :global(.moviment) .mapa > :global(.peca[data-apareix]:not([data-vist], :focus-within))::before {
     transform: scaleY(0);
   }
 
-  :global(.moviment) .mapa > :global(.peca[data-apareix]:not([data-vist])) :global(.barra > span) {
+  :global(.moviment) .mapa > :global(.peca[data-apareix]:not([data-vist], :focus-within)) :global(.barra > span) {
     animation: none;
     transform: scaleX(0);
   }
@@ -444,7 +445,7 @@ const ordreVull = (i: number) => (2 + 1.1 * i - 0.08 * i * i).toFixed(2);
   }
 
   @media (min-width: 56em) {
-    :global(.moviment) .mapa > :global(.peca-din[data-apareix]:not([data-vist]))::before {
+    :global(.moviment) .mapa > :global(.peca-din[data-apareix]:not([data-vist], :focus-within))::before {
       transform: scaleX(0);
     }
 

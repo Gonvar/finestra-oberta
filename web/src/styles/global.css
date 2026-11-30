@@ -523,29 +523,19 @@ html {
   }
 }
 
-@keyframes creix {
-  from {
-    transform: scaleX(0);
-  }
+/* Les barres creixen des de zero una sola vegada, quan hi arribes (components/Moviment.astro). Sense
+   JavaScript o amb el moviment reduït, el script no posa .moviment i les barres surten plenes. */
+.moviment .barra[data-apareix]:not([data-vist]) > span {
+  transform: scaleX(0);
 }
 
-/* Les barres creixen des de zero quan entren a la vista. */
-.barra > span {
-  animation: creix 700ms var(--ease-out) both;
-}
-
-@supports (animation-timeline: view()) {
-  .barra > span {
-    animation: creix linear both;
-    animation-timeline: view();
-    animation-range: entry 10% cover 35%;
-  }
+.moviment .barra[data-apareix][data-vist] > span {
+  transition: transform 700ms var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .entra,
-  .revela,
-  .barra > span {
+  .revela {
     animation: none;
   }
 

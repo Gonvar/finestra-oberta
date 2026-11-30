@@ -2,7 +2,7 @@
 // cerca i les facetes, posa al dia el número de cada opció i pinta les files de pas en pas. Cada fila
 // es fa clonant la primera que ve pintada del servidor, perquè les dues siguin sempre iguals.
 import { filtra } from './filtre.ts';
-import { nombre, pla } from './format.ts';
+import { adreca, nombre, pla } from './format.ts';
 
 export type Config<F> = {
   arrel: HTMLElement;
@@ -43,14 +43,21 @@ export function munta<F>(c: Config<F>) {
 
   // La primera vegada les files ja hi són, pintades pel servidor: no han d'entrar de nou.
   let inicial = true;
-  const nova = (fila: F, ordre: number) => {
+  const nova = (fila: F) => {
     const node = model.cloneNode(true) as HTMLElement;
     c.omple(node, fila);
-    if (!inicial) {
-      node.classList.add('nova');
-      node.style.setProperty('--ordre', String(Math.min(ordre, 6)));
-    }
+    if (!inicial) node.classList.add('nova');
     return node;
+  };
+
+  // Un número que canvia en filtrar es fon un instant, perquè es vegi quins han canviat. Només quan la
+  // pàgina té moviment (Moviment.astro), i mai la primera vegada.
+  const fon = (el: HTMLElement) => {
+    if (inicial || !document.documentElement.classList.contains('moviment')) return;
+    el.animate([{ opacity: 0.25 }, { opacity: 1 }], {
+      duration: 180,
+      easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+    });
   };
 
   const posaEstat = () => {
@@ -73,7 +80,12 @@ export function munta<F>(c: Config<F>) {
       for (const opcio of faceta.querySelectorAll<HTMLElement>('[data-opcio]')) {
         const valor = opcio.dataset.opcio!;
         const n = valor === '' ? r.totals[k]! : r.comptes[k]![Number(valor)]!;
-        opcio.querySelector('[data-compte]')!.textContent = nombre(n);
+        const compte = opcio.querySelector<HTMLElement>('[data-compte]')!;
+        const text = nombre(n);
+        if (compte.textContent !== text) {
+          compte.textContent = text;
+          fon(compte);
+        }
         opcio.classList.toggle('zero', n === 0);
         if (valor !== '') opcio.style.setProperty('--p', String(n / maxim));
       }
@@ -81,7 +93,7 @@ export function munta<F>(c: Config<F>) {
     const triades = seleccio().filter((s) => s !== null).length;
     actius.textContent = triades === 0 ? '' : `(${nombre(triades)})`;
     mostrades = Math.min(c.pas, visibles.length);
-    llista.replaceChildren(...visibles.slice(0, mostrades).map((f, i) => nova(f, i)));
+    llista.replaceChildren(...visibles.slice(0, mostrades).map(nova));
     posaEstat();
     inicial = false;
   };
@@ -102,7 +114,7 @@ export function munta<F>(c: Config<F>) {
   });
 
   mes.addEventListener('click', () => {
-    const noves = visibles.slice(mostrades, mostrades + c.pas).map((f, i) => nova(f, i));
+    const noves = visibles.slice(mostrades, mostrades + c.pas).map(nova);
     mostrades += noves.length;
     llista.append(...noves);
     posaEstat();
@@ -133,4 +145,33 @@ export function llegeix<T>(id: string): T {
 /** Posa un text a l'element amb aquest data-camp. */
 export function posa(node: HTMLElement, camp: string, text: string) {
   node.querySelector(`[data-camp="${camp}"]`)!.textContent = text;
+}
+
+/**
+ * Posa una adreça de la font a la fila (Adreca.astro): l'enllaç o el text, i el text original si l'adreça
+ * s'ha tret d'un text més llarg. «titolId» és el títol de la fila, que descriu l'enllaç.
+ */
+export function posaAdreca(node: HTMLElement, clau: string, valor: string | null, titolId: string) {
+  const fila = node.querySelector<HTMLElement>(`[data-adreca="${clau}"]`)!;
+  const e = adreca(valor);
+  const a = fila.querySelector('a')!;
+  if (e.href === null) a.removeAttribute('href');
+  else a.href = e.href;
+  a.hidden = e.href === null;
+  a.setAttribute('aria-describedby', titolId);
+  fila.querySelector('[data-domini]')!.textContent = e.href === null ? '' : e.text;
+  const text = fila.querySelector<HTMLElement>('[data-text]')!;
+  text.hidden = e.href !== null;
+  text.textContent = e.href === null ? e.text : '';
+  const original = fila.querySelector<HTMLElement>('.original')!;
+  original.hidden = e.original === null;
+  original.querySelector('[data-original]')!.textContent = e.original;
+}
+
+/** Dona a la fila l'identificador del títol, que descriu el botó de «Més dades» i els enllaços. */
+export function posaTitol(node: HTMLElement, titol: string, titolId: string) {
+  const h = node.querySelector<HTMLElement>('[data-camp="titol"]')!;
+  h.id = titolId;
+  h.textContent = titol;
+  node.querySelector('summary')!.setAttribute('aria-describedby', titolId);
 }

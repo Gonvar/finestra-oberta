@@ -5,6 +5,8 @@ import '../styles/subpagines.css';
 import agenda from '../../../dades/agenda.json' with { type: 'json' };
 import { interval, ordena, perSetmanes, recompteSetmana, setmanaDe, type Dia } from '../dades/agenda.ts';
 import { dia } from '../dades/institucions.ts';
+import { terme } from '../components/com-funciona/termes.ts';
+import { quanFont } from '../dades/portada.ts';
 
 // El dia de la consulta del Parlament, que és l'única font amb actes futurs.
 const avui = agenda.parlament.data_consulta;
@@ -38,10 +40,11 @@ const governPrevist = propers.some((d) => d.actes.some((a) => a.institucio === '
       <h1 id="titol" class="entra" style="--ordre: 1">Què fan el Govern i el Parlament</h1>
       <p class="entradeta entra" style="--ordre: 2">Els actes públics de totes dues institucions, dia a dia.</p>
       <p class="font-dada entra" style="--ordre: 2">
-        Govern: <a href={agenda.govern.url}>Actes del Govern</a>, de Dades obertes de Catalunya, actualitzat el {
-          dia(agenda.govern.data_dades)
-        }. Parlament:{' '}
-        <a href={agenda.parlament.url}>agenda parlamentària</a>, consultada el {dia(avui)}.
+        Fonts: <a href={agenda.govern.url}>Actes del Govern</a>, de Dades obertes de Catalunya, {
+          quanFont({ nom: agenda.govern.font, url: agenda.govern.url, tipus: 'dades', dia: agenda.govern.data_dades })
+        }, i <a href={agenda.parlament.url}>agenda parlamentària</a>, {
+          quanFont({ nom: agenda.parlament.font, url: agenda.parlament.url, tipus: 'consulta', dia: avui })
+        }.
       </p>
     </section>
 
@@ -81,11 +84,26 @@ const governPrevist = propers.some((d) => d.actes.some((a) => a.institucio === '
                       <span class="linia-recompte c-gov" data-institucio="gov">
                         <span class="punt" aria-hidden="true" />
                         <span class="n">{r.gov}</span> Govern
+                        {/* Un punt per acte: la setmana es llegeix d'un cop d'ull. */}
+                        {r.gov > 0 && (
+                          <span class="unitats" aria-hidden="true">
+                            {Array.from({ length: r.gov }, () => (
+                              <span />
+                            ))}
+                          </span>
+                        )}
                       </span>
                     )}
                     <span class="linia-recompte c-par" data-institucio="par">
                       <span class="punt" aria-hidden="true" />
                       <span class="n">{r.par}</span> Parlament
+                      {r.par > 0 && (
+                        <span class="unitats" aria-hidden="true">
+                          {Array.from({ length: r.par }, () => (
+                            <span />
+                          ))}
+                        </span>
+                      )}
                     </span>
                   </span>
                 </Etiqueta>
@@ -133,19 +151,12 @@ const governPrevist = propers.some((d) => d.actes.some((a) => a.institucio === '
       <div class="explicacions">
         <details class="explica c-par">
           <summary>Què vol dir «sessions dels òrgans»?</summary>
-          <p>
-            Les reunions dels òrgans del Parlament. Al Ple hi ha tots els diputats i diputades. Els altres òrgans són
-            més petits: les comissions, les ponències, la Mesa i la Junta de Portaveus, on hi ha el portaveu de cada
-            grup parlamentari.
-          </p>
+          <p>{terme('sessions-organs').definicio}</p>
           <p><a href="https://www.parlament.cat/web/composicio/index.html">Qui forma cada òrgan, a parlament.cat</a></p>
         </details>
         <details class="explica c-par">
           <summary>Què vol dir «ponència»?</summary>
-          <p>
-            Un grup de diputats i diputades d’una comissió que estudia un text de llei i els canvis que s’hi
-            proposen. En prepara un informe per a la comissió.
-          </p>
+          <p>{terme('ponencia').definicio}</p>
           <p><a href="https://www.parlament.cat/web/composicio/ponencies/index.html">Les ponències d’ara, a parlament.cat</a></p>
         </details>
       </div>
@@ -256,7 +267,17 @@ const governPrevist = propers.some((d) => d.actes.some((a) => a.institucio === '
             : `${visibles} actes.`;
   }
 
-  form.addEventListener('input', filtra);
+  // Canviar d'institució és triar què es vol veure: la llista es fon en lloc de saltar. Escriure no,
+  // perquè cada lletra tornaria a començar el fos.
+  form.addEventListener('input', (e) => {
+    const fon =
+      e.target instanceof HTMLInputElement &&
+      e.target.type === 'radio' &&
+      'startViewTransition' in document &&
+      document.documentElement.classList.contains('moviment');
+    if (fon) document.startViewTransition(filtra);
+    else filtra();
+  });
   form.addEventListener('submit', (e) => e.preventDefault());
 </script>
 
@@ -442,14 +463,42 @@ const governPrevist = propers.some((d) => d.actes.some((a) => a.institucio === '
     }
   }
 
+  /* Amb el filtre, la xifra de l'altra institució s'amaga però guarda el lloc: la setmana no salta. */
   .linia-recompte[hidden] {
-    display: none;
+    display: inline-flex;
+    visibility: hidden;
   }
 
   .linia-recompte .n {
     font-weight: 650;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Els punts només caben a les columnes; a les files, la xifra ja ho diu tot. */
+  .unitats {
+    display: none;
+  }
+
+  @media (min-width: 56em) {
+    .linia-recompte {
+      flex-wrap: wrap;
+    }
+
+    .unitats {
+      display: flex;
+      flex-wrap: wrap;
+      flex-basis: 100%;
+      gap: 3px;
+      margin: 0.25rem 0 0.375rem;
+    }
+
+    .unitats > span {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--color);
+    }
   }
 
   .nota {
@@ -563,12 +612,10 @@ const governPrevist = propers.some((d) => d.actes.some((a) => a.institucio === '
     outline-offset: 2px;
   }
 
+  /* La línia del resultat sempre ocupa el seu lloc, perquè el que hi ha a sota no salti en filtrar. */
   .resultat {
     flex-basis: 100%;
-  }
-
-  .resultat:empty {
-    display: none;
+    min-height: 1.45em;
   }
 
   .explicacions a {

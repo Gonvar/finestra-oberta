@@ -72,17 +72,24 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
 
 <Pagina>
   <main class="contingut" id="principal">
+    <nav class="molles entra" aria-label="Ruta">
+      <ol>
+        <li><a href="/municipis/">Municipis</a></li>
+        <li><span aria-current="page">{m.nom}</span></li>
+      </ol>
+    </nav>
+
     <section class="capcalera" aria-labelledby="titol">
-      <p class="entra"><a class="avantitol c-mun torna" href="/municipis/">Municipis</a></p>
       <h1 id="titol" class="entra" style="--ordre: 1">{m.nom}</h1>
       <p class="entradeta entra" style="--ordre: 2">
         {m.comarca}, província de {m.provincia}.
         {v.f171 !== null && ` ${nombre(v.f171)} habitants el ${any('f171')}.`}
       </p>
       <p class="font-dada entra" style="--ordre: 2">
-        Nom: <a href={mapa.condicions}>ICGC</a>. Comarca i província: <a href={ajuntaments.url_municipis}
-          >registre d'ens locals</a
-        >, {dia(ajuntaments.data_municipis)}. Habitants: <a href={fontIdescat}>Idescat</a>.
+        Fonts: nom, <a href={mapa.condicions}>ICGC</a>, consultades el {dia(mapa.data_consulta)}; comarca i
+        província, <a href={ajuntaments.url_municipis}>registre d'ens locals</a>, actualitzades el {
+          dia(ajuntaments.data_municipis)
+        }; habitants, <a href={fontIdescat}>Idescat</a>.
       </p>
     </section>
 
@@ -114,8 +121,7 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
         <div class="ple-bloc entra" style="--ordre: 4">
           <h3 class="titol-bloc">El ple</h3>
           <p class="secundari">
-            Tots els regidors i regidores. Hi voten les decisions principals, com el pressupost. Els grups van de més
-            a menys regidors i, si empaten, per ordre alfabètic.
+            Tots els regidors i regidores. Hi voten les decisions principals, com el pressupost.
           </p>
           <Ple ple={ple} alcaldia={alcalde} />
         </div>
@@ -137,7 +143,7 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
       </details>
 
       <p class="font-dada">
-        Font: <a href={ajuntaments.url}>composició dels plens</a>, {dia(ajuntaments.data_dades)}.
+        Font: <a href={ajuntaments.url}>composició dels plens</a>, actualitzades el {dia(ajuntaments.data_dades)}.
         {
           m.web !== null && (
             <>
@@ -169,7 +175,7 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
       <p class="secundari ordre">Les candidatures, de més a menys vots, en l'ordre de la font.</p>
       <Resultats candidatures={m.candidatures} />
       <p class="font-dada">
-        Font: <a href={eleccions.url}>vots de les eleccions municipals</a>, Generalitat de Catalunya, {
+        Font: <a href={eleccions.url}>vots de les eleccions municipals</a>, Generalitat de Catalunya, actualitzades el {
           dia(eleccions.data_dades)
         }.
         {!obertes && ` En total, ${nombre(vots)} vots a candidatures.`} La participació és de l'Idescat, <a
@@ -184,7 +190,7 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
 
     <section class="seccio" aria-labelledby="qui-titol">
       <h2 class="titol-seccio" id="qui-titol">Qui hi viu</h2>
-      <dl class="xifres c-dad">
+      <dl class="xifres c-mun">
         {
           [...qui, llengua].map((f) => (
             <div>
@@ -203,7 +209,7 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
 
     <section class="seccio" aria-labelledby="feina-titol">
       <h2 class="titol-seccio" id="feina-titol">Feina i diners</h2>
-      <dl class="xifres c-dad">
+      <dl class="xifres c-mun">
         {
           feina.map((f) => (
             <div>
@@ -226,16 +232,37 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
 </Pagina>
 
 <style>
-  .torna {
-    min-height: 44px;
-    margin-bottom: 0.25rem;
-    text-decoration: none;
+  /* On ets: la secció i aquest municipi, com a les fitxes del Govern i del Parlament. */
+  .molles {
+    padding-top: 1.25rem;
   }
 
-  @media (hover: hover) {
-    .torna:hover {
-      text-decoration: underline;
-    }
+  .molles ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.9375rem;
+    color: var(--ink-3);
+  }
+
+  .molles li + li::before {
+    content: '/';
+    margin: 0 0.625rem;
+    color: var(--ink-3);
+  }
+
+  .molles a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  .molles + .capcalera {
+    padding-top: 0.5rem;
   }
 
   .governa {
@@ -282,11 +309,6 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
     box-shadow: inset 0 1px 0 var(--hair);
     font-size: 0.9375rem;
     color: var(--ink-2);
-  }
-
-  .que-fa a {
-    color: var(--mun);
-    font-weight: 600;
   }
 
   .ple-bloc {

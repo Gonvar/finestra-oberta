@@ -4,92 +4,120 @@
 // el color no és mai l'única pista.
 import { dia, nombre, parlament } from '../../dades/institucions.ts';
 import { rutaDiputat } from '../../dades/diputats.ts';
-import { grups, majoria, marc, ordreDEntrada } from '../../dades/parlament-vista.ts';
+import { grups, majoria, marc, retards, seients } from '../../dades/parlament-vista.ts';
 
 const RADI = 9;
-const seients = grups.flatMap((grup) => grup.diputats.map((diputat) => ({ grup, diputat })));
-const ordre = ordreDEntrada(seients.map((s) => s.diputat.posicio));
+// L'hemicicle s'omple en l'ordre del mapa de la font, en poc més de mig segon.
+const retard = retards(seients.length, 540);
 const viewBox = marc(
   seients.map((s) => s.diputat.posicio),
   RADI,
 );
 
-// En passar per sobre d'un grup de la llegenda, o en donar-li el focus, la resta d'escons s'apaguen.
-// Es genera una regla per grup perquè el CSS no pot comparar dos atributs.
-const ressalta = grups
-  .map(
-    (g) =>
-      `.hemicicle-bloc:has(.llegenda [data-grup="${g.i}"]:is(:hover, :focus-visible)) .seient:not([data-grup="${g.i}"]) { opacity: 0.12; }`,
-  )
-  .join('\n');
+// En passar per sobre d'un grup de la llegenda, o en donar-li el focus, la resta d'escons s'apaguen i
+// la xifra de sota l'hemicicle diu els escons del grup. Es genera una regla per grup perquè el CSS no
+// pot comparar dos atributs. El ratolí només compta on n'hi ha: en una pantalla tàctil, el toc obre l'enllaç.
+// Si el ratolí és sobre un grup i el focus en un altre, mana el ratolí.
+const actiu = (i: number, estat: string) =>
+  `.hemicicle-bloc${estat === 'hover' ? '' : ':not(:has(.llegenda a:hover))'}:has(.llegenda [data-grup="${i}"]:${estat})`;
+const regles = (estat: string) =>
+  grups
+    .map(
+      (g) =>
+        `${actiu(g.i, estat)} .seient:not([data-grup="${g.i}"]) { opacity: 0.12; }\n` +
+        `${actiu(g.i, estat)} .xifra-grup[data-grup="${g.i}"] { opacity: 1; visibility: visible; }`,
+    )
+    .join('\n');
+const ressalta = `${regles('focus-visible')}\n@media (hover: hover) {\n${regles('hover')}\n}`;
 ---
 
 <div class="hemicicle-contenidor">
-<div class="hemicicle-bloc">
-  <figure class="hemicicle">
-    <svg {viewBox} role="img" aria-labelledby="hemicicle-text">
-      <title id="hemicicle-text">
-        Els {nombre(parlament.escons)} escons del Parlament, pintats amb el color del grup de cada persona diputada.
-        La llegenda en diu els escons per grup.
-      </title>
-      {
-        seients.map((s, i) => (
-          <circle
+  <div class="hemicicle-bloc" data-apareix>
+    <figure class="hemicicle">
+      <svg {viewBox} role="img" aria-labelledby="hemicicle-text">
+        <title id="hemicicle-text">
+          Els {nombre(parlament.escons)} escons del Parlament, pintats amb el color del grup de cada persona diputada.
+          La llegenda en diu els escons per grup.
+        </title>
+        {
+          seients.map((s, i) => (
+            <circle
               class="seient"
               data-grup={s.grup.i}
               cx={s.diputat.posicio.x}
               cy={s.diputat.posicio.y}
               r={RADI}
-            style={`--color: ${s.grup.color}; --o: ${ordre[i]}`}
-            data-ruta={rutaDiputat(s.diputat.nom)}
-          >
-            <title>
-              {s.diputat.nom}, {s.grup.sigla}
-            </title>
-          </circle>
-        ))
-      }
-    </svg>
-    <figcaption>
-      <span class="total">{nombre(parlament.escons)}</span>
-      <span class="que">escons</span>
-    </figcaption>
-  </figure>
+              style={`--color: ${s.grup.color}; --retard: ${retard[i]}ms`}
+              data-ruta={rutaDiputat(s.diputat.nom)}
+            >
+              <title>
+                {s.diputat.nom}, {s.grup.sigla}
+              </title>
+            </circle>
+          ))
+        }
+      </svg>
+      <figcaption>
+        <span class="xifra-total">
+          <span class="total" data-compta>{nombre(parlament.escons)}</span>
+          <span class="que">escons</span>
+        </span>
+        {
+          grups.map((g) => (
+            <span class="xifra-grup" data-grup={g.i} aria-hidden="true">
+              <span class="total">{nombre(g.escons)}</span>
+              <span class="que">
+                <span class="color" style={`--color: ${g.color}`} />
+                {g.escons === 1 ? 'escó' : 'escons'} de {g.sigla}
+              </span>
+            </span>
+          ))
+        }
+      </figcaption>
+    </figure>
 
-  <div class="costat">
-    <h3 class="titol-llegenda" id="llegenda-titol">Escons per grup</h3>
-    <ol class="llegenda" aria-labelledby="llegenda-titol">
-      {
-        grups.map((g) => (
-          <li>
-            <a href={`#grup-${g.i}`} data-grup={g.i}>
-              <span class="color" style={`--color: ${g.color}`} aria-hidden="true" />
-              <span class="noms">
-                <span class="sigla">{g.sigla}</span>
-                <span class="nom">{g.nom}</span>
-              </span>
-              <span class="escons">
-                {nombre(g.escons)}
-                <span class="visualment-amagat">{g.escons === 1 ? ' escó' : ' escons'}</span>
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-    <p class="majoria">
-      <span class="xifra">{nombre(majoria)}</span>
-      <span>
-        escons són la <strong>majoria absoluta</strong>: la meitat dels {nombre(parlament.escons)}, més un.
-      </span>
-    </p>
+    <div class="costat">
+      <h3 class="titol-llegenda" id="llegenda-titol">Escons per grup</h3>
+      <ol class="llegenda" aria-labelledby="llegenda-titol">
+        {
+          grups.map((g) => (
+            <li>
+              <a href={`#grup-${g.i}`} data-grup={g.i}>
+                <span class="color" style={`--color: ${g.color}`} aria-hidden="true" />
+                <span class="noms">
+                  <span class="sigla">{g.sigla}</span>
+                  <span class="nom">{g.nom}</span>
+                </span>
+                <span class="escons">
+                  {nombre(g.escons)}
+                  <span class="visualment-amagat">{g.escons === 1 ? ' escó' : ' escons'}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="majoria">
+        <p>
+          <span class="xifra">{nombre(majoria)}</span>
+          <span>
+            escons són la <strong>majoria absoluta</strong>: més de la meitat dels {nombre(parlament.escons)}.
+          </span>
+        </p>
+        <div class="mitat" aria-hidden="true">
+          <span class="ple" style={`width: ${((majoria / parlament.escons) * 100).toFixed(2)}%`}></span>
+          <span class="meitat"></span>
+          <span class="etiqueta-meitat">la meitat</span>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
-</div>
 <p class="font-dada peu">
-  Font: <a href={parlament.url}>mapa d'escons del Parlament de Catalunya</a>, amb els seus colors, consultat el {
+  Font: <a href={parlament.url}>mapa d'escons del Parlament de Catalunya</a>, consultades el {
     dia(parlament.data_consulta)
-  }. Els grups són els d'avui, que poden no coincidir amb els resultats de les eleccions.
+  }. Els colors dels grups són els de la font. Els grups són els d'avui, que poden no coincidir amb els resultats de
+  les eleccions.
 </p>
 <style is:inline set:html={ressalta}></style>
 
@@ -143,14 +171,23 @@ const ressalta = grups
     transform-box: fill-box;
     transform-origin: center;
     transition: opacity var(--t-bloc) var(--ease-out);
-    animation: seient-entra 320ms var(--ease-out) backwards;
-    animation-delay: calc(120ms + var(--o) * 3ms);
+  }
+
+  /* L'hemicicle s'omple escó a escó quan arriba a la vista. Sense JavaScript o amb el moviment reduït,
+     la pàgina no té .moviment i els escons hi són des del principi. */
+  :global(.moviment) [data-apareix]:not([data-vist]) .seient {
+    opacity: 0;
+  }
+
+  :global(.moviment) [data-apareix][data-vist] .seient {
+    animation: seient-entra 360ms var(--ease-out) backwards;
+    animation-delay: var(--retard);
   }
 
   @keyframes seient-entra {
     from {
       opacity: 0;
-      transform: scale(0.3);
+      transform: scale(0.5);
     }
   }
 
@@ -165,12 +202,41 @@ const ressalta = grups
     }
   }
 
+  /* La xifra total i la de cada grup ocupen la mateixa casella: en canviar, no es mou res més. */
   figcaption {
+    display: grid;
+    justify-items: center;
+    margin-top: 1rem;
+  }
+
+  .xifra-total,
+  .xifra-grup {
+    grid-area: 1 / 1;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: baseline;
-    gap: 0.5rem;
-    margin-top: 1rem;
+    gap: 0 0.5rem;
+    transition:
+      opacity var(--t-boto) var(--ease-out),
+      visibility var(--t-boto);
+  }
+
+  .xifra-grup {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .hemicicle-bloc:has(.llegenda a:focus-visible) .xifra-total {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  @media (hover: hover) {
+    .hemicicle-bloc:has(.llegenda a:hover) .xifra-total {
+      opacity: 0;
+      visibility: hidden;
+    }
   }
 
   .total {
@@ -182,6 +248,9 @@ const ressalta = grups
   }
 
   .que {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
     font-size: 0.9375rem;
     color: var(--ink-3);
   }
@@ -232,6 +301,7 @@ const ressalta = grups
   }
 
   .color {
+    flex: none;
     width: 0.875rem;
     height: 0.875rem;
     border-radius: 999px;
@@ -263,16 +333,19 @@ const ressalta = grups
   }
 
   .majoria {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
     margin-top: 1.25rem;
-    padding: 0.875rem 1rem;
+    padding: 0.875rem 1rem 0.75rem;
     border-radius: var(--r-m);
     /* Gris i no vermell: al costat dels escons, un color podria semblar el d'un grup. */
     background: var(--bg-2);
     color: var(--ink-2);
     font-size: 0.9375rem;
+  }
+
+  .majoria p {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
   }
 
   .majoria strong {
@@ -290,14 +363,66 @@ const ressalta = grups
     font-variant-numeric: tabular-nums;
   }
 
+  /* La part plena són els escons de la majoria sobre el total; la marca, la meitat. Es veu que la
+     majoria passa just de la meitat. */
+  .mitat {
+    position: relative;
+    height: 0.5rem;
+    margin: 0.875rem 0 1.5rem;
+    border-radius: 999px;
+    background: var(--surface);
+  }
+
+  .ple {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--ink-2);
+    transform-origin: left;
+  }
+
+  .meitat {
+    position: absolute;
+    left: 50%;
+    top: -0.25rem;
+    height: 1rem;
+    width: 2px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background: var(--ink);
+  }
+
+  .etiqueta-meitat {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--ink-3);
+  }
+
+  /* La majoria entra quan l'hemicicle ja és ple: és la xifra que es llegeix al costat dels escons. */
+  :global(.moviment) [data-apareix]:not([data-vist]) .ple {
+    transform: scaleX(0);
+  }
+
+  :global(.moviment) [data-apareix]:not([data-vist]) :is(.meitat, .etiqueta-meitat) {
+    opacity: 0;
+  }
+
+  .ple {
+    transition: transform 600ms var(--ease-out) 620ms;
+  }
+
+  .meitat,
+  .etiqueta-meitat {
+    transition: opacity 300ms var(--ease-out) 560ms;
+  }
+
   .peu {
     margin-top: 1rem;
     max-width: 44rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .seient {
-      animation: none;
-    }
   }
 </style>

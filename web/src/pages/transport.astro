@@ -1,14 +1,14 @@
 ---
 import Pagina from '../layouts/Pagina.astro';
-import Transport, { POCS_TRENS } from '../components/Transport.tsx';
+import Transport from '../components/Transport.tsx';
 import '../styles/subpagines.css';
-import { HISTORIC } from '../dades/transport.ts';
+import { HISTORIC, POCS_TRENS } from '../dades/transport.ts';
 ---
 
 <Pagina>
   <main class="contingut" id="principal">
     <section class="capcalera" aria-labelledby="titol">
-      <p class="avantitol c-dad entra">Transport públic</p>
+      <p class="avantitol c-ciu entra">Transport públic</p>
       <h1 id="titol" class="entra" style="--ordre: 1">Com van els trens</h1>
       <p class="entradeta entra" style="--ordre: 2">
         Quants trens de Rodalies i d'FGC van amb retard, línia a línia, i els avisos del metro de TMB.
@@ -113,6 +113,26 @@ import { HISTORIC } from '../dades/transport.ts';
     border-radius: var(--r-l);
     background: var(--bg-2);
     color: var(--ink-2);
+  }
+
+  .transport .estat-carrega p + p {
+    margin-top: 0.75rem;
+  }
+
+  .transport .operadors-web {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .transport .operadors-web a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
   }
 
   .transport .subtitol {
@@ -318,8 +338,20 @@ import { HISTORIC } from '../dades/transport.ts';
 
   /* El fons de la barra ha de destacar sobre el blanc (WCAG 1.4.11). */
   .transport .barra {
-    background: var(--dad-tint);
-    box-shadow: inset 0 0 0 1px var(--dad);
+    background: var(--ciu-tint);
+    box-shadow: inset 0 0 0 1px var(--ciu);
+  }
+
+  /* Les barres creixen un cop, quan la llista arriba a la vista, línia a línia. Canviar el període
+     no les torna a fer créixer: la xifra canvia al moment, com la barra. */
+  .transport [data-apareix] .barra > span {
+    animation: none;
+    transition: transform 600ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 25ms);
+  }
+
+  .moviment .transport [data-apareix]:not([data-vist]) .barra > span {
+    transform: scaleX(0);
   }
 
   .transport .columnes {
@@ -379,29 +411,15 @@ import { HISTORIC } from '../dades/transport.ts';
     width: 100%;
     min-height: 1px;
     border-radius: 3px 3px 0 0;
-    background: var(--dad);
+    background: var(--ciu);
     transform-origin: bottom;
-    animation: transport-puja 600ms var(--ease-out) both;
+    transition: transform 500ms var(--ease-out);
+    transition-delay: calc(var(--i) * 12ms);
   }
 
-  @keyframes transport-puja {
-    from {
-      transform: scaleY(0);
-    }
-  }
-
-  @supports (animation-timeline: view()) {
-    .transport .columna .ple {
-      animation: transport-puja linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 30%;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .transport .columna .ple {
-      animation: none;
-    }
+  /* Els dies pugen d'esquerra a dreta, en l'ordre en què es llegeixen. */
+  .moviment .transport [data-apareix]:not([data-vist]) .columna .ple {
+    transform: scaleY(0);
   }
 
   .transport .eix-dates {

@@ -1,25 +1,47 @@
 ---
-// De qui vota fins a qui presideix la Generalitat. És una llista ordenada de veritat: les línies que
-// uneixen els passos només les dibuixa el CSS i no diuen res que no digui el text.
-import { nombre, parlament } from '../../dades/institucions.ts';
+// Del teu vot al Govern, vist des del Parlament. La cadena és la mateixa peça de tot el web; aquí
+// s'hi afegeix el que és propi del Parlament: quants vots calen a la investidura i quants escons tria
+// cada circumscripció.
+import Cadena from '../comu/Cadena.astro';
+import { dia, govern, nombre, parlament, slug } from '../../dades/institucions.ts';
 import { ESTATUT, LLEI_PRESIDENCIA, majoria, perCircumscripcio } from '../../dades/parlament-vista.ts';
-
 ---
 
-<div class="cami-bloc">
-<ol class="cami">
-  <li class="c-ciu revela">
-    <p class="qui">La ciutadania vota</p>
-    <p class="que">
-      Els escons es reparteixen per circumscripcions, que són les zones on es compten els vots. Al Parlament,
-      cada circumscripció és una província.
+<div class="cadena">
+  <Cadena
+    variant="autonomica"
+    mida="compacta"
+    titol="Del teu vot al Govern"
+    xifres={{
+      parlament: { valor: nombre(parlament.escons), que: 'diputats i diputades' },
+      president: { que: govern.president.nom },
+      govern: { valor: nombre(govern.consellers.length), que: 'consellers i conselleres' },
+    }}
+    enllacos={{
+      president: `/govern/${slug(govern.president.nom)}/`,
+      govern: '/govern/',
+    }}
+  />
+</div>
+
+<div class="detall">
+  <div class="text">
+    <p>
+      A la primera votació d’investidura cal la majoria absoluta, {nombre(majoria)} vots. Si no s’hi arriba, es torna a
+      votar i n’hi ha prou amb més vots a favor que en contra.
     </p>
-    <ul class="circumscripcions" aria-label="Escons que tria cada circumscripció">
+    <p><a href="/com-funciona/#vot">Com funciona, pas a pas</a></p>
+  </div>
+
+  <div class="circ">
+    <h3 class="titol-bloc" id="circ-titol">Escons que tria cada circumscripció</h3>
+    <p class="secundari">Les circumscripcions són les zones on es compten els vots. Al Parlament, són les províncies.</p>
+    <ul class="circumscripcions" aria-labelledby="circ-titol">
       {
         perCircumscripcio.map((c) => (
           <li>
             <span class="nom">{c.nom}</span>
-            <span class="barra c-ciu" aria-hidden="true">
+            <span class="barra c-par" aria-hidden="true">
               <span style={`width: ${((c.escons / parlament.escons) * 100).toFixed(1)}%`} />
             </span>
             <span class="n">
@@ -30,118 +52,52 @@ import { ESTATUT, LLEI_PRESIDENCIA, majoria, perCircumscripcio } from '../../dad
         ))
       }
     </ul>
-  </li>
-  <li class="c-par revela">
-    <p class="qui"><span class="xifra">{nombre(parlament.escons)}</span> diputats i diputades</p>
-    <p class="que">
-      Formen el Parlament. Els d’un mateix partit o coalició fan un grup parlamentari, i qui no en forma cap va al Grup
-      Mixt. Ara hi ha {nombre(parlament.grups.length)} grups.
-    </p>
-  </li>
-  <li class="c-gov revela">
-    <p class="qui">El Parlament tria el president o la presidenta</p>
-    <p class="que">
-      A la primera votació d’investidura cal la majoria absoluta, {nombre(majoria)} vots. Si no s’hi arriba, es torna a
-      votar i n’hi ha prou amb més vots a favor que en contra.
-    </p>
-  </li>
-  <li class="c-gov revela">
-    <p class="qui">El president o la presidenta nomena el Govern</p>
-    <p class="que">
-      Tria els consellers i les conselleres que dirigeixen cada departament. <a href="/govern/">Qui forma el Govern</a>
-    </p>
-  </li>
-</ol>
+  </div>
 </div>
 <p class="font-dada peu">
   Fonts: <a href={ESTATUT}>Estatut d’autonomia de Catalunya</a>, article 67, i <a href={LLEI_PRESIDENCIA}
     >Llei 13/2008, de la presidència de la Generalitat i del Govern</a
-  >. Escons per circumscripció comptats del <a href={parlament.url}>mapa d’escons del Parlament</a>.
+  >. Escons per circumscripció comptats del <a href={parlament.url}>mapa d’escons del Parlament</a>, consultades el {
+    dia(parlament.data_consulta)
+  }.
 </p>
 
 <style>
-  /* La disposició depèn de l'amplada del bloc en rem: amb el text ampliat, les targetes es tornen a
-     apilar abans que el text no hi càpiga. */
-  .cami-bloc {
-    container-type: inline-size;
+  .cadena {
+    margin-top: 1.75rem;
   }
 
-  .cami {
-    list-style: none;
-    margin: 1.75rem 0 0;
-    padding: 0;
+  .detall {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    margin-top: 2rem;
+    align-items: flex-start;
+  }
+
+  .text {
+    flex: 1 1 18rem;
+    max-width: 34rem;
     display: grid;
-    gap: 1.5rem;
-  }
-
-  @container (min-width: 60rem) {
-    .cami {
-      grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-      align-items: start;
-    }
-  }
-
-  .cami > li {
-    position: relative;
-    padding: 1.25rem 1.25rem 1.375rem;
-    border-radius: var(--r-l);
-    background: var(--surface);
-    box-shadow: var(--ombra-1);
-  }
-
-  /* La franja de dalt diu de quina institució és cada pas; el text ja ho diu amb paraules. */
-  .cami > li::before {
-    content: '';
-    position: absolute;
-    left: 1.25rem;
-    right: 1.25rem;
-    top: 0;
-    height: 4px;
-    border-radius: 0 0 4px 4px;
-    background: var(--color);
-  }
-
-  /* El fil que uneix un pas amb el següent, al buit entre targetes: vertical i, en pantalla ampla,
-     horitzontal. */
-  .cami > li + li::after {
-    content: '';
-    position: absolute;
-    left: 2.25rem;
-    bottom: 100%;
-    width: 2px;
-    height: 1.5rem;
-    background: var(--hair);
-  }
-
-  @container (min-width: 60rem) {
-    .cami > li + li::after {
-      left: auto;
-      right: 100%;
-      bottom: auto;
-      top: 2.25rem;
-      width: 1.5rem;
-      height: 2px;
-    }
-  }
-
-  .qui {
-    overflow-wrap: anywhere;
-    font-size: 1.1875rem;
-    font-weight: 650;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    color: var(--color);
-  }
-
-  .xifra {
-    font-variant-numeric: tabular-nums;
-  }
-
-  .que {
-    margin-top: 0.5rem;
-    font-size: 0.9375rem;
+    gap: 0.5rem;
     color: var(--ink-2);
+  }
+
+  .text a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  .circ {
+    flex: 1 1 18rem;
+    max-width: 30rem;
+  }
+
+  .circ .secundari {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
   }
 
   .circumscripcions {
@@ -160,6 +116,10 @@ import { ESTATUT, LLEI_PRESIDENCIA, majoria, perCircumscripcio } from '../../dad
     font-size: 0.9375rem;
   }
 
+  .circumscripcions .nom {
+    overflow-wrap: anywhere;
+  }
+
   .circumscripcions .barra {
     display: block;
   }
@@ -171,7 +131,7 @@ import { ESTATUT, LLEI_PRESIDENCIA, majoria, perCircumscripcio } from '../../dad
   }
 
   .peu {
-    margin-top: 1rem;
+    margin-top: 1.5rem;
     max-width: 44rem;
   }
 </style>

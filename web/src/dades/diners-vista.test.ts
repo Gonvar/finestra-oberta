@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { deCada100, organismes, RESTA } from './diners-vista.ts';
+import { deCada100, organismes, RESTA, teAbreviatura } from './diners-vista.ts';
 import type { contractes } from './contractes.ts';
 
 const part = (clau: string, euros: number) => ({ clau, nom: `Part ${clau}`, euros });
@@ -77,4 +77,11 @@ test('un mateix codi amb dos noms surt dues vegades, com a la font', () => {
     o.map((x) => x.nom),
     ['Nom nou', 'Nom vell'],
   );
+});
+
+test('es detecten els noms que la font escurça amb un punt, i no els sencers', () => {
+  assert.equal(teAbreviatura('Agricultura, Ramad., Pesca i Alim.'), true);
+  assert.equal(teAbreviatura('Territori, Habitatge i Transició Ecol.'), true);
+  assert.equal(teAbreviatura('Salut'), false);
+  assert.equal(teAbreviatura('Drets Socials i Inclusió'), false);
 });

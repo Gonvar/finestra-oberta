@@ -7,10 +7,11 @@ import { dia } from '../dades/institucions.ts';
 import { REPO } from '../dades/portada.ts';
 import { nomDelModel, resums } from '../dades/resums.ts';
 
+// La mateixa fórmula que a la resta del web: «Font: …, actualitzades el …».
 const QUAN: Record<Data['tipus'], string> = {
-  dades: 'Dades actualitzades el',
-  consulta: 'Llegides el',
-  copia: 'Copiades a mà el',
+  dades: 'actualitzades el',
+  consulta: 'consultades el',
+  copia: 'copiades a mà el',
 };
 
 const index = [
@@ -63,7 +64,7 @@ const index = [
                   <li>
                     <p>{f.que}</p>
                     <p class="font-dada">
-                      <a href={f.url}>{f.nom}</a>. {QUAN[f.data.tipus]} {dia(f.data.dia)}.
+                      Font: <a href={f.url}>{f.nom}</a>, {QUAN[f.data.tipus]} {dia(f.data.dia)}.
                     </p>
                   </li>
                 ))}
@@ -82,8 +83,8 @@ const index = [
       </p>
       <p>Cada organisme actualitza les seves dades al seu ritme. Per això cada dada té la seva data.</p>
       <p>
-        Les fotos i els currículums del Govern no es llegeixen cada dia: es copien a mà des de govern.cat, perquè
-        aquest web no deixa que cap programa els llegeixi.
+        Les fotos i els currículums del Govern no es llegeixen cada dia: es copien a mà des de govern.cat, tal com hi
+        són, perquè aquest web no deixa que cap programa els llegeixi.
       </p>
       <p>
         Els trens i els avisos del metro van a part: es consulten cada matí. A <a href="/transport/"

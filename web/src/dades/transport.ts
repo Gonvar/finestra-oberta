@@ -38,6 +38,12 @@ export type Resum = {
   dies: Dia[];
 };
 
+/**
+ * Amb pocs trens, un percentatge exagera: 2 de 2 és un 100 % que pesa més a la vista que 5 de 22.
+ * Per sota d'aquest nombre només es diuen els trens, sense barra.
+ */
+export const POCS_TRENS = 10;
+
 /** L'ordre de les línies és el del seu codi (R1, R2, R2N… R11), el mateix per a totes. */
 export const ordreLinies = (a: string, b: string) => a.localeCompare(b, 'ca', { numeric: true });
 

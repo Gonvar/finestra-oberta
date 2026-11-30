@@ -1,15 +1,17 @@
 ---
 // Un procés explicat de principi a final. En una pantalla estreta, els passos van un sota l'altre; en
-// una d'ampla, en fila, units per una línia que es dibuixa quan arriben a la vista.
+// una d'ampla, en fila. Quan cada pas arriba a la vista, el número s'encén i la línia que l'uneix amb el
+// següent es dibuixa, un sol cop; en fila, per ordre. El text hi és sempre: només es mouen el número i
+// la línia.
 type Pas = { titol: string; text: string; enllac?: { href: string; text: string } };
-type Props = { passos: Pas[]; color: 'dad' | 'ciu' };
-const { passos, color } = Astro.props;
+type Props = { passos: Pas[] };
+const { passos } = Astro.props;
 ---
 
-<ol class={`passos passos-fila c-${color}`} style={`--passos: ${passos.length}`}>
+<ol class="passos passos-fila c-ciu" style={`--passos: ${passos.length}`}>
   {
     passos.map((p, i) => (
-      <li style={`--ordre: ${i}`}>
+      <li style={`--ordre: ${i}`} data-apareix>
         <h3 class="titol-pas">{p.titol}</h3>
         <p>
           {p.text}
@@ -65,7 +67,6 @@ const { passos, color } = Astro.props;
       bottom: auto;
       width: auto;
       height: 2px;
-      transform-origin: left;
     }
 
     .passos-fila > li:last-child::after {
@@ -73,31 +74,48 @@ const { passos, color } = Astro.props;
     }
   }
 
-  @supports (animation-timeline: view()) {
-    @media (min-width: 56em) and (prefers-reduced-motion: no-preference) {
-      .passos-fila > li::before {
-        animation: apareix linear both;
-        animation-timeline: view();
-        animation-range: entry 20% entry 60%;
-      }
-
-      .passos-fila > li::after {
-        animation: dibuixa linear both;
-        animation-timeline: view();
-        animation-range: entry 40% cover 40%;
-      }
-    }
+  /* La línia surt del número quan ja hi és. En fila, tots els passos arriben alhora a la vista i
+     s'encenen 110 ms l'un després de l'altre; un sota l'altre, cadascun quan hi arriba. */
+  .passos-fila > li {
+    --retard: 0ms;
   }
 
-  @keyframes apareix {
-    from {
-      opacity: 0;
-      transform: scale(0.6);
-    }
+  .passos-fila > li::after {
+    transform-origin: top;
   }
 
-  @keyframes dibuixa {
-    from {
+  /* La transició només hi és en entrar a la vista, perquè en carregar els passos s'amaguin de cop. */
+  .passos-fila > li[data-vist]::before {
+    transition:
+      opacity 300ms var(--ease-out),
+      transform 300ms var(--ease-out);
+    transition-delay: var(--retard);
+  }
+
+  .passos-fila > li[data-vist]::after {
+    transition: transform 380ms var(--ease-out);
+    transition-delay: calc(var(--retard) + 140ms);
+  }
+
+  :global(.moviment) .passos-fila > li[data-apareix]:not([data-vist])::before {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  :global(.moviment) .passos-fila > li[data-apareix]:not([data-vist])::after {
+    transform: scaleY(0);
+  }
+
+  @media (min-width: 56em) {
+    .passos-fila > li {
+      --retard: calc(var(--ordre) * 110ms);
+    }
+
+    .passos-fila > li::after {
+      transform-origin: left;
+    }
+
+    :global(.moviment) .passos-fila > li[data-apareix]:not([data-vist])::after {
       transform: scaleX(0);
     }
   }

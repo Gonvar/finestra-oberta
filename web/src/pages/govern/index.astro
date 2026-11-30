@@ -2,16 +2,28 @@
 import Pagina from '../../layouts/Pagina.astro';
 import '../../styles/subpagines.css';
 import Foto from '../../components/govern/Foto.astro';
-import QuiTria from '../../components/govern/QuiTria.astro';
+import Cadena from '../../components/comu/Cadena.astro';
+import BarresPressupost from '../../components/govern/BarresPressupost.astro';
 import { ESTATUT, terme } from '../../components/com-funciona/termes.ts';
-import { dia, euros, govern, nombre, slug } from '../../dades/institucions.ts';
-import { delPresident, elPresident, organigrama } from '../../dades/govern-organigrama.ts';
+import { dia, euros, govern, nombre, parlament, slug } from '../../dades/institucions.ts';
+import {
+  ambArticle,
+  delPresident,
+  elPresident,
+  organigrama,
+  percentatgeFi,
+} from '../../dades/govern-organigrama.ts';
 import { milions } from '../../dades/pressupost.ts';
 
 const { president, departaments, sous, consellers, pressupost } = organigrama;
 const souUnic = sous.consellers.min === sous.consellers.max;
 const elPres = elPresident(president.carrec);
 const ruta = (nom: string) => `/govern/${slug(nom)}/`;
+
+// L'organigrama entra en ordre: primer el president, després la línia que baixa i després els
+// departaments en l'ordre de la font. Els retards s'escurcen cap al final perquè sigui una onada.
+const ultim = Math.max(consellers.length - 1, 1);
+const retard = (i: number) => 240 + Math.round(320 * (1 - (1 - i / ultim) ** 2));
 ---
 
 <Pagina>
@@ -29,16 +41,10 @@ const ruta = (nom: string) => `/govern/${slug(nom)}/`;
         <div>
           <p class="valor">{nombre(departaments)}</p>
           <p class="que">departaments, cadascun amb un conseller o una consellera al capdavant</p>
-          <p class="font-dada">
-            <a href={govern.url}>Relació d'alts càrrecs</a>, {dia(govern.data_dades)}
-          </p>
         </div>
         <div>
           <p class="valor euros">{euros(sous.president)}</p>
           <p class="que">sou anual previst {delPresident(president.carrec)}</p>
-          <p class="font-dada">
-            <a href={govern.url}>Relació d'alts càrrecs</a>, {dia(govern.data_dades)}
-          </p>
         </div>
         <div>
           <p class="valor euros">
@@ -55,11 +61,11 @@ const ruta = (nom: string) => `/govern/${slug(nom)}/`;
                 : 'sou anual previst dels consellers i les conselleres, del més baix al més alt'
             }
           </p>
-          <p class="font-dada">
-            <a href={govern.url}>Relació d'alts càrrecs</a>, {dia(govern.data_dades)}
-          </p>
         </div>
       </div>
+      <p class="font-dada entra" style="--ordre: 4">
+        Font: <a href={govern.url}>Relació d'alts càrrecs</a>, actualitzades el {dia(govern.data_dades)}.
+      </p>
     </section>
 
     <section class="seccio" aria-labelledby="cami-titol">
@@ -68,8 +74,26 @@ const ruta = (nom: string) => `/govern/${slug(nom)}/`;
         No es vota el Govern directament. Es vota el Parlament, i el Parlament tria qui el presideix.
       </p>
       <div class="cami">
-        <QuiTria />
+        <Cadena
+          variant="autonomica"
+          mida="compacta"
+          titol="Com s'arriba al Govern"
+          xifres={{
+            parlament: { valor: nombre(parlament.escons), que: 'diputats i diputades' },
+            president: { que: president.nom },
+            govern: { valor: nombre(consellers.length), que: 'consellers i conselleres' },
+          }}
+          enllacos={{
+            parlament: '/parlament/',
+            president: ruta(president.nom),
+            govern: '#membres-titol',
+          }}
+        />
       </div>
+      <p class="control">
+        El Parlament també controla el Govern. Al Ple li fa preguntes, i pot fer cessar {elPres} amb una
+        moció de censura.
+      </p>
 
       <div class="termes">
         <details class="explica c-par">
@@ -77,30 +101,24 @@ const ruta = (nom: string) => `/govern/${slug(nom)}/`;
           <p>{terme('investidura').definicio}</p>
         </details>
         <details class="explica c-gov">
-          <summary>Què és un departament?</summary>
+          <summary>Què vol dir «departament»?</summary>
           <p>{terme('departament').definicio}</p>
         </details>
         <details class="explica c-par">
-          <summary>Qui controla el Govern?</summary>
-          <p>
-            El Parlament. Al Ple, la reunió de tots els diputats i diputades, li fa preguntes. També pot
-            fer cessar {elPres} amb una moció de censura.
-          </p>
+          <summary>Què vol dir «moció de censura»?</summary>
+          <p>{terme('mocio-de-censura').definicio}</p>
         </details>
       </div>
       <p class="font-dada mes">
-        Per saber-ne més: l'<a href={ESTATUT}>Estatut d'autonomia de Catalunya</a>, el <a href={govern.url_perfils}>Consell Executiu a govern.cat</a> i <a href="/com-funciona/">Com funciona</a>.
+        Per saber-ne més: l'<a href={ESTATUT}>Estatut d'autonomia de Catalunya</a>, el <a href={govern.url_perfils}>Consell Executiu a govern.cat</a> i <a href="/com-funciona/#vot">Com funciona, pas a pas</a>.
       </p>
     </section>
 
     <section class="seccio" aria-labelledby="membres-titol">
       <h2 class="titol-seccio" id="membres-titol">Qui porta cada departament</h2>
-      <p class="entradeta intro">
-        Al costat de cada persona, el pressupost del seu departament per al {pressupost.exercici}.
-      </p>
 
-      <div class="organigrama">
-        <a class="targeta president c-gov entra" style="--ordre: 4" href={ruta(president.nom)}>
+      <div class="organigrama" data-apareix>
+        <a class="targeta president c-gov" href={ruta(president.nom)}>
           <Foto nom={president.nom} src={president.foto} mida="gran" prioritat />
           <div class="text">
             <p class="avantitol c-gov">Presideix el Govern</p>
@@ -115,8 +133,8 @@ const ruta = (nom: string) => `/govern/${slug(nom)}/`;
 
         <ul class="consellers">
           {
-            consellers.map(({ membre, pressupost: p, partDelMaxim }, i) => (
-              <li class="revela">
+            consellers.map(({ membre }, i) => (
+              <li style={`--retard: ${retard(i)}ms`}>
                 <a class="targeta conseller" href={ruta(membre.nom)}>
                   <div class="qui">
                     <Foto nom={membre.nom} src={membre.foto} mida="petita" prioritat={i < 4} />
@@ -125,26 +143,9 @@ const ruta = (nom: string) => `/govern/${slug(nom)}/`;
                       <p class="carrec">{membre.carrec}</p>
                     </div>
                   </div>
-                  <div class="diners c-dad">
-                    {p === undefined ? (
-                      <p class="secundari">
-                        El pressupost del {pressupost.exercici} no té cap secció amb aquest nom.
-                      </p>
-                    ) : (
-                      <>
-                        <p class="import">
-                          <span class="visualment-amagat">Pressupost del departament: </span>
-                          {milions(p.definitiu)} d'euros
-                        </p>
-                        <div class="barra c-dad" aria-hidden="true">
-                          <span style={`width: ${Math.max(partDelMaxim * 100, 1).toFixed(1)}%`} />
-                        </div>
-                      </>
-                    )}
-                    {!souUnic && (
-                      <p class="secundari">Sou anual previst: {euros(membre.retribucio_anual)}</p>
-                    )}
-                  </div>
+                  {!souUnic && (
+                    <p class="secundari sou">Sou anual previst: {euros(membre.retribucio_anual)}</p>
+                  )}
                 </a>
               </li>
             ))
@@ -152,19 +153,35 @@ const ruta = (nom: string) => `/govern/${slug(nom)}/`;
         </ul>
       </div>
 
+      <p class="font-dada fonts">
+        En l'ordre de la font. Font: <a href={govern.url}>Relació d'alts càrrecs</a>, actualitzades el {
+          dia(govern.data_dades)
+        }. Fotos: <a href={govern.url_perfils}>govern.cat</a>, consultades el {dia(govern.data_perfils)}.
+      </p>
+    </section>
+
+    <section class="seccio" aria-labelledby="pressupost-titol">
+      <h2 class="titol-seccio" id="pressupost-titol">Quant pot gastar cada departament</h2>
+      <p class="entradeta intro">
+        El pressupost de cada departament per al {pressupost.exercici}, de més a menys. Entre tots tenen {
+          milions(pressupost.departaments)
+        } d'euros, {ambArticle(percentatgeFi(pressupost.departaments / pressupost.total))} de tot el pressupost
+        de la Generalitat. La resta és d'altres seccions, que trobaràs a <a href="/pressupost/">Diners</a>.
+      </p>
+
+      <div class="grafic">
+        <BarresPressupost etiqueta="pressupost-titol" />
+      </div>
+
       <details class="explica c-dad pressupost">
-        <summary>Què vol dir el pressupost d'un departament?</summary>
-        <p>
-          És el que el departament pot gastar durant l'any, amb els canvis aprovats fins ara. La barra el
-          compara amb el del departament que en té més.
-        </p>
+        <summary>Què vol dir «pressupost definitiu»?</summary>
+        <p>{terme('pressupost-definitiu').definicio} És la xifra de cada barra.</p>
       </details>
 
       <p class="font-dada fonts">
-        En l'ordre de la font. Càrrecs i sous: <a href={govern.url}>relació d'alts càrrecs</a>, actualitzada el {
-          dia(govern.data_dades)
-        }. Pressupost definitiu: <a href={pressupost.url}>execució del pressupost de la Generalitat</a>,
-        actualitzada el {dia(pressupost.dia)}. Fotos: <a href={govern.url_perfils}>govern.cat</a>.
+        Font: <a href={pressupost.url}>Execució mensual del pressupost de la Generalitat</a>, actualitzades el {
+          dia(pressupost.dia)
+        }.
       </p>
     </section>
   </main>
@@ -181,6 +198,21 @@ const ruta = (nom: string) => `/govern/${slug(nom)}/`;
 
   .intro {
     margin-top: 0.75rem;
+  }
+
+  .capcalera > .font-dada {
+    margin-top: 1rem;
+  }
+
+  .control {
+    margin-top: 1.5rem;
+    max-width: 40rem;
+    color: var(--ink-2);
+  }
+
+  .grafic {
+    margin-top: 2rem;
+    max-width: 56rem;
   }
 
   .cami {
@@ -271,29 +303,45 @@ const ruta = (nom: string) => `/govern/${slug(nom)}/`;
     background: var(--hair);
   }
 
-  @keyframes baixa {
+  /* L'entrada de l'organigrama, una sola vegada: el president, la línia que baixa fins als
+     departaments i les targetes en l'ordre de la font. Sense JavaScript o amb el moviment reduït, tot
+     hi és des del principi. Les targetes fan servir una animació i no una transició perquè la seva
+     transició de transform és la del pas del ratolí, i no ha de tenir retard. */
+  @keyframes arriba {
     from {
-      transform: scaleY(0);
+      opacity: 0;
+      transform: translateY(var(--des, 8px));
     }
   }
 
-  @supports (animation-timeline: view()) {
-    .nomena {
-      view-timeline: --nomena block;
-    }
-
-    .nomena::before {
-      transform-origin: top;
-      animation: baixa linear both;
-      animation-timeline: --nomena;
-      animation-range: entry 10% cover 40%;
-    }
+  :global(.moviment) .organigrama[data-apareix]:not([data-vist], :focus-within) .targeta {
+    opacity: 0;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .nomena::before {
-      animation: none;
-    }
+  :global(.moviment) .organigrama[data-vist] .president {
+    --des: 12px;
+    animation: arriba 520ms var(--ease-out) backwards;
+  }
+
+  :global(.moviment) .organigrama[data-vist] .conseller {
+    animation: arriba 420ms var(--ease-out) var(--retard) backwards;
+  }
+
+  .nomena::before {
+    transform-origin: top;
+    transition: transform 360ms var(--ease-out) 140ms;
+  }
+
+  .nomena span {
+    transition: opacity 240ms var(--ease-out) 260ms;
+  }
+
+  :global(.moviment) .organigrama[data-apareix]:not([data-vist], :focus-within) .nomena::before {
+    transform: scaleY(0);
+  }
+
+  :global(.moviment) .organigrama[data-apareix]:not([data-vist], :focus-within) .nomena span {
+    opacity: 0;
   }
 
   .nomena span {
@@ -350,19 +398,8 @@ const ruta = (nom: string) => `/govern/${slug(nom)}/`;
     color: var(--ink-3);
   }
 
-  .diners {
+  .sou {
     margin-top: auto;
-    padding-top: 0.875rem;
-    box-shadow: inset 0 1px 0 var(--hair);
-    display: grid;
-    gap: 0.5rem;
-  }
-
-  .import {
-    font-size: 0.9375rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    color: var(--ink);
   }
 
   @media (hover: hover) {

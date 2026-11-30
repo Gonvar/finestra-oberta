@@ -3,7 +3,7 @@
 // hi puguin passar dades sintètiques; al final del fitxer s'apliquen a les dades de veritat.
 import { departaments, nomDepartament } from './com-funciona.ts';
 import { govern, membres, slug, type Membre } from './institucions.ts';
-import { finsA, pressupost, seccionsGeneralitat } from './pressupost.ts';
+import { despesa, finsA, pressupost, seccionsGeneralitat } from './pressupost.ts';
 
 type Seccio = {
   seccio_codi: string;
@@ -77,6 +77,61 @@ export function veins<T>(llista: T[], i: number) {
   return { anterior: llista[i - 1], seguent: llista[i + 1] };
 }
 
+export type FilaPressupost<T> = {
+  departament: string;
+  /** Qui el porta: la primera persona del departament en l'ordre de la font. */
+  persona: T;
+  pressupost: PressupostDepartament | undefined;
+  /** La llargada de la barra: el pressupost respecte del departament que en té més. */
+  partDelMaxim: number;
+};
+
+/**
+ * Un departament per fila, de més a menys pressupost, que és el criteri que diu la pàgina. Si dos en
+ * tenen el mateix, queden en l'ordre de la font. Els que no tenen secció al pressupost van al final,
+ * també en l'ordre de la font, perquè no tenen cap xifra per ordenar-los.
+ */
+export function perPressupost<T extends { departament: string }>(
+  persones: T[],
+  seccions: Seccio[],
+): FilaPressupost<T>[] {
+  const files = departaments(persones).map((departament) => ({
+    departament,
+    persona: persones.find((p) => p.departament === departament)!,
+    pressupost: pressupostDe(departament, seccions),
+  }));
+  const amb = files.flatMap((f) => (f.pressupost === undefined ? [] : [f.pressupost.definitiu]));
+  const maxim = Math.max(...amb);
+  return files
+    .map((f) => ({
+      ...f,
+      partDelMaxim: f.pressupost === undefined || maxim <= 0 ? 0 : f.pressupost.definitiu / maxim,
+    }))
+    .sort((a, b) => {
+      if (a.pressupost === undefined || b.pressupost === undefined)
+        return Number(a.pressupost === undefined) - Number(b.pressupost === undefined);
+      return b.pressupost.definitiu - a.pressupost.definitiu;
+    });
+}
+
+/**
+ * Una part petita amb un decimal, perquè «0 %» diria que no en té cap: «0,2 %», «16 %». Per sota de
+ * l'1 per mil, el decimal ja no n'hi ha prou i es diu amb paraules.
+ */
+export function percentatgeFi(part: number): string {
+  if (part > 0 && part < 0.001) return 'menys del 0,1\u00a0%';
+  return new Intl.NumberFormat('ca', {
+    style: 'percent',
+    maximumFractionDigits: part < 0.1 ? 1 : 0,
+  }).format(part);
+}
+
+/** «el 80 %», però «l'11 %» i «l'1,6 %»: l'article segueix com es llegeix el número. */
+export function ambArticle(xifra: string): string {
+  if (xifra.startsWith('menys')) return xifra;
+  return /^1?1(?![\d.])/.test(xifra) ? `l'${xifra}` : `el ${xifra}`;
+}
+
 /** «Salvador Illa Roca» → «SI»: el que es veu mentre la foto no arriba, o si no arriba. */
 export function inicials(nom: string): string {
   const parts = nom.split(' ').filter((p) => p.length > 1 && p[0] === p[0]!.toUpperCase());
@@ -95,18 +150,22 @@ export const delPresident = (carrec: string) =>
 
 const seccions = seccionsGeneralitat(pressupost.despeses.seccions);
 const pressupostos = govern.consellers.map((c) => pressupostDe(c.departament, seccions));
-const definitius = pressupostos.flatMap((p) => (p === undefined ? [] : [p.definitiu]));
-const maxim = Math.max(...definitius);
+const totalGeneralitat = despesa(seccions).total;
+const files = perPressupost(govern.consellers, seccions);
+const sumaDepartaments = files.reduce(
+  (s, f) => s + (f.pressupost === undefined ? 0 : f.pressupost.definitiu),
+  0,
+);
 
 export const organigrama = {
   president: govern.president,
   departaments: departaments(govern.consellers).length,
   sous: { president: govern.president.retribucio_anual, consellers: forquilla(govern.consellers) },
-  consellers: govern.consellers.map((membre, i) => {
-    const p = pressupostos[i];
-    return { membre, pressupost: p, partDelMaxim: p === undefined ? 0 : p.definitiu / maxim };
-  }),
+  consellers: govern.consellers.map((membre, i) => ({ membre, pressupost: pressupostos[i] })),
+  perPressupost: files,
   pressupost: {
+    total: totalGeneralitat,
+    departaments: sumaDepartaments,
     exercici: pressupost.despeses.exercici,
     finsA: finsA(pressupost.despeses.exercici, pressupost.despeses.mes),
     url: pressupost.url_despeses,
@@ -118,8 +177,10 @@ export function fitxa(membre: Membre) {
   const i = membres.indexOf(membre);
   if (i === -1) throw new Error(`${membre.nom} no és a la llista del Govern.`);
   const { anterior, seguent } = veins(membres, i);
+  const p = pressupostDe(membre.departament, seccions);
   return {
-    pressupost: pressupostDe(membre.departament, seccions),
+    pressupost: p,
+    partDelTotal: p === undefined ? undefined : p.definitiu / totalGeneralitat,
     companys: companys(membre, membres),
     anterior,
     seguent,

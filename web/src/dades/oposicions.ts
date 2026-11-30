@@ -19,17 +19,21 @@ export const borsesSensePlaces = (processos: readonly Pick<Proces, 'borsa_trebal
   processos.filter((p) => p.borsa_treball && p.places === 0).length;
 
 /**
- * L'àmbit que suma més places, perquè la xifra total no s'entengui com a places d'un sol tipus
- * d'administració: unes poques convocatòries de l'Estat en poden tenir milers.
+ * Les places i els processos de cada àmbit, de més a menys places i, si empaten, per ordre alfabètic.
+ * Responen a quina administració convoca les places: unes poques convocatòries de l'Estat en poden tenir
+ * milers.
  */
-export function ambitAmbMesPlaces(processos: readonly Pick<Proces, 'ambit' | 'places'>[]) {
-  const suma = new Map<string, number>();
-  for (const p of processos) suma.set(p.ambit, (suma.get(p.ambit) ?? 0) + p.places);
-  const [primer] = [...suma]
-    .map(([ambit, places]) => ({ ambit, places }))
+export function placesPerAmbit(processos: readonly Pick<Proces, 'ambit' | 'places'>[]) {
+  const suma = new Map<string, { places: number; processos: number }>();
+  for (const p of processos) {
+    const s = suma.get(p.ambit) ?? { places: 0, processos: 0 };
+    s.places += p.places;
+    s.processos++;
+    suma.set(p.ambit, s);
+  }
+  return [...suma]
+    .map(([ambit, s]) => ({ ambit, ...s }))
     .sort((x, y) => y.places - x.places || x.ambit.localeCompare(y.ambit, 'ca'));
-  if (primer === undefined) throw new Error('No hi ha cap procés obert.');
-  return primer;
 }
 
 /** Quants processos acaben en els propers dies. Els que no tenen data de final no hi compten. */
@@ -47,7 +51,8 @@ const codiGrup = (grup: string) => /^([A-C]\d?) - /.exec(grup)?.[1] ?? null;
  * les agrupacions professionals, i al final els processos en què la font no en diu el grup.
  */
 export function ordenaGrups(a: Opcio, b: Opcio): number {
-  if (a.valor === null || b.valor === null) return Number(a.valor === null) - Number(b.valor === null);
+  if (a.valor === null || b.valor === null)
+    return Number(a.valor === null) - Number(b.valor === null);
   const ca = codiGrup(a.valor);
   const cb = codiGrup(b.valor);
   if (ca !== null && cb !== null) return ca.localeCompare(cb, 'ca');

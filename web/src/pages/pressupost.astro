@@ -1,7 +1,9 @@
 ---
 import Pagina from '../layouts/Pagina.astro';
 import CentEuros from '../components/diners/CentEuros.astro';
+import { terme } from '../components/com-funciona/termes.ts';
 import '../styles/subpagines.css';
+import '../components/diners/diners.css';
 import { dia, eurosRodons, nombre } from '../dades/institucions.ts';
 import {
   CAPITOLS,
@@ -16,7 +18,7 @@ import {
   pressupost,
   seccionsGeneralitat,
 } from '../dades/pressupost.ts';
-import { deCada100 } from '../dades/diners-vista.ts';
+import { deCada100, teAbreviatura } from '../dades/diners-vista.ts';
 
 const { despeses } = pressupost;
 const seccions = seccionsGeneralitat(despeses.seccions);
@@ -57,6 +59,8 @@ const ingressat = ing.reconegut / ing.total;
 // Hi ha capítols que ingressen més del que preveien; la barra s'omple sencera i el text diu la part exacta.
 const ple = (part: number) => `width: ${Math.min(part, 1) * 100}%`;
 
+const abreujats = seccions.some((s) => teAbreviatura(s.seccio));
+
 const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressupostos/entendre';
 ---
 
@@ -90,24 +94,21 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
         <div class="termes">
           <details class="explica c-dad">
             <summary>Què vol dir «pressupost»?</summary>
+            <p>{terme('pressupost').definicio}</p>
             <p>
-              Els diners que la Generalitat pot gastar durant un any i a què els pot dedicar. L'any va començar amb {
-                milions(inicial)
-              } d'euros. Amb els canvis fets després, ara en són {milions(d.total)}.
+              El {despeses.exercici} va començar amb {milions(inicial)} d'euros per gastar. Amb els canvis fets
+              després, ara en són {milions(d.total)}.
             </p>
           </details>
           <details class="explica c-dad">
             <summary>Què vol dir «gastat»?</summary>
-            <p>
-              El que la Generalitat ja s'ha compromès a pagar: una feina feta, una compra rebuda, una ajuda concedida o
-              una quota del deute. La font en diu «obligacions reconegudes», i també se'n diu «pressupost executat».
-            </p>
+            <p>{terme('gastat').definicio}</p>
             <p>D'això, fins al {fins} n'havia pagat {milions(d.pagat)} d'euros.</p>
           </details>
         </div>
         <p class="font-dada">
-          Font: <a href={pressupost.url_despeses}>execució mensual del pressupost</a>, Departament d'Economia i
-          Finances, actualitzada el {dia(pressupost.data_despeses)}.
+          Font: <a href={pressupost.url_despeses}>Execució mensual del pressupost de la Generalitat</a>, actualitzades
+          el {dia(pressupost.data_despeses)}.
         </p>
       </div>
     </section>
@@ -119,10 +120,7 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
       </p>
       <details class="explica c-dad seccio-terme">
         <summary>Què vol dir «secció»?</summary>
-        <p>
-          Cada part del pressupost amb diners propis. La majoria són departaments del Govern. D'altres són
-          institucions, com el Parlament, o despeses comunes, com el deute.
-        </p>
+        <p>{terme('seccio').definicio}</p>
       </details>
       <CentEuros
         grups={grupsDespesa}
@@ -130,9 +128,10 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
         preguntaResta="Quines seccions són?"
       />
       <p class="font-dada">
-        Font: <a href={pressupost.url_despeses}>execució mensual del pressupost</a>, actualitzada el {
-          dia(pressupost.data_despeses)
-        }. Els euros de cada part estan arrodonits perquè sumin 100.
+        Els euros de cada part estan arrodonits perquè sumin 100.{
+          abreujats && ' Els noms de les seccions són tal com els abreuja la font.'
+        } Font: <a href={pressupost.url_despeses}>Execució mensual del pressupost de la Generalitat</a>, actualitzades
+        el {dia(pressupost.data_despeses)}.
       </p>
     </section>
 
@@ -158,9 +157,9 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
         }
       </ol>
       <p class="font-dada">
-        Font: <a href={pressupost.url_despeses}>execució mensual del pressupost</a>, actualitzada el {
-          dia(pressupost.data_despeses)
-        }. Imports en milions d'euros. Van de més a menys pressupost.
+        Imports en milions d'euros. Van de més a menys pressupost. Font: <a href={pressupost.url_despeses}
+          >Execució mensual del pressupost de la Generalitat</a
+        >, actualitzades el {dia(pressupost.data_despeses)}.
       </p>
     </section>
 
@@ -175,18 +174,12 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
       </div>
       <details class="explica c-dad seccio-terme">
         <summary>Què vol dir «ingressat»?</summary>
-        <p>
-          Els diners que la Generalitat ja té dret a cobrar. La font en diu «drets reconeguts nets». D'això, fins al {
-            finsIngressos
-          } n'havia cobrat {milions(ing.cobrat)} d'euros.
-        </p>
+        <p>{terme('ingressat').definicio}</p>
+        <p>D'això, fins al {finsIngressos} n'havia cobrat {milions(ing.cobrat)} d'euros.</p>
       </details>
       <details class="explica c-dad seccio-terme">
         <summary>Què vol dir «capítol»?</summary>
-        <p>
-          Els ingressos es classifiquen en {nombre(capitols.length)} capítols segons d'on vénen: impostos, diners d'altres
-          administracions, préstecs i altres.
-        </p>
+        <p>{terme('capitol').definicio} N'hi ha {nombre(capitols.length)}.</p>
       </details>
       <h3 class="titol-bloc subtitol">De cada 100 € que preveu ingressar</h3>
       <CentEuros
@@ -195,31 +188,31 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
         preguntaResta="Quins capítols són?"
       />
       <p class="font-dada">
-        Font: <a href={pressupost.url_ingressos}>execució mensual del pressupost d'ingressos</a>, actualitzada el {
-          dia(pressupost.data_ingressos)
-        }. Els euros de cada part estan arrodonits perquè sumin 100.
+        Els euros de cada part estan arrodonits perquè sumin 100. Font: <a href={pressupost.url_ingressos}
+          >Execució mensual del pressupost d'ingressos de la Generalitat</a
+        >, actualitzades el {dia(pressupost.data_ingressos)}.
       </p>
     </section>
 
     <section class="seccio" aria-labelledby="com-titol">
       <h2 class="titol-seccio" id="com-titol">Com es fa el pressupost</h2>
-      <ol class="passos c-dad">
-        <li>
+      <ol class="passos c-dad diners-passos" data-apareix>
+        <li style="--n: 0">
           <p class="titol-bloc">El Govern el prepara</p>
           <p class="secundari">Diu quant podrà gastar cada departament i d'on sortiran els diners.</p>
         </li>
-        <li>
+        <li style="--n: 1">
           <p class="titol-bloc">El Parlament el debat i l'aprova</p>
           <p class="secundari">
             S'aprova amb una llei. Si a l'1 de gener no n'hi ha cap d'aprovat, es fa servir el de l'any anterior: se'n
             diu «pressupost prorrogat».
           </p>
         </li>
-        <li>
+        <li style="--n: 2">
           <p class="titol-bloc">Els departaments el gasten</p>
           <p class="secundari">Durant l'any es pot modificar, per exemple per passar diners d'una secció a una altra.</p>
         </li>
-        <li>
+        <li style="--n: 3">
           <p class="titol-bloc">Cada mes es publica quant se n'ha gastat</p>
           <p class="secundari">
             Ho publica el Departament d'Economia i Finances. Les xifres d'aquesta pàgina són les de l'última publicació.
@@ -260,8 +253,8 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
         </div>
       </dl>
 
-      <h3 class="titol-taula" id="taula-despeses">Despeses de la Generalitat per secció, fins al {fins}, en euros</h3>
-      <div class="taula targeta" tabindex="0" role="region" aria-labelledby="taula-despeses">
+      <h3 class="diners-titol-taula" id="taula-despeses">Despeses de la Generalitat per secció, fins al {fins}, en euros</h3>
+      <div class="diners-taula targeta" tabindex="0" role="region" aria-labelledby="taula-despeses">
         <table aria-labelledby="taula-despeses">
           <thead>
             <tr>
@@ -293,12 +286,16 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
           </tfoot>
         </table>
       </div>
-      <p class="font-dada">Les seccions van en l'ordre de la font.</p>
+      <p class="font-dada">
+        Les seccions van en l'ordre de la font. Font: <a href={pressupost.url_despeses}
+          >Execució mensual del pressupost de la Generalitat</a
+        >, actualitzades el {dia(pressupost.data_despeses)}.
+      </p>
 
-      <h3 class="titol-taula" id="taula-ingressos">
+      <h3 class="diners-titol-taula" id="taula-ingressos">
         Ingressos de la Generalitat per capítol, fins al {finsIngressos}, en euros
       </h3>
-      <div class="taula targeta" tabindex="0" role="region" aria-labelledby="taula-ingressos">
+      <div class="diners-taula targeta" tabindex="0" role="region" aria-labelledby="taula-ingressos">
         <table aria-labelledby="taula-ingressos">
           <thead>
             <tr>
@@ -330,8 +327,12 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
           </tfoot>
         </table>
       </div>
+      <p class="font-dada">
+        Font: <a href={pressupost.url_ingressos}>Execució mensual del pressupost d'ingressos de la Generalitat</a>,
+        actualitzades el {dia(pressupost.data_ingressos)}.
+      </p>
 
-      <div class="notes">
+      <div class="diners-notes">
         <p>
           La previsió d'ingressos i el pressupost de despeses no sumen el mateix: tots dos canvien durant l'any, i la
           font els publica per separat.
@@ -342,10 +343,6 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
           sortirien dues vegades.
         </p>
       </div>
-      <p class="font-dada">
-        Fonts: <a href={pressupost.url_despeses}>despeses</a> i <a href={pressupost.url_ingressos}>ingressos</a>, de
-        Dades obertes de Catalunya.
-      </p>
     </section>
   </main>
 </Pagina>
@@ -380,6 +377,15 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
     max-width: 44rem;
     background: var(--dad-tint);
     box-shadow: inset 0 0 0 1.5px var(--dad);
+  }
+
+  /* La barra del total ja es veu en obrir la pàgina: creix una vegada en carregar, just després que hi
+     entri la targeta, en lloc de seguir el desplaçament com les altres. */
+  @media (prefers-reduced-motion: no-preference) {
+    .total .barra > span {
+      animation: creix 700ms var(--ease-out) 260ms both;
+      animation-timeline: auto;
+    }
   }
 
   .parts {
@@ -548,78 +554,5 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
     margin: 0.25rem 0 0;
     color: var(--ink-2);
     font-size: 0.9375rem;
-  }
-
-  .titol-taula {
-    margin-top: 2.5rem;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-
-  /* Només la taula es desplaça en horitzontal, mai la pàgina. */
-  .taula {
-    margin-top: 0.75rem;
-    overflow-x: auto;
-    padding: 0.5rem 1.25rem 1.25rem;
-  }
-
-  .taula + .font-dada {
-    margin-top: 0.75rem;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9375rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  th,
-  td {
-    padding: 0.625rem 0.75rem 0.625rem 0;
-    box-shadow: inset 0 -1px 0 var(--hair);
-    vertical-align: top;
-  }
-
-  thead th {
-    color: var(--ink-3);
-    font-weight: 400;
-  }
-
-  th[scope='row'] {
-    font-weight: 400;
-    text-align: left;
-    min-width: 9rem;
-  }
-
-  @media (min-width: 40em) {
-    th[scope='row'] {
-      min-width: 12rem;
-    }
-  }
-
-  td,
-  thead th:not(:first-child) {
-    text-align: right;
-    white-space: nowrap;
-  }
-
-  thead th:first-child {
-    text-align: left;
-  }
-
-  tfoot th,
-  tfoot td {
-    font-weight: 600;
-    box-shadow: none;
-  }
-
-  .notes {
-    display: grid;
-    gap: 0.75rem;
-    margin-top: 2rem;
-    max-width: 40rem;
-    color: var(--ink-2);
   }
 </style>

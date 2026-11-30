@@ -2,11 +2,13 @@
 import Pagina from '../layouts/Pagina.astro';
 import BuscaOrganisme from '../components/diners/BuscaOrganisme.astro';
 import '../styles/subpagines.css';
+import '../components/diners/diners.css';
 import { dia, eurosRodons, nombre } from '../dades/institucions.ts';
 import { milions } from '../dades/pressupost.ts';
 import { REPO } from '../dades/portada.ts';
 import { PROCEDIMENTS, alDia, contractes, contractesEnText, part, resum } from '../dades/contractes.ts';
 import { organismes } from '../dades/diners-vista.ts';
+import { terme } from '../components/com-funciona/termes.ts';
 
 const r = resum(contractes.files);
 const fins = dia(contractes.data_dades);
@@ -78,37 +80,37 @@ const deCada100 = (p: number) => (p < 0.005 ? 'Menys d’1' : nombre(Math.round(
               <details class="explica c-dad">
                 <summary>Què vol dir «adjudicar»?</summary>
                 <p>
-                  Donar el contracte a una empresa: dir quina el farà i per quin preu. Cada contracte, o cada part
-                  (lot) d'un contracte gran, compta com un.
+                  {terme('adjudicar').definicio} Cada contracte, o cada part (lot) d'un contracte gran, compta com un.
                 </p>
               </details>
               <details class="explica c-dad">
                 <summary>Què vol dir «import»?</summary>
-                <p>El preu pel qual s'ha adjudicat, tal com el publica la font, que no diu si porta IVA.</p>
+                <p>
+                  {terme('import-contracte').definicio} Surt tal com el publica la font, que no diu si porta IVA.
+                </p>
               </details>
             </div>
             <p class="font-dada">
-              Font: <a href={contractes.url}>Registre públic de contractes</a>, Departament d'Economia i Finances,
-              actualitzat el {fins}.
+              Font: <a href={contractes.url}>Registre públic de contractes</a>, actualitzades el {fins}.
             </p>
           </section>
 
           <section class="seccio" aria-labelledby="com-titol">
             <h2 class="titol-seccio" id="com-titol">Com es fa un contracte públic</h2>
-            <ol class="passos c-dad">
-              <li>
+            <ol class="passos c-dad diners-passos" data-apareix>
+              <li style="--n: 0">
                 <p class="titol-bloc">L'administració diu què necessita</p>
                 <p class="secundari">Una obra, un servei o un producte, i quant està disposada a pagar.</p>
               </li>
-              <li>
+              <li style="--n: 1">
                 <p class="titol-bloc">Tria l'empresa</p>
                 <p class="secundari">Ho fa amb un dels procediments que marca la llei, que s'expliquen més avall.</p>
               </li>
-              <li>
+              <li style="--n: 2">
                 <p class="titol-bloc">L'adjudica</p>
                 <p class="secundari">Diu quina empresa farà la feina i per quin preu.</p>
               </li>
-              <li>
+              <li style="--n: 3">
                 <p class="titol-bloc">L'inscriu al Registre públic de contractes</p>
                 <p class="secundari">Les xifres d'aquesta pàgina surten d'aquest registre.</p>
               </li>
@@ -125,22 +127,22 @@ const deCada100 = (p: number) => (p < 0.005 ? 'Menys d’1' : nombre(Math.round(
             </p>
             <div class="destacats">
               <div class="targeta">
-                <p class="valor">{deCada100(perContractes[0]!.partContractes)} de cada 100</p>
+                <p class="valor" data-compta>
+                  {deCada100(perContractes[0]!.partContractes)} de cada 100
+                </p>
                 <p class="que">
                   contractes són del procediment <strong>«{perContractes[0]!.nom}»</strong>, el que en té més.
                 </p>
               </div>
               <div class="targeta">
-                <p class="valor">{deCada100(r.procediments[0]!.partImport)} de cada 100 €</p>
+                <p class="valor" data-compta>
+                  {deCada100(r.procediments[0]!.partImport)} de cada 100 €
+                </p>
                 <p class="que">
                   són de contractes del procediment <strong>«{r.procediments[0]!.nom}»</strong>, el que té més diners.
                 </p>
               </div>
             </div>
-            <p class="llegenda-barres" aria-hidden="true">
-              <span><span class="mostra contractes"></span>Part dels contractes</span>
-              <span><span class="mostra diners"></span>Part dels diners</span>
-            </p>
             <ol class="procediments">
               {
                 r.procediments.map((p) => (
@@ -176,8 +178,9 @@ const deCada100 = (p: number) => (p < 0.005 ? 'Menys d’1' : nombre(Math.round(
               }
             </ol>
             <p class="font-dada">
-              Font: <a href={contractes.url}>Registre públic de contractes</a>, actualitzat el {fins}. Van de més a
-              menys diners. Imports en milions d'euros.
+              Van de més a menys diners. Imports en milions d'euros. Font: <a href={contractes.url}
+                >Registre públic de contractes</a
+              >, actualitzades el {fins}.
             </p>
           </section>
 
@@ -188,7 +191,9 @@ const deCada100 = (p: number) => (p < 0.005 ? 'Menys d’1' : nombre(Math.round(
                 r.ambits.map((a) => (
                   <li class="targeta">
                     <h3 class="titol-bloc">{a.nom}</h3>
-                    <p class="valor">{milions(a.import)}</p>
+                    <p class="valor" data-compta>
+                      {milions(a.import)}
+                    </p>
                     <p class="secundari">
                       d'euros, el {part(a.partImport)} del total, en {contractesEnText(a.contractes, nombre)}
                     </p>
@@ -223,16 +228,16 @@ const deCada100 = (p: number) => (p < 0.005 ? 'Menys d’1' : nombre(Math.round(
 
             <BuscaOrganisme organismes={llista} />
             <p class="font-dada">
-              Font: <a href={contractes.url}>Registre públic de contractes</a>, actualitzat el {fins}. {filesDeMes}
+              {filesDeMes} Font: <a href={contractes.url}>Registre públic de contractes</a>, actualitzades el {fins}.
             </p>
           </section>
 
           <section class="seccio" aria-labelledby="detall-titol">
             <h2 class="titol-seccio" id="detall-titol">Totes les xifres</h2>
-            <h3 class="titol-taula" id="taula-procediments">
+            <h3 class="diners-titol-taula" id="taula-procediments">
               Contractes per procediment, de l'1 de gener {alDia(fins)}
             </h3>
-            <div class="taula targeta" tabindex="0" role="region" aria-labelledby="taula-procediments">
+            <div class="diners-taula targeta" tabindex="0" role="region" aria-labelledby="taula-procediments">
               <table aria-labelledby="taula-procediments">
                 <thead>
                   <tr>
@@ -261,17 +266,17 @@ const deCada100 = (p: number) => (p < 0.005 ? 'Menys d’1' : nombre(Math.round(
                 </tfoot>
               </table>
             </div>
+            <p class="font-dada">
+              Font: <a href={contractes.url}>Registre públic de contractes</a>, actualitzades el {fins}.
+            </p>
 
-            <div class="notes">
+            <div class="diners-notes">
               <p>
                 A les <a href={DADES}>dades completes</a> hi ha cada organisme amb els seus procediments. No hi ha cap
                 contracte un per un ni el nom de cap empresa.
               </p>
               {noComptats.length > 0 && <p>A la font també hi ha {noComptats.join(' i ')}, que no es compten.</p>}
             </div>
-            <p class="font-dada">
-              Font: <a href={contractes.url}>Registre públic de contractes</a>, de Dades obertes de Catalunya.
-            </p>
           </section>
         </Fragment>
       )
@@ -348,35 +353,6 @@ const deCada100 = (p: number) => (p < 0.005 ? 'Menys d’1' : nombre(Math.round(
   .destacats strong {
     color: var(--ink);
     font-weight: 600;
-  }
-
-  .llegenda-barres {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    margin-top: 2.5rem;
-    font-size: 0.9375rem;
-    color: var(--ink-2);
-  }
-
-  .llegenda-barres > span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .mostra {
-    width: 1rem;
-    height: 0.5rem;
-    border-radius: 999px;
-  }
-
-  .mostra.contractes {
-    background: var(--ink-2);
-  }
-
-  .mostra.diners {
-    background: var(--dad);
   }
 
   .procediments {
@@ -504,74 +480,5 @@ const deCada100 = (p: number) => (p < 0.005 ? 'Menys d’1' : nombre(Math.round(
 
   .primers .xifra {
     margin-top: 0.375rem;
-  }
-
-  .titol-taula {
-    margin-top: 2rem;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-
-  /* Només la taula es desplaça en horitzontal, mai la pàgina. */
-  .taula {
-    margin-top: 0.75rem;
-    overflow-x: auto;
-    padding: 0.5rem 1.25rem 1.25rem;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9375rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  th,
-  td {
-    padding: 0.625rem 0.75rem 0.625rem 0;
-    box-shadow: inset 0 -1px 0 var(--hair);
-    vertical-align: top;
-  }
-
-  thead th {
-    color: var(--ink-3);
-    font-weight: 400;
-  }
-
-  th[scope='row'] {
-    font-weight: 400;
-    text-align: left;
-    min-width: 9rem;
-  }
-
-  @media (min-width: 40em) {
-    th[scope='row'] {
-      min-width: 12rem;
-    }
-  }
-
-  td,
-  thead th:not(:first-child) {
-    text-align: right;
-    white-space: nowrap;
-  }
-
-  thead th:first-child {
-    text-align: left;
-  }
-
-  tfoot th,
-  tfoot td {
-    font-weight: 600;
-    box-shadow: none;
-  }
-
-  .notes {
-    display: grid;
-    gap: 0.75rem;
-    margin-top: 2rem;
-    max-width: 40rem;
-    color: var(--ink-2);
   }
 </style>

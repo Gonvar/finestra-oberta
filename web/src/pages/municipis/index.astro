@@ -34,7 +34,7 @@ const lletres = [...new Set(perNom.map((m) => inicial(m.nomOrdenat)))];
         </nav>
       </div>
       <div class="mapa-bloc">
-        <h2 class="visualment-amagat" id="mapa-titol">Mapa dels municipis</h2>
+        <h2 class="titol-bloc" id="mapa-titol">On són els ajuntaments amb més regidors</h2>
         <Mapa />
       </div>
     </section>
@@ -55,31 +55,35 @@ const lletres = [...new Set(perNom.map((m) => inicial(m.nomOrdenat)))];
     <section class="seccio" aria-labelledby="llista-titol">
       <h2 class="titol-seccio" id="llista-titol" tabindex="-1">Tots els municipis</h2>
       <p class="secundari">{nombre(municipis.length)} municipis, per ordre alfabètic.</p>
-      <nav class="lletres" aria-label="Lletres">
-        {lletres.map((l) => <a href={`#lletra-${l}`}>{l}</a>)}
-      </nav>
-      {
-        lletres.map((l) => (
-          <section class="lletra" aria-labelledby={`lletra-${l}`}>
-            <h3 class="titol-bloc" id={`lletra-${l}`}>
-              {l}
-            </h3>
-            <ul class="noms">
-              {perNom
-                .filter((m) => inicial(m.nomOrdenat) === l)
-                .map((m) => (
-                  <li>
-                    <a href={m.ruta} data-municipi={m.nom} data-comarca={m.comarca}>
-                      {m.nomOrdenat}
-                    </a>
-                  </li>
-                ))}
-            </ul>
-          </section>
-        ))
-      }
+      <div class="lletres">
+        {
+          lletres.map((l) => {
+            const daquesta = perNom.filter((m) => inicial(m.nomOrdenat) === l);
+            return (
+              <details class="lletra" id={`lletra-${l}`}>
+                <summary>
+                  <span class="lletra-nom">{l}</span>
+                  <span class="secundari quants">
+                    {nombre(daquesta.length)}
+                    <span class="visualment-amagat">{daquesta.length === 1 ? 'municipi' : 'municipis'}</span>
+                  </span>
+                </summary>
+                <ul class="noms">
+                  {daquesta.map((m) => (
+                    <li>
+                      <a href={m.ruta} data-municipi={m.nom} data-comarca={m.comarca}>
+                        {m.nomOrdenat}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            );
+          })
+        }
+      </div>
       <p class="font-dada">
-        Noms: <a href={indicadors.url}>Idescat, El municipi en xifres</a>.
+        Font dels noms: <a href={indicadors.url}>Idescat, El municipi en xifres</a>.
       </p>
     </section>
   </main>
@@ -123,14 +127,6 @@ const lletres = [...new Set(perNom.map((m) => inicial(m.nomOrdenat)))];
     padding: 0.25rem 0;
     color: var(--ink-2);
     font-size: 0.9375rem;
-    text-decoration-color: var(--hair);
-  }
-
-  @media (hover: hover) {
-    .dreceres a:hover {
-      color: var(--mun);
-      text-decoration-color: currentColor;
-    }
   }
 
   .seccio > .entradeta {
@@ -141,54 +137,83 @@ const lletres = [...new Set(perNom.map((m) => inicial(m.nomOrdenat)))];
     margin-bottom: 0.75rem;
   }
 
+  .mapa-bloc > h2 {
+    margin-bottom: 1rem;
+  }
+
   #llista-titol + .secundari {
     margin-top: 0.5rem;
   }
 
+  /* Una fila per lletra, tancada: la llista sencera faria la pàgina 50 vegades més llarga, i el cercador
+     ja hi porta. Tancades, els noms continuen a la pàgina, i el cercador del navegador els troba. */
   .lletres {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+    align-items: start;
+    gap: 0.5rem 1rem;
     margin-top: 1.5rem;
   }
 
-  .lletres a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    border-radius: 999px;
+  .lletra {
+    border-radius: var(--r-m);
     background: var(--surface);
     box-shadow: var(--ombra-1);
-    color: var(--ink);
-    font-weight: 600;
-    text-decoration: none;
-    transition:
-      background-color var(--t-boto) var(--ease-out),
-      color var(--t-boto) var(--ease-out);
   }
 
-  @media (hover: hover) {
-    .lletres a:hover {
-      background: var(--mun);
-      color: #fff;
-    }
+  /* Oberta, una lletra ocupa tota l'amplada, perquè els noms hi càpiguen en columnes. */
+  .lletra[open] {
+    grid-column: 1 / -1;
   }
 
-  .lletra {
-    margin-top: 2rem;
+  .lletra > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    list-style: none;
   }
 
-  .lletra h3 {
+  .lletra > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lletra > summary::after {
+    content: '+';
+    display: grid;
+    place-items: center;
+    flex: none;
+    margin-left: auto;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: var(--mun-tint);
     color: var(--mun);
-    font-size: 1.5rem;
+    font-size: 1.25rem;
+    line-height: 1;
+    transition: transform var(--t-bloc) var(--ease-out);
+  }
+
+  .lletra[open] > summary::after {
+    transform: rotate(45deg);
+  }
+
+  .quants {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lletra-nom {
+    min-width: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 650;
   }
 
   .noms {
     list-style: none;
-    margin: 0.5rem 0 0;
-    padding: 0;
+    margin: 0;
+    padding: 0 1rem 1rem;
     columns: 14rem auto;
     column-gap: 2rem;
   }
@@ -197,15 +222,6 @@ const lletres = [...new Set(perNom.map((m) => inicial(m.nomOrdenat)))];
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: var(--ink);
-    text-decoration-color: var(--hair);
-  }
-
-  @media (hover: hover) {
-    .noms a:hover {
-      color: var(--mun);
-      text-decoration-color: currentColor;
-    }
   }
 
   .seccio > .font-dada {

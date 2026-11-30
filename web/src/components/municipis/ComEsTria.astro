@@ -4,9 +4,8 @@
 import { dia, nombre } from '../../dades/institucions.ts';
 import { eleccions, llistesObertes, municipis } from '../../dades/municipis.ts';
 import { totalRegidors } from '../../dades/municipis-vista.ts';
-
-/** La llei electoral, al Portal Jurídic de Catalunya: l'article 196 diu com es tria l'alcalde. */
-const LOREG = 'https://portaljuridic.gencat.cat/eli/es/lo/1985/06/19/5';
+import Cadena from '../comu/Cadena.astro';
+import { LOREG, terme } from '../com-funciona/termes.ts';
 /** Les preguntes freqüents de la Generalitat sobre les eleccions municipals. */
 const MUNICIPALS =
   'https://eleccions.gencat.cat/ca/informacio-electoral/preguntes-frequents/tipologia-deleccions/eleccions-municipals';
@@ -14,25 +13,18 @@ const MUNICIPALS =
 const obertes = municipis.filter((m) => llistesObertes(m.candidatures)).length;
 ---
 
-<div class="cadena-caixa">
-  <ol class="cadena" aria-label="Qui tria qui">
-    <li class="node c-ciu revela">
-      <span class="qui">Els veïns i les veïnes</span>
-      <span class="secundari">de cada municipi</span>
-    </li>
-    <li class="fa c-ciu"><span>voten</span></li>
-    <li class="node c-mun revela">
-      <span class="xifra">{nombre(totalRegidors)}</span>
-      <span class="qui">regidors i regidores</span>
-      <span class="secundari">als plens de {nombre(municipis.length)} municipis, el {eleccions.any}</span>
-    </li>
-    <li class="fa c-mun"><span>trien</span></li>
-    <li class="node c-mun revela">
-      <span class="qui">L'alcalde o l'alcaldessa</span>
-      <span class="secundari">un a cada ajuntament</span>
-    </li>
-  </ol>
+<div class="cadena-municipal">
+  <Cadena
+    variant="municipal"
+    titol="Qui tria qui a l’ajuntament"
+    xifres={{
+      ple: { valor: nombre(totalRegidors), que: `regidors i regidores, el ${eleccions.any}` },
+      alcalde: { que: 'un a cada ajuntament' },
+      ajuntament: { valor: nombre(municipis.length), que: 'municipis' },
+    }}
+  />
 </div>
+<p class="cami"><a href="/com-funciona/#ajuntament">Com funciona, pas a pas</a></p>
 
 <div class="detall">
   <ol class="passos c-mun">
@@ -67,158 +59,52 @@ const obertes = municipis.filter((m) => llistesObertes(m.candidatures)).length;
   <div class="termes">
     <details class="explica c-mun">
       <summary>Què vol dir «regidor»?</summary>
-      <p>Una persona escollida a les eleccions municipals per formar part del ple de l'ajuntament.</p>
+      <p>{terme('regidor').definicio}</p>
     </details>
     <details class="explica c-mun">
       <summary>Què vol dir «ple»?</summary>
-      <p>La reunió de tots els regidors i regidores. És on es voten les decisions principals de l'ajuntament.</p>
+      <p>{terme('ple').definicio}</p>
     </details>
     <details class="explica c-mun">
       <summary>Què vol dir «cap de llista»?</summary>
-      <p>La primera persona d'una llista.</p>
+      <p>{terme('cap-de-llista').definicio}</p>
     </details>
     <details class="explica c-mun">
       <summary>Què vol dir «llistes obertes»?</summary>
-      <p>
-        Als {nombre(obertes)} municipis amb menys regidors, pots triar candidats de llistes diferents, en lloc de votar
-        una llista sencera.
-      </p>
+      <p>{terme('llistes-obertes').definicio} Ho són {nombre(obertes)} municipis.</p>
     </details>
     <details class="explica c-mun">
       <summary>Què vol dir «consell obert»?</summary>
-      <p>En alguns municipis molt petits, els veïns trien directament l'alcalde o l'alcaldessa.</p>
+      <p>{terme('consell-obert').definicio}</p>
     </details>
     <details class="explica c-mun">
       <summary>Què vol dir «tinent d'alcalde»?</summary>
-      <p>Un regidor o una regidora que l'alcalde o l'alcaldessa nomena. Ajuda a governar i fa la substitució quan cal.</p>
+      <p>{terme('tinent-alcalde').definicio}</p>
     </details>
   </div>
 </div>
 
 <p class="font-dada">
-  Regidors i municipis: <a href={eleccions.url}>eleccions municipals, vots</a>, {dia(eleccions.data_dades)}. Com es
-  tria l'alcalde: <a href={LOREG}>llei orgànica del règim electoral general</a>, article 196. Llistes obertes i
+  Font dels regidors i els municipis: <a href={eleccions.url}>eleccions municipals, vots</a>, actualitzades el {
+    dia(eleccions.data_dades)
+  }. Com es tria l'alcalde: <a href={LOREG}>llei orgànica del règim electoral general</a>, article 196. Llistes obertes i
   consell obert: <a href={MUNICIPALS}>eleccions.gencat.cat</a>.
 </p>
 
 <style>
-  /* Qui tria qui: tres peces unides per una línia que diu què fa cadascuna. La caixa decideix si van
-     en fila o en columna segons l'espai que té, que també canvia amb el text ampliat. */
-  .cadena-caixa {
-    container-type: inline-size;
+  .cadena-municipal {
+    margin-top: 2rem;
   }
 
-  .cadena {
-    list-style: none;
-    margin: 2rem 0 0;
-    padding: 0;
-    display: grid;
-    justify-items: start;
+  .cami {
+    margin-top: 0.75rem;
   }
 
-  .node {
-    display: grid;
-    gap: 0.125rem;
-    width: 100%;
-    padding: 1.25rem 1.5rem;
-    border-radius: var(--r-l);
-    background: var(--surface);
-    box-shadow: var(--ombra-1);
-  }
-
-  .node .qui {
-    font-size: 1.1875rem;
-    font-weight: 650;
-    letter-spacing: -0.015em;
-    color: var(--color);
-  }
-
-  .node .xifra {
-    font-size: clamp(2.25rem, 4.5vw, 3rem);
-    font-weight: 650;
-    line-height: 1;
-    letter-spacing: -0.045em;
-    font-variant-numeric: tabular-nums;
-    color: var(--color);
-  }
-
-  .fa {
-    position: relative;
-    display: flex;
+  .cami a {
+    display: inline-flex;
     align-items: center;
-    min-height: 3.25rem;
-    padding-left: 3.25rem;
-    font-size: 0.9375rem;
+    min-height: 44px;
     font-weight: 600;
-    color: var(--color);
-  }
-
-  .fa::before {
-    content: '';
-    position: absolute;
-    left: 2rem;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    border-radius: 2px;
-    background: var(--color);
-    transform-origin: top;
-  }
-
-  @container (min-width: 50rem) {
-    .cadena {
-      grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1.2fr) 7rem minmax(0, 1fr);
-      align-items: center;
-    }
-
-    .node {
-      height: 100%;
-      align-content: center;
-    }
-
-    .fa {
-      justify-content: center;
-      min-height: 0;
-      padding: 0 0 1.5rem;
-      width: 100%;
-    }
-
-    .fa::before {
-      left: 0.5rem;
-      right: 0.5rem;
-      top: auto;
-      bottom: 0.875rem;
-      width: auto;
-      height: 2px;
-      transform-origin: left;
-    }
-  }
-
-  /* La línia es dibuixa quan la cadena entra a la vista. */
-  @keyframes estira-v {
-    from {
-      transform: scaleY(0);
-    }
-  }
-
-  @keyframes estira-h {
-    from {
-      transform: scaleX(0);
-    }
-  }
-
-  @supports (animation-timeline: view()) {
-    .fa::before {
-      animation: estira-v linear both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 40%;
-    }
-
-    @container (min-width: 50rem) {
-      .fa::before {
-        animation-name: estira-h;
-      }
-    }
   }
 
   .detall {
@@ -243,11 +129,6 @@ const obertes = municipis.filter((m) => llistesObertes(m.candidatures)).length;
     max-width: 34rem;
   }
 
-  .passos a {
-    color: var(--mun);
-    font-weight: 600;
-  }
-
   .termes {
     display: grid;
     gap: 0.5rem;
@@ -255,11 +136,5 @@ const obertes = municipis.filter((m) => llistesObertes(m.candidatures)).length;
 
   .font-dada {
     margin-top: 2rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .fa::before {
-      animation: none;
-    }
   }
 </style>

@@ -4,10 +4,11 @@ import {
   circumscripcions,
   grupsAmbDiputats,
   majoriaAbsoluta,
-  ordreDEntrada,
   perAny,
   recompte,
   resultatEnPlural,
+  retards,
+  seientsDeLaFont,
 } from './parlament-vista.ts';
 
 // Dades sintètiques amb la forma de parlament.json.
@@ -22,7 +23,7 @@ const diputat = (nom: string, grup: string, x = 0, y = 0) => ({
   posicio: { x, y },
 });
 
-test('la majoria absoluta és la meitat dels escons més un', () => {
+test('la majoria absoluta és més de la meitat dels escons', () => {
   assert.equal(majoriaAbsoluta(135), 68);
   assert.equal(majoriaAbsoluta(134), 68);
   assert.equal(majoriaAbsoluta(3), 2);
@@ -61,23 +62,8 @@ test('atura el build si una persona és d’un grup que no és a la llista', () 
   assert.throws(() => grupsAmbDiputats(grups, [diputat('Anna', 'Grup C')]), /Grup C/);
 });
 
-test('els escons entren d’esquerra a dreta de l’hemicicle, sigui quin sigui el grup', () => {
-  // Un semicercle: dreta, dalt, esquerra, i un escó de la fila interior a l'esquerra.
-  const punts = [
-    { x: 100, y: 100 },
-    { x: 50, y: 50 },
-    { x: 0, y: 100 },
-    { x: 20, y: 90 },
-  ];
-  assert.deepEqual(ordreDEntrada(punts), [3, 2, 0, 1]);
-});
-
 test('resumeix els resultats d’una sessió sempre en el mateix ordre i sense els que no hi són', () => {
-  const r = recompte([
-    { resultat: 'rebutjat' },
-    { resultat: 'aprovat' },
-    { resultat: 'aprovat' },
-  ]);
+  const r = recompte([{ resultat: 'rebutjat' }, { resultat: 'aprovat' }, { resultat: 'aprovat' }]);
   assert.deepEqual(r, [
     { resultat: 'aprovat', quants: 2 },
     { resultat: 'rebutjat', quants: 1 },
@@ -95,4 +81,26 @@ test('agrupa les sessions per any i en conserva l’ordre', () => {
       ['2025', 2],
     ],
   );
+});
+
+test('els escons surten en l’ordre del mapa de la font, cadascun amb el seu grup', () => {
+  const diputats = [diputat('Zoe', 'Grup B'), diputat('Anna', 'Grup A'), diputat('Bet', 'Grup A')];
+  assert.deepEqual(
+    seientsDeLaFont(grups, diputats).map((s) => [s.diputat.nom, s.grup.sigla]),
+    [
+      ['Zoe', 'B'],
+      ['Anna', 'A'],
+      ['Bet', 'A'],
+    ],
+  );
+  assert.throws(() => seientsDeLaFont(grups, [diputat('Pau', 'Grup C')]), /Grup C/);
+});
+
+test('la seqüència comença a zero, acaba al total i els intervals s’escurcen', () => {
+  const r = retards(6, 500);
+  assert.equal(r[0], 0);
+  assert.equal(r.at(-1), 500);
+  const intervals = r.slice(1).map((v, i) => v - r[i]!);
+  for (let i = 1; i < intervals.length; i++) assert.ok(intervals[i]! <= intervals[i - 1]!);
+  assert.deepEqual(retards(1, 500), [0]);
 });

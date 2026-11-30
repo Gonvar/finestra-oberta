@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   acabenAviat,
-  ambitAmbMesPlaces,
   borses,
   borsesSensePlaces,
   compacta,
   facetes,
   places,
+  placesPerAmbit,
   type Proces,
 } from './oposicions.ts';
 
@@ -45,16 +45,28 @@ test('suma les places i compta les borses de treball', () => {
 });
 
 test('compta les borses que diuen 0 places, però no els altres processos sense places', () => {
-  const ambZero = [...llista, proces('6', { places: 0 }), proces('7', { borsa_treball: true, places: 4 })];
+  const ambZero = [
+    ...llista,
+    proces('6', { places: 0 }),
+    proces('7', { borsa_treball: true, places: 4 }),
+  ];
   assert.equal(borsesSensePlaces(ambZero), 1);
 });
 
-test('diu l’àmbit que suma més places, encara que tingui menys processos', () => {
-  const estat = "Cossos de l'Administració de l'Estat";
-  const ambEstat = [...llista, proces('8', { ambit: estat, places: 2000 })];
-  assert.deepEqual(ambitAmbMesPlaces(ambEstat), { ambit: estat, places: 2000 });
-  assert.deepEqual(ambitAmbMesPlaces(llista), { ambit: 'Administració autonòmica', places: 6 });
-  assert.throws(() => ambitAmbMesPlaces([]));
+test('cada àmbit suma les seves places i els seus processos, de més a menys places', () => {
+  const llistaAmbits = [
+    proces('1', { ambit: 'B', places: 2 }),
+    proces('2', { ambit: 'A', places: 2 }),
+    proces('3', { ambit: 'C', places: 1 }),
+    proces('4', { ambit: 'C', places: 4, borsa_treball: true }),
+    proces('5', { ambit: 'D', places: 0 }),
+  ];
+  assert.deepEqual(placesPerAmbit(llistaAmbits), [
+    { ambit: 'C', places: 5, processos: 2 },
+    { ambit: 'A', places: 2, processos: 1 },
+    { ambit: 'B', places: 2, processos: 1 },
+    { ambit: 'D', places: 0, processos: 1 },
+  ]);
 });
 
 test('els que no tenen data final no compten com a propers', () => {
@@ -65,7 +77,13 @@ test('els que no tenen data final no compten com a propers', () => {
 test('els grups van per codi, després els que no en tenen i al final els que la font no diu', () => {
   assert.deepEqual(
     facetes(llista).grup.map((o) => o.valor),
-    ['A - Grau universitari', 'A1 - Grau universitari', 'C2 - ESO', 'Agrupacions professionals', null],
+    [
+      'A - Grau universitari',
+      'A1 - Grau universitari',
+      'C2 - ESO',
+      'Agrupacions professionals',
+      null,
+    ],
   );
 });
 

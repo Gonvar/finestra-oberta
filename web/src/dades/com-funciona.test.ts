@@ -11,7 +11,7 @@ import {
   seients,
 } from './com-funciona.ts';
 
-test('la majoria absoluta és la meitat dels escons més un', () => {
+test('la majoria absoluta és més de la meitat dels escons', () => {
   assert.equal(majoriaAbsoluta(135), 68);
   assert.equal(majoriaAbsoluta(100), 51);
 });
@@ -42,7 +42,11 @@ const diputat = (nom: string, grup: string, esco: number) => ({
 
 test("els escons surten per l'ordre de grups de la font i amb el color de la font", () => {
   const punts = seients(
-    [diputat('Persona 3', 'Grup B', 3), diputat('Persona 2', 'Grup A', 2), diputat('Persona 1', 'Grup A', 1)],
+    [
+      diputat('Persona 3', 'Grup B', 3),
+      diputat('Persona 2', 'Grup A', 2),
+      diputat('Persona 1', 'Grup A', 1),
+    ],
     grups,
   );
   assert.deepEqual(
@@ -51,6 +55,25 @@ test("els escons surten per l'ordre de grups de la font i amb el color de la fon
       ['Persona 1', '#111111', 0],
       ['Persona 2', '#111111', 0],
       ['Persona 3', '#222222', 1],
+    ],
+  );
+});
+
+test('cada escó guarda la seva posició al mapa de la font, que és l’ordre en què apareix', () => {
+  const punts = seients(
+    [
+      diputat('Persona 3', 'Grup B', 3),
+      diputat('Persona 2', 'Grup A', 2),
+      diputat('Persona 1', 'Grup A', 1),
+    ],
+    grups,
+  );
+  assert.deepEqual(
+    punts.map((p) => [p.nom, p.ordre]),
+    [
+      ['Persona 1', 2],
+      ['Persona 2', 1],
+      ['Persona 3', 0],
     ],
   );
 });
@@ -81,7 +104,11 @@ test('el nom del departament perd només el prefix comú', () => {
 
 test('un departament que porten dues persones surt una sola vegada', () => {
   assert.deepEqual(
-    departaments([{ departament: 'Departament A' }, { departament: 'Departament B' }, { departament: 'Departament A' }]),
+    departaments([
+      { departament: 'Departament A' },
+      { departament: 'Departament B' },
+      { departament: 'Departament A' },
+    ]),
     ['Departament A', 'Departament B'],
   );
 });
@@ -126,9 +153,14 @@ test('una moció compta quan el Ple la vota, no quan surt la comissió que en se
 });
 
 test('agrupa els municipis pel nombre de regidors que trien', () => {
-  const municipi = (...regidors: number[]) => ({ candidatures: regidors.map((r) => ({ regidors: r })) });
-  assert.deepEqual(regidorsPerMunicipi([municipi(4, 3), municipi(2, 1), municipi(5, 2), municipi(3)]), [
-    { regidors: 3, municipis: 2 },
-    { regidors: 7, municipis: 2 },
-  ]);
+  const municipi = (...regidors: number[]) => ({
+    candidatures: regidors.map((r) => ({ regidors: r })),
+  });
+  assert.deepEqual(
+    regidorsPerMunicipi([municipi(4, 3), municipi(2, 1), municipi(5, 2), municipi(3)]),
+    [
+      { regidors: 3, municipis: 2 },
+      { regidors: 7, municipis: 2 },
+    ],
+  );
 });

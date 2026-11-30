@@ -7,6 +7,7 @@ import Sessio from '../../components/SessioPle.astro';
 import { activitat, COMISSIONS, decretsLlei, lleis, sigles } from '../../dades/activitat.ts';
 import { dia, nombre } from '../../dades/institucions.ts';
 import { inici, perAny, sessionsAmbDecisions } from '../../dades/parlament-vista.ts';
+import { terme } from '../../components/com-funciona/termes.ts';
 
 const { sessions, normes } = activitat;
 // Les sessions més noves es veuen obertes; la resta, plegades per any, perquè la pàgina no sigui infinita.
@@ -14,10 +15,13 @@ const OBERTES = 6;
 const NORMES_OBERTES = 6;
 
 const des = `des del ${dia(inici)}`;
+const minuscula = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 const plural = (n: number, u: string, m: string) => (n === 1 ? u : m);
 
 const comissions = sigles(sessionsAmbDecisions.flatMap((s) => s.fetes.map((p) => p.acord)));
 const anteriors = perAny(sessionsAmbDecisions.slice(OBERTES));
+// Si un any ja té sessions a la vista, les plegades d'aquell any són «les altres».
+const anysOberts = new Set(sessionsAmbDecisions.slice(0, OBERTES).map((s) => s.data.slice(0, 4)));
 ---
 
 <Pagina>
@@ -38,7 +42,9 @@ const anteriors = perAny(sessionsAmbDecisions.slice(OBERTES));
         <div>
           <p class="valor">{nombre(sessions.length)}</p>
           <p class="que">{plural(sessions.length, 'sessió', 'sessions')} del Ple {des}</p>
-          <p class="font-dada">Font: <a href={activitat.url}>Parlament de Catalunya</a></p>
+          <p class="font-dada">
+            Font: <a href={activitat.url}>Parlament de Catalunya</a>, consultades el {dia(activitat.data_consulta)}
+          </p>
         </div>
         <div>
           <p class="valor">{nombre(lleis.length)}</p>
@@ -46,7 +52,9 @@ const anteriors = perAny(sessionsAmbDecisions.slice(OBERTES));
             {plural(lleis.length, 'llei publicada', 'lleis publicades')} al Diari Oficial de la Generalitat (DOGC) {des}.
             Les aprova el Parlament.
           </p>
-          <p class="font-dada">Font: <a href={normes.url}>normativa del DOGC</a></p>
+          <p class="font-dada">
+            Font: <a href={normes.url}>normativa del DOGC</a>, actualitzades el {dia(normes.data_dades)}
+          </p>
         </div>
         <div class="c-gov">
           <p class="valor">{nombre(decretsLlei.length)}</p>
@@ -54,19 +62,19 @@ const anteriors = perAny(sessionsAmbDecisions.slice(OBERTES));
             {plural(decretsLlei.length, 'decret llei', 'decrets llei')} {des}. Els aprova el Govern quan és urgent, i el
             Parlament els ha de convalidar o deixen de valer.
           </p>
-          <p class="font-dada">Font: <a href={normes.url}>normativa del DOGC</a></p>
+          <p class="font-dada">
+            Font: <a href={normes.url}>normativa del DOGC</a>, actualitzades el {dia(normes.data_dades)}
+          </p>
         </div>
       </div>
     </section>
 
     <section class="seccio" aria-labelledby="llei-titol">
-      <p class="avantitol c-par">Pas a pas</p>
       <h2 class="titol-seccio" id="llei-titol">Com es fa una llei</h2>
       <ComEsFaUnaLlei />
     </section>
 
     <section class="seccio" aria-labelledby="normes-titol">
-      <p class="avantitol c-par">Les normes noves</p>
       <h2 class="titol-seccio" id="normes-titol">Lleis i decrets llei publicats</h2>
       {
         normes.normes.length === 0 ? (
@@ -95,14 +103,13 @@ const anteriors = perAny(sessionsAmbDecisions.slice(OBERTES));
         )
       }
       <p class="font-dada peu">
-        Font: <a href={normes.url}>normativa del DOGC</a>, a Dades obertes de Catalunya, actualitzada el {
+        Font: <a href={normes.url}>normativa del DOGC</a>, a Dades obertes de Catalunya, actualitzades el {
           dia(normes.data_dades)
         }.
       </p>
     </section>
 
     <section class="seccio" aria-labelledby="ple-titol">
-      <p class="avantitol c-par">Sessió per sessió</p>
       <h2 class="titol-seccio" id="ple-titol">Què s'ha decidit al Ple</h2>
       <p class="nota">
         Surten els acords que aproven, convaliden, deroguen o rebutgen alguna cosa, amb el text de l'acord i en l'ordre
@@ -112,17 +119,14 @@ const anteriors = perAny(sessionsAmbDecisions.slice(OBERTES));
       <div class="termes">
         <details class="explica c-par">
           <summary>Què vol dir «moció»?</summary>
-          <p>
-            Un text que demana al Govern que faci alguna cosa. Es vota després d'una interpel·lació, que és una pregunta
-            al Govern sobre la seva política.
-          </p>
+          <p>{terme('mocio').definicio} Una interpel·lació és {minuscula(terme('interpellacio').definicio)}</p>
         </details>
         <details class="explica c-par">
           <summary>Què vol dir «resolució»?</summary>
-          <p>El que decideix el Parlament sobre un tema, per exemple després d'una comissió d'investigació.</p>
+          <p>{terme('resolucio').definicio}</p>
         </details>
         <details class="explica c-par">
-          <summary>Què volen dir les sigles després de l'acord?</summary>
+          <summary>Què volen dir sigles com «{comissions[0]}»?</summary>
           <p>
             Són la comissió del Parlament que s'ocupa de la iniciativa. La de l'Estatut dels Diputats revisa, per
             exemple, si cada diputat pot fer altres feines.
@@ -138,11 +142,8 @@ const anteriors = perAny(sessionsAmbDecisions.slice(OBERTES));
           </ul>
         </details>
         <details class="explica c-par">
-          <summary>Què vol dir sessió constitutiva, ordinària, específica o extraordinària?</summary>
-          <p>
-            La constitutiva és la primera de la legislatura. L'ordinària és la del calendari habitual. L'específica
-            tracta un sol tema, com el debat de política general. L'extraordinària es fa fora dels períodes de sessions.
-          </p>
+          <summary>Què volen dir «constitutiva», «ordinària», «específica» i «extraordinària»?</summary>
+          <p>{terme('sessio').definicio}</p>
         </details>
       </div>
 
@@ -159,7 +160,7 @@ const anteriors = perAny(sessionsAmbDecisions.slice(OBERTES));
         anteriors.map((a) => (
           <details class="plega any">
             <summary>
-              Sessions del {a.any}
+              {anysOberts.has(a.any) ? 'Altres sessions' : 'Sessions'} del {a.any}
               <span class="secundari">({nombre(a.sessions.length)})</span>
               <span class="xebro" aria-hidden="true" />
             </summary>
@@ -174,7 +175,7 @@ const anteriors = perAny(sessionsAmbDecisions.slice(OBERTES));
         ))
       }
       <p class="font-dada peu">
-        Font: <a href={activitat.url}>acords de les sessions del Ple</a>, al web del Parlament de Catalunya, consultat el {
+        Font: <a href={activitat.url}>acords de les sessions del Ple</a>, al web del Parlament de Catalunya, consultades el {
           dia(activitat.data_consulta)
         }.
       </p>
@@ -191,10 +192,6 @@ const anteriors = perAny(sessionsAmbDecisions.slice(OBERTES));
     background: var(--bg-2);
     color: var(--ink-2);
     font-size: 0.9375rem;
-  }
-
-  .titol-seccio {
-    margin-top: 0.5rem;
   }
 
   .nota {
@@ -281,6 +278,47 @@ const anteriors = perAny(sessionsAmbDecisions.slice(OBERTES));
 
   .linia > li:last-child::after {
     bottom: 0;
+  }
+
+  /* En baixar per la pàgina, el punt de cada sessió apareix i el fil es dibuixa fins a la següent. Va
+     lligat al desplaçament i no a un temporitzador: el ritme el posa qui llegeix. */
+  @supports (animation-timeline: view()) {
+    .linia > li {
+      view-timeline: --sessio block;
+    }
+
+    .linia > li::before {
+      animation: punt-entra linear both;
+      animation-timeline: --sessio;
+      animation-range: entry 15% entry 45%;
+    }
+
+    .linia > li::after {
+      transform-origin: top;
+      animation: fil-baixa linear both;
+      animation-timeline: --sessio;
+      animation-range: entry 20% cover 45%;
+    }
+  }
+
+  @keyframes punt-entra {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+
+  @keyframes fil-baixa {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .linia > li::before,
+    .linia > li::after {
+      animation: none;
+    }
   }
 
   .plega summary {

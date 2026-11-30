@@ -9,7 +9,7 @@ export const ESTATUT = 'https://www.parlament.cat/document/cataleg/48089.pdf';
 /** La llei de la presidència de la Generalitat i del Govern, al Portal Jurídic de Catalunya. */
 export const LLEI_PRESIDENCIA = 'https://portaljuridic.gencat.cat/eli/es-ct/l/2008/11/05/13';
 
-/** La meitat dels escons més un. */
+/** Més de la meitat dels escons: la meitat arrodonida cap avall, més un. */
 export const majoriaAbsoluta = (escons: number) => Math.floor(escons / 2) + 1;
 
 /** Quants escons tria cada circumscripció, comptats de les persones diputades, per ordre alfabètic. */
@@ -28,7 +28,10 @@ type DiputatFont = { nom: string; grup: string; posicio: { x: number; y: number 
  * Els grups en l'ordre de la font, cadascun amb les seves persones per ordre alfabètic. Una persona
  * d'un grup que no és a la llista vol dir que la font ha canviat: millor aturar el build que perdre-la.
  */
-export function grupsAmbDiputats<G extends GrupFont, D extends DiputatFont>(grups: G[], diputats: D[]) {
+export function grupsAmbDiputats<G extends GrupFont, D extends DiputatFont>(
+  grups: G[],
+  diputats: D[],
+) {
   for (const d of diputats)
     if (!grups.some((g) => g.nom === d.grup))
       throw new Error(`${d.nom} és del grup «${d.grup}», que no és a la llista de grups.`);
@@ -42,19 +45,32 @@ export function grupsAmbDiputats<G extends GrupFont, D extends DiputatFont>(grup
 }
 
 /**
- * L'ordre en què apareixen els escons a l'animació: d'esquerra a dreta de l'hemicicle, per l'angle
- * de cada escó respecte del centre de la base. És un criteri geomètric i no afavoreix cap grup.
- * Torna, per a cada escó i en el mateix ordre que l'entrada, la seva posició a la seqüència.
+ * Els escons en l'ordre en què els dona el mapa de la font, cadascun amb el seu grup. És l'ordre en què
+ * s'omple l'hemicicle: no l'escollim nosaltres i no posa cap grup davant dels altres.
  */
-export function ordreDEntrada(punts: { x: number; y: number }[]) {
-  const xs = punts.map((p) => p.x);
-  const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
-  const base = Math.max(...punts.map((p) => p.y));
-  const angles = punts.map((p, i) => ({ i, angle: Math.atan2(base - p.y, p.x - cx) }));
-  const ordenats = [...angles].sort((a, b) => b.angle - a.angle || a.i - b.i);
-  const posicio = new Array<number>(punts.length);
-  ordenats.forEach((a, n) => (posicio[a.i] = n));
-  return posicio;
+export function seientsDeLaFont<G extends { nom: string }, D extends { grup: string; nom: string }>(
+  grups: G[],
+  diputats: D[],
+) {
+  return diputats.map((diputat) => {
+    const grup = grups.find((g) => g.nom === diputat.grup);
+    if (grup === undefined)
+      throw new Error(
+        `${diputat.nom} és del grup «${diputat.grup}», que no és a la llista de grups.`,
+      );
+    return { grup, diputat };
+  });
+}
+
+/**
+ * Quan comença cada element d'una seqüència de `n`, en mil·lisegons, de 0 a `total`. Els intervals es
+ * van escurçant: una cadència igual per a tots es llegeix com un metrònom i no com una onada.
+ */
+export function retards(n: number, total: number) {
+  if (n === 1) return [0];
+  return Array.from({ length: n }, (_, i) =>
+    Math.round(total * (1 - Math.pow(1 - i / (n - 1), 1.6))),
+  );
 }
 
 /** El requadre de l'SVG que conté tots els escons, amb un marge del radi del punt. */
@@ -106,3 +122,4 @@ export const sessionsAmbDecisions = activitat.sessions.map((s: Sessio) => {
   const fetes = decisions(s);
   return { ...s, fetes, altres: s.punts.length - fetes.length };
 });
+export const seients = seientsDeLaFont(grups, parlament.diputats);

@@ -12,12 +12,18 @@ const decimal = (n: number) =>
   new Intl.NumberFormat('ca', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
 const maxim = Math.max(...candidatures.map((c) => c.percentatge));
 const amplada = (p: number) => (maxim === 0 ? 0 : (p / maxim) * 100);
+
+// Les barres creixen una rere l'altra, de dalt a baix, en menys de mig segon encara que n'hi hagi 25. Els
+// intervals s'escurcen cap al final perquè les primeres, les que es miren, no facin esperar les altres.
+const ESTESA_MS = Math.min(480, 60 * (candidatures.length - 1));
+const retard = (i: number) =>
+  candidatures.length === 1 ? 0 : Math.round(ESTESA_MS * (1 - (1 - i / (candidatures.length - 1)) ** 2));
 ---
 
-<ol class="resultats">
+<ol class="resultats" data-apareix>
   {
-    candidatures.map((c) => (
-      <li class:list={['candidatura', { escollida: c.regidors > 0 }]}>
+    candidatures.map((c, i) => (
+      <li class:list={['candidatura', { escollida: c.regidors > 0 }]} style={`--d: ${retard(i)}ms`}>
         <span class="sigles">{c.sigles}</span>
         <span class="pct">{decimal(c.percentatge)} %</span>
         <div class="barra c-mun" aria-hidden="true">
@@ -109,6 +115,30 @@ const amplada = (p: number) => (maxim === 0 ? 0 : (p / maxim) * 100);
     height: 0.5625rem;
     border-radius: 999px;
     background: var(--mun);
+  }
+
+  /* Cada barra creix des de zero fins als seus vots quan la llista arriba a la vista, i els punts dels
+     regidors surten amb la barra. Sense JavaScript o amb el moviment reduït, la pàgina no té .moviment i
+     les barres hi són senceres des del principi. */
+  .resultats .barra > span {
+    animation: none;
+  }
+
+  /* La transició només hi és en entrar a la vista, perquè en carregar les barres s'amaguin de cop. */
+  .resultats[data-vist] .barra > span {
+    transition: transform 560ms var(--ease-out) var(--d);
+  }
+
+  .resultats[data-vist] .punts {
+    transition: opacity 320ms var(--ease-out) calc(var(--d) + 160ms);
+  }
+
+  :global(.moviment) [data-apareix]:not([data-vist]) .barra > span {
+    transform: scaleX(0);
+  }
+
+  :global(.moviment) [data-apareix]:not([data-vist]) .punts {
+    opacity: 0;
   }
 
   @container (min-width: 46rem) {

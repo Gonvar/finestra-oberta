@@ -3,6 +3,7 @@ import Pagina from '../../layouts/Pagina.astro';
 import BlocsDeclaracio from '../../components/BlocsDeclaracio.astro';
 import '../../styles/subpagines.css';
 import { dia, diaCurt, euros, nombre, parlament, slug } from '../../dades/institucions.ts';
+import { terme } from '../../components/com-funciona/termes.ts';
 import {
   actesFets,
   alDia,
@@ -37,7 +38,7 @@ const { actes } = f.agenda;
 const fets = actesFets(actes);
 const reunions = ambGrupInteres(actes);
 const mes = deMes(diputats.agenda.mes);
-const consultada = `consultada ${elDia(dia(diputats.data_consulta))}`;
+const consultada = `consultades ${elDia(dia(diputats.data_consulta))}`;
 const majuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const periode = (r: { alta: string; baixa?: string }) =>
   r.baixa === undefined
@@ -47,8 +48,14 @@ const periode = (r: { alta: string; baixa?: string }) =>
 
 <Pagina>
   <main class="contingut" id="principal">
+    <nav class="molles entra" aria-label="Ruta">
+      <ol>
+        <li><a href="/parlament/">Parlament</a></li>
+        <li><span aria-current="page">{c.nom}</span></li>
+      </ol>
+    </nav>
+
     <section class="capcalera" aria-labelledby="titol">
-      <p class="entra"><a class="avantitol c-par torna" href="/parlament/">Parlament de Catalunya</a></p>
       <div class="persona">
         <div class="foto entra">
           {'foto' in c ? <img src={c.foto} alt="" width="300" height="400" decoding="async" /> : <span class="sense-foto" />}
@@ -103,11 +110,9 @@ const periode = (r: { alta: string; baixa?: string }) =>
     <section class="seccio" aria-labelledby="organs-titol">
       <h2 class="titol-seccio" id="organs-titol">On treballa i on ha treballat</h2>
       <details class="explica c-par">
-        <summary>Què vol dir «comissió» i «ponència»?</summary>
-        <p>
-          Al Parlament, les lleis es preparen en comissions i ponències: grups petits de persones diputades de tots els
-          grups.
-        </p>
+        <summary>Què volen dir «comissió» i «ponència»?</summary>
+        <p><strong>{terme('comissio').nom}.</strong> {terme('comissio').definicio}</p>
+        <p><strong>{terme('ponencia').nom}.</strong> {terme('ponencia').definicio}</p>
       </details>
       {
         f.carrecs.length === 0 ? (
@@ -153,7 +158,7 @@ const periode = (r: { alta: string; baixa?: string }) =>
       <h2 class="titol-seccio" id="agenda-titol">Agenda {mes}</h2>
       <details class="explica c-par">
         <summary>Què vol dir «grup d’interès»?</summary>
-        <p>Una organització o una persona que intenta influir en les decisions del Parlament.</p>
+        <p>{terme('grup-interes').definicio}</p>
       </details>
       {
         actes.length === 0 ? (
@@ -206,7 +211,7 @@ const periode = (r: { alta: string; baixa?: string }) =>
             <BlocsDeclaracio blocs={f.rendes.blocs} />
             <p class="font-dada">
               Font: <a href={f.rendes.url}>{f.rendes.titol}</a>
-              {f.rendes.data !== undefined && `, publicades ${elDia(dia(f.rendes.data))}`}.
+              {f.rendes.data !== undefined && `, actualitzades ${elDia(dia(f.rendes.data))}`}.
             </p>
           </>
         ) : (
@@ -286,15 +291,37 @@ const periode = (r: { alta: string; baixa?: string }) =>
 </Pagina>
 
 <style>
-  .torna {
-    min-height: 44px;
-    text-decoration: none;
+  /* On ets: el Parlament i aquesta persona, com a les altres fitxes. */
+  .molles {
+    padding-top: 1.25rem;
   }
 
-  @media (hover: hover) {
-    .torna:hover {
-      text-decoration: underline;
-    }
+  .molles ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.9375rem;
+    color: var(--ink-3);
+  }
+
+  .molles li + li::before {
+    content: '/';
+    margin: 0 0.625rem;
+    color: var(--ink-3);
+  }
+
+  .molles a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  .molles + .capcalera {
+    padding-top: 0.5rem;
   }
 
   .persona {

@@ -3,16 +3,16 @@ import Pagina from '../layouts/Pagina.astro';
 import '../styles/subpagines.css';
 import { pagines } from '../dades/pagines.ts';
 import { quanFont, REPO } from '../dades/portada.ts';
-import { xifres } from '../dades/dades-xifres.ts';
+import { ordre, xifres } from '../dades/dades-xifres.ts';
 
-// Les pàgines de primer nivell amb dades, amb el títol de la previsualització i la descripció de
-// pagines.ts: una pàgina nova hi surt sola i la llista no pot dir una altra cosa que la pàgina.
-// Primer les que tenen ordre aquí, que va dels diners al dia a dia; les noves, al final.
-const ORDRE = ['/pressupost/', '/contractes/', '/transport/', '/municipis/', '/ajuts/', '/feina-publica/'];
-const posicio = (ruta: string) => (ORDRE.includes(ruta) ? ORDRE.indexOf(ruta) : ORDRE.length);
-const visualitzacions = pagines
-  .filter((p) => p.previsualitzacio.institucio === 'dad' && p.ruta !== '/dades/' && /^\/[^/]+\/$/.test(p.ruta))
-  .sort((a, b) => posicio(a.ruta) - posicio(b.ruta));
+// Una targeta per pàgina amb dades, amb el títol de la previsualització de pagines.ts: la targeta no
+// pot dir una altra cosa que la pàgina.
+const visualitzacions = ordre.map((ruta) => {
+  const pagina = pagines.find((p) => p.ruta === ruta);
+  if (pagina === undefined) throw new Error(`/dades/ enllaça ${ruta}, que no és a pagines.ts.`);
+  const { titol, frase } = pagina.previsualitzacio;
+  return { ruta, titol, frase, xifra: xifres[ruta] };
+});
 ---
 
 <Pagina>
@@ -20,50 +20,70 @@ const visualitzacions = pagines
     <section class="capcalera" aria-labelledby="titol">
       <p class="avantitol c-dad entra">Dades</p>
       <h1 id="titol" class="entra" style="--ordre: 1">Les xifres públiques, d’un cop d’ull</h1>
-      <p class="entradeta entra" style="--ordre: 2">
-        Una xifra de cada pàgina, amb la font i el dia.
-      </p>
+      <p class="entradeta entra" style="--ordre: 2">Una xifra de cada pàgina amb dades, amb la font i el dia.</p>
     </section>
 
     <section class="seccio" aria-labelledby="visualitzacions-titol">
       <h2 class="visualment-amagat" id="visualitzacions-titol">Pàgines amb dades</h2>
       <ul class="graella">
         {
-          visualitzacions.map((p, i) => {
-            const x = xifres[p.ruta];
-            return (
-              <li class="entra" style={`--ordre: ${i + 3}`}>
-                <article class:list={['targeta', 'enllac', 'fitxa', `c-${x ? x.color : 'dad'}`]}>
-                  <h3 class="titol-bloc">
-                    <a href={p.ruta}>{p.previsualitzacio.titol}</a>
-                  </h3>
-                  {x !== undefined && (
-                    <>
-                      <p class="valor">{x.valor}</p>
-                      <p class="que">{x.que}</p>
-                      <p class="font-dada">
-                        <a href={x.font.url}>{x.font.nom}</a>, {quanFont(x.font)}.
-                      </p>
-                    </>
-                  )}
-                  {x === undefined && p.ruta === '/transport/' && (
-                    <>
-                      {/* Els trens: la xifra la posa el navegador quan llegeix l'històric. */}
-                      <p class="valor" data-trens-valor hidden />
-                      <p class="que" data-trens-que>
-                        {p.previsualitzacio.frase}
-                      </p>
-                      <p class="font-dada" data-trens-font hidden>
-                        <a href="https://data.renfe.com/dataset/horarios-viaje-cercanias">Renfe</a>. Foto feta{' '}
-                        <span data-trens-quan />.
-                      </p>
-                    </>
-                  )}
-                  {x === undefined && p.ruta !== '/transport/' && <p class="que">{p.descripcio}</p>}
-                </article>
-              </li>
-            );
-          })
+          visualitzacions.map(({ ruta, titol, frase, xifra: x }, i) => (
+            <li class="entra" style={`--ordre: ${Math.min(i, 5) + 3}`}>
+              <article
+                class:list={['targeta', 'enllac', 'fitxa', x ? x.color !== 'tinta' && `c-${x.color}` : 'c-ciu']}
+                data-apareix
+              >
+                <h3 class="titol-bloc">
+                  <a href={ruta}>{titol}</a>
+                </h3>
+                {x !== undefined && (
+                  <>
+                    <p class="valor" data-compta>
+                      {x.valor}
+                    </p>
+                    <p class="que">{x.que}</p>
+                    {x.part && (
+                      <div class="part">
+                        <span class="barra" aria-hidden="true">
+                          <span style={`width: ${x.part.proporcio * 100}%`} />
+                        </span>
+                        <p class="secundari">{x.part.text}</p>
+                      </div>
+                    )}
+                    <p class="font-dada">
+                      {x.fonts.length === 1 ? 'Font' : 'Fonts'}:{' '}
+                      {x.fonts.map((f, j) => (
+                        <>
+                          {j > 0 && (j === x.fonts.length - 1 ? ' i ' : ', ')}
+                          <a href={f.url}>{f.nom}</a>, {quanFont(f)}
+                        </>
+                      ))}
+                      .
+                    </p>
+                  </>
+                )}
+                {x === undefined && (
+                  <>
+                    {/* Els trens: la xifra la posa el navegador quan llegeix l'històric. Si no hi arriba, queda la frase. */}
+                    <p class="valor" data-trens-valor hidden />
+                    <p class="que" data-trens-que>
+                      {frase}
+                    </p>
+                    <div class="part" data-trens-part hidden>
+                      <span class="barra" aria-hidden="true">
+                        <span data-trens-barra />
+                      </span>
+                      <p class="secundari" data-trens-proporcio />
+                    </div>
+                    <p class="font-dada" data-trens-font hidden>
+                      Font: <a href="https://data.renfe.com/dataset/horarios-viaje-cercanias">Renfe</a>, consultades{' '}
+                      <span data-trens-quan />.
+                    </p>
+                  </>
+                )}
+              </article>
+            </li>
+          ))
         }
       </ul>
     </section>
@@ -89,13 +109,24 @@ const visualitzacions = pagines
 </Pagina>
 
 <script>
-  import { avui, de, HISTORIC, horaDe, momentDe, totals, xifra, type Resum } from '../dades/transport.ts';
+  import {
+    avui,
+    de,
+    HISTORIC,
+    horaDe,
+    momentDe,
+    percentatge,
+    POCS_TRENS,
+    totals,
+    xifra,
+    type Resum,
+  } from '../dades/transport.ts';
 
   const valor = document.querySelector<HTMLElement>('[data-trens-valor]');
   if (valor) {
     const que = document.querySelector<HTMLElement>('[data-trens-que]')!;
+    const part = document.querySelector<HTMLElement>('[data-trens-part]')!;
     const font = document.querySelector<HTMLElement>('[data-trens-font]')!;
-    const quanEl = font.querySelector<HTMLElement>('[data-trens-quan]')!;
     fetch(`${HISTORIC}/resum.json`, { cache: 'no-cache' })
       .then((r) => {
         if (!r.ok) throw new Error(String(r.status));
@@ -104,17 +135,24 @@ const visualitzacions = pagines
       .then(
         ({ ara }) => {
           const t = totals(Object.entries(ara.rodalies.linies));
-          const quan =
+          valor.textContent = `${xifra(t.amb_retard_de_5_min_o_mes)} ${de(t.trens)}`;
+          que.textContent = 'trens de Rodalies amb 5 minuts o més de retard';
+          font.querySelector<HTMLElement>('[data-trens-quan]')!.textContent =
             avui(new Date(ara.consultat)) === avui()
               ? `avui a les ${horaDe(ara.consultat)}`
               : momentDe(ara.consultat);
-          valor.textContent = `${xifra(t.amb_retard_de_5_min_o_mes)} ${de(t.trens)}`;
-          que.textContent = 'trens de Rodalies amb 5 minuts o més de retard';
-          quanEl.textContent = quan;
+          // Amb pocs trens, la barra exageraria, com a la pàgina del transport.
+          if (t.trens >= POCS_TRENS) {
+            part.querySelector<HTMLElement>('[data-trens-barra]')!.style.width =
+              `${(t.amb_retard_de_5_min_o_mes / t.trens) * 100}%`;
+            part.querySelector<HTMLElement>('[data-trens-proporcio]')!.textContent =
+              `${percentatge(t.amb_retard_de_5_min_o_mes, t.trens)} dels trens que circulaven`;
+            part.hidden = false;
+          }
           valor.hidden = false;
           font.hidden = false;
         },
-        // Només la lectura de l'històric pot fallar per la xarxa: llavors la targeta es queda com és.
+        // Només la lectura de l'històric pot fallar per la xarxa: llavors la targeta es queda amb la frase.
         () => {},
       );
   }
@@ -179,7 +217,7 @@ const visualitzacions = pagines
     line-height: 1;
     letter-spacing: -0.045em;
     font-variant-numeric: tabular-nums;
-    color: var(--color);
+    color: var(--color, var(--ink));
   }
 
   .valor[hidden] {
@@ -193,6 +231,42 @@ const visualitzacions = pagines
 
   .que {
     flex: 1;
+  }
+
+  /* Una part del total: la barra es dibuixa un cop, quan la targeta arriba a la vista. */
+  .part {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .part[hidden] {
+    display: none;
+  }
+
+  /* El fons de la barra ha de destacar sobre el blanc (WCAG 1.4.11). */
+  .part .barra {
+    background: var(--tint);
+    box-shadow: inset 0 0 0 1px var(--color);
+  }
+
+  .part .barra > span {
+    animation: none;
+  }
+
+  /* La transició només hi és en entrar a la vista, perquè en carregar la barra s'amagui de cop. */
+  [data-vist] .part .barra > span {
+    transition: transform 700ms var(--ease-out);
+  }
+
+  :global(.moviment) [data-apareix]:not([data-vist]) .part .barra > span {
+    transform: scaleX(0);
+  }
+
+  /* La barra dels trens arriba quan es llegeix l'històric, potser amb la targeta ja a la vista. */
+  @starting-style {
+    :global(.moviment) [data-vist] .part .barra > span {
+      transform: scaleX(0);
+    }
   }
 
   .fitxa .font-dada {

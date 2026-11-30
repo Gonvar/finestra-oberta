@@ -140,7 +140,7 @@ export const pagines: Pagina[] = [
     previsualitzacio: {
       titol: 'Com van els trens',
       frase: 'Rodalies, FGC i TMB, línia a línia, amb una foto cada matí.',
-      institucio: 'dad',
+      institucio: 'ciu',
     },
   },
   {

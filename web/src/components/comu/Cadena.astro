@@ -344,7 +344,9 @@ const baules = BAULES[variant];
 
   /* El dibuix: cada fletxa arriba al node següent just quan aquest apareix. 130 ms entre baules, i la
      cadena sencera acaba en uns 700 ms. L'estat d'abans només existeix amb el moviment actiu (.moviment),
-     així que sense JavaScript o amb el moviment reduït la cadena és sencera des del principi. */
+     així que sense JavaScript o amb el moviment reduït la cadena és sencera des del principi. Si el focus
+     del teclat hi arriba abans que la cadena rebi data-vist (a la franja de baix de la pantalla), es
+     mostra: un enllaç amb el focus no pot ser invisible. */
   .node {
     transition:
       opacity 300ms var(--ease-out),
@@ -362,27 +364,27 @@ const baules = BAULES[variant];
     transition-delay: calc(var(--n) * 130ms - 80ms);
   }
 
-  :global(.moviment) .baules:not([data-vist]) .node {
+  :global(.moviment) .baules:not([data-vist], :focus-within) .node {
     opacity: 0;
     transform: translateY(6px);
   }
 
-  :global(.moviment) .baules:not([data-vist]) .linia {
+  :global(.moviment) .baules:not([data-vist], :focus-within) .linia {
     transform: scaleY(0);
   }
 
-  :global(.moviment) .baules:not([data-vist]) .verb {
+  :global(.moviment) .baules:not([data-vist], :focus-within) .verb {
     opacity: 0;
   }
 
   @container (min-width: 52em) {
-    :global(.moviment) .baules:not([data-vist]) .linia {
+    :global(.moviment) .baules:not([data-vist], :focus-within) .linia {
       transform: scaleX(0);
     }
   }
 
   @container (min-width: 40em) {
-    :global(.moviment) .compacta .baules:not([data-vist]) .linia {
+    :global(.moviment) .compacta .baules:not([data-vist], :focus-within) .linia {
       transform: scaleX(0);
     }
   }

@@ -2,7 +2,7 @@
 // Les persones diputades, plegades per grup perquè la pàgina no sigui una paret de fotos. Tots els
 // grups tenen el mateix format i els mateixos camps. El cercador i el filtre només amaguen files:
 // sense JavaScript, la llista hi és sencera i els grups s'obren a mà.
-import { nombre, parlament } from '../../dades/institucions.ts';
+import { dia, nombre, parlament } from '../../dades/institucions.ts';
 import { codi, rutaDiputat } from '../../dades/diputats.ts';
 import { grups, perCircumscripcio } from '../../dades/parlament-vista.ts';
 
@@ -86,7 +86,7 @@ const esDiputat = (carrec: string) => carrec === 'Diputat' || carrec === 'Diputa
 <p class="font-dada peu">
   Grups en l’ordre del Parlament i, dins de cada grup, persones per ordre alfabètic. Font i fotos: <a
     href={parlament.url}>Parlament de Catalunya</a
-  >.
+  >, consultades el {dia(parlament.data_consulta)}.
 </p>
 
 <script>

@@ -6,13 +6,14 @@
 // prémer-lo, el grup queda marcat fins que es torna a prémer.
 import { marc, parlamentAra } from '../../dades/com-funciona.ts';
 import { nombre } from '../../dades/institucions.ts';
+import { retards } from '../../dades/parlament-vista.ts';
 
 const RADI = 9;
 const { viewBox } = marc(parlamentAra.seients, RADI);
-// Els escons s'omplen en l'ordre de la font: primer tots els d'un grup, després els del següent.
-const perGrup = parlamentAra.grups.map((_, g) =>
-  parlamentAra.seients.flatMap((s, i) => (s.grup === g ? [{ ...s, i }] : [])),
-);
+// Els escons s'agrupen per grup perquè la llegenda en pugui ressaltar un. S'omplen en l'ordre del mapa de
+// la font, com a /parlament/: omplir-los grup a grup faria sortir primer el primer grup de la llista.
+const retard = retards(parlamentAra.seients.length, 540);
+const perGrup = parlamentAra.grups.map((_, g) => parlamentAra.seients.filter((s) => s.grup === g));
 ---
 
 <div class="parlament">
@@ -27,7 +28,7 @@ const perGrup = parlamentAra.grups.map((_, g) =>
           perGrup.map((seients, g) => (
             <g data-grup={g}>
               {seients.map((s) => (
-                <circle cx={s.x} cy={s.y} r={RADI} fill={s.color} style={`--i: ${s.i}`} />
+                <circle cx={s.x} cy={s.y} r={RADI} fill={s.color} style={`--retard: ${retard[s.ordre]}ms`} />
               ))}
             </g>
           ))
@@ -133,13 +134,13 @@ const perGrup = parlamentAra.grups.map((_, g) =>
     opacity: 0.18;
   }
 
-  /* L'entrada: els escons s'encenen un darrere l'altre en l'ordre de la font, 4 ms entre cada un, i
+  /* L'entrada: els escons s'encenen en l'ordre del mapa de la font, amb intervals que s'escurcen, i
      l'hemicicle és ple en uns 800 ms. Sense moviment, hi són des del principi. */
   circle {
     transition:
       opacity 260ms var(--ease-out),
       transform 260ms var(--ease-out);
-    transition-delay: calc(var(--i) * 4ms);
+    transition-delay: var(--retard);
   }
 
   :global(.moviment) .hemicicle:not([data-vist]) circle {

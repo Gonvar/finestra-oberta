@@ -182,8 +182,8 @@ const ordres = [
   }
 
   /* La conversa va per torns: primer la pregunta i, quan ja hi és, la resposta. Una sola vegada,
-     quan s'hi arriba. */
-  :global(.moviment) .conversa[data-apareix]:not([data-vist]) > * {
+     quan s'hi arriba. Si el focus del teclat arriba a l'enllaç abans, es mostra de seguida. */
+  :global(.moviment) .conversa[data-apareix]:not([data-vist], :focus-within) > * {
     opacity: 0;
   }
 

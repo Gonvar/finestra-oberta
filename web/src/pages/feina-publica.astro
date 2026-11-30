@@ -2,20 +2,23 @@
 // Les oposicions, els concursos i les borses de treball amb el termini obert. Tots els processos van en
 // un JSON compacte dins de la pàgina, i només els primers es pinten al servidor.
 import Pagina from '../layouts/Pagina.astro';
+import Barres from '../components/serveis/Barres.astro';
 import Cercador from '../components/serveis/Cercador.astro';
 import Faceta from '../components/serveis/Faceta.astro';
 import Passos from '../components/serveis/Passos.astro';
 import Proces from '../components/serveis/Proces.astro';
-import { DIES_PROPERS, dia, nombre } from '../components/serveis/format.ts';
+import { DIES_PROPERS, dia, nombre, quantesPlaces } from '../components/serveis/format.ts';
+import { trams } from '../components/serveis/termini.ts';
+import { terme } from '../components/com-funciona/termes.ts';
 import {
   acabenAviat,
-  ambitAmbMesPlaces,
   borses,
   borsesSensePlaces,
   compacta,
   facetes,
   oposicions,
   places,
+  placesPerAmbit,
 } from '../dades/oposicions.ts';
 import '../styles/subpagines.css';
 import '../components/serveis/serveis.css';
@@ -33,7 +36,16 @@ const dades = JSON.stringify({
 }).replace(/</g, '\\u003c');
 
 const consultat = dia(oposicions.data_consulta);
-const mesPlaces = ambitAmbMesPlaces(processos);
+const quanAcaben = trams(
+  processos.map((p) => p.fi),
+  avui,
+).map((t) => ({ nom: t.nom, n: t.n, valor: nombre(t.n) }));
+const perAmbit = placesPerAmbit(processos).map((a) => ({
+  nom: a.ambit,
+  secundari: `${nombre(a.processos)} ${a.processos === 1 ? 'procés' : 'processos'}`,
+  n: a.places,
+  valor: nombre(a.places),
+}));
 
 const passos = [
   {
@@ -61,62 +73,69 @@ const passos = [
 
 <Pagina>
   <main class="contingut" id="principal">
-    <section class="capcalera" aria-labelledby="titol">
-      <p class="avantitol c-ciu entra">Feina pública</p>
+    <section class="capcalera c-ciu" aria-labelledby="titol">
+      <p class="avantitol entra">Feina pública</p>
       <h1 id="titol" class="entra" style="--ordre: 1">
         Quines oposicions i borses de treball estan obertes
       </h1>
       <p class="entradeta entra" style="--ordre: 2">
-        Els processos per treballar a les administracions catalanes amb el termini obert.
-      </p>
-      <p class="font-dada entra" style="--ordre: 3">
-        Font: <a href={oposicions.url}>CIDO, Cercador d’informació i documentació oficials</a>{' '}
-        (Diputació de Barcelona), consultat el {consultat}.
+        Els processos per treballar a les administracions, a Catalunya, amb el termini obert.
       </p>
     </section>
 
     <div class="xifres c-ciu">
       <div class="entra" style="--ordre: 3">
-        <p class="valor">{nombre(processos.length)}</p>
+        <p class="valor" data-compta>{nombre(processos.length)}</p>
         <p class="que">processos de selecció amb el termini obert</p>
-        <p class="font-dada">CIDO, {consultat}</p>
       </div>
       <div class="entra" style="--ordre: 4">
-        <p class="valor">{nombre(places(processos))}</p>
-        <p class="que">
-          places en total. {nombre(mesPlaces.places)} són de l’àmbit «{mesPlaces.ambit}».
-        </p>
-        <p class="font-dada">CIDO, {consultat}</p>
+        <p class="valor" data-compta>{nombre(places(processos))}</p>
+        <p class="que">places en total</p>
       </div>
       <div class="entra" style="--ordre: 5">
-        <p class="valor">{nombre(acabenAviat(processos, avui))}</p>
+        <p class="valor" data-compta>{nombre(acabenAviat(processos, avui))}</p>
         <p class="que">acaben en {DIES_PROPERS} dies o menys</p>
-        <p class="font-dada">CIDO, {consultat}</p>
       </div>
     </div>
 
+    <div class="grafics-serveis dos c-ciu">
+      <Barres
+        id="on-son-les-places"
+        unitat="places"
+        titol="Quina administració convoca les places"
+        descripcio="Places de cada àmbit, de més a menys, i en quants processos."
+        files={perAmbit}
+      />
+      <Barres
+        id="quan-acaben"
+        unitat="processos"
+        titol="Quan s’acaben els terminis"
+        descripcio={`Processos segons els dies que falten, comptats des del ${consultat}.`}
+        files={quanAcaben}
+      />
+    </div>
+    <p class="font-dada font-bloc">
+      Font: <a href={oposicions.url}>CIDO, cercador d’informació i documentació oficials</a> de la
+      Diputació de Barcelona, consultades el {consultat}.
+    </p>
+
     <section class="seccio" aria-labelledby="com-s-hi-entra">
       <h2 class="titol-seccio revela" id="com-s-hi-entra">Com s’entra a treballar a l’administració</h2>
-      <Passos passos={passos} color="ciu" />
+      <Passos passos={passos} />
       <div class="termes c-ciu">
         <details class="explica">
-          <summary>Què és una «oposició», un «concurs» i la «lliure designació»?</summary>
-          <p>
-            A l’oposició, les persones aspirants fan proves, com exàmens o exercicis pràctics. Al
-            concurs, es valoren els mèrits: l’experiència, la formació, els idiomes. El concurs oposició
-            combina les dues coses.
-          </p>
-          <p>
-            A la lliure designació, l’òrgan que convoca tria la persona entre les que compleixen els
-            requisits.
-          </p>
+          <summary>Què vol dir «oposició», «concurs» i «lliure designació»?</summary>
+          {
+            ['oposicio', 'concurs', 'lliure-designacio'].map((id) => (
+              <p>
+                <strong>{terme(id).nom}.</strong> {terme(id).definicio}
+              </p>
+            ))
+          }
         </details>
         <details class="explica">
-          <summary>Què és una «borsa de treball»?</summary>
-          <p>
-            Una llista de persones ordenada pel resultat del procés. L’administració hi crida quan ha de
-            cobrir una feina per un temps, per exemple una baixa.
-          </p>
+          <summary>Què vol dir «borsa de treball»?</summary>
+          <p>{terme('borsa-de-treball').definicio}</p>
           <p>
             {
               `Ara n’hi ha ${nombre(borses(processos))} d’obertes. ` +
@@ -126,14 +145,13 @@ const passos = [
         </details>
         <details class="explica">
           <summary>Què vol dir «funcionari», «laboral» i «interí»?</summary>
-          <p>
-            Una persona funcionària és nomenada per l’administració, i la seva feina es regula per llei.
-            El personal laboral té un contracte de treball, com a qualsevol empresa.
-          </p>
-          <p>
-            Interí o temporal vol dir que la feina és per un temps, per exemple mentre la plaça no es
-            cobreix de manera definitiva.
-          </p>
+          {
+            ['funcionari', 'personal-laboral', 'interi'].map((id) => (
+              <p>
+                <strong>{terme(id).nom}.</strong> {terme(id).definicio}
+              </p>
+            ))
+          }
           <p>
             <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719"
               >Estatut bàsic de l’empleat públic, articles 8 a 11</a
@@ -141,11 +159,10 @@ const passos = [
           </p>
         </details>
         <details class="explica">
-          <summary>Què són els grups «A1», «A2», «C1»…?</summary>
+          <summary>Què vol dir «A1», «A2», «C1»…?</summary>
           <p>
-            Cada plaça és d’un grup segons la titulació mínima que demana. A la llista de grups, al costat
-            de cada codi hi ha la titulació. Les agrupacions professionals no demanen cap titulació
-            concreta.
+            {terme('grup-titulacio').definicio} A la llista de grups, al costat de cada codi hi ha la
+            titulació.
           </p>
           <p>
             <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719"
@@ -158,7 +175,6 @@ const passos = [
 
     <Cercador
       id="cerca"
-      color="ciu"
       titol="Busca una feina"
       nomLlista="Processos oberts"
       etiquetaCerca="Busca per paraula"
@@ -198,6 +214,11 @@ const passos = [
       </Fragment>
 
       {processos.slice(0, PAS).map((p) => <Proces p={p} avui={avui} />)}
+
+      <p class="font-dada" slot="peu">
+        Font: <a href={oposicions.url}>CIDO, cercador d’informació i documentació oficials</a> de la
+        Diputació de Barcelona, consultades el {consultat}.
+      </p>
     </Cercador>
   </main>
 </Pagina>
@@ -206,8 +227,8 @@ const passos = [
 
 <script>
   import type { Compactes, FilaProces } from '../dades/oposicions.ts';
-  import { llegeix, munta, posa } from '../components/serveis/llista.ts';
-  import { avuiLocal, nombre } from '../components/serveis/format.ts';
+  import { llegeix, munta, posa, posaAdreca, posaTitol } from '../components/serveis/llista.ts';
+  import { avuiLocal, nombre, quantesPlaces } from '../components/serveis/format.ts';
   import { SENSE_VALOR, termini } from '../components/serveis/termini.ts';
 
   type Dades = Compactes & {
@@ -220,22 +241,23 @@ const passos = [
   const omple = (node: HTMLElement, fila: FilaProces) => {
     const [titol, institucio, ambit, grup, personal, sistema, borsa, nPlaces, fi, horaFi, obs, url] =
       fila;
+    const titolId = `op-${new URL(url).pathname.split('/').at(-1)}`;
+    posaTitol(node, titol, titolId);
     const t = termini(fi, horaFi, obs, avui);
     const falta = node.querySelector<HTMLElement>('[data-camp="falta"]')!;
     falta.hidden = t.falta === null;
     falta.textContent = t.falta;
     falta.dataset.aviat = String(t.aviat);
+    node.querySelector<HTMLElement>('[data-camp="fins"]')!.hidden = !t.fins;
     posa(node, 'termini', t.text);
-    posa(node, 'titol', titol);
     posa(node, 'institucio', institucions[institucio]!);
     posa(node, 'ambit', etiquetes.ambit[ambit]!);
     node.querySelector<HTMLElement>('[data-camp="borsa"]')!.hidden = !borsa;
-    posa(node, 'places', nombre(nPlaces));
+    posa(node, 'places', quantesPlaces(nPlaces));
     posa(node, 'personal', etiquetes.personal[personal] ?? SENSE_VALOR);
     posa(node, 'grup', etiquetes.grup[grup] ?? SENSE_VALOR);
     posa(node, 'sistema', sistema === null ? SENSE_VALOR : sistemes[sistema]!);
-    node.querySelector<HTMLAnchorElement>('[data-camp="url"]')!.href = url;
-    posa(node, 'domini', new URL(url).hostname);
+    posaAdreca(node, 'fitxa', url, titolId);
   };
 
   munta({

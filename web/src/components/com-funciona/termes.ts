@@ -20,10 +20,38 @@ export type Terme = { id: string; nom: string; definicio: string };
 // Per ordre alfabètic, que és com es busca en un glossari.
 export const termes: Terme[] = [
   {
+    id: 'adjudicar',
+    nom: 'Adjudicar',
+    definicio: 'Donar un contracte públic a una empresa: dir quina el farà i per quin preu.',
+  },
+  {
     id: 'alcalde',
     nom: 'Alcalde o alcaldessa',
     definicio:
       'Qui presideix l’ajuntament i en dirigeix el govern. El trien els regidors i les regidores al ple.',
+  },
+  {
+    id: 'bases-reguladores',
+    nom: 'Bases reguladores',
+    definicio:
+      'Les normes d’un ajut: qui el pot demanar, quins requisits cal complir, com es valoren les sol·licituds i què cal fer si te’l donen. Es publiquen al butlletí oficial o al web de l’organisme.',
+  },
+  {
+    id: 'borsa-de-treball',
+    nom: 'Borsa de treball',
+    definicio:
+      'Una llista de persones ordenada pel resultat d’un procés de selecció. L’administració hi crida quan ha de cobrir una feina per un temps, per exemple una baixa.',
+  },
+  {
+    id: 'cap-de-llista',
+    nom: 'Cap de llista',
+    definicio: 'La primera persona d’una llista electoral.',
+  },
+  {
+    id: 'capitol',
+    nom: 'Capítol d’ingressos',
+    definicio:
+      'Cada grup en què es classifiquen els ingressos del pressupost segons d’on vénen: impostos, diners d’altres administracions, préstecs i altres.',
   },
   {
     id: 'circumscripcio',
@@ -31,10 +59,28 @@ export const termes: Terme[] = [
     definicio: `La zona on es reparteixen els escons. Per al Parlament n’hi ha ${parlamentAra.circumscripcions.length}: ${llista(parlamentAra.circumscripcions.map((c) => c.nom))}.`,
   },
   {
+    id: 'comissio',
+    nom: 'Comissió',
+    definicio:
+      'Un grup de diputats i diputades de tots els grups parlamentaris que s’ocupa d’una matèria. S’hi preparen les lleis abans que les voti el Ple.',
+  },
+  {
     id: 'competencia',
     nom: 'Competència',
     definicio:
       'Una matèria de què s’encarrega una administració, com l’educació o l’urbanisme. Moltes es comparteixen entre administracions.',
+  },
+  {
+    id: 'concurrencia',
+    nom: 'Concurrència competitiva',
+    definicio:
+      'Quan les sol·licituds d’un ajut es comparen amb els criteris de les bases. L’ajut va a les que en treuen més punts, fins que s’acaba l’import.',
+  },
+  {
+    id: 'concurs',
+    nom: 'Concurs',
+    definicio:
+      'Un procés de selecció en què es valoren els mèrits: l’experiència, la formació, els idiomes. El concurs oposició combina els mèrits i les proves de l’oposició.',
   },
   {
     id: 'consell-obert',
@@ -55,6 +101,18 @@ export const termes: Terme[] = [
       'Quan el Parlament vota un decret llei i el dona per bo. Ho ha de fer en poc temps: si no el convalida, el decret llei deixa de valer.',
   },
   {
+    id: 'convocatoria',
+    nom: 'Convocatòria',
+    definicio:
+      'L’anunci oficial que obre un ajut. Diu qui el convoca, per a què és, l’import total i el termini per demanar-lo. L’import total es reparteix entre tots els qui el reben.',
+  },
+  {
+    id: 'declaracio-activitats',
+    nom: 'Declaració d’activitats',
+    definicio:
+      'Els alts càrrecs, com els membres del Govern, han de declarar qualsevol altra activitat que facin a més del càrrec, pública o privada.',
+  },
+  {
     id: 'decret-llei',
     nom: 'Decret llei',
     definicio:
@@ -72,6 +130,11 @@ export const termes: Terme[] = [
     definicio: 'El lloc de cada diputat o diputada al Parlament. Cada escó és un vot.',
   },
   {
+    id: 'funcionari',
+    nom: 'Funcionari o funcionària',
+    definicio: 'Una persona nomenada per l’administració, amb una feina que es regula per llei.',
+  },
+  {
     id: 'gastat',
     nom: 'Gastat (pressupost executat)',
     definicio:
@@ -84,10 +147,39 @@ export const termes: Terme[] = [
       'El conjunt d’institucions amb què Catalunya s’organitza: el Parlament, la Presidència, el Govern i altres.',
   },
   {
+    id: 'grup-interes',
+    nom: 'Grup d’interès',
+    definicio:
+      'Una organització o una persona que vol influir en les decisions públiques, com una empresa, una entitat o una associació.',
+  },
+  {
+    id: 'grup-titulacio',
+    nom: 'Grup de titulació',
+    definicio:
+      'El grup d’una plaça segons la titulació mínima que demana, com A1, A2 o C1. Les agrupacions professionals no demanen cap titulació concreta.',
+  },
+  {
     id: 'grup-parlamentari',
     nom: 'Grup parlamentari',
     definicio:
       'Els diputats i les diputades d’un mateix partit o coalició. Els que no poden formar un grup propi van al Grup Mixt.',
+  },
+  {
+    id: 'import-contracte',
+    nom: 'Import d’un contracte',
+    definicio: 'El preu pel qual s’adjudica un contracte públic.',
+  },
+  {
+    id: 'ingressat',
+    nom: 'Ingressat',
+    definicio:
+      'Els diners que la Generalitat ja té dret a cobrar. La font en diu «drets reconeguts nets».',
+  },
+  {
+    id: 'interi',
+    nom: 'Interí o temporal',
+    definicio:
+      'Una feina per un temps, per exemple mentre la plaça no es cobreix de manera definitiva.',
   },
   {
     id: 'interpellacio',
@@ -102,6 +194,12 @@ export const termes: Terme[] = [
       'La votació en què el Parlament tria el president o la presidenta de la Generalitat.',
   },
   {
+    id: 'lectura-unica',
+    nom: 'Lectura única',
+    definicio:
+      'Una manera més ràpida de fer una llei. Si el Ple ho acorda, no hi ha fase d’esmenes en comissió: el Ple debat i vota el text sencer en una sola sessió.',
+  },
+  {
     id: 'legislatura',
     nom: 'Legislatura',
     definicio: `El temps que va d’unes eleccions al Parlament a les següents. Ara és la ${parlamentAra.legislatura}.`,
@@ -112,9 +210,21 @@ export const termes: Terme[] = [
     definicio: 'Una norma que aprova el Parlament i que tothom ha de complir.',
   },
   {
+    id: 'llistes-obertes',
+    nom: 'Llistes obertes',
+    definicio:
+      'Als municipis amb menys regidors, pots triar candidats de llistes diferents, en lloc de votar una llista sencera.',
+  },
+  {
+    id: 'lliure-designacio',
+    nom: 'Lliure designació',
+    definicio:
+      'Una manera de cobrir una plaça en què l’òrgan que convoca tria la persona entre les que compleixen els requisits.',
+  },
+  {
     id: 'majoria-absoluta',
     nom: 'Majoria absoluta',
-    definicio: `La meitat dels escons més un. Al Parlament, ${nombre(parlamentAra.majoria)} dels ${nombre(parlamentAra.escons)}.`,
+    definicio: `Més de la meitat dels escons. Al Parlament, ${nombre(parlamentAra.majoria)} dels ${nombre(parlamentAra.escons)}.`,
   },
   {
     id: 'mocio',
@@ -129,10 +239,34 @@ export const termes: Terme[] = [
       'La votació amb què el Parlament pot fer cessar el president o la presidenta de la Generalitat.',
   },
   {
+    id: 'oposicio',
+    nom: 'Oposició',
+    definicio:
+      'Un procés de selecció en què les persones aspirants fan proves, com exàmens o exercicis pràctics.',
+  },
+  {
+    id: 'persona-juridica',
+    nom: 'Persona jurídica',
+    definicio:
+      'Una entitat, com una associació, una fundació o una empresa. Una persona física, en canvi, és una persona.',
+  },
+  {
+    id: 'personal-laboral',
+    nom: 'Personal laboral',
+    definicio:
+      'Les persones que treballen per a l’administració amb un contracte de treball, com a qualsevol empresa.',
+  },
+  {
     id: 'ple',
     nom: 'Ple',
     definicio:
       'La reunió de tots els diputats i les diputades del Parlament, o de tots els regidors i les regidores de l’ajuntament.',
+  },
+  {
+    id: 'ponencia',
+    nom: 'Ponència',
+    definicio:
+      'Un grup de diputats i diputades d’una comissió que estudia un text de llei i els canvis que s’hi proposen. En prepara un informe per a la comissió.',
   },
   {
     id: 'pregunta',
@@ -147,10 +281,51 @@ export const termes: Terme[] = [
       'El que la Generalitat preveu ingressar i gastar en un any. El prepara el Govern i l’aprova el Parlament.',
   },
   {
+    id: 'pressupost-definitiu',
+    nom: 'Pressupost definitiu',
+    definicio: 'El que es pot gastar durant l’any, amb els canvis aprovats fins ara.',
+  },
+  {
     id: 'regidor',
     nom: 'Regidor o regidora',
     definicio:
       'Una persona escollida a les eleccions municipals per formar part del ple de l’ajuntament. Els regidors i les regidores trien l’alcalde o l’alcaldessa.',
+  },
+  {
+    id: 'resolucio',
+    nom: 'Resolució',
+    definicio:
+      'El que decideix el Parlament sobre un tema, per exemple després d’una comissió d’investigació.',
+  },
+  {
+    id: 'seccio',
+    nom: 'Secció del pressupost',
+    definicio:
+      'Cada part del pressupost amb diners propis. La majoria són departaments del Govern. D’altres són institucions, com el Parlament, o despeses comunes, com el deute.',
+  },
+  {
+    id: 'sessio',
+    nom: 'Sessió del Ple',
+    definicio:
+      'Cada reunió del Ple. La constitutiva és la primera de la legislatura. L’ordinària és la del calendari habitual. L’específica tracta un sol tema, com el debat de política general. L’extraordinària es fa fora dels períodes de sessions.',
+  },
+  {
+    id: 'sessions-organs',
+    nom: 'Sessions dels òrgans',
+    definicio:
+      'Les reunions dels òrgans del Parlament. Al Ple hi ha tots els diputats i diputades. Els altres òrgans són més petits: les comissions, les ponències, la Mesa i la Junta de Portaveus, on hi ha el portaveu de cada grup parlamentari.',
+  },
+  {
+    id: 'seu-electronica',
+    nom: 'Seu electrònica',
+    definicio:
+      'El web oficial on un organisme fa els tràmits. Per presentar-hi una sol·licitud cal identificar-se digitalment, per exemple amb l’idCAT Mòbil o un certificat digital.',
+  },
+  {
+    id: 'tinent-alcalde',
+    nom: 'Tinent d’alcalde',
+    definicio:
+      'Un regidor o una regidora que l’alcalde o l’alcaldessa nomena. Ajuda a governar i fa la substitució quan cal.',
   },
 ];
 
