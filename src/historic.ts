@@ -1,4 +1,4 @@
-// L'històric del transport públic: cada matí, una foto de com van els trens de Rodalies i
+// L'històric del transport públic: cada mitja hora, una foto de com van els trens de Rodalies i
 // d'FGC i dels avisos de TMB, feta a partir de les respostes dels operadors, que es desen tal com
 // van arribar. De les fotos d'un dia en surt el resum del dia, que és el que mostra la web.
 // Vegeu docs/transport.md.

@@ -1,12 +1,12 @@
 name: Històric del transport públic
 
-# Cada matí fa una foto de com van els trens de Rodalies i d'FGC i dels avisos de TMB, i la
+# Cada mitja hora fa una foto de com van els trens de Rodalies i d'FGC i dels avisos de TMB, i la
 # publica a historic.finestraoberta.cat (un bucket R2 de Cloudflare, de lectura pública) amb la còpia
 # comprimida de cada resposta. La foto, el resum del dia i el resum general se signen amb una
 # atestació de GitHub. Vegeu docs/transport.md.
 # Si una font falla o la foto no surt de les còpies, la tasca falla, s'obre una issue (avisa.yml) i el que hi
 # ha publicat es queda com estava. L'excepció és FGC quan no respon: la foto es fa sense FGC i ho diu.
-# El llança el cron del Worker de la web (web/wrangler.jsonc) cada dia a les 5:01 UTC: el
+# El llança el cron del Worker de la web (web/wrangler.jsonc) als minuts 7 i 37 de cada hora: el
 # `schedule` de GitHub no s'ha disparat mai en aquest repositori. Si el cron no el pot llançar (per
 # exemple, perquè el token ha caducat), GitHub no ho sap: l'error només queda als registres del Worker.
 on:
@@ -24,7 +24,7 @@ jobs:
     name: Fa la foto i la publica
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    # Una foto tarda menys d'un minut. La següent arriba l'endemà.
+    # Una foto tarda menys d'un minut. La següent arriba al cap de mitja hora.
     timeout-minutes: 10
     # Les claus de TMB i d'R2 són secrets de l'entorn `dades`, que només s'obre per a main. Cada clau
     # només arriba als passos que la necessiten.
