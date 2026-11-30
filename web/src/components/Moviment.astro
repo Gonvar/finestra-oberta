@@ -1,0 +1,95 @@
+---
+// Dues peces de moviment compartides per tot el web:
+// - `data-apareix`: quan l'element entra a la vista rep `data-vist`. El CSS de cada component decideix què
+//   passa; l'estat inicial s'ha d'escriure amb `.moviment [data-apareix]:not([data-vist])`, perquè sense
+//   JavaScript o amb el moviment reduït (el script no posa `.moviment`) el gràfic es vegi sencer de bon
+//   començament.
+// - `data-compta`: el número compta des de zero fins al valor que ja hi ha escrit. El text de l'HTML és el
+//   valor final, i és el que llegeixen els lectors de pantalla i qui no té JavaScript.
+---
+
+<script>
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (!quiet.matches && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('moviment');
+
+    const observa = new IntersectionObserver(
+      (entrades) => {
+        for (const e of entrades) {
+          if (!e.isIntersecting) continue;
+          observa.unobserve(e.target);
+          (e.target as HTMLElement).dataset.vist = '';
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    );
+    for (const el of document.querySelectorAll('[data-apareix]')) observa.observe(el);
+
+    // «9.147», «1.234,5 milions», «45 %»: només canvia la part numèrica, amb el mateix format català.
+    const NUMERO = /\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/;
+    const format = (valor: number, decimals: number) =>
+      new Intl.NumberFormat('ca', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(valor);
+
+    type Compte = { el: HTMLElement; text: string; davant: string; darrere: string; final: number; decimals: number };
+
+    // Només compten els números que encara no es veuen: un que ja és a la pantalla saltaria a zero.
+    function prepara(el: HTMLElement): Compte | undefined {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      const text = el.textContent;
+      const trobat = NUMERO.exec(text);
+      if (!trobat) return;
+      const final = Number(trobat[0].replaceAll('.', '').replace(',', '.'));
+      // Els números petits no fan prou camí perquè el compte es vegi: es queden quiets.
+      if (final < 10) return;
+      const compte = {
+        el,
+        text,
+        davant: text.slice(0, trobat.index),
+        darrere: text.slice(trobat.index + trobat[0].length),
+        final,
+        decimals: trobat[0].includes(',') ? trobat[0].split(',')[1].length : 0,
+      };
+      // El lector de pantalla llegeix el valor final, no el zero ni cada pas del compte.
+      el.setAttribute('aria-label', text.trim());
+      el.textContent = compte.davant + format(0, compte.decimals) + compte.darrere;
+      return compte;
+    }
+
+    function compta(c: Compte) {
+      const durada = 900;
+      const inici = performance.now();
+      function pas(ara: number) {
+        const t = Math.min(1, (ara - inici) / durada);
+        const corba = 1 - Math.pow(1 - t, 3);
+        if (t < 1) {
+          c.el.textContent = c.davant + format(c.final * corba, c.decimals) + c.darrere;
+          requestAnimationFrame(pas);
+        } else {
+          c.el.textContent = c.text;
+          c.el.removeAttribute('aria-label');
+        }
+      }
+      requestAnimationFrame(pas);
+    }
+
+    const comptes = new Map<Element, Compte>();
+    const comptador = new IntersectionObserver(
+      (entrades) => {
+        for (const e of entrades) {
+          const c = comptes.get(e.target);
+          if (!e.isIntersecting || !c) continue;
+          comptador.unobserve(e.target);
+          compta(c);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    for (const el of document.querySelectorAll<HTMLElement>('[data-compta]')) {
+      const c = prepara(el);
+      if (!c) continue;
+      comptes.set(el, c);
+      comptador.observe(el);
+    }
+  }
+</script>

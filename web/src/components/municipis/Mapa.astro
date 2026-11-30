@@ -1,0 +1,178 @@
+---
+// El mapa dels municipis, pintat segons quants regidors van escollir a les últimes municipals: com més
+// fosc, més regidors, i per tant més habitants. Amb el teclat i amb un lector de pantalla, la llista
+// alfabètica i la taula de l'escala donen el mateix.
+import { dia, nombre } from '../../dades/institucions.ts';
+import { cami, marc } from '../../dades/mapa.ts';
+import { eleccions, mapa, municipis } from '../../dades/municipis.ts';
+import { escala, regidorsEscollits, tram, trams } from '../../dades/municipis-vista.ts';
+
+const llegenda = trams(escala(municipis));
+const caixa = marc(municipis.map((m) => m.geometria));
+---
+
+<figure class="mapa">
+  <div class="dibuix" data-mapa>
+    <svg viewBox={caixa} aria-hidden="true" focusable="false">
+      {
+        municipis.map((m) => {
+          const n = regidorsEscollits(m);
+          return (
+            <a href={m.ruta} tabindex="-1" data-nom={m.nom} data-regidors={n}>
+              <path class={`t${tram(n)}`} d={cami(m.geometria)} />
+            </a>
+          );
+        })
+      }
+    </svg>
+    <p class="etiqueta-mapa" aria-hidden="true" hidden></p>
+  </div>
+  <figcaption>
+    <p class="titol-llegenda">Regidors escollits el {eleccions.any}</p>
+    <ul class="llegenda">
+      {
+        llegenda.map((t, i) => (
+          <li>
+            <span class={`mostra t${i}`} aria-hidden="true" />
+            <span>{t.nom}</span>
+            <span class="secundari">
+              {nombre(t.municipis)} {t.municipis === 1 ? 'municipi' : 'municipis'}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="font-dada">
+      Límits: <a href={mapa.condicions}>Institut Cartogràfic i Geològic de Catalunya</a>, escala 1:1.000.000,
+      {` consultats el ${dia(mapa.data_consulta)}. `}Regidors: <a href={eleccions.url}>eleccions municipals</a>.
+    </p>
+  </figcaption>
+</figure>
+
+<script>
+  // El nom del municipi que hi ha sota el punter, perquè al mapa no es llegeix cap nom.
+  for (const dibuix of document.querySelectorAll<HTMLElement>('[data-mapa]')) {
+    const etiqueta = dibuix.querySelector<HTMLElement>('.etiqueta-mapa')!;
+    const mostra = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const a = (e.target as Element).closest<SVGAElement>('a[data-nom]');
+      if (a === null) {
+        etiqueta.hidden = true;
+        return;
+      }
+      const n = Number(a.dataset.regidors);
+      etiqueta.textContent = `${a.dataset.nom} · ${n} ${n === 1 ? 'regidor' : 'regidors'}`;
+      const caixa = dibuix.getBoundingClientRect();
+      etiqueta.style.transform = `translate(${e.clientX - caixa.left}px, ${e.clientY - caixa.top}px)`;
+      etiqueta.hidden = false;
+    };
+    dibuix.addEventListener('pointermove', mostra);
+    dibuix.addEventListener('pointerleave', () => (etiqueta.hidden = true));
+  }
+</script>
+
+<style>
+  .mapa {
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .dibuix {
+    position: relative;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+  }
+
+  /* Cinc tons del color dels municipis, del més clar al més fosc. */
+  .t0 {
+    --to: color-mix(in oklab, var(--mun) 14%, var(--mun-tint));
+  }
+  .t1 {
+    --to: color-mix(in oklab, var(--mun) 34%, var(--mun-tint));
+  }
+  .t2 {
+    --to: color-mix(in oklab, var(--mun) 56%, var(--mun-tint));
+  }
+  .t3 {
+    --to: color-mix(in oklab, var(--mun) 80%, var(--mun-tint));
+  }
+  .t4 {
+    --to: color-mix(in oklab, var(--mun) 70%, #2a1500);
+  }
+
+  path {
+    fill: var(--to);
+    stroke: var(--surface);
+    stroke-width: 0.45;
+    stroke-linejoin: round;
+    transition: fill var(--t-boto) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    a:hover path {
+      fill: var(--ink);
+    }
+  }
+
+  .etiqueta-mapa {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    margin: -2.75rem 0 0 0.75rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--r-s);
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: var(--ombra-2);
+  }
+
+  figcaption .font-dada {
+    margin-top: 1rem;
+  }
+
+  .titol-llegenda {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .llegenda {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: 0.5rem 1rem;
+  }
+
+  .llegenda li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.5rem;
+    align-items: center;
+    font-size: 0.9375rem;
+  }
+
+  .llegenda .secundari {
+    grid-column: 2;
+    font-size: 0.8125rem;
+  }
+
+  .mostra {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 4px;
+    background: var(--to);
+    box-shadow: inset 0 0 0 1px rgb(20 22 31 / 0.08);
+  }
+</style>

@@ -1,23 +1,27 @@
 // Pinta al build les imatges que es veuen quan algú enganxa un enllaç (WhatsApp, Telegram, X…)
 // i les icones del web. Els serveis que llegeixen l'Open Graph no accepten SVG, i per això surten en PNG.
 import sharp, { type OverlayOptions } from 'sharp';
-import type { Institucio } from '../dades/portada.ts';
+import type { Color } from '../dades/portada.ts';
 
-// Tokens de DESIGN.md §2.1. Les imatges no poden llegir les variables CSS.
+// Els mateixos colors que styles/global.css: les imatges no poden llegir les variables CSS.
 const COLOR = {
   gov: '#1F5BD8',
   par: '#A3192F',
+  mun: '#94540A',
   dad: '#0E7A59',
-  ink: '#1D1D1F',
-  ink2: '#424245',
-  ink3: '#6E6E73',
+  ciu: '#6A3FD1',
+  ink: '#14161F',
+  ink2: '#3D4150',
+  ink3: '#5F6475',
   bg: '#FFFFFF',
 } as const;
 
-const NOM_INSTITUCIO: Record<Institucio, string> = {
+const NOM_INSTITUCIO: Record<Color, string> = {
   gov: 'Govern',
   par: 'Parlament',
+  mun: 'Municipis',
   dad: 'Dades',
+  ciu: 'Serveis',
 };
 
 // La tipografia va dins del repo (tipus/) perquè la imatge surti igual a qualsevol màquina que faci el
@@ -39,7 +43,7 @@ export type Previsualitzacio = {
   /** Una segona línia del títol, en el color de la institució, com a la portada. */
   destacat?: string;
   frase: string;
-  institucio?: Institucio;
+  institucio?: Color;
 };
 
 function escapa(text: string): string {

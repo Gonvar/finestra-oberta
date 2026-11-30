@@ -1,0 +1,255 @@
+---
+// «De cada 100 euros…»: 100 quadres repartits entre les parts, i al costat la llista amb el nom i
+// els euros de cadascuna. La llista és la dada; els quadres només la fan visible d'una ullada, i per
+// això el lector de pantalla no els llegeix.
+import type { Grup } from '../../dades/diners-vista.ts';
+
+type Props = {
+  grups: Grup[];
+  /** El que diu de què són els 100 euros, per a la llista: «de cada 100 € del pressupost». */
+  etiqueta: string;
+  /** Com s'anomenen les parts que van dins de «la resta»: «Quines seccions són?». */
+  preguntaResta: string;
+};
+const { grups, etiqueta, preguntaResta } = Astro.props;
+
+// Cada quadre sap de quin grup és, en quina fila i en quina columna, per a l'onada d'entrada.
+const quadres = grups.flatMap((g, grup) => Array.from({ length: g.quadres }, () => grup));
+// Els grups s'alternen entre ple i buit perquè dos grups seguits no es confonguin, també sense color.
+const estil = (grup: number) => (grups[grup]!.dins.length > 0 ? 'resta' : grup % 2 === 0 ? 'ple' : 'buit');
+const euros = (q: number) => (q === 0 ? 'Menys d’1 €' : `${q} €`);
+---
+
+<div class="caixa-cent">
+  <div class="cent c-dad">
+    <div class="graella" aria-hidden="true">
+      {
+        quadres.map((grup, i) => (
+          <span
+            class={`q ${estil(grup)}`}
+            data-g={grup}
+            style={`--d: ${Math.floor(i / 10) + (i % 10)}`}
+          />
+        ))
+      }
+    </div>
+    <ol class="llegenda" aria-label={etiqueta}>
+      {
+        grups.map((g, grup) => (
+          <li data-g={grup}>
+            <span class={`mostra ${estil(grup)}`} aria-hidden="true" />
+            <p class="linia">
+              <span class="euros">{euros(g.quadres)}</span>
+              <span class="nom">{g.nom}</span>
+            </p>
+            {g.descripcio !== undefined && <p class="secundari">{g.descripcio}</p>}
+            {g.dins.length > 0 && (
+              <details class="quines">
+                <summary>{preguntaResta}</summary>
+                <p class="secundari">{g.dins.map((p) => p.nom).join(', ')}.</p>
+              </details>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</div>
+
+<script>
+  // En passar el ratolí per una part de la llista o per un quadre, la resta s'apaga i es veu quins
+  // quadres són seus. Amb el teclat o el lector de pantalla la llista ja ho diu tot.
+  for (const cent of document.querySelectorAll<HTMLElement>('.cent')) {
+    const marca = (grup: string | null) => {
+      if (grup === null) delete cent.dataset.actiu;
+      else cent.dataset.actiu = grup;
+      for (const el of cent.querySelectorAll<HTMLElement>('[data-g]'))
+        el.classList.toggle('actiu', el.dataset.g === grup);
+    };
+    cent.addEventListener('pointerover', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const el = (e.target as HTMLElement).closest<HTMLElement>('[data-g]');
+      marca(el === null ? null : el.dataset.g!);
+    });
+    cent.addEventListener('pointerleave', () => marca(null));
+
+    // Els quadres entren en onada la primera vegada que es veuen.
+    const graella = cent.querySelector('.graella')!;
+    new IntersectionObserver(
+      (entrades, observador) => {
+        if (!entrades.some((e) => e.isIntersecting)) return;
+        cent.classList.add('vist');
+        observador.disconnect();
+      },
+      { threshold: 0.3 },
+    ).observe(graella);
+  }
+</script>
+
+<style>
+  /* Es mira l'amplada del bloc, en rem, i no la de la finestra: amb el text gran, la llista no queda
+     en una columna estreta al costat dels quadres. */
+  .caixa-cent {
+    container-type: inline-size;
+    margin-top: 2rem;
+  }
+
+  .cent {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @container (min-width: 48rem) {
+    .cent {
+      grid-template-columns: minmax(16rem, 24rem) 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .graella {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+
+  .graella {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    width: 100%;
+    max-width: 24rem;
+    padding: 1rem;
+    border-radius: var(--r-l);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
+  }
+
+  .q {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    transition: opacity var(--t-bloc) var(--ease-out);
+  }
+
+  /* Ple, buit amb contorn i, per a «la resta», un contorn de punts: es distingeixen sense color. */
+  .ple {
+    background: var(--color);
+  }
+
+  .buit {
+    background: var(--tint);
+    box-shadow: inset 0 0 0 1.5px var(--color);
+  }
+
+  .resta {
+    background: var(--bg-2);
+    outline: 1.5px dashed var(--ink-3);
+    outline-offset: -1.5px;
+  }
+
+  .cent[data-actiu] .q:not(.actiu) {
+    opacity: 0.22;
+  }
+
+  @keyframes apareix {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+
+  /* Sense script, o amb el moviment reduït, els quadres hi són des del principi. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .cent:not(.vist) .q {
+      opacity: 0;
+    }
+
+    .cent.vist .q {
+      animation: apareix 320ms var(--ease-out) backwards;
+      animation-delay: calc(var(--d) * 16ms);
+    }
+  }
+
+  @media print {
+    .cent .q {
+      opacity: 1;
+    }
+  }
+
+  .llegenda {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 42rem;
+  }
+
+  .llegenda > li {
+    display: grid;
+    grid-template-columns: 1rem 1fr;
+    column-gap: 0.875rem;
+    padding: 0.875rem 0.75rem;
+    border-radius: var(--r-s);
+    box-shadow: inset 0 -1px 0 var(--hair);
+    transition: background-color var(--t-bloc) var(--ease-out);
+  }
+
+  .llegenda > li.actiu {
+    background: var(--tint);
+  }
+
+  .llegenda > li > :not(.mostra) {
+    grid-column: 2;
+  }
+
+  .mostra {
+    grid-row: 1;
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.45rem;
+    border-radius: 4px;
+  }
+
+  /* Els euros en una columna fixa, perquè els noms llargs s'arrengleren entre ells i no sota la xifra. */
+  .linia {
+    display: grid;
+    grid-template-columns: minmax(3.5rem, max-content) 1fr;
+    align-items: baseline;
+    column-gap: 0.5rem;
+  }
+
+  .euros {
+    font-size: 1.375rem;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color);
+  }
+
+  .nom {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .llegenda .secundari,
+  .quines {
+    margin-top: 0.25rem;
+  }
+
+  @container (min-width: 30rem) {
+    .llegenda > li > .secundari,
+    .quines {
+      margin-left: 4rem;
+    }
+  }
+
+  .quines > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--gov);
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+</style>

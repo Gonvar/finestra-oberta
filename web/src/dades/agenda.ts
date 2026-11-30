@@ -134,3 +134,71 @@ export function ordena(agenda: Agenda, avui: string) {
     ),
   };
 }
+
+const DIA_MS = 24 * 60 * 60 * 1000;
+const iso = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+
+/** El dilluns de la setmana d'un dia «AAAA-MM-DD». Es compta en UTC perquè la data no té hora. */
+export function dilluns(dia: string): string {
+  const ms = Date.parse(`${dia}T00:00:00Z`);
+  // getUTCDay() dona 0 el diumenge: a Catalunya la setmana comença el dilluns.
+  const desDeDilluns = (new Date(ms).getUTCDay() + 6) % 7;
+  return iso(ms - desDeDilluns * DIA_MS);
+}
+
+/** Els set dies, de dilluns a diumenge, de la setmana que conté `dia`. */
+export function setmanaDe(dia: string): string[] {
+  const inici = Date.parse(`${dilluns(dia)}T00:00:00Z`);
+  return Array.from({ length: 7 }, (_, i) => iso(inici + i * DIA_MS));
+}
+
+export type Recompte = { data: string; gov: number; par: number };
+
+/**
+ * Quants actes té cada institució cada dia de la setmana d'`avui`. Un dia pot sortir a tots dos
+ * llocs (avui, el Govern a «fets» i el Parlament a «previstos»), i per això se sumen totes dues
+ * llistes. Un acte desconvocat surt a la llista, marcat, però no es compta: no es farà.
+ */
+export function recompteSetmana(dies: Dia[], avui: string): Recompte[] {
+  return setmanaDe(avui).map((data) => {
+    const actes = dies
+      .filter((d) => d.data === data)
+      .flatMap((d) => d.actes)
+      .filter((a) => !a.desconvocat);
+    return {
+      data,
+      gov: actes.filter((a) => a.institucio === 'gov').length,
+      par: actes.filter((a) => a.institucio === 'par').length,
+    };
+  });
+}
+
+export type Setmana = { dilluns: string; dies: Dia[] };
+
+/** Els dies agrupats per setmanes, sense canviar-ne l'ordre. */
+export function perSetmanes(dies: Dia[]): Setmana[] {
+  const setmanes: Setmana[] = [];
+  for (const d of dies) {
+    const clau = dilluns(d.data);
+    const darrera = setmanes.at(-1);
+    if (darrera && darrera.dilluns === clau) darrera.dies.push(d);
+    else setmanes.push({ dilluns: clau, dies: [d] });
+  }
+  return setmanes;
+}
+
+const diaMes = new Intl.DateTimeFormat('ca', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+/** «del 23» o, davant d'un nombre que comença amb vocal (1, 11), «de l'1». */
+const ambDe = (text: string) => (/^1(1)?\b/.test(text) ? `de l’${text}` : `del ${text}`);
+const ambA = (text: string) => (/^1(1)?\b/.test(text) ? `a l’${text}` : `al ${text}`);
+
+/** «Del 23 al 29 de novembre», «Del 30 de novembre al 6 de desembre». */
+export function interval(inici: string, fi: string): string {
+  const a = new Date(`${inici}T00:00:00Z`);
+  const b = new Date(`${fi}T00:00:00Z`);
+  const mateixMes = a.getUTCMonth() === b.getUTCMonth();
+  const primer = mateixMes ? String(a.getUTCDate()) : diaMes.format(a);
+  const text = `${ambDe(primer)} ${ambA(diaMes.format(b))}`;
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}

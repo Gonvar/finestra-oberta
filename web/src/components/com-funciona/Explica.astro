@@ -1,0 +1,13 @@
+---
+// «Què vol dir…?» amb la definició del glossari, perquè cada terme s'expliqui igual a tota la pàgina.
+import { terme } from './termes.ts';
+
+type Props = { id: string; paraula: string; color: 'gov' | 'par' | 'mun' | 'dad' | 'ciu' };
+const { id, paraula, color } = Astro.props;
+const { definicio } = terme(id);
+---
+
+<details class={`explica c-${color}`}>
+  <summary>Què vol dir «{paraula}»?</summary>
+  <p>{definicio}</p>
+</details>

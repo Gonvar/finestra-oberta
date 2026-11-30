@@ -1,0 +1,70 @@
+---
+// Una convocatòria d'ajut. El navegador clona la primera per pintar les altres (llista.ts), així que
+// cada camp que canvia porta un data-camp i hi és sempre, encara que sigui buit.
+import { beneficiarisDe, type Convocatoria } from '../../dades/ajuts.ts';
+import { DIES_PROPERS, dia, diesFins, enllac, importEuros, quantFalta } from './format.ts';
+
+type Props = { c: Convocatoria; avui: string };
+const { c, avui } = Astro.props;
+const falta = quantFalta(c.fi, avui);
+// Cada adreça pot ser un enllaç (amb), un text de la font que no ho és (sense) o no ser-hi.
+const estat = (valor: string | null) => {
+  if (valor === null) return { amb: false, sense: false, href: undefined, text: '' };
+  const e = enllac(valor);
+  return { amb: e.href !== null, sense: e.href === null, href: e.href ?? undefined, text: e.text };
+};
+const enllacos = [
+  { clau: 'bases', nom: 'Bases reguladores', e: estat(c.bases_reguladores) },
+  { clau: 'seu', nom: 'Seu electrònica', e: estat(c.seu_electronica) },
+];
+---
+
+<li class="servei targeta" data-fila>
+  <p class="termini">
+    <span
+      class="falta"
+      data-camp="falta"
+      data-aviat={String(diesFins(c.fi, avui) <= DIES_PROPERS)}
+      hidden={falta === null}>{falta}</span
+    >
+    <span>Fins al <time data-camp="fi" datetime={c.fi}>{dia(c.fi)}</time></span>
+  </p>
+  <h3 class="titol-servei" data-camp="titol">{c.titol}</h3>
+  <p class="qui">
+    <span data-camp="organisme">{c.organisme}</span>
+    <span class="secundari" data-camp="administracio">{c.administracio}</span>
+  </p>
+  <dl class="dades-servei">
+    <div>
+      <dt>Import total</dt>
+      <dd class="import" data-camp="import">{importEuros(c.import_total)}</dd>
+    </div>
+    <div>
+      <dt>Per a</dt>
+      <dd data-camp="finalitat">{c.finalitat}</dd>
+    </div>
+    <div class="ample">
+      <dt>Qui ho pot demanar</dt>
+      <dd data-camp="beneficiaris">{beneficiarisDe(c).join('; ')}</dd>
+    </div>
+    <div class="ample">
+      <dt>Com es reparteix</dt>
+      <dd data-camp="tipus">{c.tipus}</dd>
+    </div>
+  </dl>
+  <p class="enllacos">
+    {
+      enllacos.map(({ clau, nom, e }) => (
+        <>
+          <a class="enllac-servei" data-enllac={clau} href={e.href} hidden={!e.amb}>
+            {nom} <span class="domini">{e.amb ? e.text : ''}</span>
+          </a>
+          <span class="sense-enllac" data-text={clau} hidden={!e.sense}>
+            {nom}: <span>{e.sense ? e.text : ''}</span>
+          </span>
+        </>
+      ))
+    }
+  </p>
+  <p class="font-dada">Codi RAISC <span data-camp="codi">{c.codi_raisc}</span></p>
+</li>

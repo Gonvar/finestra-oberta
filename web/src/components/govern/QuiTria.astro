@@ -1,0 +1,147 @@
+---
+// Com s'arriba al Govern, de qui vota fins als departaments. És una llista ordenada de veritat; les
+// línies que uneixen els passos només les dibuixa el CSS i no diuen res que no digui el text.
+import { nombre, parlament, slug } from '../../dades/institucions.ts';
+import { elPresident, organigrama } from '../../dades/govern-organigrama.ts';
+
+const { president, departaments } = organigrama;
+const consellers = organigrama.consellers.length;
+const elPres = elPresident(president.carrec);
+---
+
+<div class="contenidor">
+  <ol class="qui-tria" aria-label="Com s'arriba al Govern">
+    <li class="c-ciu revela">
+      <p class="qui">Tu</p>
+      <p class="que">votes a les eleccions al Parlament.</p>
+    </li>
+    <li class="c-par revela">
+      <p class="qui"><span class="xifra">{nombre(parlament.escons)}</span> diputats i diputades</p>
+      <p class="que">trien {elPres} de la Generalitat en una votació, la investidura.</p>
+    </li>
+    <li class="c-gov revela">
+      <p class="qui">
+        <a href={`/govern/${slug(president.nom)}/`}>{president.nom}</a>
+      </p>
+      <p class="que">{president.carrec}. Nomena els consellers i les conselleres.</p>
+    </li>
+    <li class="c-gov revela">
+      <p class="qui"><span class="xifra">{nombre(consellers)}</span> consellers i conselleres</p>
+      <p class="que">dirigeixen els {nombre(departaments)} departaments del Govern.</p>
+    </li>
+  </ol>
+</div>
+
+<style>
+  /* En rem i al contenidor: amb el text ampliat, els passos tornen a anar un sota l'altre. */
+  .contenidor {
+    container-type: inline-size;
+  }
+
+  .qui-tria {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem;
+  }
+
+  li {
+    position: relative;
+    padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+    border-radius: var(--r-l);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
+    view-timeline: --pas block;
+  }
+
+  /* La franja de color diu de quina institució és cada pas; el text ja ho diu amb paraules. */
+  li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--color);
+  }
+
+  /* El fil que va d'un pas al següent, al buit que hi ha entre targetes. */
+  li + li::after {
+    content: '';
+    position: absolute;
+    left: 2.25rem;
+    bottom: 100%;
+    width: 2px;
+    height: 2rem;
+    background: var(--hair);
+    transform-origin: top;
+  }
+
+  .qui {
+    font-size: 1.1875rem;
+    font-weight: 650;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--color);
+  }
+
+  .qui a {
+    display: inline-block;
+    padding: 0.625rem 0;
+    margin: -0.625rem 0;
+    color: inherit;
+  }
+
+  .xifra {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .que {
+    margin-top: 0.25rem;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  @container (min-width: 56rem) {
+    .qui-tria {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    li + li::after {
+      left: auto;
+      right: 100%;
+      bottom: auto;
+      top: 50%;
+      width: 1.5rem;
+      height: 2px;
+      transform-origin: left;
+    }
+
+    .qui {
+      font-size: 1.3125rem;
+    }
+  }
+
+  @keyframes fil {
+    from {
+      transform: scale(0);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    li + li::after {
+      animation: fil linear both;
+      animation-timeline: --pas;
+      animation-range: entry 20% entry 70%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    li + li::after {
+      animation: none;
+    }
+  }
+</style>

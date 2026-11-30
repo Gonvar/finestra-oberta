@@ -46,21 +46,23 @@ const periode = (r: { alta: string; baixa?: string }) =>
 ---
 
 <Pagina>
-  <main class="contingut">
+  <main class="contingut" id="principal">
     <section class="capcalera" aria-labelledby="titol">
-      <p class="etiqueta entra"><a href="/parlament"><span class="punt par" aria-hidden="true"></span>Parlament</a></p>
+      <p class="entra"><a class="avantitol c-par torna" href="/parlament/">Parlament de Catalunya</a></p>
       <div class="persona">
-        {'foto' in c ? <img class="entra" src={c.foto} alt="" width="300" height="400" decoding="async" /> : <span class="sense-foto" />}
+        <div class="foto entra">
+          {'foto' in c ? <img src={c.foto} alt="" width="300" height="400" decoding="async" /> : <span class="sense-foto" />}
+        </div>
         <div>
           <h1 id="titol" class="entra" style="--ordre: 1">{c.nom}</h1>
-          <p class="entradeta entra" style="--ordre: 2">
-            {presentacio(c)}. {
-              grup.nom
-            }.
+          <p class="entradeta entra" style="--ordre: 2">{presentacio(c)}.</p>
+          <p class="grup entra" style="--ordre: 2">
+            <span class="color" style={`--color: ${grup.color}`} aria-hidden="true"></span>
+            <span><span class="sigla">{grup.sigla}</span> · {grup.nom}</span>
           </p>
           {
             'foto' in c && (
-              <p class="font-dada entra" style="--ordre: 2">
+              <p class="font-dada entra" style="--ordre: 3">
                 Foto: <a href={parlament.url}>Parlament de Catalunya</a>
               </p>
             )
@@ -68,7 +70,7 @@ const periode = (r: { alta: string; baixa?: string }) =>
         </div>
       </div>
 
-      <div class="xifres entra" style="--ordre: 3">
+      <div class="xifres c-par entra" style="--ordre: 3">
         <div>
           {
             rendes ? (
@@ -100,10 +102,13 @@ const periode = (r: { alta: string; baixa?: string }) =>
 
     <section class="seccio" aria-labelledby="organs-titol">
       <h2 class="titol-seccio" id="organs-titol">On treballa i on ha treballat</h2>
-      <p class="explica">
-        Al Parlament, les lleis es preparen en comissions i ponències: grups petits de persones diputades de tots els
-        grups.
-      </p>
+      <details class="explica c-par">
+        <summary>Què vol dir «comissió» i «ponència»?</summary>
+        <p>
+          Al Parlament, les lleis es preparen en comissions i ponències: grups petits de persones diputades de tots els
+          grups.
+        </p>
+      </details>
       {
         f.carrecs.length === 0 ? (
           <p class="buit">La fitxa no diu cap òrgan.</p>
@@ -146,9 +151,10 @@ const periode = (r: { alta: string; baixa?: string }) =>
 
     <section class="seccio" aria-labelledby="agenda-titol">
       <h2 class="titol-seccio" id="agenda-titol">Agenda {mes}</h2>
-      <p class="explica">
-        Un grup d’interès és una organització o una persona que intenta influir en les decisions del Parlament.
-      </p>
+      <details class="explica c-par">
+        <summary>Què vol dir «grup d’interès»?</summary>
+        <p>Una organització o una persona que intenta influir en les decisions del Parlament.</p>
+      </details>
       {
         actes.length === 0 ? (
           <p class="buit">No hi ha cap acte a la seva agenda {mes}.</p>
@@ -218,7 +224,7 @@ const periode = (r: { alta: string; baixa?: string }) =>
       }
       {
         f.declaracions.map((d) => (
-          <details>
+          <details class="declaracio">
             <summary>
               {d.titol}
               {d.data !== undefined && <span class="secundari">, {diaCurt(d.data)}</span>}
@@ -271,7 +277,7 @@ const periode = (r: { alta: string; baixa?: string }) =>
 
     <section class="seccio" aria-labelledby="falta-titol">
       <h2 class="titol-seccio" id="falta-titol">Què no hi és</h2>
-      <p class="explica">
+      <p class="nota">
         El Parlament no publica què vota cada persona ni si va a cada sessió. Les preguntes, les propostes i les
         intervencions es poden buscar des de la seva <a href={f.fitxa}>fitxa del Parlament</a>.
       </p>
@@ -280,53 +286,93 @@ const periode = (r: { alta: string; baixa?: string }) =>
 </Pagina>
 
 <style>
+  .torna {
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .torna:hover {
+      text-decoration: underline;
+    }
+  }
+
   .persona {
     display: grid;
     gap: 1.5rem;
     align-items: end;
+    margin-top: 0.5rem;
   }
 
-  @media (min-width: 768px) {
-    .persona img,
-    .sense-foto {
-      max-width: 14rem;
-    }
-
+  @media (min-width: 48em) {
     .persona {
-      grid-template-columns: minmax(10rem, 14rem) 1fr;
+      grid-template-columns: 12rem minmax(0, 1fr);
       gap: 2.5rem;
     }
   }
 
-  .persona img,
-  .sense-foto {
-    width: 100%;
-    max-width: 10rem;
-    height: auto;
+  /* El requadre de la foto hi és encara que la imatge no arribi: la capçalera no salta. */
+  .foto {
+    width: 8rem;
     aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border-radius: 14px;
+    border-radius: var(--r-l);
+    overflow: hidden;
     background: var(--par-tint);
+    box-shadow: var(--ombra-1);
+  }
+
+  @media (min-width: 48em) {
+    .foto {
+      width: 100%;
+    }
+  }
+
+  .foto img,
+  .sense-foto {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .grup {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    margin-top: 0.75rem;
+    max-width: 40rem;
+    color: var(--ink-2);
+  }
+
+  .color {
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 999px;
+    background: var(--color);
+    box-shadow: inset 0 0 0 1px rgb(20 22 31 / 0.18);
+    transform: translateY(0.0625rem);
+  }
+
+  .sigla {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .seccio > .explica {
+    margin-top: 1.25rem;
+    max-width: 44rem;
+  }
+
+  .nota {
+    margin-top: 1rem;
+    max-width: 44rem;
+    color: var(--ink-2);
   }
 
   .enllacos {
     margin: 0.25rem 0 0;
     padding-left: 1.25rem;
-  }
-
-  .etiqueta a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .explica {
-    margin-top: 1rem;
-    max-width: 44rem;
-    color: var(--ink-2);
   }
 
   .buit {
@@ -336,12 +382,13 @@ const periode = (r: { alta: string; baixa?: string }) =>
   }
 
   .destacat {
-    font-size: 1.1875rem;
+    font-size: 1.0625rem;
     line-height: 1.45;
-    letter-spacing: -0.012em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
-  .secundari {
+  .files .secundari {
     margin-top: 0.25rem;
     max-width: 44rem;
   }
@@ -355,14 +402,14 @@ const periode = (r: { alta: string; baixa?: string }) =>
     margin-top: 0.5rem;
   }
 
-  .cronologia li {
+  .cronologia > li {
     display: grid;
     gap: 0.25rem;
   }
 
-  @media (min-width: 768px) {
-    .cronologia li {
-      grid-template-columns: 110px 1fr;
+  @media (min-width: 48em) {
+    .cronologia > li {
+      grid-template-columns: 7rem minmax(0, 1fr);
       gap: 1.5rem;
     }
   }
@@ -377,21 +424,36 @@ const periode = (r: { alta: string; baixa?: string }) =>
     display: block;
   }
 
-  details {
-    margin-top: 1rem;
-    padding-top: 0.5rem;
-    box-shadow: inset 0 1px 0 var(--hair);
+  .declaracio {
+    margin-top: 0.75rem;
+    padding: 0 1.25rem;
+    border-radius: var(--r-l);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
   }
 
-  summary {
+  .declaracio[open] {
+    padding-bottom: 1.25rem;
+  }
+
+  .declaracio summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
     min-height: 44px;
-    padding: 0.625rem 0;
+    padding: 0.75rem 0;
     cursor: pointer;
+    font-weight: 600;
     color: var(--par);
   }
 
-  details > .font-dada {
-    margin: 1rem 0;
+  .declaracio summary .secundari {
+    font-weight: 400;
+  }
+
+  .declaracio > .font-dada {
+    margin-top: 1rem;
   }
 
   .compromisos {

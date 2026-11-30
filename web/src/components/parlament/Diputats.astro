@@ -1,0 +1,467 @@
+---
+// Les persones diputades, plegades per grup perquè la pàgina no sigui una paret de fotos. Tots els
+// grups tenen el mateix format i els mateixos camps. El cercador i el filtre només amaguen files:
+// sense JavaScript, la llista hi és sencera i els grups s'obren a mà.
+import { nombre, parlament } from '../../dades/institucions.ts';
+import { codi, rutaDiputat } from '../../dades/diputats.ts';
+import { grups, perCircumscripcio } from '../../dades/parlament-vista.ts';
+
+const esDiputat = (carrec: string) => carrec === 'Diputat' || carrec === 'Diputada';
+---
+
+<div class="diputats-bloc" data-diputats>
+  <div class="filtres" hidden data-filtres>
+    <div class="cerca">
+      <label for="cerca-diputat">Busca per nom</label>
+      <input id="cerca-diputat" type="search" autocomplete="off" spellcheck="false" data-cerca />
+    </div>
+    <fieldset class="circ">
+      <legend>Circumscripció</legend>
+      <div class="opcions">
+        <label class="opcio">
+          <input type="radio" name="circumscripcio" value="" checked data-circ />
+          <span>Totes</span>
+        </label>
+        {
+          perCircumscripcio.map((c) => (
+            <label class="opcio">
+              <input type="radio" name="circumscripcio" value={c.nom} data-circ />
+              <span>{c.nom}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <p class="estat" role="status" data-estat></p>
+  </div>
+
+  <div class="grups">
+    {
+      grups.map((g) => (
+        <details class="grup" id={`grup-${g.i}`} data-grup>
+          <summary>
+            <span class="color" style={`--color: ${g.color}`} aria-hidden="true" />
+            <span class="cap">
+              <span class="sigla">{g.sigla}</span>
+              <span class="nom-grup">
+                {g.nom}
+                {'subgrups' in g &&
+                  g.subgrups.map(
+                    (s) => `. Inclou el ${s.nom}, amb ${nombre(s.escons)} ${s.escons === 1 ? 'escó' : 'escons'}`,
+                  )}
+              </span>
+            </span>
+            <span class="compte">
+              <span data-compte>{nombre(g.diputats.length)}</span>
+              <span class="visualment-amagat"> persones</span>
+            </span>
+            <span class="xebro" aria-hidden="true" />
+          </summary>
+          <ul class="persones">
+            {g.diputats.map((d) => (
+              <li id={`diputat-${codi(d.fitxa)}`} data-nom={d.nom} data-circ={d.circumscripcio}>
+                <a href={rutaDiputat(d.nom)}>
+                  {'foto' in d ? (
+                    <img src={d.foto} alt="" loading="lazy" decoding="async" width="48" height="64" />
+                  ) : (
+                    <span class="sense-foto" />
+                  )}
+                  <span class="dades">
+                    <span class="nom">{d.nom}</span>
+                    <span class="detall">
+                      {d.circumscripcio}
+                      {!esDiputat(d.carrec) && ` · ${d.carrec}`}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))
+    }
+  </div>
+  <p class="buit" hidden data-buit>Cap persona diputada coincideix amb la cerca.</p>
+</div>
+<p class="font-dada peu">
+  Grups en l’ordre del Parlament i, dins de cada grup, persones per ordre alfabètic. Font i fotos: <a
+    href={parlament.url}>Parlament de Catalunya</a
+  >.
+</p>
+
+<script>
+  // El filtre amaga les files que no coincideixen i obre els grups que en tenen alguna. En buidar-lo,
+  // els grups tornen a quedar com els havia deixat la persona.
+  const bloc = document.querySelector<HTMLElement>('[data-diputats]');
+  if (bloc !== null) {
+    const filtres = bloc.querySelector<HTMLElement>('[data-filtres]')!;
+    const cerca = bloc.querySelector<HTMLInputElement>('[data-cerca]')!;
+    const estat = bloc.querySelector<HTMLElement>('[data-estat]')!;
+    const buit = bloc.querySelector<HTMLElement>('[data-buit]')!;
+    const grups = [...bloc.querySelectorAll<HTMLDetailsElement>('[data-grup]')];
+    const obertsAbans = new Map<HTMLDetailsElement, boolean>();
+    filtres.hidden = false;
+
+    // «Àngels» es troba escrivint «angels»: es compara sense accents ni majúscules.
+    const pla = (t: string) =>
+      t
+        .normalize('NFD')
+        .replace(/\p{M}/gu, '')
+        .toLowerCase()
+        .trim();
+
+    const aplica = () => {
+      const text = pla(cerca.value);
+      const circ = bloc.querySelector<HTMLInputElement>('[data-circ]:checked')!.value;
+      const filtra = text !== '' || circ !== '';
+      if (filtra && obertsAbans.size === 0) for (const g of grups) obertsAbans.set(g, g.open);
+      let total = 0;
+      for (const g of grups) {
+        let visibles = 0;
+        for (const fila of g.querySelectorAll<HTMLElement>('[data-nom]')) {
+          const surt = pla(fila.dataset.nom!).includes(text) && (circ === '' || fila.dataset.circ === circ);
+          fila.hidden = !surt;
+          if (surt) visibles++;
+        }
+        g.querySelector<HTMLElement>('[data-compte]')!.textContent = String(visibles);
+        g.hidden = visibles === 0;
+        if (filtra) g.open = visibles > 0;
+        total += visibles;
+      }
+      if (!filtra) {
+        for (const [g, obert] of obertsAbans) g.open = obert;
+        obertsAbans.clear();
+      }
+      buit.hidden = total > 0;
+      estat.textContent = filtra ? `${total} ${total === 1 ? 'persona' : 'persones'}` : '';
+    };
+
+    cerca.addEventListener('input', aplica);
+    for (const r of bloc.querySelectorAll<HTMLInputElement>('[data-circ]')) r.addEventListener('change', aplica);
+
+    // La llegenda de l'hemicicle enllaça cada grup: en arribar-hi, el grup s'obre.
+    const obreDesDeLAdreca = () => {
+      const desti = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (desti instanceof HTMLDetailsElement && grups.includes(desti)) desti.open = true;
+    };
+    window.addEventListener('hashchange', obreDesDeLAdreca);
+    obreDesDeLAdreca();
+  }
+</script>
+
+<style>
+  .diputats-bloc {
+    container-type: inline-size;
+  }
+
+  .filtres {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem 1.5rem;
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border-radius: var(--r-l);
+    background: var(--bg-2);
+  }
+
+  .filtres[hidden] {
+    display: none;
+  }
+
+  @container (min-width: 52rem) {
+    .filtres {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+  }
+
+  .cerca {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .cerca label,
+  legend {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  input[type='search'] {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    /* Amb el text ampliat, el farciment en rem manté aire al voltant del text. */
+    padding: 0.375rem 0.875rem;
+    border: 0;
+    border-radius: var(--r-s);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--ink-3);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  input[type='search']:focus-visible {
+    outline: 2px solid var(--gov);
+    outline-offset: 2px;
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-bottom: 0.375rem;
+  }
+
+  .opcions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .opcio {
+    position: relative;
+  }
+
+  /* El botó de ràdio real queda a sota del xip, invisible però actiu: el teclat i els lectors de
+     pantalla el fan servir com sempre. */
+  .opcio input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .opcio span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.25rem 1rem;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--hair);
+    font-size: 0.9375rem;
+    transition:
+      background-color var(--t-boto) var(--ease-out),
+      color var(--t-boto) var(--ease-out);
+  }
+
+  .opcio input:checked + span {
+    background: var(--ink);
+    color: #fff;
+    box-shadow: none;
+    font-weight: 600;
+  }
+
+  .opcio input:focus-visible + span {
+    outline: 2px solid var(--gov);
+    outline-offset: 2px;
+  }
+
+  .estat {
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .estat:empty {
+    display: none;
+  }
+
+  @container (min-width: 52rem) {
+    .estat {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .grups {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .grup {
+    border-radius: var(--r-l);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
+  }
+
+  .grup[hidden] {
+    display: none;
+  }
+
+  summary {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr) auto 1.5rem;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 44px;
+    padding: 1rem 1.25rem;
+    border-radius: var(--r-l);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .color {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 999px;
+    background: var(--color);
+    box-shadow: inset 0 0 0 1px rgb(20 22 31 / 0.18);
+  }
+
+  .cap {
+    display: grid;
+    min-width: 0;
+  }
+
+  .sigla {
+    font-size: 1.1875rem;
+    font-weight: 650;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  .nom-grup {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--ink-3);
+    overflow-wrap: anywhere;
+  }
+
+  .compte {
+    font-size: 1.1875rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* El xebró gira quan el grup s'obre: diu que la fila es pot desplegar. */
+  .xebro {
+    width: 0.625rem;
+    height: 0.625rem;
+    justify-self: center;
+    border-right: 2px solid var(--ink-3);
+    border-bottom: 2px solid var(--ink-3);
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--t-bloc) var(--ease-out);
+  }
+
+  .grup[open] .xebro {
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  @media (hover: hover) {
+    summary:hover .sigla {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+  }
+
+  .persones {
+    list-style: none;
+    margin: 0;
+    padding: 0 0.75rem 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 0.25rem 0.75rem;
+  }
+
+  .grup[open] .persones {
+    animation: obre var(--t-bloc) var(--ease-out);
+  }
+
+  @keyframes obre {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  .persones li[hidden] {
+    display: none;
+  }
+
+  .persones a {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 44px;
+    padding: 0.5rem;
+    border-radius: var(--r-m);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color var(--t-boto) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .persones a:hover {
+      background: var(--bg);
+    }
+
+    .persones a:hover .nom {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+  }
+
+  .persones li:target a {
+    background: var(--par-tint);
+  }
+
+  .persones img,
+  .sense-foto {
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    object-fit: cover;
+    object-position: center 20%;
+    background: var(--bg-2);
+  }
+
+  .dades {
+    display: grid;
+    min-width: 0;
+  }
+
+  .nom {
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .detall {
+    font-size: 0.875rem;
+    color: var(--ink-3);
+  }
+
+  .buit {
+    margin-top: 1.5rem;
+    color: var(--ink-2);
+  }
+
+  .peu {
+    margin-top: 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .grup[open] .persones {
+      animation: none;
+    }
+  }
+</style>

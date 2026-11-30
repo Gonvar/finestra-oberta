@@ -1,6 +1,7 @@
 ---
 // Una declaració tal com la publica el Parlament: els títols, les preguntes, els textos i les taules,
-// en el seu ordre. No es resumeix ni es reordena res.
+// en el seu ordre. No es resumeix ni es reordena res. Una taula ampla es desplaça dins del seu
+// requadre, que pot rebre el focus perquè s'hi pugui arribar amb el teclat.
 import type { Bloc } from '../dades/diputats.ts';
 
 type Props = { blocs: Bloc[] };
@@ -17,7 +18,7 @@ const { blocs } = Astro.props;
       ) : 'text' in b ? (
         b.text.map((l) => <p>{l}</p>)
       ) : 'taula' in b ? (
-        <div class="taula">
+        <div class="taula" tabindex="0" role="region" aria-label="Taula de la declaració">
           <table>
             <thead>
               <tr>

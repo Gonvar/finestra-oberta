@@ -1,0 +1,50 @@
+---
+// La llista d'una pàgina de serveis, amb la cerca i les facetes. Sense JavaScript es veuen les primeres
+// files, tal com les ha pintat el servidor; el formulari i el botó per veure'n més surten amb el script.
+type Props = {
+  id: string;
+  color: 'dad' | 'ciu';
+  titol: string;
+  /** Com es diu la llista per al lector de pantalla. */
+  nomLlista: string;
+  etiquetaCerca: string;
+  exempleCerca: string;
+  /** L'estat abans que arribi el script: quantes en surten de quantes n'hi ha. */
+  estat: string;
+};
+const { id, color, titol, nomLlista, etiquetaCerca, exempleCerca, estat } = Astro.props;
+---
+
+<section class={`seccio cercador-serveis c-${color}`} id={id} aria-labelledby={`${id}-titol`}>
+  <h2 class="titol-seccio" id={`${id}-titol`}>{titol}</h2>
+  <form class="filtres" data-filtres role="search" aria-label={titol} hidden>
+    <div class="camp-cerca">
+      <label class="titol-faceta" for={`${id}-cerca`}>{etiquetaCerca}</label>
+      <input
+        id={`${id}-cerca`}
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        enterkeyhint="search"
+        placeholder={exempleCerca}
+        aria-controls={`${id}-resultats`}
+      />
+    </div>
+    <details class="plega-filtres" data-plega>
+      <summary>Filtres <span class="actius" data-actius></span></summary>
+      <div class="facetes">
+        <slot name="facetes" />
+      </div>
+    </details>
+  </form>
+  <div class="columna-llista">
+    <p class="estat" data-estat role="status">{estat}</p>
+    <ol class="resultats" id={`${id}-resultats`} data-resultats aria-label={nomLlista}>
+      <slot />
+    </ol>
+    <div class="mes">
+      <button type="button" class="boto" data-mes hidden>Mostra’n més</button>
+    </div>
+    <slot name="peu" />
+  </div>
+</section>

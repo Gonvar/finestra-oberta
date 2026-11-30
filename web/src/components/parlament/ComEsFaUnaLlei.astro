@@ -1,0 +1,102 @@
+---
+// Els passos generals d'una llei al Parlament, de qui la proposa fins que es publica. El text és
+// descriptiu i es pot comprovar a l'Estatut (articles 62, 64 i 65). Les xifres surten de les dades.
+import { decretsLlei, lleis } from '../../dades/activitat.ts';
+import { dia, nombre } from '../../dades/institucions.ts';
+import { ESTATUT, inici, majoria } from '../../dades/parlament-vista.ts';
+---
+
+<ol class="passos c-par llei">
+  <li class="revela">
+    <h3 class="titol-bloc">Algú la proposa</h3>
+    <p>
+      Si la proposa el Govern, es diu <strong>projecte de llei</strong>. Si la proposen diputats, grups parlamentaris,
+      la ciutadania amb signatures o institucions locals, es diu <strong>proposició de llei</strong>.
+    </p>
+  </li>
+  <li class="revela">
+    <h3 class="titol-bloc">Debat de totalitat</h3>
+    <p>
+      El Ple, la reunió de tots els diputats, pot debatre la llei sencera. Decideix si continua o si es retorna a qui l’ha
+      presentada.
+    </p>
+  </li>
+  <li class="revela">
+    <h3 class="titol-bloc">Esmenes en comissió</h3>
+    <p>
+      Els grups proposen canvis al text, que es diuen <strong>esmenes</strong>. Una comissió, amb diputats de tots els
+      grups, les estudia i prepara el text final.
+    </p>
+  </li>
+  <li class="revela">
+    <h3 class="titol-bloc">Votació al Ple</h3>
+    <p>
+      El Ple vota el text final. Algunes lleis, com les que desenvolupen l’Estatut, necessiten la majoria absoluta,
+      que és de {nombre(majoria)} vots.
+    </p>
+  </li>
+  <li class="revela">
+    <h3 class="titol-bloc">Publicació</h3>
+    <p>
+      El president o la presidenta de la Generalitat la promulga, és a dir, la signa. Llavors es publica al Diari Oficial de la Generalitat de
+      Catalunya (DOGC). Des del {dia(inici)}, se n’hi han publicat {nombre(lleis.length)}.
+    </p>
+  </li>
+</ol>
+
+<div class="termes">
+  <details class="explica c-par">
+    <summary>Què vol dir «lectura única»?</summary>
+    <p>
+      Una manera més ràpida de fer una llei. Si el Ple ho acorda, no hi ha fase d’esmenes en comissió: el Ple debat i
+      vota el text sencer en una sola sessió.
+    </p>
+  </details>
+  <details class="explica c-gov">
+    <summary>Què vol dir «decret llei»?</summary>
+    <p>
+      Una norma que fa el Govern quan hi ha una necessitat extraordinària i urgent. Val com una llei, però el Parlament
+      l’ha de convalidar. Des del {dia(inici)}, se n’han publicat {nombre(decretsLlei.length)}.
+    </p>
+  </details>
+  <details class="explica c-par">
+    <summary>Què vol dir «convalidar» un decret llei?</summary>
+    <p>
+      Que el Parlament el vota i el dona per bo. Ho ha de fer en poc temps: si no el convalida, el decret llei queda
+      derogat, és a dir, deixa de valer. El Parlament també pot decidir tramitar-lo com una llei, per fer-hi canvis.
+    </p>
+  </details>
+</div>
+<p class="font-dada peu">
+  És el camí general. Ho diu l’<a href={ESTATUT}>Estatut d’autonomia de Catalunya</a>, als articles 62, 64 i 65, i ho
+  detalla el Reglament del Parlament.
+</p>
+
+<style>
+  .llei {
+    margin-top: 2rem;
+    max-width: 44rem;
+  }
+
+  .llei p {
+    margin-top: 0.25rem;
+    color: var(--ink-2);
+  }
+
+  .llei strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .termes {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    max-width: 44rem;
+  }
+
+  .peu {
+    margin-top: 1rem;
+    max-width: 44rem;
+  }
+</style>

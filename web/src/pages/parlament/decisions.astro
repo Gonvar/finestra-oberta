@@ -1,199 +1,240 @@
 ---
 import Pagina from '../../layouts/Pagina.astro';
 import '../../styles/subpagines.css';
+import ComEsFaUnaLlei from '../../components/parlament/ComEsFaUnaLlei.astro';
 import Norma from '../../components/FilaNorma.astro';
 import Sessio from '../../components/SessioPle.astro';
-import { activitat, COMISSIONS, decisions, decretsLlei, lleis, sigles } from '../../dades/activitat.ts';
-import { dia } from '../../dades/institucions.ts';
+import { activitat, COMISSIONS, decretsLlei, lleis, sigles } from '../../dades/activitat.ts';
+import { dia, nombre } from '../../dades/institucions.ts';
+import { inici, perAny, sessionsAmbDecisions } from '../../dades/parlament-vista.ts';
 
 const { sessions, normes } = activitat;
-// Si la font perd la sessió constitutiva, totes les xifres «des del…» serien falses: millor aturar el build.
-const constitutiva = sessions.find((s) => s.caracter === 'constitutiva');
-if (constitutiva === undefined) throw new Error('activitat.json no té la sessió constitutiva.');
-// Les sessions més noves es veuen obertes; la resta, plegades, perquè la pàgina no sigui infinita.
+// Les sessions més noves es veuen obertes; la resta, plegades per any, perquè la pàgina no sigui infinita.
 const OBERTES = 6;
-const NORMES_OBERTES = 8;
+const NORMES_OBERTES = 6;
 
-const des = `des del ${dia(constitutiva.data)}`;
+const des = `des del ${dia(inici)}`;
 const plural = (n: number, u: string, m: string) => (n === 1 ? u : m);
 
-const ambDecisions = sessions.map((s) => {
-  const fetes = decisions(s);
-  return { ...s, fetes, altres: s.punts.length - fetes.length };
-});
-const comissions = sigles(ambDecisions.flatMap((s) => s.fetes.map((p) => p.acord)));
+const comissions = sigles(sessionsAmbDecisions.flatMap((s) => s.fetes.map((p) => p.acord)));
+const anteriors = perAny(sessionsAmbDecisions.slice(OBERTES));
 ---
 
 <Pagina>
   <main class="contingut" id="principal">
-  <section class="capcalera" aria-labelledby="titol">
-    <p class="etiqueta entra"><span class="punt par" aria-hidden="true"></span>Parlament de Catalunya</p>
-    <h1 id="titol" class="entra" style="--ordre: 1">Què ha decidit el Parlament</h1>
-    <p class="entradeta entra" style="--ordre: 2">
-      Què s'ha aprovat i què s'ha rebutjat a cada sessió del Ple, i les lleis noves.
-    </p>
-    <p class="avis entra" style="--ordre: 3">
-      El Parlament no publica qui vota què ni qui assisteix a cada votació. Aquí hi ha què es va acordar,
-      sense els vots.
-    </p>
-  </section>
+    <section class="capcalera" aria-labelledby="titol">
+      <p class="avantitol c-par entra">Parlament de Catalunya</p>
+      <h1 id="titol" class="entra" style="--ordre: 1">Què ha decidit el Parlament</h1>
+      <p class="entradeta entra" style="--ordre: 2">
+        Què s'ha aprovat i què s'ha rebutjat al Ple, la reunió de totes les persones diputades. I quines lleis noves
+        s'han publicat.
+      </p>
+      <p class="avis entra" style="--ordre: 3">
+        El Parlament no publica qui vota què ni qui assisteix a cada votació. Aquí hi ha què es va acordar, sense els
+        vots.
+      </p>
 
-  <section class="seccio entra" style="--ordre: 4" aria-labelledby="xifres-titol">
-    <h2 class="visualment-amagat" id="xifres-titol">La legislatura en xifres</h2>
-    <div class="xifres">
-      <div>
-        <p class="valor">{sessions.length}</p>
-        <p class="que">{plural(sessions.length, 'sessió', 'sessions')} del Ple {des}</p>
-        <p class="font-dada">Font: <a href={activitat.url}>Parlament de Catalunya</a></p>
+      <div class="xifres c-par entra" style="--ordre: 4">
+        <div>
+          <p class="valor">{nombre(sessions.length)}</p>
+          <p class="que">{plural(sessions.length, 'sessió', 'sessions')} del Ple {des}</p>
+          <p class="font-dada">Font: <a href={activitat.url}>Parlament de Catalunya</a></p>
+        </div>
+        <div>
+          <p class="valor">{nombre(lleis.length)}</p>
+          <p class="que">
+            {plural(lleis.length, 'llei publicada', 'lleis publicades')} al Diari Oficial de la Generalitat (DOGC) {des}.
+            Les aprova el Parlament.
+          </p>
+          <p class="font-dada">Font: <a href={normes.url}>normativa del DOGC</a></p>
+        </div>
+        <div class="c-gov">
+          <p class="valor">{nombre(decretsLlei.length)}</p>
+          <p class="que">
+            {plural(decretsLlei.length, 'decret llei', 'decrets llei')} {des}. Els aprova el Govern quan és urgent, i el
+            Parlament els ha de convalidar o deixen de valer.
+          </p>
+          <p class="font-dada">Font: <a href={normes.url}>normativa del DOGC</a></p>
+        </div>
       </div>
-      <div>
-        <p class="valor">{lleis.length}</p>
-        <p class="que">
-          {plural(lleis.length, 'llei publicada', 'lleis publicades')} al Diari Oficial de la Generalitat (DOGC) {des}.
-          Les aprova el Parlament.
-        </p>
-        <p class="font-dada">Font: <a href={normes.url}>normativa del DOGC</a></p>
-      </div>
-      <div>
-        <p class="valor">{decretsLlei.length}</p>
-        <p class="que">
-          {plural(decretsLlei.length, 'decret llei', 'decrets llei')} {des}. Els aprova el Govern quan és urgent, i
-          el Parlament els ha de convalidar o deixen de valer.
-        </p>
-        <p class="font-dada">Font: <a href={normes.url}>normativa del DOGC</a></p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="seccio" aria-labelledby="normes-titol">
-    <h2 class="titol-seccio" id="normes-titol">Lleis i decrets llei nous</h2>
-    {
-      normes.normes.length === 0 ? (
-        <p class="explica">Encara no s'ha publicat cap llei ni cap decret llei en aquesta legislatura.</p>
-      ) : (
-        <ol class="files">
-          {normes.normes.slice(0, NORMES_OBERTES).map((n) => <Norma n={n} />)}
-        </ol>
-      )
-    }
-    {
-      normes.normes.length > NORMES_OBERTES && (
-        <details>
-          <summary>Lleis i decrets llei anteriors ({normes.normes.length - NORMES_OBERTES})</summary>
-          <ol class="files">
-            {normes.normes.slice(NORMES_OBERTES).map((n) => <Norma n={n} />)}
-          </ol>
+    <section class="seccio" aria-labelledby="llei-titol">
+      <p class="avantitol c-par">Pas a pas</p>
+      <h2 class="titol-seccio" id="llei-titol">Com es fa una llei</h2>
+      <ComEsFaUnaLlei />
+    </section>
+
+    <section class="seccio" aria-labelledby="normes-titol">
+      <p class="avantitol c-par">Les normes noves</p>
+      <h2 class="titol-seccio" id="normes-titol">Lleis i decrets llei publicats</h2>
+      {
+        normes.normes.length === 0 ? (
+          <p class="nota">Encara no s'ha publicat cap llei ni cap decret llei en aquesta legislatura.</p>
+        ) : (
+          <div class="targeta normes">
+            <ol class="files">
+              {normes.normes.slice(0, NORMES_OBERTES).map((n) => (
+                <Norma n={n} />
+              ))}
+            </ol>
+            {normes.normes.length > NORMES_OBERTES && (
+              <details class="plega">
+                <summary>
+                  {nombre(normes.normes.length - NORMES_OBERTES)} lleis i decrets llei anteriors
+                  <span class="xebro" aria-hidden="true" />
+                </summary>
+                <ol class="files">
+                  {normes.normes.slice(NORMES_OBERTES).map((n) => (
+                    <Norma n={n} />
+                  ))}
+                </ol>
+              </details>
+            )}
+          </div>
+        )
+      }
+      <p class="font-dada peu">
+        Font: <a href={normes.url}>normativa del DOGC</a>, a Dades obertes de Catalunya, actualitzada el {
+          dia(normes.data_dades)
+        }.
+      </p>
+    </section>
+
+    <section class="seccio" aria-labelledby="ple-titol">
+      <p class="avantitol c-par">Sessió per sessió</p>
+      <h2 class="titol-seccio" id="ple-titol">Què s'ha decidit al Ple</h2>
+      <p class="nota">
+        Surten els acords que aproven, convaliden, deroguen o rebutgen alguna cosa, amb el text de l'acord i en l'ordre
+        del dia de la sessió. La resta de punts, com les preguntes al Govern, són al web del Parlament.
+      </p>
+
+      <div class="termes">
+        <details class="explica c-par">
+          <summary>Què vol dir «moció»?</summary>
+          <p>
+            Un text que demana al Govern que faci alguna cosa. Es vota després d'una interpel·lació, que és una pregunta
+            al Govern sobre la seva política.
+          </p>
         </details>
-      )
-    }
-    <p class="font-dada">
-      Font: <a href={normes.url}>normativa del DOGC</a>, a Dades obertes de Catalunya, actualitzada el {
-        dia(normes.data_dades)
-      }.
-    </p>
-  </section>
+        <details class="explica c-par">
+          <summary>Què vol dir «resolució»?</summary>
+          <p>El que decideix el Parlament sobre un tema, per exemple després d'una comissió d'investigació.</p>
+        </details>
+        <details class="explica c-par">
+          <summary>Què volen dir les sigles després de l'acord?</summary>
+          <p>
+            Són la comissió del Parlament que s'ocupa de la iniciativa. La de l'Estatut dels Diputats revisa, per
+            exemple, si cada diputat pot fer altres feines.
+          </p>
+          <ul class="sigles">
+            {
+              comissions.map((c) => (
+                <li>
+                  <abbr>{c}</abbr>: {COMISSIONS[c]}
+                </li>
+              ))
+            }
+          </ul>
+        </details>
+        <details class="explica c-par">
+          <summary>Què vol dir sessió constitutiva, ordinària, específica o extraordinària?</summary>
+          <p>
+            La constitutiva és la primera de la legislatura. L'ordinària és la del calendari habitual. L'específica
+            tracta un sol tema, com el debat de política general. L'extraordinària es fa fora dels períodes de sessions.
+          </p>
+        </details>
+      </div>
 
-  <section class="seccio" aria-labelledby="ple-titol">
-    <h2 class="titol-seccio" id="ple-titol">Sessió per sessió</h2>
-    <p class="explica">
-      Al Ple hi ha tots els diputats. Aquí surten els acords del Ple que aproven, convaliden, deroguen o
-      rebutgen alguna cosa, amb el text de l'acord. No hi surten els altres acords, com els del debat de
-      totalitat, que decideix si una llei continua o es retorna.
-    </p>
-    <dl class="paraules">
-      <dt>Projecte de llei</dt>
-      <dd>Una llei que proposa el Govern.</dd>
-      <dt>Proposició de llei</dt>
-      <dd>Una llei que proposen els grups parlamentaris, els diputats, la ciutadania o els ajuntaments.</dd>
-      <dt>Debat de totalitat</dt>
-      <dd>Un debat al Ple sobre una llei sencera. Es decideix si continua o si es retorna a qui l'ha presentada.</dd>
-      <dt>Moció</dt>
-      <dd>
-        Un text que demana al Govern que faci alguna cosa. Es vota després d'una interpel·lació, que és una
-        pregunta al Govern sobre la seva política.
-      </dd>
-      <dt>Resolució</dt>
-      <dd>El que decideix el Parlament sobre un tema, per exemple després d'una comissió d'investigació.</dd>
-      <dt>Convalidar un decret llei</dt>
-      <dd>Que el Parlament el doni per bo. Si no el convalida, el decret llei queda derogat, és a dir, deixa de valer.</dd>
-      <dt>Sigles després de l'acord</dt>
-      <dd>
-        Són la comissió del Parlament que s'ocupa de la iniciativa. La de l'Estatut dels Diputats revisa, per
-        exemple, si cada diputat pot fer altres feines.
-        <ul class="sigles">
-          {comissions.map((c) => (
-            <li>
-              <abbr>{c}</abbr>: {COMISSIONS[c]}
+      <ol class="linia" aria-label="Sessions del Ple, de la més nova a la més antiga">
+        {
+          sessionsAmbDecisions.slice(0, OBERTES).map((s) => (
+            <li class="revela">
+              <Sessio s={s} />
             </li>
-          ))}
-        </ul>
-      </dd>
-      <dt>Sessió constitutiva, ordinària, específica o extraordinària</dt>
-      <dd>
-        La constitutiva és la primera de la legislatura. L'ordinària és la del calendari habitual. L'específica tracta un sol tema, com el debat de política
-        general. L'extraordinària es fa fora dels períodes de sessions.
-      </dd>
-    </dl>
-    {ambDecisions.slice(0, OBERTES).map((s) => <Sessio s={s} />)}
-    {
-      ambDecisions.length > OBERTES && (
-        <details>
-          <summary>Sessions anteriors ({ambDecisions.length - OBERTES})</summary>
-          {ambDecisions.slice(OBERTES).map((s) => <Sessio s={s} />)}
-        </details>
-      )
-    }
-    <p class="font-dada">
-      Font: <a href={activitat.url}>acords de les sessions del Ple</a>, al web del Parlament de Catalunya,
-      consultat el {dia(activitat.data_consulta)}.
-    </p>
-  </section>
+          ))
+        }
+      </ol>
+      {
+        anteriors.map((a) => (
+          <details class="plega any">
+            <summary>
+              Sessions del {a.any}
+              <span class="secundari">({nombre(a.sessions.length)})</span>
+              <span class="xebro" aria-hidden="true" />
+            </summary>
+            <ol class="linia">
+              {a.sessions.map((s) => (
+                <li>
+                  <Sessio s={s} />
+                </li>
+              ))}
+            </ol>
+          </details>
+        ))
+      }
+      <p class="font-dada peu">
+        Font: <a href={activitat.url}>acords de les sessions del Ple</a>, al web del Parlament de Catalunya, consultat el {
+          dia(activitat.data_consulta)
+        }.
+      </p>
+    </section>
   </main>
 </Pagina>
 
 <style>
   .avis {
     margin-top: 1.5rem;
-    max-width: 38rem;
+    max-width: 40rem;
     padding: 1rem 1.25rem;
-    border-radius: 14px;
+    border-radius: var(--r-m);
     background: var(--bg-2);
     color: var(--ink-2);
+    font-size: 0.9375rem;
   }
 
-  .explica {
+  .titol-seccio {
+    margin-top: 0.5rem;
+  }
+
+  .nota {
     margin-top: 1rem;
     max-width: 40rem;
     color: var(--ink-2);
   }
 
-  details {
+  .normes {
+    margin-top: 1.75rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .normes .files {
+    margin-top: 0;
+  }
+
+  /* La fila és de FilaNorma, un altre component: cal :global perquè el selector hi arribi. */
+  .normes .files > :global(li:first-child) {
+    box-shadow: none;
+  }
+
+  .peu {
+    margin-top: 1rem;
+    max-width: 44rem;
+  }
+
+  .termes {
+    display: grid;
+    gap: 0.75rem;
     margin-top: 1.5rem;
-  }
-
-  summary {
-    padding: 0.625rem 0;
-    cursor: pointer;
-    color: var(--par);
-  }
-
-  .seccio > .font-dada {
-    margin-top: 1.5rem;
-  }
-
-  .paraules {
-    margin: 1.5rem 0 0;
-    max-width: 40rem;
-  }
-
-  .paraules dt {
-    margin-top: 1.25rem;
-    font-weight: 600;
+    max-width: 44rem;
   }
 
   .sigles {
-    margin: 0.5rem 0 0;
-    padding-left: 1.25rem;
+    margin: 0;
+    padding: 0 1rem 1rem 3rem;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
   }
 
   .sigles abbr {
@@ -201,8 +242,101 @@ const comissions = sigles(ambDecisions.flatMap((s) => s.fetes.map((p) => p.acord
     font-weight: 600;
   }
 
-  .paraules dd {
-    margin: 0.25rem 0 0;
-    color: var(--ink-2);
+  /* La línia del temps: un fil vertical i un punt per sessió, amb la targeta al costat. */
+  .linia {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .linia > li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  .linia > li::before {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    top: 1.625rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 999px;
+    background: var(--par);
+    box-shadow: 0 0 0 4px var(--bg);
+    z-index: 1;
+  }
+
+  .linia > li::after {
+    content: '';
+    position: absolute;
+    left: calc(0.625rem - 1px);
+    top: 0;
+    bottom: -1rem;
+    width: 2px;
+    background: var(--hair);
+  }
+
+  .linia > li:last-child::after {
+    bottom: 0;
+  }
+
+  .plega summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.625rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    color: var(--par);
+  }
+
+  .plega summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .plega summary .secundari {
+    font-weight: 400;
+  }
+
+  .xebro {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-left: 0.25rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--t-bloc) var(--ease-out);
+  }
+
+  .plega[open] > summary .xebro {
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  .any {
+    margin-top: 1rem;
+    padding: 0.25rem 1.25rem;
+    border-radius: var(--r-l);
+    background: var(--bg-2);
+  }
+
+  .any + .any {
+    margin-top: 0.75rem;
+  }
+
+  .any[open] {
+    padding-bottom: 1.25rem;
+  }
+
+  .any .linia {
+    margin-top: 0.5rem;
+  }
+
+  .any .linia > li::before {
+    box-shadow: 0 0 0 4px var(--bg-2);
   }
 </style>

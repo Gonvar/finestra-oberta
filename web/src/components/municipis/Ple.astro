@@ -1,0 +1,211 @@
+---
+// El ple d'un ajuntament com a semicercle: un seient per persona, agrupats pel partit que diu el
+// registre. Les dades municipals no porten colors de partit, i per això els grups només s'alternen entre
+// dos tons del color dels municipis, i el nom i el nombre són sempre al costat. Un seient buit voldria
+// dir que ningú no l'ocupa, i per això tots dos tons són plens.
+import { nombre } from '../../dades/institucions.ts';
+import { grupsDelPle, majoria, seients, type Persona } from '../../dades/municipis-vista.ts';
+
+type Props = { ple: Persona[]; alcaldia: Persona | null };
+const { ple, alcaldia } = Astro.props;
+
+const grups = grupsDelPle(ple);
+// Amb menys de 3 seients, un semicercle no diu res que la llista no digui.
+const dibuix = ple.length >= 3 ? seients(ple.length) : null;
+// Cada seient sap de quin grup és: els grups ocupen els seients d'esquerra a dreta, en el seu ordre.
+const deGrup = grups.flatMap((g, i) => Array.from({ length: g.regidors }, () => i));
+const caixa = (radi: number) =>
+  [-1 - radi * 1.4, -1 - radi * 1.4, 2 + radi * 2.8, 1 + radi * 2.8].map((n) => n.toFixed(3)).join(' ');
+const nomGrup = (g: (typeof grups)[number]) => g.partit ?? 'Sense partit al registre';
+const cal = majoria(ple.length);
+---
+
+<div class="ple">
+  {
+    dibuix !== null && (
+      <figure class="semicercle" style={`--ample: ${Math.min(32, 8 + ple.length * 1.2)}rem`}>
+        <svg viewBox={caixa(dibuix.radi)} aria-hidden="true" focusable="false">
+          {dibuix.seients.map((s, i) => (
+            <circle
+              class:list={['seient', { clar: deGrup[i]! % 2 === 1 }]}
+              cx={s.x.toFixed(3)}
+              cy={(-s.y).toFixed(3)}
+              r={(dibuix.radi * 0.94).toFixed(3)}
+              style={`--d: ${Math.round((i / ple.length) * 180)}ms`}
+            />
+          ))}
+        </svg>
+        <figcaption class="total">
+          <span class="xifra">{nombre(ple.length)}</span>
+          <span class="secundari">persones al ple</span>
+        </figcaption>
+      </figure>
+    )
+  }
+
+  <div class="grups-i-majoria">
+    <ul class="grups" aria-label="Grups del ple">
+      {
+        grups.map((g, i) => (
+          <li>
+            <span class:list={['mostra', { clar: i % 2 === 1 }]} aria-hidden="true" />
+            <span class="nom">{nomGrup(g)}</span>
+            {alcaldia !== null && alcaldia.partit === g.partit && <span class="xip c-mun">Alcaldia</span>}
+            <span class="n">
+              {nombre(g.regidors)} <span class="visualment-amagat">{g.regidors === 1 ? 'regidor' : 'regidors'}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      ple.length >= 3 && (
+        <p class="majoria">
+          <strong>Majoria absoluta: {nombre(cal)}</strong> de {nombre(ple.length)}, més de la meitat del ple. Un
+          candidat a l'alcaldia amb aquests vots és escollit.
+        </p>
+      )
+    }
+  </div>
+</div>
+
+<style>
+  /* Costat per costat quan hi caben, un sota l'altre quan no: també amb el text ampliat. */
+  .ple {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+    align-items: center;
+  }
+
+  .grups-i-majoria {
+    flex: 1 1 15rem;
+  }
+
+  /* Un ple petit no ha de tenir seients enormes: l'amplada creix amb els seients. */
+  .semicercle {
+    flex: 1 1 15rem;
+    margin: 0 auto;
+    max-width: var(--ample);
+  }
+
+  .semicercle svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* El to clar té prou contrast amb el fosc per distingir dos grups veïns. */
+  .ple {
+    --mun-clar: color-mix(in oklab, var(--mun) 42%, var(--surface));
+  }
+
+  .seient {
+    fill: var(--mun);
+  }
+
+  .seient.clar {
+    fill: var(--mun-clar);
+  }
+
+  /* El total, al buit del semicercle. */
+  .total {
+    display: grid;
+    margin-top: 0.75rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .total .xifra {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .total .secundari {
+    white-space: nowrap;
+  }
+
+  .grups {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .grups li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0;
+    box-shadow: inset 0 -1px 0 var(--hair);
+  }
+
+  .mostra {
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 999px;
+    background: var(--mun);
+  }
+
+  .mostra.clar {
+    background: var(--mun-clar);
+  }
+
+  .nom {
+    font-weight: 600;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  .grups .xip {
+    min-height: 0;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.8125rem;
+    color: var(--mun);
+    font-weight: 600;
+  }
+
+  .n {
+    margin-left: auto;
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .majoria {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .majoria strong {
+    color: var(--ink);
+  }
+
+  /* Els seients s'asseuen d'esquerra a dreta en entrar, en menys de mig segon. */
+  @keyframes seu {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+
+  .seient {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: seu 240ms var(--ease-out) backwards;
+    animation-delay: var(--d);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seient {
+      animation: none;
+    }
+  }
+</style>

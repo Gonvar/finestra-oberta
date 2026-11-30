@@ -1,15 +1,28 @@
 ---
 import Pagina from '../layouts/Pagina.astro';
+import BuscaOrganisme from '../components/diners/BuscaOrganisme.astro';
 import '../styles/subpagines.css';
 import { dia, eurosRodons, nombre } from '../dades/institucions.ts';
 import { milions } from '../dades/pressupost.ts';
 import { REPO } from '../dades/portada.ts';
 import { PROCEDIMENTS, alDia, contractes, contractesEnText, part, resum } from '../dades/contractes.ts';
+import { organismes } from '../dades/diners-vista.ts';
 
 const r = resum(contractes.files);
 const fins = dia(contractes.data_dades);
-const organismes = new Set(contractes.files.map((f) => f.organisme_codi)).size;
+const llista = organismes(contractes.files);
+// Els organismes es compten pel codi de la font. A la llista, un codi amb més d'un nom o en més d'un
+// grup té una fila per a cadascun.
+const quantsOrganismes = new Set(contractes.files.map((f) => f.organisme_codi)).size;
+const filesDeMes =
+  llista.length === quantsOrganismes
+    ? null
+    : `Si la font dona un organisme amb més d'un nom o en més d'un grup, en surt una fila per a cadascun. Per això hi ha ${nombre(llista.length)} files per a ${nombre(quantsOrganismes)} organismes.`;
+// El mateix criteri per a tothom: els que han adjudicat més diners, de més a menys.
+const PRIMERS = 10;
+const primers = llista.slice(0, PRIMERS);
 const DADES = `${REPO}/blob/dades/contractes.json`;
+const URL_CONTRACTACIO = 'https://web.gencat.cat/ca/generalitat/accio-govern/contractacio-publica';
 const amplada = (valor: number) => `width: ${valor * 100}%`;
 const { adjudicacions_posteriors: posteriors, adjudicacions_sense_data: senseData } = contractes;
 const noComptats = [
@@ -18,158 +31,248 @@ const noComptats = [
     : []),
   ...(senseData > 0 ? [`${contractesEnText(senseData, nombre)} sense data`] : []),
 ];
+// El procediment amb més contractes i el que en té més diners, per respondre primer la pregunta.
+const perContractes = [...r.procediments].sort((a, b) => b.contractes - a.contractes);
+const deCada100 = (p: number) => (p < 0.005 ? 'Menys d’1' : nombre(Math.round(p * 100)));
 ---
 
 <Pagina>
   <main class="contingut" id="principal">
     <section class="capcalera" aria-labelledby="titol">
-      <p class="etiqueta entra"><span class="punt dad" aria-hidden="true"></span>Administracions de Catalunya</p>
+      <p class="avantitol c-dad entra">Administracions de Catalunya</p>
       <h1 id="titol" class="entra" style="--ordre: 1">Com contracten les administracions</h1>
       <p class="entradeta entra" style="--ordre: 2">
-        Quants contractes han donat a empreses el {contractes.any}, per quants diners i com han triat l'empresa.
+        Quan una administració necessita una obra, un servei o un producte, el compra a una empresa amb un contracte.
+        Aquí hi ha quants n'han fet el {contractes.any}, per quants diners i com han triat l'empresa.
       </p>
     </section>
 
     {
       r.total.contractes === 0 ? (
         <section class="seccio">
-          <p class="explica">
+          <p class="entradeta">
             La font encara no té cap contracte adjudicat el {contractes.any}. Dades actualitzades el {fins}.
           </p>
         </section>
       ) : (
         <Fragment>
-    <section class="seccio entra" style="--ordre: 3" aria-labelledby="total-titol">
-      <h2 class="visualment-amagat" id="total-titol">Quants contractes</h2>
-      <p class="valor">{contractesEnText(r.total.contractes, nombre)}</p>
-      <p class="que">
-        per {milions(r.total.import)} d'euros, de l'1 de gener {alDia(fins)}. Cada contracte, o cada part (lot) d'un
-        contracte gran, compta com un.
-      </p>
-      <p class="font-dada">
-        Font: <a href={contractes.url}>Registre públic de contractes</a>, Departament d'Economia i Finances,
-        actualitzat el {fins}.
-      </p>
-    </section>
-
-    <section class="seccio" aria-labelledby="procediments-titol">
-      <h2 class="titol-seccio" id="procediments-titol">Com es tria l'empresa</h2>
-      <p class="explica">
-        Hi ha diverses maneres de triar l'empresa. Per a cadascuna, la primera barra és la part dels
-        contractes i la segona, la part dels diners. Van de més a menys diners.
-      </p>
-      <ol class="grups">
-        {
-          r.procediments.map((p) => (
-            <li>
-              <h3 class="nom">{p.nom}</h3>
-              {Object.hasOwn(PROCEDIMENTS, p.nom) && <p class="secundari explicacio">{PROCEDIMENTS[p.nom]}</p>}
-              <div class="parella" aria-hidden="true">
-                <span class="rotul">Contractes</span>
-                <span class="pista">
-                  {p.partContractes > 0 && <span class="ple" style={amplada(p.partContractes)} />}
-                </span>
-                <span class="rotul">Diners</span>
-                <span class="pista">
-                  {p.partImport > 0 && <span class="ple" style={amplada(p.partImport)} />}
-                </span>
+          <section class="seccio entra" style="--ordre: 3" aria-labelledby="total-titol">
+            <h2 class="visualment-amagat" id="total-titol">
+              Els contractes de l'1 de gener {alDia(fins)}
+            </h2>
+            <div class="xifres c-dad">
+              <div>
+                <p class="valor">{nombre(r.total.contractes)}</p>
+                <p class="que">contractes adjudicats de l'1 de gener {alDia(fins)}</p>
               </div>
-              <p class="xifra">
-                {contractesEnText(p.contractes, nombre)} ({part(p.partContractes)}) · {milions(p.import)} ({part(p.partImport)} dels diners)
-              </p>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="font-dada">
-        Font: <a href={contractes.url}>Registre públic de contractes</a>, actualitzat el {fins}. Imports en milions
-        d'euros.
-      </p>
-    </section>
-
-    <section class="seccio" aria-labelledby="ambits-titol">
-      <h2 class="titol-seccio" id="ambits-titol">Qui contracta</h2>
-      <p class="explica">Les mateixes dues barres per a cada tipus d'administració.</p>
-      <ol class="grups">
-        {
-          r.ambits.map((a) => (
-            <li>
-              <h3 class="nom">{a.nom}</h3>
-              <div class="parella" aria-hidden="true">
-                <span class="rotul">Contractes</span>
-                <span class="pista">
-                  {a.partContractes > 0 && <span class="ple" style={amplada(a.partContractes)} />}
-                </span>
-                <span class="rotul">Diners</span>
-                <span class="pista">
-                  {a.partImport > 0 && <span class="ple" style={amplada(a.partImport)} />}
-                </span>
+              <div>
+                <p class="valor">{milions(r.total.import)}</p>
+                <p class="que">d'euros en total</p>
               </div>
-              <p class="xifra">
-                {contractesEnText(a.contractes, nombre)} ({part(a.partContractes)}) · {milions(a.import)} ({part(a.partImport)} dels diners)
+              <div>
+                <p class="valor">{nombre(quantsOrganismes)}</p>
+                <p class="que">organismes que han contractat</p>
+              </div>
+            </div>
+            <div class="termes">
+              <details class="explica c-dad">
+                <summary>Què vol dir «adjudicar»?</summary>
+                <p>
+                  Donar el contracte a una empresa: dir quina el farà i per quin preu. Cada contracte, o cada part
+                  (lot) d'un contracte gran, compta com un.
+                </p>
+              </details>
+              <details class="explica c-dad">
+                <summary>Què vol dir «import»?</summary>
+                <p>El preu pel qual s'ha adjudicat, tal com el publica la font, que no diu si porta IVA.</p>
+              </details>
+            </div>
+            <p class="font-dada">
+              Font: <a href={contractes.url}>Registre públic de contractes</a>, Departament d'Economia i Finances,
+              actualitzat el {fins}.
+            </p>
+          </section>
+
+          <section class="seccio" aria-labelledby="com-titol">
+            <h2 class="titol-seccio" id="com-titol">Com es fa un contracte públic</h2>
+            <ol class="passos c-dad">
+              <li>
+                <p class="titol-bloc">L'administració diu què necessita</p>
+                <p class="secundari">Una obra, un servei o un producte, i quant està disposada a pagar.</p>
+              </li>
+              <li>
+                <p class="titol-bloc">Tria l'empresa</p>
+                <p class="secundari">Ho fa amb un dels procediments que marca la llei, que s'expliquen més avall.</p>
+              </li>
+              <li>
+                <p class="titol-bloc">L'adjudica</p>
+                <p class="secundari">Diu quina empresa farà la feina i per quin preu.</p>
+              </li>
+              <li>
+                <p class="titol-bloc">L'inscriu al Registre públic de contractes</p>
+                <p class="secundari">Les xifres d'aquesta pàgina surten d'aquest registre.</p>
+              </li>
+            </ol>
+            <p class="font-dada">
+              Més informació: <a href={URL_CONTRACTACIO}>Contractació pública</a>, a gencat.cat.
+            </p>
+          </section>
+
+          <section class="seccio" aria-labelledby="procediments-titol">
+            <h2 class="titol-seccio" id="procediments-titol">Com es tria l'empresa</h2>
+            <p class="entradeta">
+              La llei preveu diverses maneres de triar l'empresa, que se'n diuen «procediments».
+            </p>
+            <div class="destacats">
+              <div class="targeta">
+                <p class="valor">{deCada100(perContractes[0]!.partContractes)} de cada 100</p>
+                <p class="que">
+                  contractes són del procediment <strong>«{perContractes[0]!.nom}»</strong>, el que en té més.
+                </p>
+              </div>
+              <div class="targeta">
+                <p class="valor">{deCada100(r.procediments[0]!.partImport)} de cada 100 €</p>
+                <p class="que">
+                  són de contractes del procediment <strong>«{r.procediments[0]!.nom}»</strong>, el que té més diners.
+                </p>
+              </div>
+            </div>
+            <p class="llegenda-barres" aria-hidden="true">
+              <span><span class="mostra contractes"></span>Part dels contractes</span>
+              <span><span class="mostra diners"></span>Part dels diners</span>
+            </p>
+            <ol class="procediments">
+              {
+                r.procediments.map((p) => (
+                  <li>
+                    <h3 class="titol-bloc">{p.nom}</h3>
+                    {Object.hasOwn(PROCEDIMENTS, p.nom) && <p class="secundari">{PROCEDIMENTS[p.nom]}</p>}
+                    <dl class="parella">
+                      <div>
+                        <dt>Contractes</dt>
+                        <dd>
+                          <span class="xifra">
+                            {part(p.partContractes)} <span class="secundari">({nombre(p.contractes)})</span>
+                          </span>
+                          <span class="barra contractes" aria-hidden="true">
+                            {p.partContractes > 0 && <span style={amplada(p.partContractes)} />}
+                          </span>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Diners</dt>
+                        <dd>
+                          <span class="xifra">
+                            {part(p.partImport)} <span class="secundari">({milions(p.import)})</span>
+                          </span>
+                          <span class="barra diners c-dad" aria-hidden="true">
+                            {p.partImport > 0 && <span style={amplada(p.partImport)} />}
+                          </span>
+                        </dd>
+                      </div>
+                    </dl>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="font-dada">
+              Font: <a href={contractes.url}>Registre públic de contractes</a>, actualitzat el {fins}. Van de més a
+              menys diners. Imports en milions d'euros.
+            </p>
+          </section>
+
+          <section class="seccio" aria-labelledby="qui-titol">
+            <h2 class="titol-seccio" id="qui-titol">Qui contracta</h2>
+            <ul class="ambits">
+              {
+                r.ambits.map((a) => (
+                  <li class="targeta">
+                    <h3 class="titol-bloc">{a.nom}</h3>
+                    <p class="valor">{milions(a.import)}</p>
+                    <p class="secundari">
+                      d'euros, el {part(a.partImport)} del total, en {contractesEnText(a.contractes, nombre)}
+                    </p>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="font-dada">Van de més a menys diners. Els noms dels grups són els de la font.</p>
+
+            <h3 class="titol-bloc subtitol">
+              Els {nombre(primers.length)} organismes que han adjudicat més diners
+            </h3>
+            <ol class="primers">
+              {
+                primers.map((o) => (
+                  <li>
+                    <p class="nom-organisme">{o.nom}</p>
+                    <p class="secundari">{o.ambit}</p>
+                    <span class="barra c-dad" aria-hidden="true">
+                      <span style={amplada(o.import / primers[0]!.import)} />
+                    </span>
+                    <p class="xifra">
+                      {milions(o.import)} d'euros <span class="secundari">· {contractesEnText(o.contractes, nombre)}</span>
+                    </p>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="font-dada">
+              La barra més llarga és la de l'organisme amb més diners. Els noms són tal com els escriu la font.
+            </p>
+
+            <BuscaOrganisme organismes={llista} />
+            <p class="font-dada">
+              Font: <a href={contractes.url}>Registre públic de contractes</a>, actualitzat el {fins}. {filesDeMes}
+            </p>
+          </section>
+
+          <section class="seccio" aria-labelledby="detall-titol">
+            <h2 class="titol-seccio" id="detall-titol">Totes les xifres</h2>
+            <h3 class="titol-taula" id="taula-procediments">
+              Contractes per procediment, de l'1 de gener {alDia(fins)}
+            </h3>
+            <div class="taula targeta" tabindex="0" role="region" aria-labelledby="taula-procediments">
+              <table aria-labelledby="taula-procediments">
+                <thead>
+                  <tr>
+                    <th scope="col">Procediment</th>
+                    <th scope="col">Contractes</th>
+                    <th scope="col">Import</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    r.procediments.map((p) => (
+                      <tr>
+                        <th scope="row">{p.nom}</th>
+                        <td>{nombre(p.contractes)}</td>
+                        <td>{eurosRodons(p.import)}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">Total</th>
+                    <td>{nombre(r.total.contractes)}</td>
+                    <td>{eurosRodons(r.total.import)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div class="notes">
+              <p>
+                A les <a href={DADES}>dades completes</a> hi ha cada organisme amb els seus procediments. No hi ha cap
+                contracte un per un ni el nom de cap empresa.
               </p>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="font-dada">
-        Font: <a href={contractes.url}>Registre públic de contractes</a>, actualitzat el {fins}.
-      </p>
-    </section>
-
-    <section class="seccio" aria-labelledby="detall-titol">
-      <h2 class="titol-seccio" id="detall-titol">Totes les xifres</h2>
-      <dl class="paraules">
-        <dt>Import</dt>
-        <dd>El preu pel qual s'ha adjudicat, tal com el publica la font, que no diu si porta IVA.</dd>
-      </dl>
-
-      <div class="taula" tabindex="0" role="region" aria-labelledby="taula-procediments">
-        <table>
-          <caption id="taula-procediments">
-            Contractes per procediment, de l'1 de gener {alDia(fins)}
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Procediment</th>
-              <th scope="col">Contractes</th>
-              <th scope="col">Import</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              r.procediments.map((p) => (
-                <tr>
-                  <th scope="row">{p.nom}</th>
-                  <td>{nombre(p.contractes)}</td>
-                  <td>{eurosRodons(p.import)}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-          <tfoot>
-            <tr>
-              <th scope="row">Total</th>
-              <td>{nombre(r.total.contractes)}</td>
-              <td>{eurosRodons(r.total.import)}</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-
-      <p class="explica">
-        A les <a href={DADES}>dades completes</a> hi ha quants contractes ha fet cadascun dels{' '}
-        {nombre(organismes)} organismes. No hi ha cap contracte un per un ni el nom de cap empresa.
-      </p>
-      {
-        noComptats.length > 0 && (
-          <p class="explica">A la font també hi ha {noComptats.join(' i ')}, que no es compten.</p>
-        )
-      }
-      <p class="font-dada">
-        Font: <a href={contractes.url}>Registre públic de contractes</a>, de Dades obertes de Catalunya.
-      </p>
-    </section>
+              {noComptats.length > 0 && <p>A la font també hi ha {noComptats.join(' i ')}, que no es compten.</p>}
+            </div>
+            <p class="font-dada">
+              Font: <a href={contractes.url}>Registre públic de contractes</a>, de Dades obertes de Catalunya.
+            </p>
+          </section>
         </Fragment>
       )
     }
@@ -177,119 +280,244 @@ const noComptats = [
 </Pagina>
 
 <style>
-  .punt.dad {
-    background: var(--dad);
+  .xifres .valor {
+    color: var(--dad);
+  }
+
+  .termes {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  @media (min-width: 48em) {
+    .termes {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .seccio > .font-dada {
+    margin-top: 1.25rem;
+  }
+
+  .seccio > .entradeta {
+    margin-top: 0.875rem;
+  }
+
+  .passos {
+    margin-top: 2rem;
+    max-width: 40rem;
+  }
+
+  .passos .secundari,
+  .procediments .secundari {
+    margin-top: 0.25rem;
+  }
+
+  .destacats {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 48em) {
+    .destacats {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   .valor {
-    font-size: clamp(2.75rem, 5vw, 3.75rem);
-    font-weight: 600;
-    line-height: 1;
+    font-size: clamp(1.875rem, 3.4vw, 2.5rem);
+    font-weight: 650;
+    line-height: 1.05;
     letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
-    text-wrap: balance;
   }
 
-  .que {
-    margin-top: 0.75rem;
-    max-width: 38rem;
-    font-size: 1.1875rem;
-    line-height: 1.45;
+  .destacats .valor,
+  .ambits .valor {
+    color: var(--dad);
+  }
+
+  .destacats .que {
+    margin-top: 0.5rem;
     color: var(--ink-2);
   }
 
-  .explica {
-    margin-top: 1rem;
-    max-width: 40rem;
+  .destacats strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .llegenda-barres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 2.5rem;
+    font-size: 0.9375rem;
     color: var(--ink-2);
   }
 
-  .grups {
+  .llegenda-barres > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .mostra {
+    width: 1rem;
+    height: 0.5rem;
+    border-radius: 999px;
+  }
+
+  .mostra.contractes {
+    background: var(--ink-2);
+  }
+
+  .mostra.diners {
+    background: var(--dad);
+  }
+
+  .procediments {
     list-style: none;
-    margin: 1.5rem 0 0;
+    margin: 1rem 0 0;
     padding: 0;
-    max-width: 48rem;
+    display: grid;
+    column-gap: 3rem;
   }
 
-  .grups > li {
-    padding: 1rem 0;
+  @media (min-width: 52em) {
+    .procediments {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .procediments > li {
+    padding: 1.25rem 0;
     box-shadow: inset 0 1px 0 var(--hair);
-  }
-
-  .nom {
-    font-size: 1.0625rem;
-    line-height: 1.4;
-  }
-
-  .explicacio {
-    margin-top: 0.125rem;
   }
 
   .parella {
     display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 0.375rem 0.75rem;
-    margin-top: 0.625rem;
+    gap: 0.625rem;
+    margin: 0.875rem 0 0;
   }
 
-  .rotul {
-    font-size: 0.8125rem;
+  /* L'etiqueta i la xifra en una línia, i la barra a sota, perquè totes les barres facin el mateix llarg. */
+  .parella > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    column-gap: 1rem;
+  }
+
+  .parella dt {
+    font-size: 0.875rem;
     color: var(--ink-3);
   }
 
-  /* El fons clar és la resta del total; el contorn fa que es vegi sobre el blanc (WCAG 1.4.11). */
-  .pista {
-    display: block;
-    height: 0.75rem;
-    border-radius: 999px;
-    background: var(--dad-tint);
-    box-shadow: inset 0 0 0 1px var(--dad);
-    overflow: hidden;
+  .parella dd {
+    display: contents;
   }
 
-  .ple {
+  .parella .xifra {
+    text-align: right;
+  }
+
+  .parella .barra {
+    grid-column: 1 / -1;
+    margin-top: 0.25rem;
+  }
+
+  .barra {
     display: block;
+  }
+
+  .parella .barra {
+    background: var(--bg-2);
+  }
+
+  .barra.contractes > span {
+    background: var(--ink-2);
+  }
+
+  /* Una part que no és zero però és massa petita per veure's té, almenys, un traç. */
+  .barra > span {
     min-width: 3px;
-    height: 100%;
-    background: var(--dad);
   }
 
   .xifra {
-    margin-top: 0.5rem;
-    font-size: 0.9375rem;
-    color: var(--ink-2);
     font-variant-numeric: tabular-nums;
+    font-size: 0.9375rem;
   }
 
-  .seccio > .font-dada {
-    margin-top: 1.5rem;
+  .ambits {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
   }
 
-  .paraules {
-    margin: 1.5rem 0 0;
-    max-width: 40rem;
+  @media (min-width: 48em) {
+    .ambits {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
-  .paraules dt {
-    margin-top: 1.25rem;
+  .ambits .valor {
+    margin-top: 0.75rem;
+  }
+
+  .ambits .secundari {
+    margin-top: 0.375rem;
+  }
+
+  .subtitol {
+    margin-top: 3rem;
+  }
+
+  .primers {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    max-width: 48rem;
+  }
+
+  .primers > li {
+    padding: 1rem 0;
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .nom-organisme {
+    font-weight: 500;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .primers .barra {
+    height: 0.75rem;
+    margin-top: 0.5rem;
+    background: transparent;
+  }
+
+  .primers .xifra {
+    margin-top: 0.375rem;
+  }
+
+  .titol-taula {
+    margin-top: 2rem;
+    font-size: 1rem;
     font-weight: 600;
+    line-height: 1.4;
   }
 
-  .paraules dd {
-    margin: 0.25rem 0 0;
-    color: var(--ink-2);
-  }
-
-  /* Només la taula es desplaça en horitzontal, mai la pàgina (§5). */
+  /* Només la taula es desplaça en horitzontal, mai la pàgina. */
   .taula {
-    margin-top: 2.5rem;
+    margin-top: 0.75rem;
     overflow-x: auto;
-  }
-
-  .taula:focus-visible {
-    outline: 2px solid var(--gov);
-    outline-offset: 3px;
+    padding: 0.5rem 1.25rem 1.25rem;
   }
 
   table {
@@ -297,12 +525,6 @@ const noComptats = [
     border-collapse: collapse;
     font-size: 0.9375rem;
     font-variant-numeric: tabular-nums;
-  }
-
-  caption {
-    text-align: left;
-    font-weight: 600;
-    padding-bottom: 0.75rem;
   }
 
   th,
@@ -320,7 +542,13 @@ const noComptats = [
   th[scope='row'] {
     font-weight: 400;
     text-align: left;
-    min-width: 12rem;
+    min-width: 9rem;
+  }
+
+  @media (min-width: 40em) {
+    th[scope='row'] {
+      min-width: 12rem;
+    }
   }
 
   td,
@@ -336,5 +564,14 @@ const noComptats = [
   tfoot th,
   tfoot td {
     font-weight: 600;
+    box-shadow: none;
+  }
+
+  .notes {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    max-width: 40rem;
+    color: var(--ink-2);
   }
 </style>

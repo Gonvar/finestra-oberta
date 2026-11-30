@@ -1,0 +1,303 @@
+---
+// Cada persona seu on la situa el mapa d'escons del Parlament, amb el color que la font dona al seu
+// grup. La llegenda diu el nom i els escons de cada grup: és el que llegeix un lector de pantalla, i
+// el color no és mai l'única pista.
+import { dia, nombre, parlament } from '../../dades/institucions.ts';
+import { rutaDiputat } from '../../dades/diputats.ts';
+import { grups, majoria, marc, ordreDEntrada } from '../../dades/parlament-vista.ts';
+
+const RADI = 9;
+const seients = grups.flatMap((grup) => grup.diputats.map((diputat) => ({ grup, diputat })));
+const ordre = ordreDEntrada(seients.map((s) => s.diputat.posicio));
+const viewBox = marc(
+  seients.map((s) => s.diputat.posicio),
+  RADI,
+);
+
+// En passar per sobre d'un grup de la llegenda, o en donar-li el focus, la resta d'escons s'apaguen.
+// Es genera una regla per grup perquè el CSS no pot comparar dos atributs.
+const ressalta = grups
+  .map(
+    (g) =>
+      `.hemicicle-bloc:has(.llegenda [data-grup="${g.i}"]:is(:hover, :focus-visible)) .seient:not([data-grup="${g.i}"]) { opacity: 0.12; }`,
+  )
+  .join('\n');
+---
+
+<div class="hemicicle-contenidor">
+<div class="hemicicle-bloc">
+  <figure class="hemicicle">
+    <svg {viewBox} role="img" aria-labelledby="hemicicle-text">
+      <title id="hemicicle-text">
+        Els {nombre(parlament.escons)} escons del Parlament, pintats amb el color del grup de cada persona diputada.
+        La llegenda en diu els escons per grup.
+      </title>
+      {
+        seients.map((s, i) => (
+          <circle
+              class="seient"
+              data-grup={s.grup.i}
+              cx={s.diputat.posicio.x}
+              cy={s.diputat.posicio.y}
+              r={RADI}
+            style={`--color: ${s.grup.color}; --o: ${ordre[i]}`}
+            data-ruta={rutaDiputat(s.diputat.nom)}
+          >
+            <title>
+              {s.diputat.nom}, {s.grup.sigla}
+            </title>
+          </circle>
+        ))
+      }
+    </svg>
+    <figcaption>
+      <span class="total">{nombre(parlament.escons)}</span>
+      <span class="que">escons</span>
+    </figcaption>
+  </figure>
+
+  <div class="costat">
+    <h3 class="titol-llegenda" id="llegenda-titol">Escons per grup</h3>
+    <ol class="llegenda" aria-labelledby="llegenda-titol">
+      {
+        grups.map((g) => (
+          <li>
+            <a href={`#grup-${g.i}`} data-grup={g.i}>
+              <span class="color" style={`--color: ${g.color}`} aria-hidden="true" />
+              <span class="noms">
+                <span class="sigla">{g.sigla}</span>
+                <span class="nom">{g.nom}</span>
+              </span>
+              <span class="escons">
+                {nombre(g.escons)}
+                <span class="visualment-amagat">{g.escons === 1 ? ' escó' : ' escons'}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="majoria">
+      <span class="xifra">{nombre(majoria)}</span>
+      <span>
+        escons són la <strong>majoria absoluta</strong>: la meitat dels {nombre(parlament.escons)}, més un.
+      </span>
+    </p>
+  </div>
+</div>
+</div>
+<p class="font-dada peu">
+  Font: <a href={parlament.url}>mapa d'escons del Parlament de Catalunya</a>, amb els seus colors, consultat el {
+    dia(parlament.data_consulta)
+  }. Els grups són els d'avui, que poden no coincidir amb els resultats de les eleccions.
+</p>
+<style is:inline set:html={ressalta}></style>
+
+<script>
+  // Un clic en un escó porta a la fitxa de qui hi seu. És una drecera per a qui fa servir el ratolí:
+  // la llista de persones de més avall porta al mateix lloc amb el teclat i amb un lector de pantalla.
+  for (const seient of document.querySelectorAll<SVGElement>('.seient[data-ruta]'))
+    seient.addEventListener('click', () => location.assign(seient.dataset.ruta!));
+</script>
+
+<style>
+  .hemicicle-contenidor {
+    container-type: inline-size;
+  }
+
+  .hemicicle-bloc {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border-radius: var(--r-l);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
+  }
+
+  @container (min-width: 52rem) {
+    .hemicicle-bloc {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 3rem;
+    }
+  }
+
+  .hemicicle {
+    position: relative;
+    margin: 0;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 34rem;
+    margin: 0 auto;
+  }
+
+  .seient {
+    fill: var(--color);
+    /* Alguns colors de la font, com el groc, gairebé no es veuen sobre blanc sense contorn. */
+    stroke: rgb(20 22 31 / 0.18);
+    stroke-width: 1;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity var(--t-bloc) var(--ease-out);
+    animation: seient-entra 320ms var(--ease-out) backwards;
+    animation-delay: calc(120ms + var(--o) * 3ms);
+  }
+
+  @keyframes seient-entra {
+    from {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+  }
+
+  @media (hover: hover) {
+    .seient {
+      cursor: pointer;
+    }
+
+    .seient:hover {
+      stroke: var(--ink);
+      stroke-width: 2.5;
+    }
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .total {
+    font-size: clamp(2.25rem, 7vw, 3.75rem);
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .que {
+    font-size: 0.9375rem;
+    color: var(--ink-3);
+  }
+
+  .titol-llegenda {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .llegenda {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+  }
+
+  .llegenda a {
+    display: grid;
+    grid-template-columns: 0.875rem minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0.5rem;
+    margin: 0 -0.5rem;
+    border-radius: var(--r-s);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color var(--t-boto) var(--ease-out);
+  }
+
+  .llegenda li + li a {
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .llegenda a:focus-visible {
+    background: var(--bg-2);
+  }
+
+  @media (hover: hover) {
+    .llegenda a:hover {
+      background: var(--bg-2);
+      box-shadow: none;
+    }
+
+    .llegenda a:hover .sigla {
+      text-decoration: underline;
+    }
+  }
+
+  .color {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 999px;
+    background: var(--color);
+    box-shadow: inset 0 0 0 1px rgb(20 22 31 / 0.18);
+  }
+
+  .noms {
+    display: grid;
+    min-width: 0;
+  }
+
+  .sigla {
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .nom {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--ink-3);
+    overflow-wrap: anywhere;
+  }
+
+  .escons {
+    font-size: 1.125rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .majoria {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--r-m);
+    /* Gris i no vermell: al costat dels escons, un color podria semblar el d'un grup. */
+    background: var(--bg-2);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  .majoria strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .majoria .xifra {
+    flex: none;
+    font-size: 1.75rem;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .peu {
+    margin-top: 1rem;
+    max-width: 44rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seient {
+      animation: none;
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { temes, type Punt, type Resultat, type Sessio } from '../dades/activitat.ts';
 import { dia } from '../dades/institucions.ts';
+import { recompte, resultatEnPlural } from '../dades/parlament-vista.ts';
 import { nomDelModel, resumDe, resums } from '../dades/resums.ts';
 
 type Props = {
@@ -11,10 +12,25 @@ const { s } = Astro.props;
 const tractats = temes(s, 5);
 const mes = s.fetes.length > 0 ? s.altres : tractats.mes;
 const resum = resumDe(s);
+// Totes les sessions mostren les mateixes primeres decisions, en l'ordre de la font; la resta, plegades.
+const VISIBLES = 3;
+const resultats = recompte(s.fetes);
 ---
 
-<article class="sessio">
-  <h3>{dia(s.data)} <span class="secundari">· Sessió {s.numero}, {s.caracter}</span></h3>
+<article class="sessio" aria-labelledby={`sessio-${s.numero}`}>
+  <h3 id={`sessio-${s.numero}`}>
+    <time datetime={s.data}>{dia(s.data)}</time>
+    <span class="secundari">Sessió {s.numero}, {s.caracter}</span>
+  </h3>
+  {
+    resultats.length > 0 && (
+      <ul class="recompte" aria-label="Resultats">
+        {resultats.map((r) => (
+          <li class="xip">{resultatEnPlural(r)}</li>
+        ))}
+      </ul>
+    )
+  }
   {
     s.fetes.length === 0 ? (
       <>
@@ -26,16 +42,36 @@ const resum = resumDe(s);
         </ul>
       </>
     ) : (
-      <ol class="files">
-        {s.fetes.map((p) => (
-          <li>
-            <p class="verb">{p.acord}</p>
-            <p class="titol">
-              <a href={p.url_expedient}>{p.titol}</a>
-            </p>
-          </li>
-        ))}
-      </ol>
+      <>
+        <ol class="decisions">
+          {s.fetes.slice(0, VISIBLES).map((p) => (
+            <li>
+              <p class="verb">{p.acord}</p>
+              <p class="titol">
+                <a href={p.url_expedient}>{p.titol}</a>
+              </p>
+            </li>
+          ))}
+        </ol>
+        {s.fetes.length > VISIBLES && (
+          <details class="mes-decisions">
+            <summary>
+              {s.fetes.length - VISIBLES} {s.fetes.length - VISIBLES === 1 ? 'decisió més' : 'decisions més'}
+              <span class="xebro" aria-hidden="true" />
+            </summary>
+            <ol class="decisions" start={VISIBLES + 1}>
+              {s.fetes.slice(VISIBLES).map((p) => (
+                <li>
+                  <p class="verb">{p.acord}</p>
+                  <p class="titol">
+                    <a href={p.url_expedient}>{p.titol}</a>
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+      </>
     )
   }
   <p class="secundari altres">
@@ -46,11 +82,14 @@ const resum = resumDe(s);
   {
     resum && (
       <details class="resum">
-        <summary>Resum de la sessió, fet amb IA</summary>
+        <summary>
+          Resum de la sessió, escrit amb IA
+          <span class="xebro" aria-hidden="true" />
+        </summary>
         <p>{resum.text}</p>
         <p class="secundari">
-          L'ha escrit {nomDelModel(resums.model)}, un model d'IA, amb tots els punts oficials de la sessió.{' '}
-          <a href="/metodologia/#resums">Com es fa</a>
+          L'ha escrit {nomDelModel(resums.model)}, un model d'IA, amb tots els punts oficials de la sessió. Pot tenir
+          errors: el que val és el <a href={s.url}>text del Parlament</a>. <a href="/metodologia/#resums">Les instruccions que rep el model</a>
         </p>
       </details>
     )
@@ -59,14 +98,19 @@ const resum = resumDe(s);
 
 <style>
   .sessio {
-    margin-top: 2.5rem;
+    padding: 1.25rem 1.25rem 1rem;
+    border-radius: var(--r-l);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
   }
 
   h3 {
+    display: grid;
+    gap: 0.125rem;
     font-size: 1.1875rem;
-    font-weight: 600;
+    font-weight: 650;
     line-height: 1.3;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.015em;
   }
 
   h3 .secundari {
@@ -74,19 +118,32 @@ const resum = resumDe(s);
     letter-spacing: 0;
   }
 
-  .resum {
-    margin-top: 1rem;
-    max-width: 40rem;
+  .recompte {
+    list-style: none;
+    margin: 0.875rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
   }
 
-  .resum summary {
-    padding: 0.625rem 0;
-    cursor: pointer;
-    color: var(--par);
+  /* Són etiquetes, no botons: més baixes que un xip que es pot tocar. */
+  .recompte .xip {
+    min-height: 0;
+    padding: 0.25rem 0.75rem;
+    background: var(--bg-2);
+    font-variant-numeric: tabular-nums;
   }
 
-  .resum .secundari {
-    margin-top: 0.5rem;
+  .decisions {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+  }
+
+  .decisions li {
+    padding: 0.75rem 0;
+    box-shadow: inset 0 1px 0 var(--hair);
   }
 
   .verb {
@@ -97,9 +154,7 @@ const resum = resumDe(s);
 
   .titol {
     margin-top: 0.125rem;
-    font-size: 1.1875rem;
     line-height: 1.45;
-    letter-spacing: -0.012em;
   }
 
   .titol a {
@@ -114,11 +169,71 @@ const resum = resumDe(s);
   .temes {
     margin: 0.5rem 0 0;
     padding-left: 1.25rem;
-    font-size: 1.1875rem;
     line-height: 1.45;
   }
 
   .altres {
+    margin-top: 0.5rem;
+  }
+
+  .altres a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  details summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+    color: var(--par);
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* El xebró gira en obrir: diu que el text plegat es pot desplegar. */
+  .xebro {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--t-bloc) var(--ease-out);
+  }
+
+  details[open] > summary .xebro {
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  .mes-decisions .decisions {
+    margin-top: 0;
+  }
+
+  .resum {
+    margin-top: 0.5rem;
+    padding: 0 1rem;
+    border-radius: var(--r-m);
+    background: var(--bg-2);
+  }
+
+  .resum[open] {
+    padding-bottom: 1rem;
+  }
+
+  .resum > p {
+    max-width: 40rem;
+    color: var(--ink-2);
+  }
+
+  .resum .secundari {
     margin-top: 0.75rem;
   }
 </style>

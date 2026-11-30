@@ -1,6 +1,7 @@
 ---
 import Pagina from '../layouts/Pagina.astro';
 import '../styles/subpagines.css';
+import '../styles/pagines-text.css';
 import { seccions, type Data } from '../dades/fonts.ts';
 import { dia } from '../dades/institucions.ts';
 import { REPO } from '../dades/portada.ts';
@@ -11,54 +12,75 @@ const QUAN: Record<Data['tipus'], string> = {
   consulta: 'Llegides el',
   copia: 'Copiades a mà el',
 };
+
+const index = [
+  { id: 'cada-dada', text: "D'on surt cada dada" },
+  { id: 'quan', text: "Cada quant s'actualitza" },
+  { id: 'comprovar', text: 'Com es pot comprovar' },
+  { id: 'resums', text: 'Els resums del Parlament' },
+  { id: 'no-publiquem', text: 'Què no publiquem' },
+];
 ---
 
 <Pagina>
   <main class="contingut" id="principal">
     <section class="capcalera" aria-labelledby="titol">
-      <h1 id="titol" class="entra">D'on surten les dades</h1>
-      <p class="entradeta entra" style="--ordre: 1">
-        Totes les dades d'aquest web les publiquen el Govern, el Parlament i altres organismes públics.
-        No n'escrivim cap a mà.
+      <p class="avantitol entra">Sobre el web</p>
+      <h1 id="titol" class="entra" style="--ordre: 1">D'on surten les dades</h1>
+      <p class="entradeta entra" style="--ordre: 2">
+        Totes les dades d'aquest web les publiquen el Govern, el Parlament i altres organismes públics. No n'inventem
+        ni en corregim cap.
       </p>
+      <nav class="index-pagina entra" style="--ordre: 3" aria-label="En aquesta pàgina">
+        <ul>
+          {
+            index.map((e) => (
+              <li>
+                <a class="xip" href={`#${e.id}`}>
+                  {e.text}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
     </section>
 
-    <section class="seccio prosa" aria-labelledby="cada-dada">
-      <h2 class="titol-seccio" id="cada-dada">D'on surt cada dada</h2>
-      <p>
-        Si la font no publica quan la va actualitzar, hi posem el dia en què la vam
-        consultar.
-      </p>
-      {
-        seccions.map((s) => (
-          <>
-            <h3 class="titol-bloc">
-              <a href={s.ruta}>{s.titol}</a>
-            </h3>
-            <ul class="files">
-              {s.fonts.map((f) => (
-                <li>
-                  <p>{f.que}</p>
-                  <p class="secundari">
-                    <a href={f.url}>{f.nom}</a>. {QUAN[f.data.tipus]} {dia(f.data.dia)}.
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </>
-        ))
-      }
+    <section class="seccio" aria-labelledby="cada-dada">
+      <div class="prosa">
+        <h2 id="cada-dada">D'on surt cada dada</h2>
+        <p>Si la font no publica quan la va actualitzar, hi posem el dia en què la vam consultar.</p>
+      </div>
+      <ul class="fonts">
+        {
+          seccions.map((s) => (
+            <li class="targeta">
+              <h3 class="titol-bloc">
+                <a href={s.ruta}>{s.titol}</a>
+              </h3>
+              <ul class="files">
+                {s.fonts.map((f) => (
+                  <li>
+                    <p>{f.que}</p>
+                    <p class="font-dada">
+                      <a href={f.url}>{f.nom}</a>. {QUAN[f.data.tipus]} {dia(f.data.dia)}.
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <section class="seccio prosa" aria-labelledby="quan">
-      <h2 class="titol-seccio" id="quan">Cada quant s'actualitza</h2>
+      <h2 id="quan">Cada quant s'actualitza</h2>
       <p>
-        Cada dia, a primera hora del matí, un programa torna a llegir totes les fonts. Si alguna ha canviat, el
-        web es torna a publicar amb les dades noves.
+        Cada dia, a primera hora del matí, un programa torna a llegir totes les fonts. Si alguna ha canviat, el web
+        es torna a publicar amb les dades noves.
       </p>
-      <p>
-        Cada organisme actualitza les seves dades al seu ritme. Per això cada dada té la seva data.
-      </p>
+      <p>Cada organisme actualitza les seves dades al seu ritme. Per això cada dada té la seva data.</p>
       <p>
         Les fotos i els currículums del Govern no es llegeixen cada dia: es copien a mà des de govern.cat, perquè
         aquest web no deixa que cap programa els llegeixi.
@@ -71,7 +93,7 @@ const QUAN: Record<Data['tipus'], string> = {
     </section>
 
     <section class="seccio prosa" aria-labelledby="comprovar">
-      <h2 class="titol-seccio" id="comprovar">Com es pot comprovar</h2>
+      <h2 id="comprovar">Com es pot comprovar</h2>
       <p>
         Les dades les publica un programa automàtic, i el seu codi és públic. Cada vegada que les publica, desa
         també:
@@ -103,15 +125,15 @@ const QUAN: Record<Data['tipus'], string> = {
     </section>
 
     <section class="seccio prosa" aria-labelledby="resums">
-      <h2 class="titol-seccio" id="resums">Els resums de les sessions del Parlament</h2>
+      <h2 id="resums">Els resums de les sessions del Parlament</h2>
       <p>
         Les sessions del Ple tenen un resum en paraules senzilles. L'escriu {nomDelModel(resums.model)}, un model
         d'IA, només amb els punts i els acords oficials de la sessió. Ningú no el retoca. Si un resum no compleix
         les normes, no es publica.
       </p>
       <p>
-        Un model d'IA es pot equivocar. Si el resum i l'acord oficial no diuen el mateix, val l'acord. Si en
-        trobes un d'equivocat, <a href="/correccions/">avisa'ns</a>.
+        Un model d'IA es pot equivocar. Si el resum i l'acord oficial no diuen el mateix, val l'acord. Si en trobes
+        un d'equivocat, <a href="/correccions/">avisa'ns</a>.
       </p>
       <p>Aquestes són les instruccions exactes que rep el model:</p>
       <pre class="instruccions">{resums.instruccions}</pre>
@@ -123,96 +145,87 @@ const QUAN: Record<Data['tipus'], string> = {
     </section>
 
     <section class="seccio prosa" aria-labelledby="no-publiquem">
-      <h2 class="titol-seccio" id="no-publiquem">Què no publiquem, i per què</h2>
+      <h2 id="no-publiquem">Què no publiquem, i per què</h2>
       <dl class="paraules">
-        <dt>Dades que no siguin oficials</dt>
-        <dd>
-          Ni notícies, ni dades de partits, ni enquestes privades.
-        </dd>
-        <dt>Opinions</dt>
-        <dd>
-          Els textos descriuen i no valoren. L'ordre és el de la font o un criteri que s'explica, com els escons, la
-          data o l'ordre alfabètic.
-        </dd>
-        <dt>Correccions fetes a mà</dt>
-        <dd>
-          Si una font s'equivoca, mostrem el que diu i demanem a l'organisme que ho corregeixi. Si corregíssim
-          nosaltres, ningú no podria comprovar d'on surt la dada. <a href="/correccions/">Com avisar d'un error</a>.
-        </dd>
-        <dt>Qui vota què al Parlament</dt>
-        <dd>
-          El Parlament no publica el vot ni l'assistència de cada persona diputada. Només en publica el resultat.
-        </dd>
-        <dt>Més dades personals de les que calen</dt>
-        <dd>De cada persona, només el que la institució publica sobre el seu càrrec públic.</dd>
+        <div>
+          <dt>Dades que no siguin oficials</dt>
+          <dd>Ni notícies, ni dades de partits, ni enquestes privades.</dd>
+        </div>
+        <div>
+          <dt>Opinions</dt>
+          <dd>
+            Els textos descriuen i no valoren. L'ordre és el de la font o un criteri que s'explica, com els escons,
+            la data o l'ordre alfabètic.
+          </dd>
+        </div>
+        <div>
+          <dt>Correccions fetes a mà</dt>
+          <dd>
+            Si una font s'equivoca, mostrem el que diu i demanem a l'organisme que ho corregeixi. Si corregíssim
+            nosaltres, ningú no podria comprovar d'on surt la dada. <a href="/correccions/"
+              >Com avisar d'un error</a
+            >.
+          </dd>
+        </div>
+        <div>
+          <dt>Qui vota què al Parlament</dt>
+          <dd>
+            El Parlament no publica el vot ni l'assistència de cada persona diputada. Només en publica el resultat.
+          </dd>
+        </div>
+        <div>
+          <dt>Més dades personals de les que calen</dt>
+          <dd>De cada persona, només el que la institució publica sobre el seu càrrec públic.</dd>
+        </div>
       </dl>
     </section>
   </main>
 </Pagina>
 
 <style>
-  .prosa > p,
-  .prosa > ul.punts {
-    margin-top: 1rem;
-    max-width: 40rem;
-    color: var(--ink-2);
+  /* Columnes de diari: les targetes tenen alçades molt diferents i així no deixen forats. */
+  .fonts {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    columns: 2 26rem;
+    column-gap: 1rem;
   }
 
-  .instruccions {
-    margin-top: 1rem;
-    max-width: 40rem;
-    padding: 1rem 1.25rem;
-    border-radius: 12px;
-    background: var(--bg-2);
-    font-family: var(--mono);
-    font-size: 0.875rem;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    color: var(--ink);
+  .fonts > li {
+    break-inside: avoid;
+    margin-bottom: 1rem;
   }
 
-  .prosa > h3 {
-    margin-top: 2.5rem;
-  }
-
-  .prosa > h3 a {
+  .fonts h3 a {
     color: inherit;
   }
 
-  .prosa .files {
-    max-width: 40rem;
+  .fonts .files {
     margin-top: 0.75rem;
   }
 
-  .files .secundari {
+  .fonts .files > li {
+    padding: 0.875rem 0;
+  }
+
+  .fonts .files > li:last-child {
+    padding-bottom: 0;
+  }
+
+  .fonts .font-dada {
     margin-top: 0.25rem;
   }
 
-  .files .secundari a {
-    color: inherit;
-  }
-
-  .punts {
-    padding-left: 1.25rem;
-  }
-
-  .punts li + li {
-    margin-top: 0.5rem;
-  }
-
-  .paraules {
-    margin: 1.5rem 0 0;
-    max-width: 40rem;
-  }
-
-  .paraules dt {
-    margin-top: 1.25rem;
-    font-weight: 600;
-  }
-
-  .paraules dd {
-    margin: 0.25rem 0 0;
-    color: var(--ink-2);
+  .instruccions {
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--r-m);
+    background: var(--bg-2);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--ink);
   }
 </style>

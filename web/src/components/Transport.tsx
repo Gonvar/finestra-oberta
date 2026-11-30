@@ -3,8 +3,11 @@
 // Cada operador té la seva secció: Rodalies i FGC no fan servir el mateix criteri i no s'han de
 // llegir com si es poguessin comparar.
 import { useEffect, useId, useState } from 'react';
+import { interval } from '../dades/agenda.ts';
 import {
+  ambArticle,
   avui,
+  de,
   HISTORIC,
   horaDe,
   momentDe,
@@ -14,6 +17,7 @@ import {
   sumaLinies,
   totals,
   ultimsDies,
+  xifra,
   type Dia,
   type LiniaFgc,
   type LiniaRodalies,
@@ -30,7 +34,9 @@ const PERIODES: { dies: Dies; nom: string }[] = [
 ];
 
 /** «Avui» només si el dia més recent és avui: si el workflow s'ha aturat, és un altre dia. */
-const elDia = (dia: string) => (dia === avui() ? 'Avui' : `El ${nomDia(dia)}`);
+const elDia = (dia: string) => (dia === avui() ? 'Avui' : majuscula(ambArticle(nomDia(dia))));
+
+const majuscula = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /**
  * Amb pocs trens, un percentatge exagera: 2 de 2 és un 100 % que pesa més a la vista que 5 de 22.
@@ -38,7 +44,10 @@ const elDia = (dia: string) => (dia === avui() ? 'Avui' : `El ${nomDia(dia)}`);
  */
 export const POCS_TRENS = 10;
 
-const trens = (n: number) => (n === 1 ? '1 tren' : `${n} trens`);
+const nomTrens = (n: number) => (n === 1 ? 'tren' : 'trens');
+/** «de 131 trens», «d’1 tren». */
+const deTrens = (n: number) => `${de(n)} ${nomTrens(n)}`;
+const cancellats = (n: number) => `${xifra(n)} ${n === 1 ? 'cancel·lat' : 'cancel·lats'}`;
 
 export default function Transport() {
   const [estat, setEstat] = useState<Estat>({ tipus: 'carregant' });
@@ -56,15 +65,19 @@ export default function Transport() {
 
   if (estat.tipus === 'carregant')
     return (
-      <p className="explica" role="status">
-        Carregant les dades…
-      </p>
+      <div className="transport seccio">
+        <p className="estat-carrega" role="status">
+          Carregant les dades…
+        </p>
+      </div>
     );
   if (estat.tipus === 'error')
     return (
-      <p className="explica" role="alert">
-        Ara no es poden carregar les dades. Torna-ho a provar d'aquí a una estona.
-      </p>
+      <div className="transport seccio">
+        <p className="estat-carrega" role="alert">
+          Ara no es poden carregar les dades. Torna-ho a provar d'aquí a una estona.
+        </p>
+      </div>
     );
 
   const { ara } = estat.resum;
@@ -73,24 +86,77 @@ export default function Transport() {
   const rod = totals(Object.entries(ara.rodalies.linies));
   const fgc = 'linies' in ara.fgc ? totals(Object.entries(ara.fgc.linies)) : null;
   const selector = { dies, setDies, periode };
+  const quan = `${elDia(avui(new Date(ara.consultat)))} a les ${horaDe(ara.consultat)}`;
 
   return (
-    <>
+    <div className="transport">
+      <section className="seccio" aria-labelledby="ara-titol">
+        <h2 className="titol-seccio" id="ara-titol">
+          {quan}
+        </h2>
+        <p className="secundari subtitol">
+          Els trens que circulaven en aquell moment i els avisos del metro.
+        </p>
+        <ul className="operadors">
+          <li>
+            <a className="targeta operador" href="#rodalies-titol">
+              <span className="nom-operador">Rodalies</span>
+              <span className="valor">
+                {xifra(rod.amb_retard_de_5_min_o_mes)}
+                <span className="de"> {de(rod.trens)}</span>
+              </span>
+              <span className="que">trens amb 5 minuts o més de retard</span>
+              <Proporcio part={rod.amb_retard_de_5_min_o_mes} total={rod.trens} />
+            </a>
+          </li>
+          <li>
+            <a className="targeta operador" href="#fgc-titol">
+              <span className="nom-operador">FGC</span>
+              {fgc === null ? (
+                <span className="que">FGC no donava la posició dels trens.</span>
+              ) : (
+                <>
+                  <span className="valor">
+                    {xifra(fgc.fora_d_hora)}
+                    <span className="de"> {de(fgc.trens)}</span>
+                  </span>
+                  <span className="que">trens que no anaven en hora</span>
+                  <Proporcio part={fgc.fora_d_hora} total={fgc.trens} />
+                </>
+              )}
+            </a>
+          </li>
+          <li>
+            <a className="targeta operador" href="#tmb-titol">
+              <span className="nom-operador">Metro de TMB</span>
+              <span className="valor">{ara.tmb.metro.length}</span>
+              <span className="que">
+                {ara.tmb.metro.length === 1 ? 'avís al metro' : 'avisos al metro'}
+              </span>
+            </a>
+          </li>
+        </ul>
+        <p className="font-dada">
+          Fonts: <a href="https://data.renfe.com/dataset/horarios-viaje-cercanias">Renfe</a>,{' '}
+          <a href="https://dadesobertes.fgc.cat/explore/dataset/posicionament-dels-trens/">FGC</a> i{' '}
+          <a href="https://developer.tmb.cat">TMB</a>. Darrera foto {momentDe(ara.consultat)}.
+        </p>
+      </section>
+
       <section className="seccio" aria-labelledby="rodalies-titol">
         <h2 className="titol-seccio" id="rodalies-titol">
           Rodalies
         </h2>
-        <p className="valor">
-          {rod.amb_retard_de_5_min_o_mes} de {rod.trens}
-        </p>
-        <p className="que">
-          trens que circulaven a les {horaDe(ara.consultat)} portaven 5 minuts o més de retard,
-          segons Renfe.{' '}
+        <p className="que-llarg">
+          A les {horaDe(ara.consultat)}, {xifra(rod.amb_retard_de_5_min_o_mes)} {deTrens(rod.trens)}{' '}
+          portaven 5 minuts o més de retard, segons Renfe.{' '}
           {rod.cancellats === 0
-            ? 'Cap no estava cancel·lat.'
-            : `N'hi havia ${rod.cancellats} més de cancel·lats.`}
+            ? 'Cap tren no estava cancel·lat.'
+            : rod.cancellats === 1
+              ? 'Un altre tren estava cancel·lat.'
+              : `Uns altres ${xifra(rod.cancellats)} trens estaven cancel·lats.`}
           {rod.sense_retard_publicat > 0 &&
-            ` De ${trens(rod.sense_retard_publicat)} més, Renfe no en publicava el retard.`}
+            ` ${majuscula(deTrens(rod.sense_retard_publicat))} més, Renfe no en publicava el retard.`}
         </p>
         <h3 className="titol-bloc">Trens amb 5 minuts o més de retard, per línia</h3>
         <Periode {...selector} />
@@ -100,8 +166,8 @@ export default function Transport() {
             part: l.amb_retard_de_5_min_o_mes,
             total: l.trens,
             nota: [
-              l.cancellats && `${l.cancellats} cancel·lats`,
-              l.sense_retard_publicat && `${l.sense_retard_publicat} sense dada`,
+              l.cancellats && cancellats(l.cancellats),
+              l.sense_retard_publicat && `${xifra(l.sense_retard_publicat)} sense dada`,
             ]
               .filter(Boolean)
               .join(' · '),
@@ -123,17 +189,15 @@ export default function Transport() {
           FGC
         </h2>
         {fgc === null ? (
-          <p className="que">A les {horaDe(ara.consultat)}, FGC no donava la posició dels trens.</p>
+          <p className="que-llarg">
+            A les {horaDe(ara.consultat)}, FGC no donava la posició dels trens.
+          </p>
         ) : (
-          <>
-            <p className="valor">
-              {fgc.fora_d_hora} de {fgc.trens}
-            </p>
-            <p className="que">
-              trens que circulaven a les {horaDe(ara.consultat)} no anaven en hora, segons FGC.
-              {fgc.sense_dada > 0 && ` De ${trens(fgc.sense_dada)} més, FGC no ho deia.`}
-            </p>
-          </>
+          <p className="que-llarg">
+            A les {horaDe(ara.consultat)}, {xifra(fgc.fora_d_hora)} {deTrens(fgc.trens)} no anaven
+            en hora, segons FGC.
+            {fgc.sense_dada > 0 && ` ${majuscula(deTrens(fgc.sense_dada))} més, FGC no ho deia.`}
+          </p>
         )}
         <h3 className="titol-bloc">Trens que no han anat en hora, per línia</h3>
         <Periode {...selector} />
@@ -142,7 +206,7 @@ export default function Transport() {
             linia,
             part: l.fora_d_hora,
             total: l.trens,
-            nota: l.sense_dada ? `${l.sense_dada} sense dada` : '',
+            nota: l.sense_dada ? `${xifra(l.sense_dada)} sense dada` : '',
           }))}
         />
         <Columnes
@@ -160,20 +224,25 @@ export default function Transport() {
         <h2 className="titol-seccio" id="tmb-titol">
           Metro de TMB
         </h2>
-        <p className="valor">{ara.tmb.metro.length}</p>
-        <p className="que">
-          {ara.tmb.metro.length === 1 ? 'avís' : 'avisos'} al metro a les {horaDe(ara.consultat)}.
-          TMB no publica els retards.
+        <p className="que-llarg">
+          {ara.tmb.metro.length === 1
+            ? 'Hi havia 1 avís'
+            : `Hi havia ${ara.tmb.metro.length} avisos`}{' '}
+          al metro a les {horaDe(ara.consultat)}. TMB no publica els retards.
         </p>
         <AvisosMetro avisos={ara.tmb.metro} />
       </section>
+    </div>
+  );
+}
 
-      <p className="font-dada">
-        Fonts: <a href="https://data.renfe.com/dataset/horarios-viaje-cercanias">Renfe</a>,{' '}
-        <a href="https://dadesobertes.fgc.cat/explore/dataset/posicionament-dels-trens/">FGC</a> i{' '}
-        <a href="https://developer.tmb.cat">TMB</a>. Darrera foto {momentDe(ara.consultat)}.
-      </p>
-    </>
+/** La part sobre el total, com a barra. És un complement de la xifra, que ja es llegeix al costat. */
+function Proporcio({ part, total }: { part: number; total: number }) {
+  if (total < POCS_TRENS) return null;
+  return (
+    <span className="barra c-dad" aria-hidden="true">
+      <span style={{ width: `${(part / total) * 100}%` }} />
+    </span>
   );
 }
 
@@ -182,7 +251,7 @@ function Periode(props: { dies: Dies; setDies: (d: Dies) => void; periode: Dia[]
   const primer = props.periode.at(-1);
   const darrer = props.periode[0];
   return (
-    <>
+    <div className="periode-fila">
       <fieldset className="periode">
         <legend className="visualment-amagat">Període</legend>
         {PERIODES.map((p) => (
@@ -201,10 +270,10 @@ function Periode(props: { dies: Dies; setDies: (d: Dies) => void; periode: Dia[]
         <p className="secundari">
           {primer === darrer
             ? `${elDia(primer.dia)}, fins a les ${horaDe(primer.darrera)}.`
-            : `Del ${nomDia(primer.dia)} al ${nomDia(darrer.dia)}, fins a les ${horaDe(darrer.darrera)}.`}
+            : `${interval(primer.dia, darrer.dia)}, fins a les ${horaDe(darrer.darrera)}.`}
         </p>
       )}
-    </>
+    </div>
   );
 }
 
@@ -218,18 +287,23 @@ function Linies({ linies }: { linies: Fila[] }) {
         const pocs = total < POCS_TRENS;
         return (
           <li key={linia}>
-            <span className="codi-linia">{linia}</span>
+            <span className="codi-linia">
+              <span className="visualment-amagat">Línia </span>
+              {linia}
+            </span>
             {pocs ? (
-              <span className="pocs">pocs trens</span>
+              <span className="pocs">Pocs trens</span>
             ) : (
-              <span className="barra" aria-hidden="true">
-                <span className="ple" style={{ width: `${(part / total) * 100}%` }} />
+              <span className="barra c-dad" aria-hidden="true">
+                <span style={{ width: `${(part / total) * 100}%` }} />
               </span>
             )}
             <span className="xifra">
-              {part} de {trens(total)}
-              {!pocs && <strong> · {percentatge(part, total)}</strong>}
-              {nota && <span className="secundari"> · {nota}</span>}
+              {!pocs && <strong>{percentatge(part, total)}</strong>}
+              <span>
+                {xifra(part)} {deTrens(total)}
+              </span>
+              {nota && <span className="nota-linia">{nota}</span>}
             </span>
           </li>
         );
@@ -252,25 +326,27 @@ function Columnes(props: {
   return (
     <figure className="columnes">
       <figcaption className="titol-bloc">{props.titol}</figcaption>
-      <div className="grafic" aria-hidden="true">
-        <span className="referencia" style={{ bottom: '50%' }}>
-          50&nbsp;%
-        </span>
-        <div className="eix">
-          {files.map(({ d, part, total }) => (
-            <span key={d.dia} className="columna">
-              {total >= POCS_TRENS && (
-                <span className="ple" style={{ height: `${(part / total) * 100}%` }} />
-              )}
-            </span>
-          ))}
+      <div className="marc-grafic" aria-hidden="true">
+        <div className="grafic">
+          <span className="referencia" style={{ bottom: '50%' }}>
+            <span>50&nbsp;%</span>
+          </span>
+          <div className="eix">
+            {files.map(({ d, part, total }) => (
+              <span key={d.dia} className="columna">
+                {total >= POCS_TRENS && (
+                  <span className="ple" style={{ height: `${(part / total) * 100}%` }} />
+                )}
+              </span>
+            ))}
+          </div>
         </div>
+        <p className="secundari eix-dates">
+          <span>{files[0] && nomDiaCurt(files[0].d.dia)}</span>
+          <span>{darrer && `${elDia(darrer.d.dia)}, fins a les ${horaDe(darrer.d.darrera)}`}</span>
+        </p>
       </div>
-      <p className="secundari eix-dates" aria-hidden="true">
-        <span>{files[0] && nomDiaCurt(files[0].d.dia)}</span>
-        <span>{darrer && `${elDia(darrer.d.dia)}, fins a les ${horaDe(darrer.d.darrera)}`}</span>
-      </p>
-      <details>
+      <details className="xifres-dia">
         <summary>Les xifres de cada dia</summary>
         <div className="taula">
           <table>
@@ -286,8 +362,8 @@ function Columnes(props: {
               {[...files].reverse().map(({ d, part, total, p }) => (
                 <tr key={d.dia}>
                   <th scope="row">{nomDia(d.dia)}</th>
-                  <td>{part}</td>
-                  <td>{total}</td>
+                  <td>{xifra(part)}</td>
+                  <td>{xifra(total)}</td>
                   <td>{total < POCS_TRENS ? '—' : p}</td>
                 </tr>
               ))}
@@ -325,12 +401,12 @@ function AvisosMetro({ avisos }: { avisos: AvisMetro[] }) {
           <details>
             <summary>
               <span className="codi-linia">{linia}</span>
-              {llista.length === 1 ? '1 avís' : `${llista.length} avisos`}
+              <span>{llista.length === 1 ? '1 avís' : `${llista.length} avisos`}</span>
             </summary>
             <ul>
               {llista.map((a) => (
-                <li key={a.id} className="secundari">
-                  {a.estacions.length > 0 && `${a.estacions.join(', ')}: `}
+                <li key={a.id}>
+                  {a.estacions.length > 0 && <strong>{a.estacions.join(', ')}: </strong>}
                   {a.textos.join(' ')}
                 </li>
               ))}

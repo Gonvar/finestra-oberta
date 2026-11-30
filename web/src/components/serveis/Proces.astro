@@ -1,0 +1,49 @@
+---
+// Un procés de selecció. El navegador clona el primer per pintar els altres (llista.ts), així que cada
+// camp que canvia porta un data-camp i hi és sempre, encara que sigui buit.
+import type { Proces } from '../../dades/oposicions.ts';
+import { nombre } from './format.ts';
+import { SENSE_VALOR, termini } from './termini.ts';
+
+type Props = { p: Proces; avui: string };
+const { p, avui } = Astro.props;
+const t = termini(p.fi, p.hora_fi, p.observacions_termini, avui);
+---
+
+<li class="servei targeta" data-fila>
+  <p class="termini">
+    <span class="falta" data-camp="falta" data-aviat={String(t.aviat)} hidden={t.falta === null}
+      >{t.falta}</span
+    >
+    <span data-camp="termini">{t.text}</span>
+  </p>
+  <h3 class="titol-servei" data-camp="titol">{p.titol}</h3>
+  <p class="qui">
+    <span data-camp="institucio">{p.institucio}</span>
+    <span class="secundari" data-camp="ambit">{p.ambit}</span>
+  </p>
+  <p class="borsa" data-camp="borsa" hidden={!p.borsa_treball}>Borsa de treball</p>
+  <dl class="dades-servei">
+    <div>
+      <dt>Places</dt>
+      <dd class="import" data-camp="places">{nombre(p.places)}</dd>
+    </div>
+    <div>
+      <dt>Personal</dt>
+      <dd data-camp="personal">{p.tipus_personal ?? SENSE_VALOR}</dd>
+    </div>
+    <div class="ample">
+      <dt>Titulació</dt>
+      <dd data-camp="grup">{p.grup_titulacio ?? SENSE_VALOR}</dd>
+    </div>
+    <div class="ample">
+      <dt>Com es tria</dt>
+      <dd data-camp="sistema">{p.sistema_seleccio ?? SENSE_VALOR}</dd>
+    </div>
+  </dl>
+  <p class="enllacos">
+    <a class="enllac-servei" data-camp="url" href={p.url}>
+      Fitxa al CIDO <span class="domini" data-camp="domini">{new URL(p.url).hostname}</span>
+    </a>
+  </p>
+</li>

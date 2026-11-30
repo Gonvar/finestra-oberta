@@ -3,82 +3,453 @@ import Pagina from '../layouts/Pagina.astro';
 import Cercador from '../components/Cercador.tsx';
 import BlocInstitucio from '../components/BlocInstitucio.astro';
 import Cronologia from '../components/Cronologia.astro';
-import Xifra from '../components/Xifra.astro';
 import BlocIA from '../components/BlocIA.astro';
-import { blocs, cronologia, preguntes, respostes, xifra } from '../dades/portada.ts';
+import { cercables, cronologia, peces, preguntes, respostes } from '../dades/portada.ts';
+
+// «Què ha passat» només surt quan hi ha fets: una secció buida no respon cap pregunta.
+const ambCronologia = cronologia.length > 0;
 
 const llocs = [
-  { nom: 'Què ha passat', href: '#cronologia' },
-  ...blocs.flatMap((b) => (b.href?.startsWith('#') ? [{ nom: b.titol, href: b.href }] : [])),
+  ...preguntes.map((p) => ({ nom: p.text, href: p.href })),
+  ...cercables.seccions,
+  ...(ambCronologia ? [{ nom: 'Què ha passat', href: '#cronologia' }] : []),
 ];
+
+// Les preguntes entren una rere l'altra amb un pas que s'escurça: es llegeix com una onada i no com
+// una cua, i l'última arriba en uns 220 ms. L'ordre multiplica els 40 ms de `.entra`.
+const ordreVull = (i: number) => (2 + 1.1 * i - 0.08 * i * i).toFixed(2);
 ---
 
 <Pagina cerca>
   <main class="contingut" id="principal">
     <section class="portada" aria-labelledby="portada-titol">
-      <h1 id="portada-titol" class="entra">
-        Què decideix el Govern.<br /><span class="segona">Ara, a la vista.</span>
-      </h1>
-      <p class="entradeta entra" style="--ordre: 1">
-        Les dades obertes de les institucions catalanes, amb la font i la data de cada dada.
+      {/* El títol, l'entradeta i el cercador no es mouen: s'han de poder llegir i fer servir de seguida. */}
+      <div class="presenta">
+        <h1 id="portada-titol" class="titol-portada">Com es governa Catalunya, i qui decideix què</h1>
+        <p class="entradeta">
+          El Parlament, el Govern, els ajuntaments i els diners públics, explicats amb dades oficials.
+          Cada xifra porta la font i la data.
+        </p>
+        <div class="cerca">
+          <Cercador
+            client:load
+            exemple="Municipi o persona"
+            respostes={respostes}
+            llocs={llocs}
+            municipis={cercables.municipis}
+            persones={cercables.persones}
+          />
+        </div>
+      </div>
+
+      <nav class="vull targeta" aria-labelledby="vull-titol">
+        <h2 id="vull-titol" class="titol-bloc">Vull saber…</h2>
+        <ul>
+          {
+            preguntes.map((p, i) => (
+              <li class={`c-${p.color} entra`} style={`--ordre: ${ordreVull(i)}`}>
+                <a href={p.href}>{p.text}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </section>
+
+    <section class="seccio sistema" aria-labelledby="sistema-titol">
+      <h2 class="titol-seccio revela" id="sistema-titol">Qui decideix què</h2>
+      <p class="entradeta revela">
+        Tu votes el Parlament i el teu ajuntament. El Parlament tria qui presideix el Govern, i el
+        Govern gasta el pressupost.
       </p>
-      <div class="entra" style="--ordre: 2">
-        <Cercador client:load exemple="Quanta gent viu al meu municipi?" preguntes={preguntes} respostes={respostes} llocs={llocs} />
-      </div>
+
+      <ul class="mapa">
+        <li class="tu targeta c-ciu" data-apareix>
+          <svg class="figura" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="24" fill="var(--ciu-tint)"></circle>
+            <circle cx="24" cy="19" r="7" fill="var(--ciu)"></circle>
+            <path d="M11 39c2-7.5 7-11 13-11s11 3.5 13 11" fill="var(--ciu)"></path>
+          </svg>
+          <h3 class="tu-titol">Tu</h3>
+          <p class="tu-frase">
+            Votes a les eleccions. I fas servir els serveis públics, de l’escola al centre de salut.
+          </p>
+          <a class="boto" href="/com-funciona/">Com funciona, pas a pas</a>
+        </li>
+        {peces.map((peca) => <BlocInstitucio peca={peca} />)}
+      </ul>
     </section>
 
-    <section class="seccio" aria-labelledby="institucions-titol">
-      <h2 class="visualment-amagat" id="institucions-titol">Institucions</h2>
-      <div class="blocs">
-        {blocs.map((bloc, i) => <BlocInstitucio bloc={bloc} ordre={3 + i} />)}
-      </div>
-    </section>
-
-    <Cronologia fets={cronologia} />
-    <Xifra xifra={xifra} />
+    {ambCronologia && <Cronologia fets={cronologia} />}
     <BlocIA />
   </main>
 </Pagina>
 
 <style>
+  /* Portada ----------------------------------------------------------------------------- */
+
   .portada {
-    padding-top: clamp(3.5rem, 9vw, 6.5rem);
-  }
-
-  h1 {
-    font-size: clamp(3rem, 8.4vw, 6rem);
-    font-weight: 600;
-    line-height: 1.02;
-    letter-spacing: -0.045em;
-    text-wrap: balance;
-  }
-
-  .segona {
-    color: var(--gov);
-  }
-
-  .entradeta {
-    margin-top: 1.5rem;
-    max-width: 36rem;
-    font-size: 1.1875rem;
-    line-height: 1.45;
-    letter-spacing: -0.012em;
-    color: var(--ink-2);
-  }
-
-  .portada > div {
-    margin-top: 2.5rem;
-    max-width: 44rem;
-  }
-
-  .blocs {
     display: grid;
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-top: clamp(2.5rem, 7vw, 5rem);
   }
 
-  @media (min-width: 56.25em) {
-    .blocs {
-      grid-template-columns: repeat(2, 1fr);
+  @media (min-width: 60em) {
+    .portada {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 3.5rem;
+    }
+  }
+
+  .titol-portada {
+    max-width: 14ch;
+  }
+
+  .presenta .entradeta {
+    margin-top: 1.25rem;
+    max-width: 36rem;
+  }
+
+  .cerca {
+    margin-top: 2rem;
+    max-width: 40rem;
+  }
+
+  /* Vull saber… -------------------------------------------------------------------------- */
+
+  .vull {
+    padding: 1.25rem 0.5rem 0.5rem;
+  }
+
+  .vull h2 {
+    padding: 0 1rem 0.5rem;
+  }
+
+  .vull ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .vull li + li {
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .vull a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--r-s);
+    color: var(--ink);
+    font-weight: 550;
+    text-decoration: none;
+    transition: background-color var(--t-boto) var(--ease-out);
+  }
+
+  .vull a::before {
+    content: '';
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 3px;
+    background: var(--color);
+  }
+
+  @media (hover: hover) {
+    .vull a:hover {
+      background: var(--tint);
+    }
+  }
+
+  .vull a:active {
+    background: var(--tint);
+  }
+
+  /* Qui decideix què ------------------------------------------------------------------------ */
+
+  .sistema .entradeta {
+    margin-top: 1rem;
+  }
+
+  .mapa {
+    --entre: 2.75rem;
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--entre);
+  }
+
+  /* Es llegeix de dalt a baix a totes les amplades, com l'ordre del codi i del tabulador: primer
+     tu, després el que tries amb el vot i, a sota, el que en depèn. Des de 56 em, el Parlament i
+     els municipis van de costat, i el Govern i els diners sota el Parlament. */
+  @media (min-width: 56em) {
+    .mapa {
+      --entre: 3.5rem;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        'tu tu'
+        'par mun'
+        'gov din';
+      column-gap: var(--entre);
+    }
+
+    .mapa > .tu {
+      grid-area: tu;
+    }
+    .mapa > :global(.peca-par) {
+      grid-area: par;
+    }
+    .mapa > :global(.peca-mun) {
+      grid-area: mun;
+    }
+    .mapa > :global(.peca-gov) {
+      grid-area: gov;
+    }
+    .mapa > :global(.peca-din) {
+      grid-area: din;
+    }
+  }
+
+  .tu {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'figura titol'
+      'frase frase'
+      'boto boto';
+    align-items: center;
+    gap: 0.75rem 1rem;
+    background: var(--surface);
+    box-shadow:
+      inset 0 0 0 2px var(--ciu-tint),
+      var(--ombra-1);
+  }
+
+  .figura {
+    grid-area: figura;
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .tu-titol {
+    grid-area: titol;
+    font-size: 1.75rem;
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ciu);
+  }
+
+  .tu-frase {
+    grid-area: frase;
+    color: var(--ink-2);
+    max-width: 34rem;
+  }
+
+  .tu .boto {
+    grid-area: boto;
+    justify-self: start;
+    --color: var(--ciu);
+  }
+
+  @media (min-width: 40em) {
+    .tu {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas:
+        'figura titol boto'
+        'figura frase boto';
+      align-items: end;
+      row-gap: 0.25rem;
+      column-gap: 1.25rem;
+      padding: 1.5rem 1.75rem;
+    }
+
+    .figura {
+      width: 3.5rem;
+      height: 3.5rem;
+      align-self: center;
+    }
+
+    .tu-frase {
+      align-self: start;
+    }
+
+    .tu .boto {
+      align-self: center;
+    }
+  }
+
+  /* Les línies diuen qui tria qui: cada peça dibuixa la que li arriba, del color de qui la tria.
+     El text de la relació és a la peça; la línia només ho fa veure. Al mòbil surt sota el quadret
+     de color del títol, i així uneix les institucions. */
+  .mapa > :global(.peca)::before {
+    content: '';
+    position: absolute;
+    left: calc(1.75rem - 1.5px);
+    bottom: 100%;
+    width: 3px;
+    height: var(--entre);
+    border-radius: 3px;
+    background: var(--linia);
+    transform-origin: top;
+    transition: opacity var(--t-bloc) var(--ease-out);
+  }
+
+  @media (min-width: 30em) {
+    .mapa > :global(.peca)::before {
+      left: calc(2.125rem - 1.5px);
+    }
+  }
+
+  .mapa > :global(.peca-par),
+  .mapa > :global(.peca-mun) {
+    --linia: var(--ciu);
+  }
+  .mapa > :global(.peca-gov) {
+    --linia: var(--par);
+  }
+  .mapa > :global(.peca-din) {
+    --linia: var(--gov);
+  }
+
+  /* Al mòbil, els municipis segueixen els diners però no en depenen: sense línia. */
+  .mapa > :global(.peca-mun)::before {
+    display: none;
+  }
+
+  @media (min-width: 56em) {
+    .mapa > :global(.peca)::before {
+      left: 50%;
+      margin-left: -1.5px;
+    }
+
+    .mapa > :global(.peca-mun)::before {
+      display: block;
+    }
+
+    .mapa > :global(.peca-din)::before {
+      left: auto;
+      right: 100%;
+      bottom: auto;
+      top: 50%;
+      width: var(--entre);
+      height: 3px;
+      margin: -1.5px 0 0;
+      transform-origin: left;
+    }
+  }
+
+  /* En passar per sobre d'una peça o en arribar-hi amb el teclat, les línies que no la toquen
+     s'apaguen: es veu de qui depèn i qui en depèn. El text de la relació ja ho diu a cada peça. */
+  @media (hover: hover) {
+    .mapa:has(> li:hover) > :global(.peca)::before {
+      opacity: 0.2;
+    }
+  }
+
+  .mapa:has(> li :focus-visible) > :global(.peca)::before {
+    opacity: 0.2;
+  }
+
+  @media (hover: hover) {
+    .mapa:has(> .tu:hover) > :global(:is(.peca-par, .peca-mun))::before,
+    .mapa:has(> :global(.peca-par):hover) > :global(:is(.peca-par, .peca-gov))::before,
+    .mapa:has(> :global(.peca-mun):hover) > :global(.peca-mun)::before,
+    .mapa:has(> :global(.peca-gov):hover) > :global(:is(.peca-gov, .peca-din))::before,
+    .mapa:has(> :global(.peca-din):hover) > :global(.peca-din)::before {
+      opacity: 1;
+    }
+  }
+
+  .mapa:has(> .tu :focus-visible) > :global(:is(.peca-par, .peca-mun))::before,
+  .mapa:has(> :global(.peca-par) :focus-visible) > :global(:is(.peca-par, .peca-gov))::before,
+  .mapa:has(> :global(.peca-mun) :focus-visible) > :global(.peca-mun)::before,
+  .mapa:has(> :global(.peca-gov) :focus-visible) > :global(:is(.peca-gov, .peca-din))::before,
+  .mapa:has(> :global(.peca-din) :focus-visible) > :global(.peca-din)::before {
+    opacity: 1;
+  }
+
+  /* L'entrada segueix el camí del vot: primer tu; després, la línia que surt de tu i la peça que
+     tries; i a l'últim, el que en depèn. Cada fila del mapa apareix quan hi arribes, i dins de la
+     fila la línia es dibuixa just abans que hi arribi la peça. Al Govern i els diners, la línia que
+     els uneix surt quan el Govern ja arriba, i la barra del que s'ha gastat creix amb els diners.
+     Sense JavaScript o amb el moviment reduït, Moviment.astro no posa `.moviment` i tot hi és des
+     del principi. */
+  .mapa > :global(.peca) {
+    --t-linia: 0ms;
+    --t-carta: 120ms;
+  }
+
+  @media (min-width: 56em) {
+    .mapa > :global(.peca-mun) {
+      --t-linia: 60ms;
+      --t-carta: 180ms;
+    }
+
+    .mapa > :global(.peca-din) {
+      --t-linia: 200ms;
+      --t-carta: 260ms;
+    }
+  }
+
+  :global(.moviment) .mapa > .tu[data-apareix]:not([data-vist]),
+  :global(.moviment) .mapa > :global(.peca[data-apareix]:not([data-vist])) :global(.carta) {
+    opacity: 0;
+  }
+
+  :global(.moviment) .mapa > :global(.peca[data-apareix]:not([data-vist]))::before {
+    transform: scaleY(0);
+  }
+
+  :global(.moviment) .mapa > :global(.peca[data-apareix]:not([data-vist])) :global(.barra > span) {
+    animation: none;
+    transform: scaleX(0);
+  }
+
+  @keyframes dibuixa-v {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes dibuixa-h {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  :global(.moviment) .mapa > .tu[data-vist] {
+    animation: entra 500ms var(--ease-out) backwards;
+  }
+
+  :global(.moviment) .mapa > :global(.peca[data-vist]) :global(.carta) {
+    animation: entra 500ms var(--ease-out) var(--t-carta) backwards;
+  }
+
+  :global(.moviment) .mapa > :global(.peca[data-vist])::before {
+    animation: dibuixa-v 320ms var(--ease-out) var(--t-linia) backwards;
+  }
+
+  /* La barra creix amb la targeta i no amb el desplaçament, com a la resta del web: si no, creixeria
+     abans que la targeta hi fos. Acaba alhora que el percentatge del text, que compta 900 ms. */
+  :global(.moviment) .mapa > :global(.peca[data-vist]) :global(.barra > span) {
+    animation: creix 640ms var(--ease-out) var(--t-carta) backwards;
+    animation-timeline: auto;
+  }
+
+  @media (min-width: 56em) {
+    :global(.moviment) .mapa > :global(.peca-din[data-apareix]:not([data-vist]))::before {
+      transform: scaleX(0);
+    }
+
+    :global(.moviment) .mapa > :global(.peca-din[data-vist])::before {
+      animation-name: dibuixa-h;
     }
   }
 </style>

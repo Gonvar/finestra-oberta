@@ -1,0 +1,223 @@
+---
+// El Parlament en petit: cada punt és un escó, on el situa el mapa d'escons del Parlament i amb el
+// color que la font dona a cada grup. La llegenda, al costat, diu el nom i els escons de cada grup,
+// i és el que llegeix un lector de pantalla: el color no és mai l'única pista.
+// En passar per sobre d'un grup de la llegenda, o en arribar-hi amb el teclat, la resta s'apaguen; en
+// prémer-lo, el grup queda marcat fins que es torna a prémer.
+import { marc, parlamentAra } from '../../dades/com-funciona.ts';
+import { nombre } from '../../dades/institucions.ts';
+
+const RADI = 9;
+const { viewBox } = marc(parlamentAra.seients, RADI);
+// Els escons s'omplen en l'ordre de la font: primer tots els d'un grup, després els del següent.
+const perGrup = parlamentAra.grups.map((_, g) =>
+  parlamentAra.seients.flatMap((s, i) => (s.grup === g ? [{ ...s, i }] : [])),
+);
+---
+
+<div class="parlament">
+  <div class="disposicio">
+    <figure class="hemicicle" data-apareix>
+      <svg {viewBox} role="img" aria-labelledby="hemicicle-text">
+        <title id="hemicicle-text">
+          Els {nombre(parlamentAra.escons)} escons del Parlament, pintats amb el color del grup de cada persona
+          diputada. Els escons de cada grup són a la llista del costat.
+        </title>
+        {
+          perGrup.map((seients, g) => (
+            <g data-grup={g}>
+              {seients.map((s) => (
+                <circle cx={s.x} cy={s.y} r={RADI} fill={s.color} style={`--i: ${s.i}`} />
+              ))}
+            </g>
+          ))
+        }
+      </svg>
+    </figure>
+    <ol class="llegenda" aria-label="Escons per grup">
+      {
+        parlamentAra.grups.map((g, i) => (
+          <li>
+            <button type="button" class="grup" data-grup={i} aria-pressed="false">
+              <span class="mostra" style={`background: ${g.color}`} aria-hidden="true" />
+              <span class="noms">
+                <span class="sigla">{g.sigla}</span>
+                <span class="nom">{g.nom}</span>
+              </span>
+              <span class="escons">
+                {nombre(g.escons)}
+                <span class="visualment-amagat"> escons</span>
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</div>
+
+<script>
+  // Marca un grup: el root rep `data-actiu` i el grup, `.actiu`; el CSS apaga la resta. Passar per sobre o
+  // arribar-hi amb el teclat el marca mentre hi ets; prémer-lo el deixa fixat.
+  for (const caixa of document.querySelectorAll<HTMLElement>('.parlament')) {
+    const botons = [...caixa.querySelectorAll<HTMLButtonElement>('button[data-grup]')];
+    const grups = [...caixa.querySelectorAll<SVGGElement>('g[data-grup]')];
+    let fixat: string | null = null;
+
+    const marca = (grup: string | null) => {
+      if (grup === null) delete caixa.dataset.actiu;
+      else caixa.dataset.actiu = grup;
+      for (const el of [...botons, ...grups]) el.classList.toggle('actiu', el.dataset.grup === grup);
+    };
+
+    for (const boto of botons) {
+      const grup = boto.dataset.grup as string;
+      // Només el ratolí: en una pantalla tàctil, el toc ja és un clic.
+      boto.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && marca(grup));
+      boto.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && marca(fixat));
+      boto.addEventListener('focus', () => marca(grup));
+      boto.addEventListener('blur', () => marca(fixat));
+      boto.addEventListener('click', () => {
+        fixat = fixat === grup ? null : grup;
+        for (const b of botons) b.setAttribute('aria-pressed', String(b.dataset.grup === fixat));
+        marca(fixat ?? grup);
+      });
+    }
+  }
+</script>
+
+<style>
+  .parlament {
+    container-type: inline-size;
+  }
+
+  .hemicicle {
+    margin: 0;
+  }
+
+  /* Amb prou amplada, l'hemicicle a l'esquerra i la llegenda al costat. */
+  @container (min-width: 40em) {
+    .disposicio {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .llegenda {
+      margin-top: 0;
+    }
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 26rem;
+    margin: 0 auto;
+  }
+
+  /* Un contorn fi perquè els colors clars de la font es vegin sobre el blanc. */
+  circle {
+    stroke: rgb(20 22 31 / 0.18);
+    stroke-width: 1;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  g {
+    transition: opacity 160ms var(--ease-out);
+  }
+
+  .parlament[data-actiu] g:not(.actiu) {
+    opacity: 0.18;
+  }
+
+  /* L'entrada: els escons s'encenen un darrere l'altre en l'ordre de la font, 4 ms entre cada un, i
+     l'hemicicle és ple en uns 800 ms. Sense moviment, hi són des del principi. */
+  circle {
+    transition:
+      opacity 260ms var(--ease-out),
+      transform 260ms var(--ease-out);
+    transition-delay: calc(var(--i) * 4ms);
+  }
+
+  :global(.moviment) .hemicicle:not([data-vist]) circle {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  .llegenda {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+
+  .llegenda li {
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .grup {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.625rem 0.5rem;
+    border: 0;
+    border-radius: var(--r-s);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out);
+  }
+
+  .grup.actiu {
+    background: var(--bg-2);
+  }
+
+  /* --ink-3 no arriba a l'AA sobre --bg-2 en text petit. */
+  .grup.actiu .nom {
+    color: var(--ink-2);
+  }
+
+  .grup[aria-pressed='true'] .sigla {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .mostra {
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-top: 0.25rem;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px rgb(20 22 31 / 0.18);
+  }
+
+  .noms {
+    display: grid;
+    min-width: 0;
+  }
+
+  .sigla {
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  .nom {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--ink-3);
+    overflow-wrap: anywhere;
+  }
+
+  .escons {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
