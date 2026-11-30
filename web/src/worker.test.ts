@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { cataleg, trossos } from './mcp/dades.ts';
+import { BRANCA, cataleg, trossos } from './mcp/dades.ts';
 import worker, { llancaWorkflow, WORKFLOWS } from './worker.ts';
 
 const procedencia = { data_consulta: '2026-11-23', fitxers: { 'govern.json': 'a'.repeat(64) } };
@@ -15,12 +15,11 @@ const govern = {
 // Els fitxers que genera el build de la web.
 const fitxers: Record<string, unknown> = {
   'dades/govern.json': govern,
-  'conjunts.json': cataleg(procedencia, () => govern),
+  'conjunts.json': cataleg(procedencia, () => govern, BRANCA),
   ...Object.fromEntries(
-    Object.entries(trossos('govern', 'a'.repeat(64), govern, '2026-11-23')).map(([cami, tros]) => [
-      `conjunts/${cami}`,
-      tros,
-    ]),
+    Object.entries(trossos('govern', 'a'.repeat(64), govern, '2026-11-23', BRANCA)).map(
+      ([cami, tros]) => [`conjunts/${cami}`, tros],
+    ),
   ),
 };
 const demanats: string[] = [];
