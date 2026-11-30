@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { SourceError } from '../../../src/comun.ts';
 import {
+  BRANCA,
   signats,
   cataleg,
   consulta,
@@ -47,11 +48,17 @@ const publicats: Record<string, unknown> = { 'govern.json': govern, 'agenda.json
 /** Els fitxers que el build genera per al servidor: /conjunts.json i els trossos de /conjunts/. */
 function web(procedencia: Procedencia, publicats: Record<string, unknown>) {
   const fitxers: Record<string, unknown> = {
-    'conjunts.json': cataleg(procedencia, (fitxer) => publicats[fitxer] as Valor),
+    'conjunts.json': cataleg(procedencia, (fitxer) => publicats[fitxer] as Valor, BRANCA),
   };
   for (const { fitxer, sha256, data_consulta } of signats(procedencia))
     for (const [cami, tros] of Object.entries(
-      trossos(fitxer.replace(/\.json$/, ''), sha256, publicats[fitxer] as Valor, data_consulta),
+      trossos(
+        fitxer.replace(/\.json$/, ''),
+        sha256,
+        publicats[fitxer] as Valor,
+        data_consulta,
+        BRANCA,
+      ),
     ))
       fitxers[`conjunts/${cami}`] = tros;
   return fitxers;
