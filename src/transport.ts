@@ -16,19 +16,21 @@ import {
 import {
   type AlertaBus,
   type AlertaMetro,
+  type AlertaRenfe,
   clauTmb,
   enHora,
   type Estat,
   FGC,
   iso,
+  isoDeSegons,
   liniaViatge,
+  llegeixAvisosRodalies,
   llegeixAvisosTmb,
   nucli,
   NUCLI_RODALIES,
   RENFE_RT,
   type RenfeFeed,
   retardSegons,
-  RUTA,
   TMB,
   type Tren,
   type TripUpdate,
@@ -51,8 +53,6 @@ ${SOURCE}`;
 const OPERADOR = z.enum(['rodalies', 'fgc']).describe('rodalies (Renfe) o fgc.');
 const OPERADOR_TMB = z.enum(['rodalies', 'fgc', 'tmb']).describe('rodalies (Renfe), fgc o tmb.');
 
-const isoDeSegons = (segons: string) => new Date(Number(segons) * 1000).toISOString();
-
 /** El dia a Catalunya, «AAAA-MM-DD». */
 const diaLocal = (ara: Date) =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(ara);
@@ -74,17 +74,6 @@ function agrupa<T>(xs: T[], clau: (x: T) => string) {
 }
 
 // --- Renfe ---
-
-type Traduccio = { text: string; language: string };
-type Alert = {
-  id: string;
-  alert: {
-    activePeriod?: { start?: string; end?: string }[];
-    informedEntity?: { routeId?: string; stopId?: string }[];
-    headerText?: { translation: Traduccio[] };
-    descriptionText?: { translation: Traduccio[] };
-  };
-};
 
 // El llindar és una tria del servidor, no de Renfe: per això va al nom del camp i el retard
 // mitjà i el màxim es donen igualment.
@@ -190,66 +179,17 @@ async function diaRecurs(fetchImpl: Fetch, paquet: string, recurs: string) {
   return (r.last_modified ?? r.created).slice(0, 10);
 }
 
-const textos = (t: { translation: Traduccio[] } | undefined) =>
-  t ? t.translation.map((x) => x.text.trim()) : [];
-
 export async function avisosRodalies(fetchImpl: Fetch) {
   const [feed, estacions] = await Promise.all([
-    getJson<RenfeFeed<Alert>>(fetchImpl, `${RENFE_RT}/alerts.json`),
+    getJson<RenfeFeed<AlertaRenfe>>(fetchImpl, `${RENFE_RT}/alerts.json`),
     estacionsRodalies(fetchImpl),
   ]);
-  const nomEstacio = new Map(estacions.map((e) => [e.codi, e.nom]));
-  // Un mateix avís surt repetit quan afecta moltes rutes: s'ajunten per id.
-  const avisos = new Map<
-    string,
-    {
-      id: string;
-      inici?: string;
-      fi?: string;
-      linies: Set<string>;
-      estacions: Set<string>;
-      textos: string[];
-    }
-  >();
-  for (const { id, alert } of feed.entity ?? []) {
-    const linies: string[] = [];
-    const estacionsAvís: string[] = [];
-    for (const ent of alert.informedEntity ?? []) {
-      if (ent.routeId && nucli(ent.routeId) === NUCLI_RODALIES) {
-        const m = RUTA.exec(ent.routeId);
-        if (!m)
-          throw new SourceError(
-            `Renfe ha publicat un avís amb una ruta d'identificador inesperat: ${ent.routeId}.`,
-          );
-        linies.push(m[2] as string);
-      }
-      // Els codis d'estació no porten el nucli: es reconeixen per la llista d'estacions de Rodalies.
-      const nom = ent.stopId && nomEstacio.get(ent.stopId);
-      if (nom) estacionsAvís.push(nom);
-    }
-    if (linies.length === 0 && estacionsAvís.length === 0) continue;
-    const periode = alert.activePeriod?.[0];
-    const a = avisos.get(id) ?? {
-      id,
-      inici: periode?.start && isoDeSegons(periode.start),
-      fi: periode?.end && isoDeSegons(periode.end),
-      linies: new Set(),
-      estacions: new Set(),
-      textos: [...new Set([...textos(alert.headerText), ...textos(alert.descriptionText)])],
-    };
-    linies.forEach((l) => a.linies.add(l));
-    estacionsAvís.forEach((e) => a.estacions.add(e));
-    avisos.set(id, a);
-  }
+  const avisos = llegeixAvisosRodalies(feed, new Map(estacions.map((e) => [e.codi, e.nom])));
   return {
     operador: 'Rodalies de Catalunya (Renfe)',
     dades_de: isoDeSegons(feed.header.timestamp),
-    total: avisos.size,
-    avisos: [...avisos.values()].map((a) => ({
-      ...a,
-      linies: [...a.linies].sort((x, y) => x.localeCompare(y, 'ca', { numeric: true })),
-      estacions: [...a.estacions],
-    })),
+    total: avisos.length,
+    avisos,
   };
 }
 

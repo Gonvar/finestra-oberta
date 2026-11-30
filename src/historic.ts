@@ -1,5 +1,5 @@
 // L'històric del transport públic: cada mitja hora, una foto de com van els trens de Rodalies i
-// d'FGC i dels avisos de TMB, feta a partir de les respostes dels operadors, que es desen tal com
+// d'FGC i dels avisos de Rodalies i de TMB, feta a partir de les respostes dels operadors, que es desen tal com
 // van arribar. De les fotos d'un dia en surt el resum del dia, que és el que mostra la web.
 // Vegeu docs/transport.md.
 import { createHash } from 'node:crypto';
@@ -7,7 +7,9 @@ import { esTall, FontNoRespon, SourceError, TEMPS_LIMIT_MS, type Fetch } from '.
 import {
   enHora,
   FGC,
+  isoDeSegons,
   liniaViatge,
+  llegeixAvisosRodalies,
   llegeixAvisosTmb,
   NUCLI_RODALIES,
   nucli,
@@ -16,6 +18,7 @@ import {
   TMB,
   type AlertaBus,
   type AlertaMetro,
+  type AlertaRenfe,
   type Estat,
   type RenfeFeed,
   type Tren,
@@ -25,6 +28,7 @@ import {
 /** Les respostes que fan una foto. L'adreça de TMB es desa sense la clau. */
 export const FONTS = {
   rodalies: `${RENFE_RT}/trip_updates.json`,
+  'rodalies-avisos': `${RENFE_RT}/alerts.json`,
   fgc: `${FGC}/posicionament-dels-trens/exports/json?select=id%2Clin%2Cen_hora`,
   'fgc-metadades': `${FGC}/posicionament-dels-trens`,
   'tmb-metro': `${TMB}/alerts/metro/channels/WEB`,
@@ -90,6 +94,7 @@ export function construeixFoto(
     return r;
   };
   const feed = json<RenfeFeed<TripUpdate>>(resposta('rodalies'), 'rodalies');
+  const avisos = json<RenfeFeed<AlertaRenfe>>(resposta('rodalies-avisos'), 'rodalies-avisos');
   const rodalies: Record<string, { retards: Record<string, number | null>; cancellats: string[] }> =
     {};
   for (const e of feed.entity ?? []) {
@@ -125,6 +130,12 @@ export function construeixFoto(
       linies: rodalies,
     },
     fgc,
+    avisos_rodalies: {
+      dades_de: isoDeSegons(avisos.header.timestamp),
+      // Sense la llista d'estacions de data.renfe.com, perquè si no respon no es perdi la foto dels
+      // trens: un avís que només diu l'estació, sense la línia, no hi surt. És a la còpia.
+      avisos: llegeixAvisosRodalies(avisos, new Map()).map(({ estacions: _, ...a }) => a),
+    },
     tmb: llegeixAvisosTmb(
       json<Estat<{ alerts: AlertaMetro[] }>>(resposta('tmb-metro'), 'tmb-metro'),
       json<Estat<{ alerts: AlertaBus[] }>>(resposta('tmb-bus'), 'tmb-bus'),
@@ -172,13 +183,24 @@ export async function baixa(fetchImpl: Fetch, url: string, params: Record<string
 /**
  * Tot el que s'ha vist un dia, tren a tren, perquè cada tren es compti un sol cop encara que surti
  * a moltes fotos. De Rodalies es desa el retard més gran que se n'ha vist; d'FGC, si algun cop no
- * anava en hora; de TMB, cada avís amb la primera i l'última foto on surt.
+ * anava en hora; dels avisos de Rodalies i de TMB, cada avís amb la primera i l'última foto on surt.
  */
 export type Dia = {
   dia: string;
   fotos: string[];
   rodalies: Record<string, { retards: Record<string, number | null>; cancellats: string[] }>;
   fgc: Record<string, Record<string, boolean | null>>;
+  avisos_rodalies: Record<
+    string,
+    {
+      inici?: string;
+      fi?: string;
+      linies: string[];
+      textos: string[];
+      primer: string;
+      darrer: string;
+    }
+  >;
   tmb: Record<
     string,
     { xarxa: 'metro' | 'bus'; linies: string[]; text: string; primer: string; darrer: string }
@@ -192,12 +214,14 @@ const maxim = (a: number | null | undefined, b: number | null) =>
 const pitjor = (a: boolean | null | undefined, b: boolean | null) =>
   a === false || b === false ? false : a === true || b === true ? true : null;
 
-export function afegeixFoto(anterior: Dia | null, foto: Foto): Dia {
+/** Els dies desats abans que la foto llegís els avisos de Renfe (30/11/2026) no en tenen. */
+export type DiaDesat = Omit<Dia, 'avisos_rodalies'> & Partial<Pick<Dia, 'avisos_rodalies'>>;
+
+export function afegeixFoto(anterior: DiaDesat | null, foto: Foto): Dia {
   if (anterior && anterior.dia !== foto.dia)
     throw new SourceError(`El resum del ${anterior.dia} no és el del dia de la foto, ${foto.dia}.`);
-  const dia: Dia = structuredClone(
-    anterior ?? { dia: foto.dia, fotos: [], rodalies: {}, fgc: {}, tmb: {} },
-  );
+  const desat = anterior ?? { dia: foto.dia, fotos: [], rodalies: {}, fgc: {}, tmb: {} };
+  const dia: Dia = structuredClone({ ...desat, avisos_rodalies: desat.avisos_rodalies ?? {} });
   if (dia.fotos.includes(foto.consultat)) return dia;
   dia.fotos.push(foto.consultat);
   // Un tren que en alguna foto surt cancel·lat compta com a cancel·lat, i no també com a circulant.
@@ -213,6 +237,10 @@ export function afegeixFoto(anterior: Dia | null, foto: Foto): Dia {
   for (const [linia, trens] of Object.entries(linies)) {
     const d = (dia.fgc[linia] ??= {});
     for (const [id, h] of Object.entries(trens)) d[id] = pitjor(d[id], h);
+  }
+  for (const { id, ...a } of foto.avisos_rodalies.avisos) {
+    const d = dia.avisos_rodalies[id];
+    dia.avisos_rodalies[id] = { ...a, primer: d?.primer ?? foto.consultat, darrer: foto.consultat };
   }
   const avisos = [
     ...foto.tmb.metro.map((a) => ({
