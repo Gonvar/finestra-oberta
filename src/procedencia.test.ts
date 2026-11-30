@@ -486,6 +486,29 @@ test('una font dividida en dues es reparteix les còpies publicades del grup ant
   await rm(desti, { recursive: true });
 });
 
+test('una font nova que no venia del grup antic no impedeix repartir-lo', async () => {
+  const carpeta = await mkdtemp(join(tmpdir(), 'procedencia-'));
+  caiguda = false;
+  const unida: Construeix = async (fetchImpl, data, pausa) => ({
+    ...(await construeix(fetchImpl, data, pausa)),
+    ...(await altra(fetchImpl, data, pausa)),
+  });
+  await genera(carpeta, dues, '2026-11-22', { antiga: unida }, 0);
+  const altraAhir = await readFile(join(carpeta, 'altra.json'), 'utf8');
+  const nova: Construeix = async (_fetchImpl, data) => ({ 'nova.json': { data } });
+  caiguda = true;
+  const { fallades } = await genera(carpeta, dues, '2026-11-23', { ...duesFonts, nova }, 0);
+  caiguda = false;
+  assert.deepEqual(Object.keys(fallades), ['altra']);
+  assert.equal(await readFile(join(carpeta, 'altra.json'), 'utf8'), altraAhir);
+  assert.deepEqual(Object.keys((await llegeixProcedencia(carpeta)).grups), [
+    'font',
+    'altra',
+    'nova',
+  ]);
+  await rm(carpeta, { recursive: true });
+});
+
 test('no es reparteix un grup antic si les fonts noves no en surten iguals', async () => {
   const carpeta = await mkdtemp(join(tmpdir(), 'procedencia-'));
   caiguda = false;
