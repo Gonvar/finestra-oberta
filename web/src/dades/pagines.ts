@@ -108,7 +108,7 @@ export const pagines: Pagina[] = [
       'Quants trens de Rodalies i d’FGC van amb retard, línia a línia, i els avisos del metro de TMB.',
     previsualitzacio: {
       titol: 'Com van els trens',
-      frase: 'Rodalies, FGC i TMB, línia a línia, amb una foto cada mitja hora.',
+      frase: 'Rodalies, FGC i TMB, línia a línia, amb una foto cada matí.',
       institucio: 'dad',
     },
   },

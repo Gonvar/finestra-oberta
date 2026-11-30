@@ -43,7 +43,7 @@ Sense `TMB_APP_ID` i `TMB_APP_KEY`, les eines de Rodalies i d'FGC funcionen igua
 
 ## Històric i pàgina «Com van els trens»
 
-El workflow [`transport.yml`](../.github/workflows/transport.yml) fa una foto cada mitja hora (als minuts 7 i 37) i la publica a [historic.finestraoberta.cat](https://historic.finestraoberta.cat), un bucket R2 de Cloudflare de lectura pública. La pàgina [finestraoberta.cat/transport](https://finestraoberta.cat/transport/) en llegeix el resum des del navegador, perquè la web només es compila un cop al dia.
+El workflow [`transport.yml`](../.github/workflows/transport.yml) fa una foto cada dia a les 5:01 UTC (les 6:01 a l'hivern i les 7:01 a l'estiu a Barcelona) i la publica a [historic.finestraoberta.cat](https://historic.finestraoberta.cat), un bucket R2 de Cloudflare de lectura pública. La pàgina [finestraoberta.cat/transport](https://finestraoberta.cat/transport/) en llegeix el resum des del navegador, perquè la web només es compila un cop al dia.
 
 Cada foto ([src/foto-transport.ts](../src/foto-transport.ts)) llegeix les mateixes fonts que les eines `retards` i `avisos`: el GTFS-RT de Renfe, el Geotren d'FGC i els avisos de metro i de bus de TMB.
 
