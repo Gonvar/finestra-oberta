@@ -1,17 +1,63 @@
 // Tots els fitxers que publica el workflow de dades, agrupats per font. src/dades.ts els genera i
 // src/verifica-dades.ts els torna a construir a partir de les còpies de cada font, amb aquestes
-// mateixes funcions. Cada font té les seves còpies: si una no respon, les altres es publiquen igual.
+// mateixes funcions. Cada font té les seves còpies: si una falla, les altres es publiquen igual. Per
+// això cada grup és tan petit com permeten les dependències: un municipi que no quadra no ha de
+// deixar el Govern ni el Parlament sense actualitzar.
+import { readFile } from 'node:fs/promises';
 import { construirActivitat } from './activitat.ts';
+import { construirAgenda } from './agenda.ts';
+import { construirAjuntaments } from './ajuntaments.ts';
 import { construirAjuts } from './ajuts.ts';
 import type { Fetch } from './comun.ts';
 import { construirContractes } from './contractes.ts';
-import { construirInstitucions } from './institucions.ts';
+import { construirDiputats } from './diputats.ts';
+import { construirEleccionsMunicipals } from './eleccions.ts';
+import {
+  construirGovern,
+  construirParlament,
+  construirTransparencia,
+  llegirPerfils,
+  PERFILS_GOVERN,
+} from './institucions.ts';
+import { construirMapa } from './mapa.ts';
+import { construirMunicipis } from './municipis.ts';
 import { construirOposicions } from './oposicions.ts';
 import { construirPressupost } from './pressupost.ts';
 
 export const FONTS = {
-  institucions: (fetchImpl: Fetch, avui: string, pausaMs: number) =>
-    construirInstitucions(fetchImpl, avui, pausaMs),
+  govern: async (fetchImpl: Fetch) => {
+    // govern.cat no respon als scripts: les fitxes es copien a mà (NEUTRALITAT.md §2).
+    const perfils = llegirPerfils(await readFile(PERFILS_GOVERN, 'utf8'));
+    const govern = await construirGovern(fetchImpl, perfils);
+    return {
+      'govern.json': govern,
+      'transparencia.json': await construirTransparencia(fetchImpl, [
+        govern.president,
+        ...govern.consellers,
+      ]),
+    };
+  },
+  parlament: async (fetchImpl: Fetch, avui: string, pausaMs: number) => {
+    const { parlament, fitxes } = await construirParlament(fetchImpl, avui, pausaMs);
+    return {
+      'parlament.json': parlament,
+      'diputats.json': await construirDiputats(fetchImpl, fitxes, avui, pausaMs),
+    };
+  },
+  agenda: async (fetchImpl: Fetch, avui: string, pausaMs: number) => ({
+    'agenda.json': await construirAgenda(fetchImpl, avui, pausaMs),
+  }),
+  // Els municipis, el mapa i les eleccions es lliguen pels codis dels ajuntaments.
+  municipis: async (fetchImpl: Fetch, avui: string) => {
+    const ajuntaments = await construirAjuntaments(fetchImpl);
+    const codis = new Set(ajuntaments.municipis.map((m) => m.codi));
+    return {
+      'ajuntaments.json': ajuntaments,
+      'municipis.json': await construirMunicipis(fetchImpl, codis),
+      'eleccions-municipals.json': await construirEleccionsMunicipals(fetchImpl, codis),
+      'mapa-municipis.json': await construirMapa(fetchImpl, codis, avui),
+    };
+  },
   activitat: async (fetchImpl: Fetch, avui: string, pausaMs: number) => ({
     'activitat.json': await construirActivitat(fetchImpl, avui, pausaMs),
   }),

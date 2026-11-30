@@ -351,6 +351,22 @@ test("si una font no respon, se'n manté l'última versió i les altres s'actual
   await rm(carpeta, { recursive: true });
 });
 
+test("un error del codi, que no és de la font, atura l'actualització sense tocar la carpeta", async () => {
+  const carpeta = await mkdtemp(join(tmpdir(), 'procedencia-'));
+  caiguda = false;
+  await genera(carpeta, dues, '2026-11-22', duesFonts, 0);
+  const abans = await readFile(join(carpeta, 'procedencia.json'), 'utf8');
+  const trencada: Construeix = async () => {
+    throw new TypeError('x is not iterable');
+  };
+  await assert.rejects(
+    genera(carpeta, dues, '2026-11-23', { font: construeix, altra: trencada }, 0),
+    TypeError,
+  );
+  assert.equal(await readFile(join(carpeta, 'procedencia.json'), 'utf8'), abans);
+  await rm(carpeta, { recursive: true });
+});
+
 test("una font que no respon i no té res publicat atura l'actualització, sense tocar la carpeta", async () => {
   const carpeta = await carpetaGenerada();
   const abans = await readFile(join(carpeta, 'procedencia.json'), 'utf8');
@@ -364,7 +380,10 @@ test('si no respon cap font, no es publica res', async () => {
   const carpeta = await carpetaGenerada();
   const abans = await readFile(join(carpeta, 'procedencia.json'), 'utf8');
   const res: Fetch = async () => new Response('Ocupat', { status: 503 });
-  await assert.rejects(genera(carpeta, res, '2026-11-23', fonts, 0), /No ha respost cap font/);
+  await assert.rejects(
+    genera(carpeta, res, '2026-11-23', fonts, 0),
+    /No s'ha pogut actualitzar cap font/,
+  );
   assert.equal(await readFile(join(carpeta, 'procedencia.json'), 'utf8'), abans);
   await rm(carpeta, { recursive: true });
 });
@@ -400,20 +419,89 @@ test('la verificació falla si procedencia.json no té les fonts del codi', asyn
   await rm(carpeta, { recursive: true });
 });
 
-test('una font que respon amb una forma inesperada no es manté: atura la tasca', async () => {
-  const carpeta = await mkdtemp(join(tmpdir(), 'procedencia-'));
-  caiguda = false;
-  await genera(carpeta, dues, '2026-11-22', duesFonts, 0);
-  const abans = await readFile(join(carpeta, 'procedencia.json'), 'utf8');
+test("una font que respon amb una forma inesperada manté l'última versió i es diu com a incoherència", async () => {
   for (const resposta of [
     () => new Response('<html>'),
     () => new Response('No hi és', { status: 404 }),
   ]) {
+    const carpeta = await mkdtemp(join(tmpdir(), 'procedencia-'));
+    caiguda = false;
+    await genera(carpeta, dues, '2026-11-22', duesFonts, 0);
+    const altraAhir = await readFile(join(carpeta, 'altra.json'), 'utf8');
     const canviada: Fetch = async (input, init) =>
       String(input) === C ? resposta() : font(input, init);
-    await assert.rejects(genera(carpeta, canviada, '2026-11-23', duesFonts, 0), SourceError);
-    assert.equal(await readFile(join(carpeta, 'procedencia.json'), 'utf8'), abans);
+    const { fallades, incoherencies } = await genera(carpeta, canviada, '2026-11-23', duesFonts, 0);
+    assert.deepEqual(Object.keys(incoherencies), ['altra']);
+    assert.deepEqual(fallades, incoherencies);
+    assert.equal(await readFile(join(carpeta, 'altra.json'), 'utf8'), altraAhir);
+    const { grups } = await llegeixProcedencia(carpeta);
+    assert.equal(grups.font!.data_consulta, '2026-11-23');
+    assert.deepEqual(grups.altra!.fallada, { data: '2026-11-23', missatge: incoherencies.altra });
+    await verifica(carpeta, duesFonts);
+    await rm(carpeta, { recursive: true });
   }
+});
+
+test('una font que no respon no és una incoherència', async () => {
+  const carpeta = await mkdtemp(join(tmpdir(), 'procedencia-'));
+  caiguda = false;
+  await genera(carpeta, dues, '2026-11-22', duesFonts, 0);
+  caiguda = true;
+  const { fallades, incoherencies } = await genera(carpeta, dues, '2026-11-23', duesFonts, 0);
+  caiguda = false;
+  assert.deepEqual(Object.keys(fallades), ['altra']);
+  assert.deepEqual(incoherencies, {});
+  await rm(carpeta, { recursive: true });
+});
+
+test('una font dividida en dues es reparteix les còpies publicades del grup antic', async () => {
+  const carpeta = await mkdtemp(join(tmpdir(), 'procedencia-'));
+  caiguda = false;
+  const unida: Construeix = async (fetchImpl, data, pausa) => ({
+    ...(await construeix(fetchImpl, data, pausa)),
+    ...(await altra(fetchImpl, data, pausa)),
+  });
+  await genera(carpeta, dues, '2026-11-22', { antiga: unida }, 0);
+  const altraAhir = await readFile(join(carpeta, 'altra.json'), 'utf8');
+
+  // Les còpies publicades serveixen per reproduir les fonts noves sense consultar-les.
+  const desti = await mkdtemp(join(tmpdir(), 'procedencia-'));
+  await reprodueix(carpeta, desti, duesFonts);
+  assert.equal(await readFile(join(desti, 'altra.json'), 'utf8'), altraAhir);
+
+  // La font nova que no respon just després de dividir-se manté la versió repartida.
+  caiguda = true;
+  const { fallades } = await genera(carpeta, dues, '2026-11-23', duesFonts, 0);
+  caiguda = false;
+  assert.deepEqual(Object.keys(fallades), ['altra']);
+  assert.equal(await readFile(join(carpeta, 'altra.json'), 'utf8'), altraAhir);
+  const { grups } = await llegeixProcedencia(carpeta);
+  assert.deepEqual(Object.keys(grups), ['font', 'altra']);
+  assert.deepEqual(
+    grups.altra!.captures.map((c) => c.url),
+    [C],
+  );
+  await verifica(carpeta, duesFonts);
+  await rm(carpeta, { recursive: true });
+  await rm(desti, { recursive: true });
+});
+
+test('no es reparteix un grup antic si les fonts noves no en surten iguals', async () => {
+  const carpeta = await mkdtemp(join(tmpdir(), 'procedencia-'));
+  caiguda = false;
+  const unida: Construeix = async (fetchImpl, data, pausa) => ({
+    ...(await construeix(fetchImpl, data, pausa)),
+    ...(await altra(fetchImpl, data, pausa)),
+  });
+  await genera(carpeta, dues, '2026-11-22', { antiga: unida }, 0);
+  const canviada: Construeix = async (fetchImpl, data) => ({
+    'altra.json': { ...(await getJson<object>(fetchImpl, C)), data, nou: true },
+  });
+  await assert.rejects(
+    reprodueix(carpeta, carpeta + '-desti', { font: construeix, altra: canviada }),
+    (error) =>
+      error instanceof DesquadreError && /altra\.json no surt com el publicat/.test(error.message),
+  );
   await rm(carpeta, { recursive: true });
 });
 

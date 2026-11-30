@@ -21,8 +21,9 @@ export type Captura = {
 
 /**
  * Les dades d'una font: l'empremta de cada JSON que en surt i les còpies de les respostes, en
- * l'ordre en què es van demanar. Si el dia de `data_consulta` la font no va respondre, `fallada` en
- * diu el dia i el missatge, i el grup és el de l'última vegada que sí que ho va fer.
+ * l'ordre en què es van demanar. Si l'última execució no en va poder publicar dades noves (no va
+ * respondre, o va respondre amb dades que no quadraven), `fallada` en diu des de quin dia i el
+ * missatge, i el grup és el de l'última vegada que sí que es va poder publicar.
  */
 export type Grup = {
   data_consulta: string;
@@ -241,15 +242,88 @@ async function verificaGrup(llegeix: Llegeix, nom: string, grup: Grup, construei
   return resultat;
 }
 
+/**
+ * Quan una font es divideix en diverses (com `institucions`, que el 2026-12 es va dividir en `govern`,
+ * `parlament`, `agenda` i `municipis`), el que hi ha publicat encara té el grup antic. Les còpies del
+ * grup antic són, en ordre, les de cada font nova que no hi és: es reparteixen tornant a construir
+ * cada font nova a partir de les còpies següents. Cada fitxer ha de sortir amb l'empremta publicada,
+ * o no es reparteix res (DesquadreError). Així una font que falla just després de dividir-se encara
+ * té una versió publicada que es pot mantenir.
+ */
+async function divideix(procedencia: Procedencia, llegeix: Llegeix, fonts: Fonts) {
+  const noves = Object.keys(fonts).filter((nom) => !Object.hasOwn(procedencia.grups, nom));
+  const antics = Object.keys(procedencia.grups).filter((nom) => !Object.hasOwn(fonts, nom));
+  if (noves.length === 0 || antics.length !== 1) return procedencia;
+  const nomAntic = antics[0]!;
+  const antic = procedencia.grups[nomAntic]!;
+  const grups = Object.fromEntries(
+    Object.entries(procedencia.grups).filter(([nom]) => nom !== nomAntic),
+  );
+  let seguent = 0;
+  for (const nom of noves) {
+    const inici = seguent;
+    let desquadre: DesquadreError | undefined;
+    const reproduit: Fetch = async (input, init) => {
+      const captura = antic.captures[seguent];
+      if (
+        (init !== undefined &&
+          ((init.method !== undefined && init.method !== 'GET') || init.body)) ||
+        captura === undefined ||
+        captura.url !== String(input)
+      ) {
+        desquadre = new DesquadreError(
+          `No es pot repartir ${nomAntic}: ${nom} demana ${String(input)}, i la còpia següent és ${captura === undefined ? 'cap' : `de ${captura.url}`}.`,
+        );
+        throw desquadre;
+      }
+      const cos = new Uint8Array(await llegeix('captures', captura.sha256));
+      if (empremta(cos) !== captura.sha256)
+        throw (desquadre = new DesquadreError(
+          `La còpia de ${captura.url} no té l'empremta que diu procedencia.json.`,
+        ));
+      seguent++;
+      return new Response(cos, { status: captura.estat });
+    };
+    let dades;
+    try {
+      dades = await fonts[nom]!(reproduit, antic.data_consulta, 0);
+    } catch (error) {
+      if (desquadre) throw desquadre;
+      if (error instanceof SourceError)
+        throw new DesquadreError(`No es pot repartir ${nomAntic}: ${nom}: ${error.message}`);
+      throw error;
+    }
+    const fitxers = Object.fromEntries(
+      Object.entries(dades).map(([fitxer, d]) => [
+        fitxer,
+        empremta(new TextEncoder().encode(serialitza(d))),
+      ]),
+    );
+    for (const [fitxer, sha256] of Object.entries(fitxers))
+      if (antic.fitxers[fitxer] !== sha256)
+        throw new DesquadreError(
+          `No es pot repartir ${nomAntic}: ${fitxer} no surt com el publicat.`,
+        );
+    grups[nom] = { ...antic, fitxers, captures: antic.captures.slice(inici, seguent) };
+  }
+  if (seguent !== antic.captures.length)
+    throw new DesquadreError(
+      `No es pot repartir ${nomAntic}: en sobren ${antic.captures.length - seguent} còpies.`,
+    );
+  return { grups };
+}
+
 const mateixesFonts = (procedencia: Procedencia, fonts: Fonts) =>
   JSON.stringify(Object.keys(procedencia.grups).sort()) ===
   JSON.stringify(Object.keys(fonts).sort());
 
 /**
  * Genera les dades de cada font i les desa a `carpeta` amb la còpia de cada resposta. Si una font no
- * respon, es manté el que se'n va publicar l'última vegada, amb el dia i el missatge de la fallada:
- * així una font caiguda no deixa sense actualitzar les altres. Si no se'n té cap versió anterior que
- * es pugui reproduir, o no respon cap font, no s'escriu res.
+ * respon, o respon amb dades que no quadren, es manté el que se'n va publicar l'última vegada, amb el
+ * dia i el missatge de la fallada: així una font no deixa sense actualitzar les altres. `fallades`
+ * les diu totes, i `incoherencies`, les que no són perquè la font no respon: aquestes no es
+ * resolen soles i algú les ha de mirar. Si no se'n té cap versió anterior que es pugui reproduir, o
+ * no se'n pot actualitzar cap, no s'escriu res.
  */
 export async function genera<F extends Fonts>(
   carpeta: string,
@@ -260,7 +334,11 @@ export async function genera<F extends Fonts>(
 ) {
   let anterior: Awaited<ReturnType<typeof llegeixCarpeta>> | null = null;
   try {
-    anterior = await llegeixCarpeta(carpeta);
+    const publicada = await llegeixCarpeta(carpeta);
+    anterior = {
+      ...publicada,
+      procedencia: await divideix(publicada.procedencia, publicada.llegeix, fonts),
+    };
   } catch (error) {
     // La primera vegada no hi ha res publicat, i el que no es pot llegir no es pot mantenir.
     if (!(error instanceof DesquadreError)) throw error;
@@ -270,6 +348,7 @@ export async function genera<F extends Fonts>(
   const cossos = new Map<string, Uint8Array>();
   const fitxers: Record<string, unknown> = {};
   const fallades: Record<string, string> = {};
+  const incoherencies: Record<string, string> = {};
   for (const [nom, construeix] of Object.entries(fonts)) {
     const captures: Captura[] = [];
     const delGrup = new Map<string, Uint8Array>();
@@ -304,8 +383,9 @@ export async function genera<F extends Fonts>(
       };
       for (const [sha256, cos] of delGrup) cossos.set(sha256, cos);
     } catch (error) {
-      // Només una font que no respon: un canvi de forma o de contingut ha d'aturar la tasca.
-      if (!(error instanceof FontNoRespon)) throw error;
+      // Un SourceError és la font que no respon o que diu una cosa que el codi no sap llegir. Qualsevol
+      // altre error és del codi, i atura la tasca.
+      if (!(error instanceof SourceError)) throw error;
       const publicat =
         anterior !== null && Object.hasOwn(anterior.procedencia.grups, nom)
           ? anterior.procedencia.grups[nom]!
@@ -333,6 +413,7 @@ export async function genera<F extends Fonts>(
       };
       publicat.captures.forEach((captura, i) => cossos.set(captura.sha256, mantingut.cossos[i]!));
       fallades[nom] = error.message;
+      if (!(error instanceof FontNoRespon)) incoherencies[nom] = error.message;
     }
     for (const [fitxer, dades] of Object.entries(delaFont)) {
       if (Object.hasOwn(fitxers, fitxer)) throw new Error(`Dues fonts generen ${fitxer}.`);
@@ -340,7 +421,9 @@ export async function genera<F extends Fonts>(
     }
   }
   if (Object.keys(fallades).length === Object.keys(fonts).length)
-    throw new SourceError(`No ha respost cap font: ${Object.values(fallades).join(' ')}`);
+    throw new SourceError(
+      `No s'ha pogut actualitzar cap font: ${Object.values(fallades).join(' ')}`,
+    );
 
   // Les còpies i els JSON d'una actualització anterior ja no corresponen a aquestes dades. Abans
   // d'esborrar-los, es comprova que la carpeta només té dades: una altra carpeta perdria fitxers.
@@ -360,7 +443,7 @@ export async function genera<F extends Fonts>(
     await writeFile(join(carpeta, nom), serialitza(dades));
   const procedencia: Procedencia = { grups };
   await writeFile(join(carpeta, 'procedencia.json'), serialitza(procedencia));
-  return { fitxers: fitxers as Fitxers<F>, fallades };
+  return { fitxers: fitxers as Fitxers<F>, fallades, incoherencies };
 }
 
 /**
@@ -389,7 +472,9 @@ export async function verifica(carpeta: string, fonts: Fonts) {
  * fonts. Falla amb DesquadreError si el codi d'ara no demana les mateixes URL que les còpies.
  */
 export async function reprodueix(origen: string, desti: string, fonts: Fonts) {
-  const { procedencia, llegeix } = await llegeixCarpeta(origen);
+  const publicada = await llegeixCarpeta(origen);
+  const llegeix = publicada.llegeix;
+  const procedencia = await divideix(publicada.procedencia, llegeix, fonts);
   if (!mateixesFonts(procedencia, fonts))
     throw new DesquadreError(
       `Les còpies publicades són de les fonts ${Object.keys(procedencia.grups).join(', ')}, i el codi en té ${Object.keys(fonts).join(', ')}.`,

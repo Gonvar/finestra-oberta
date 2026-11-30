@@ -1,8 +1,10 @@
 // Regenera govern.json, parlament.json, diputats.json, ajuntaments.json, municipis.json, eleccions-municipals.json, mapa-municipis.json, agenda.json, activitat.json, ajuts.json, pressupost.json, contractes.json, adjudicataris.json i oposicions.json des de les fonts oficials, amb la còpia de cada resposta:
 //   node src/dades.ts [carpeta]
-// La carpeta és dades/ si no se'n diu cap altra. Primer ho llegeix i ho comprova tot; només escriu
-// si tot quadra. Si una font no respon, se'n manté el que s'hi va publicar l'última vegada i se'n
-// deixa un avís; si no se'n pot mantenir res, surt amb un error i deixa la carpeta com estava.
+// La carpeta és dades/ si no se'n diu cap altra. Primer ho llegeix i ho comprova tot, i després ho
+// escriu. Si una font no respon, se'n manté el que s'hi va publicar l'última vegada i se'n deixa un
+// avís. Si respon amb dades que no quadren, també se'n manté l'anterior, però surt amb el codi 4:
+// les dades es poden publicar, i algú ha de mirar la font. Si no se'n pot mantenir res, surt amb el
+// codi 1 i deixa la carpeta com estava.
 import { fileURLToPath } from 'node:url';
 import { SourceError } from './comun.ts';
 import { FONTS } from './construeix.ts';
@@ -31,11 +33,14 @@ try {
       'oposicions.json': oposicions,
     },
     fallades,
+    incoherencies,
   } = await genera(carpeta, fetch, avui, FONTS);
-  // GitHub mostra aquestes línies com a avisos de l'execució.
+  // GitHub mostra aquestes línies com a avisos i errors de l'execució.
   for (const [font, missatge] of Object.entries(fallades))
     console.log(
-      `::warning::${font} no ha respost i se'n mantenen les dades anteriors: ${missatge}`,
+      Object.hasOwn(incoherencies, font)
+        ? `::error::${font} ha respost amb dades que no quadren i se'n mantenen les anteriors: ${missatge}`
+        : `::warning::${font} no ha respost i se'n mantenen les dades anteriors: ${missatge}`,
     );
   console.log(
     `Govern: ${govern.consellers.length} consellers (dades del ${govern.data_dades}). ` +
@@ -54,6 +59,7 @@ try {
       `Contractes: ${contractes.files.reduce((n, f) => n + f.inscripcions, 0)} adjudicacions del ${contractes.any} en ${contractes.files.length} files d’organisme i procediment (dades del ${contractes.data_dades}), en ${adjudicataris.files.length} files d’organisme i adjudicatari. ` +
       `Oposicions: ${oposicions.processos.length} processos de selecció amb el termini obert al CIDO.`,
   );
+  if (Object.keys(incoherencies).length > 0) process.exitCode = 4;
 } catch (error) {
   if (!(error instanceof SourceError)) throw error;
   console.error(`No s'han actualitzat les dades: ${error.message}`);
