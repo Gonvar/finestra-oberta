@@ -1,7 +1,7 @@
 {
   "font": "CIDO, Cercador d'informació i documentació oficials (Diputació de Barcelona)",
   "url": "https://cido.diba.cat/oposicions",
-  "data_consulta": "2026-11-29",
+  "data_consulta": "2026-11-30",
   "nota": "Els processos de selecció de personal (oposicions, concursos i borses de treball) de les administracions catalanes que el CIDO marca amb el termini de presentació obert el dia de la consulta. L’estat el posa el CIDO, i no es compara amb les dates. Els camps són tal com els escriu la font; el que no dona és null. Si un procés no té data de finalització, observacions_termini sol dir per què (per exemple, que és obert permanentment). Van ordenats per la data de finalització, els que no en tenen al final, i després per l’identificador del CIDO.",
   "processos": [
     {

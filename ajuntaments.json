@@ -1,10 +1,10 @@
 {
   "font": "Dades obertes de Catalunya: Composició dels plens d’ajuntaments, consells comarcals i diputacions provincials (Secretaria de Governs Locals i de Relacions amb l'Aran)",
   "url": "https://analisi.transparenciacatalunya.cat/d/nm3n-3vbj",
-  "data_dades": "2026-11-25",
+  "data_dades": "2026-11-29",
   "font_municipis": "Dades obertes de Catalunya: Dades generals dels ens locals de Catalunya (Secretaria de Governs Locals i de Relacions amb l'Aran)",
   "url_municipis": "https://analisi.transparenciacatalunya.cat/d/6nei-4b44",
-  "data_municipis": "2026-11-25",
+  "data_municipis": "2026-11-29",
   "nota": "Qui forma cada ple, amb el càrrec, l’àrea i el partit, surt de la composició dels plens. El nom del municipi, la comarca, la província, els habitants i la web surten del registre d’ens locals (Municat). Els noms, els càrrecs i els partits es publiquen tal com els escriu la font. Un camp que la font no dona és null, igual per a tothom.",
   "municipis": [
     {
@@ -79796,89 +79796,41 @@
         {
           "nom": "JOSEP CASALS CENTELLAS",
           "carrec": "Alcalde President",
-          "area": null,
+          "area": "Comerç, Empresa, Pro. Eco., Processos Interns, Treball i Ocupació",
           "partit": "NO ADSCRIT",
           "ordre": 1,
           "data_nomenament": "2026-07-14"
         },
         {
-          "nom": "ROSER COLOMÉ SOLER",
-          "carrec": "Regidora",
-          "area": "Desemvolupament Organitzacional;ODS i Agenda 2023; Benestar Social i Famílies",
-          "partit": "iVDV",
+          "nom": "YOLANDA LORENZO GARCIA",
+          "carrec": "1a Tinent d'Alcalde",
+          "area": "Habitatge, Serveis Socials, Esports i Educació",
+          "partit": "UpVV",
           "ordre": 2,
           "data_nomenament": "2023-06-17"
         },
         {
-          "nom": "ESTELA GUTÍÉRREZ RODRÍGUEZ",
-          "carrec": "1r Tinent d'Alcalde",
-          "area": "Territori;Medi Ambient i Justícia Climàtica",
-          "partit": "PSC-CP",
+          "nom": "SERGI RUIZ VILAR",
+          "carrec": "2n Tinent d'Alcalde",
+          "area": "Economia, ODS i Agenda 2030",
+          "partit": "UpVV",
           "ordre": 3,
           "data_nomenament": "2023-06-17"
         },
         {
-          "nom": "LLUÍS GARCIA PERA",
-          "carrec": "2n Tinent d'Alcalde",
-          "area": "Govern Obert; Desenvolupament Econòmic i Veïnal; Habitatge Social; Recursos Humans",
-          "partit": "iVDV",
-          "ordre": 4,
-          "data_nomenament": "2023-06-17"
-        },
-        {
-          "nom": "ESTEFANIA RODRIGUEZ CAMPOY",
-          "carrec": "4a Tinent d'Alcalde",
-          "area": "Promoció Cultural; Desemvolupament de la Infància i Inclusió Soail; Perspectiva de gènere",
-          "partit": "iVDV",
-          "ordre": 5,
-          "data_nomenament": "2023-06-17"
-        },
-        {
-          "nom": "JUAN VICENTE MERIDA",
-          "carrec": "Regidor",
-          "area": "Esports i Lleure; Gent Jove; Salut",
-          "partit": "iVDV",
-          "ordre": 6,
-          "data_nomenament": "2023-06-17"
-        },
-        {
-          "nom": "LUIS ÁLVARO ALCALDE",
-          "carrec": "Regidor",
-          "area": "Mobilitat; Participació Ciutadana; Gent Gran; Educació",
-          "partit": "PSC-CP",
-          "ordre": 7,
-          "data_nomenament": "2023-06-17"
-        },
-        {
-          "nom": "YOLANDA LORENZO GARCIA",
-          "carrec": "Regidora",
-          "area": null,
-          "partit": "UpVV",
-          "ordre": 8,
-          "data_nomenament": "2023-06-17"
-        },
-        {
-          "nom": "SERGI RUIZ VILAR",
-          "carrec": "Regidor",
-          "area": null,
-          "partit": "UpVV",
-          "ordre": 9,
-          "data_nomenament": "2023-06-17"
-        },
-        {
           "nom": "ABELARDO LÓPEZ HERNÁNDEZ",
-          "carrec": "Regidor",
-          "area": null,
+          "carrec": "3r Tinent d'Alcalde",
+          "area": "Territori, Medi Ambient i Benestar Animal",
           "partit": "UpVV",
-          "ordre": 10,
+          "ordre": 4,
           "data_nomenament": "2023-06-17"
         },
         {
           "nom": "ALBERT VIDAL TASA",
           "carrec": "Regidor",
-          "area": null,
+          "area": "Cultura, Participació Ciutadana i Comunicació",
           "partit": "UpVV",
-          "ordre": 11,
+          "ordre": 5,
           "data_nomenament": "2023-06-17"
         },
         {
@@ -79886,7 +79838,7 @@
           "carrec": "Regidora",
           "area": null,
           "partit": "UpVV",
-          "ordre": 12,
+          "ordre": 6,
           "data_nomenament": "2023-06-17"
         },
         {
@@ -79894,6 +79846,54 @@
           "carrec": "Regidor",
           "area": null,
           "partit": "NO ADSCRIT",
+          "ordre": 7,
+          "data_nomenament": "2023-06-17"
+        },
+        {
+          "nom": "ROSER COLOMÉ SOLER",
+          "carrec": "Regidora",
+          "area": null,
+          "partit": "iVDV",
+          "ordre": 8,
+          "data_nomenament": "2023-06-17"
+        },
+        {
+          "nom": "JUAN VICENTE MERIDA",
+          "carrec": "Regidor",
+          "area": null,
+          "partit": "iVDV",
+          "ordre": 9,
+          "data_nomenament": "2023-06-17"
+        },
+        {
+          "nom": "ESTEFANIA RODRIGUEZ CAMPOY",
+          "carrec": "Regidora",
+          "area": null,
+          "partit": "iVDV",
+          "ordre": 10,
+          "data_nomenament": "2023-06-17"
+        },
+        {
+          "nom": "LLUÍS GARCIA PERA",
+          "carrec": "Regidor",
+          "area": null,
+          "partit": "iVDV",
+          "ordre": 11,
+          "data_nomenament": "2023-06-17"
+        },
+        {
+          "nom": "JOAN MANEL VERDAGUER FONT",
+          "carrec": "Regidor",
+          "area": null,
+          "partit": "PSC-CP",
+          "ordre": 12,
+          "data_nomenament": "2024-06-20"
+        },
+        {
+          "nom": "MANUEL FERNANDEZ ARELLANO",
+          "carrec": "Regidor",
+          "area": null,
+          "partit": "PSC-CP",
           "ordre": 13,
           "data_nomenament": "2023-06-17"
         }
