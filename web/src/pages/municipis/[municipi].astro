@@ -10,6 +10,7 @@ import {
   indicadors,
   llistesObertes,
   mapa,
+  alcaldesDelPle,
   municipis,
   percentatge,
   type IdIndicador,
@@ -68,6 +69,7 @@ const participacio = (valor: number | null, eleccions: string) =>
     ? `L'Idescat no dona quanta gent hi va votar a ${eleccions}.`
     : `A ${eleccions}, hi va votar el ${decimal(valor)} % del cens.`;
 const ple = m.ple;
+const alcalde = m.alcalde;
 ---
 
 <Pagina>
@@ -120,6 +122,37 @@ const ple = m.ple;
 
     <section class="seccio" aria-labelledby="ple-titol">
       <h2 class="titol-seccio" id="ple-titol">Qui forma l'ajuntament</h2>
+      {
+        alcalde !== null && (
+          <div class="alcalde">
+            {alcalde.coincideix_amb_ple === false && (
+              <p class="secundari">Per a l'alcaldia, el registre d'ens locals i la composició dels plens donen noms diferents.</p>
+            )}
+            <ul class="files">
+              <li class="persona">
+                <span class="titol-bloc">{alcalde.nom ?? 'Sense nom al registre'}</span>
+                <span class="secundari">{[alcalde.carrec, alcalde.partit].filter((x) => x !== null).join(' · ')}</span>
+                <span class="font-dada">
+                  Font: <a href={ajuntaments.url_municipis}>registre d'ens locals</a>{alcalde.data_actualitzacio !== null && `, actualitzat per a aquest municipi el ${dia(alcalde.data_actualitzacio)}`}.
+                </span>
+              </li>
+              {alcalde.coincideix_amb_ple === false &&
+                alcaldesDelPle(ple).map((p) => (
+                  <li class="persona">
+                    <span class="titol-bloc">{p.nom ?? 'Sense nom al registre'}</span>
+                    <span class="secundari">{[p.carrec, p.partit].filter((x) => x !== null).join(' · ')}</span>
+                    <span class="font-dada">
+                      Font: <a href={ajuntaments.url}>composició dels plens</a>, {dia(ajuntaments.data_dades)}.
+                    </span>
+                  </li>
+                ))}
+            </ul>
+            {alcalde.coincideix_amb_ple === null && (
+              <p class="secundari">A la composició dels plens, ningú no hi té el càrrec d'alcalde.</p>
+            )}
+          </div>
+        )
+      }
       <p class="secundari">{ple.length} {ple.length === 1 ? 'persona' : 'persones'} al ple, en l'ordre del registre.</p>
       <ul class="files">
         {
@@ -225,6 +258,13 @@ const ple = m.ple;
 
   .seccio > .font-dada {
     margin-top: 1.5rem;
+  }
+
+  .alcalde {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
   }
 
   .persona {
