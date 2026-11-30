@@ -1,0 +1,252 @@
+---
+// Qui s'encarrega de cada cosa, com una pila de capes: de l'ajuntament a la Unió Europea, cada capa abasta
+// més territori. Només hi ha el que diu l'Estatut d'autonomia, amb l'article, i el que diuen les preguntes
+// freqüents d'eleccions de la Generalitat sobre com es tria cada administració.
+// En entrar a la vista, les capes s'apilen una sota l'altra, en l'ordre en què es llegeixen.
+import { ELECCIONS, ESTATUT } from './termes.ts';
+
+// L'ordre és el de l'Estatut. Els noms de les matèries són els seus, escurçats.
+const generalitat = [
+  { materia: 'Cultura', article: 127 },
+  { materia: 'Educació', article: 131 },
+  { materia: 'Habitatge', article: 137 },
+  { materia: 'Salut', article: 162 },
+  { materia: 'Seguretat pública', article: 164 },
+  { materia: 'Serveis socials', article: 166 },
+  { materia: 'Transports', article: 169 },
+  { materia: 'Universitats', article: 172 },
+];
+
+// Les lletres de l'article 84.2, en el seu ordre.
+const ajuntament = [
+  'Urbanisme',
+  'Habitatge públic',
+  'Serveis bàsics a la comunitat',
+  'Equipaments municipals',
+  'Protecció civil i prevenció d’incendis',
+  'Circulació i mobilitat',
+  'Medi ambient',
+  'Equipaments esportius i de lleure',
+  'Serveis socials d’atenció primària',
+];
+
+// Només l'ajuntament i la Generalitat tenen color: són les institucions que segueix aquest web.
+const capes = [
+  {
+    nom: 'Ajuntament',
+    color: 'mun',
+    com: 'Votes els regidors a les eleccions municipals.',
+    materies: ajuntament.map((m) => ({ materia: m })),
+    nota: 'Té competències pròpies, entre d’altres, en:',
+  },
+  {
+    nom: 'Consell comarcal',
+    com: 'No el votes directament: surt dels resultats de les municipals a la comarca.',
+    que: 'Gestiona serveis dels municipis de la comarca.',
+  },
+  {
+    nom: 'Diputació',
+    com: 'No la votes directament: surt dels resultats de les municipals a la província.',
+    que: 'Dona assistència jurídica, tècnica i econòmica als municipis.',
+  },
+  {
+    nom: 'Generalitat',
+    color: 'gov',
+    com: 'Votes el Parlament a les eleccions al Parlament.',
+    materies: generalitat,
+    nota: 'Té competències, entre d’altres, en:',
+  },
+  {
+    nom: 'Estat',
+    com: 'Votes el Congrés i el Senat a les eleccions generals.',
+    que: 'Les Corts Generals fan les lleis de l’Estat i controlen el Govern d’Espanya.',
+  },
+  {
+    nom: 'Unió Europea',
+    com: 'Votes el Parlament Europeu a les eleccions europees.',
+    que: 'El Parlament Europeu participa en les lleis i el pressupost de la Unió.',
+  },
+];
+---
+
+<p class="criteri secundari">Del territori més petit al més gran.</p>
+<ol class="capes" data-apareix>
+  {
+    capes.map((c) => (
+      <li class={`capa${c.color === undefined ? '' : ` amb-color c-${c.color}`}`}>
+        <h3 class="nom">
+          <span class="punt" aria-hidden="true" />
+          {c.nom}
+        </h3>
+        <p class="com">{c.com}</p>
+        {c.que !== undefined && <p class="que">{c.que}</p>}
+        {c.materies !== undefined && (
+          <>
+            <p class="que">{c.nota}</p>
+            <ul class="materies">
+              {c.materies.map((m) => (
+                <li>
+                  {m.materia}
+                  {'article' in m && <span class="article">art. {m.article}</span>}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </li>
+    ))
+  }
+</ol>
+<p class="font-dada">
+  Font: <a href={ESTATUT}>Estatut d’autonomia</a>, articles 84 i 92 i títol IV. Com es tria cada administració:
+  eleccions.gencat.cat, sobre les <a href={`${ELECCIONS}/tipologia-deleccions/eleccions-a-les-diputacions-provincials`}
+    >diputacions</a
+  >, les <a href={`${ELECCIONS}/tipologia-deleccions/eleccions-generals`}>eleccions generals</a> i les <a
+    href={`${ELECCIONS}/tipologia-deleccions/eleccions-al-parlament-europeu`}>europees</a
+  >.
+</p>
+
+<p class="compartides">
+  Moltes competències es comparteixen. Per exemple, l’habitatge és al llistat de l’ajuntament i al de la Generalitat:
+  cada un se n’ocupa d’una part.
+</p>
+
+<style>
+  .criteri {
+    margin-top: 2rem;
+  }
+
+  .capes {
+    list-style: none;
+    margin: 1rem 0 1rem;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .capa {
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+    padding: 1rem 1.25rem;
+    border-radius: var(--r-l);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
+  }
+
+  .capa.amb-color {
+    padding: 1.25rem 1.5rem 1.375rem;
+  }
+
+  .nom {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.0625rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+
+  .amb-color .nom {
+    font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+    letter-spacing: -0.03em;
+  }
+
+  /* Les capes sense color fan servir un punt buit en tinta: el color només marca les institucions del web. */
+  .punt {
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 2px var(--ink-3);
+  }
+
+  .amb-color .punt {
+    background: var(--color);
+    box-shadow: none;
+  }
+
+  .com {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .que {
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .materies {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .materies li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    padding: 0.4375rem 0.8125rem;
+    border-radius: 999px;
+    background: var(--bg-2);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .article {
+    font-size: 0.75rem;
+    color: var(--ink-2);
+  }
+
+  .compartides {
+    margin-top: 1.25rem;
+    max-width: 44rem;
+    color: var(--ink-2);
+  }
+
+  /* Amb prou amplada, les capes amb una sola frase van de dues en dues entre les grans. */
+  @container (min-width: 46em) {
+    .capes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .capa.amb-color {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* L'apilament: cada capa baixa una mica des de la de dalt, i els intervals s'escurcen (60, 50, 40, 30,
+     20 ms) perquè la pila es llegeixi com un sol gest. Tot acaba en uns 560 ms. */
+  .capa {
+    --retard: 0ms;
+    transition:
+      opacity 360ms var(--ease-out),
+      transform 360ms var(--ease-out);
+    transition-delay: var(--retard);
+  }
+
+  .capa:nth-child(2) {
+    --retard: 60ms;
+  }
+  .capa:nth-child(3) {
+    --retard: 110ms;
+  }
+  .capa:nth-child(4) {
+    --retard: 150ms;
+  }
+  .capa:nth-child(5) {
+    --retard: 180ms;
+  }
+  .capa:nth-child(6) {
+    --retard: 200ms;
+  }
+
+  :global(.moviment) .capes:not([data-vist]) .capa {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+</style>

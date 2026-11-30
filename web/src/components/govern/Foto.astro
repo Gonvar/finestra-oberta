@@ -1,0 +1,66 @@
+---
+// La foto de govern.cat, amb les inicials a sota: si la foto no arriba, el requadre no queda buit i
+// no s'hi veu la icona d'imatge trencada perquè la imatge es treu. El text alternatiu és buit perquè
+// el nom ja és al costat. La imatge té fons propi perquè, si la foto té parts transparents, les
+// inicials no s'hi vegin a través.
+import { inicials } from '../../dades/govern-organigrama.ts';
+
+type Props = { nom: string; src: string; mida: 'gran' | 'petita'; prioritat?: boolean };
+const { nom, src, mida, prioritat = false } = Astro.props;
+---
+
+<div class:list={['foto', mida]}>
+  <span aria-hidden="true">{inicials(nom)}</span>
+  <img
+    src={src}
+    alt=""
+    width="338"
+    height="245"
+    loading={prioritat ? 'eager' : 'lazy'}
+    fetchpriority={prioritat ? 'high' : 'auto'}
+    decoding="async"
+    onerror="this.remove()"
+  />
+</div>
+
+<style>
+  .foto {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--gov-tint);
+    color: var(--gov);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    flex: none;
+  }
+
+  .foto > * {
+    grid-area: 1 / 1;
+  }
+
+  img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 12%;
+    background: var(--gov-tint);
+  }
+
+  .gran {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    border-radius: var(--r-l);
+    font-size: clamp(2.5rem, 8vw, 4rem);
+  }
+
+  .petita {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: var(--r-m);
+    font-size: 1.25rem;
+  }
+</style>

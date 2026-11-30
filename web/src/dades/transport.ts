@@ -38,6 +38,12 @@ export type Resum = {
   dies: Dia[];
 };
 
+/**
+ * Amb pocs trens, un percentatge exagera: 2 de 2 és un 100 % que pesa més a la vista que 5 de 22.
+ * Per sota d'aquest nombre només es diuen els trens, sense barra.
+ */
+export const POCS_TRENS = 10;
+
 /** L'ordre de les línies és el del seu codi (R1, R2, R2N… R11), el mateix per a totes. */
 export const ordreLinies = (a: string, b: string) => a.localeCompare(b, 'ca', { numeric: true });
 
@@ -101,5 +107,26 @@ export const nomDia = (d: string) => dia.format(new Date(`${d}T12:00:00Z`));
 export const nomDiaCurt = (d: string) => diaCurt.format(new Date(`${d}T12:00:00Z`));
 export const diaDe = (iso: string) => dia.format(new Date(iso));
 
+/** «el 23 de novembre», però «l’1 de desembre» i «l’11 de desembre», com es pronuncien. */
+export const ambArticle = (dia: string) => (/^1?1 /.test(dia) ? `l’${dia}` : `el ${dia}`);
+
 /** Per a la frase «el 23 de novembre a les 10.07». */
-export const momentDe = (iso: string) => `el ${diaDe(iso)} a les ${horaDe(iso)}`;
+export const momentDe = (iso: string) => `${ambArticle(diaDe(iso))} a les ${horaDe(iso)}`;
+
+/** Un nombre de trens o d'avisos amb el punt dels milers: «1.146». */
+export const xifra = (n: number) => new Intl.NumberFormat('ca').format(n);
+
+/**
+ * «de 23», però «d’1», «d’11» i «d’11.000», que comencen amb vocal quan es llegeixen. «1.000» es
+ * llegeix «mil» i «1.000.000», «un milió»: compta el primer grup de xifres i de quins milers és.
+ */
+export function de(n: number) {
+  let grup = n;
+  let milers = 0;
+  while (grup >= 1000) {
+    grup = Math.floor(grup / 1000);
+    milers++;
+  }
+  const vocal = grup === 11 || (grup === 1 && milers % 2 === 0);
+  return `${vocal ? 'd’' : 'de '}${xifra(n)}`;
+}

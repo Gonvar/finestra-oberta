@@ -1,52 +1,132 @@
-<footer class="contingut peu">
-  <nav aria-label="Sobre aquest web">
-    <ul>
-      <li><a href="/metodologia/">D'on surten les dades</a></li>
-      <li><a href="/correccions/">Avisa d'un error</a></li>
-      <li><a href="/privadesa/">Privadesa</a></li>
-      <li><a href="/avis-legal/">Avís legal</a></li>
-    </ul>
-  </nav>
-  <p>
-    Projecte independent, sense vinculació amb cap administració. Inspirat en <a
-      href="https://github.com/samuelcorsan/reforma-digital">Reforma Digital</a
-    >.
-  </p>
+---
+const grups = [
+  {
+    titol: 'Entén',
+    enllacos: [
+      { nom: 'Com funciona', href: '/com-funciona/' },
+      { nom: 'Govern', href: '/govern/' },
+      { nom: 'Parlament', href: '/parlament/' },
+      { nom: 'Municipis', href: '/municipis/' },
+    ],
+  },
+  {
+    titol: 'Segueix',
+    enllacos: [
+      { nom: 'Agenda', href: '/agenda/' },
+      { nom: 'Què ha decidit el Parlament', href: '/parlament/decisions/' },
+      { nom: 'Transport', href: '/transport/' },
+    ],
+  },
+  {
+    titol: 'Serveis',
+    enllacos: [
+      { nom: 'Ajuts oberts', href: '/ajuts/' },
+      { nom: 'Feina pública', href: '/feina-publica/' },
+    ],
+  },
+  {
+    titol: 'Diners',
+    enllacos: [
+      { nom: 'Pressupost', href: '/pressupost/' },
+      { nom: 'Contractes', href: '/contractes/' },
+      { nom: 'Totes les dades', href: '/dades/' },
+    ],
+  },
+  {
+    titol: 'Sobre el web',
+    enllacos: [
+      { nom: "D'on surten les dades", href: '/metodologia/' },
+      { nom: "Avisa d'un error", href: '/correccions/' },
+      { nom: 'Privadesa', href: '/privadesa/' },
+      { nom: 'Avís legal', href: '/avis-legal/' },
+    ],
+  },
+];
+---
+
+<footer class="peu">
+  <div class="contingut">
+    <div class="graella">
+      {
+        grups.map((g) => (
+          <nav aria-label={g.titol}>
+            <h2>{g.titol}</h2>
+            <ul>
+              {g.enllacos.map((e) => (
+                <li>
+                  <a href={e.href}>{e.nom}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+    <p>
+      Projecte independent, sense vinculació amb cap administració ni cap partit. Totes les dades surten de
+      fonts oficials. Inspirat en <a href="https://github.com/samuelcorsan/reforma-digital">Reforma Digital</a>.
+    </p>
+  </div>
 </footer>
 
 <style>
   .peu {
     margin-top: var(--entre-seccions);
-    padding-top: 1.25rem;
+    padding-top: 3rem;
     padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
-    font-size: 0.875rem;
+    background: var(--bg-2);
+    font-size: 0.9375rem;
     line-height: 1.4;
     color: var(--ink-3);
-    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .graella {
+    display: grid;
+    gap: 2rem 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 48em) {
+    .graella {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  h2 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0;
+    margin-bottom: 0.25rem;
   }
 
   ul {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 1.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* Els enllaços fan 44 px d'alt per al dit (DESIGN.md §5). */
   ul a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     color: var(--ink-2);
+    text-decoration: none;
   }
 
-  .peu p {
-    margin-top: 0.75rem;
+  ul a:hover {
+    color: var(--ink);
+    text-decoration: underline;
   }
 
-  .peu p a {
+  p {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    box-shadow: inset 0 1px 0 var(--hair);
+    max-width: 48rem;
+  }
+
+  p a {
     color: inherit;
   }
 </style>

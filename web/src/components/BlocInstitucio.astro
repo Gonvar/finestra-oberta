@@ -1,138 +1,206 @@
 ---
-import type { Bloc } from '../dades/portada.ts';
+// Una peça del mapa de qui decideix què: la institució, una xifra amb la font i qui la tria.
+// Tota la targeta porta a la secció, però la font és un enllaç a part: per això el títol fa
+// d'enllaç i s'estén per sobre de la targeta, en lloc d'embolicar-ho tot amb un <a>.
+// La línia que arriba a la peça la dibuixa el <li>, i la targeta n'és un fill: així la línia es pot
+// dibuixar abans que la targeta aparegui, i no es mou quan la targeta s'aixeca en passar-hi per sobre.
+import { quanFont, type Peca } from '../dades/portada.ts';
 
-type Props = { bloc: Bloc; ordre: number };
-const { bloc, ordre } = Astro.props;
-const Etiqueta = bloc.href ? 'a' : 'div';
+type Props = { peca: Peca };
+const { peca } = Astro.props;
 ---
 
-<Etiqueta class:list={['bloc', bloc.institucio, 'entra']} href={bloc.href} style={`--ordre: ${ordre}`}>
-  {
-    bloc.href && (
-      <span class="fletxa" aria-hidden="true">
-        <svg viewBox="0 0 16 16">
-          <path
-            d="M5 11 11 5M6 5h5v5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </span>
-    )
-  }
-  <h3>{bloc.titol}</h3>
-  <p class="frase">{bloc.frase}</p>
-  {
-    bloc.xifra && (
-      <p class="xifra">
-        <span class="valor">{bloc.xifra.valor}</span>
-        <span class="que">
-          {bloc.xifra.que} · {bloc.xifra.periode}
-        </span>
-        <span class="font">Font: {bloc.xifra.font.nom}</span>
-      </p>
-    )
-  }
-</Etiqueta>
+<li class:list={['peca', `c-${peca.color}`, `peca-${peca.id}`]} data-apareix>
+  <div class="carta targeta enllac">
+    <div class="capcal">
+      <h3 class="nom"><a href={peca.href}>{peca.titol}</a></h3>
+      <p class:list={['relacio', `c-${peca.relacio.color}`]}>{peca.relacio.text}</p>
+    </div>
+    <p class="xifra">
+      <span class="valor" data-compta>{peca.xifra.valor}</span>
+      <span class="unitat">{peca.xifra.unitat}</span>
+    </p>
+    <p class="context">{peca.context}</p>
+    {
+      peca.part && (
+        <>
+          <div class="barra c-dad" aria-hidden="true">
+            <span style={`width: ${(peca.part.proporcio * 100).toFixed(1)}%`} />
+          </div>
+          <p class="context part">
+            N’ha gastat el <span class="num" data-compta>{peca.part.percentatge}</span> fins al{' '}
+            {peca.part.finsA}.
+          </p>
+        </>
+      )
+    }
+    <p class="que">{peca.que}</p>
+    <p class="font-dada">
+      Font: <a href={peca.font.url}>{peca.font.nom}</a>, {quanFont(peca.font)}.
+    </p>
+  </div>
+</li>
 
 <style>
-  .bloc {
+  .peca {
     position: relative;
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    min-height: 11rem;
-    padding: 1.75rem;
-    border-radius: 22px;
-    color: #fff;
-    text-decoration: none;
-    transition: transform var(--t-bloc) var(--ease-out);
   }
 
-  @media (min-width: 56.25em) {
-    .bloc {
-      min-height: 15rem;
+  .carta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.375rem 1.375rem 1.25rem;
+  }
+
+  @media (min-width: 30em) {
+    .carta {
+      padding: 1.75rem 1.75rem 1.5rem;
     }
   }
 
-  a.bloc:active {
-    transform: scale(0.985);
+  .capcal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
   }
 
-  .gov {
-    background: var(--gov);
-  }
-  .par {
-    background: var(--par);
-  }
-  .dad {
-    background: var(--dad);
-  }
-
-  h3 {
-    font-size: 1.875rem;
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    padding-right: 3rem;
+  .nom {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 1.375rem;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
   }
 
-  .frase {
-    font-size: 1.0625rem;
-    line-height: 1.45;
-    letter-spacing: -0.01em;
-    max-width: 22rem;
+  .nom::before {
+    content: '';
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 3px;
+    background: var(--color);
   }
 
-  .fletxa {
+  .nom a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* El títol cobreix la targeta perquè tota sigui clicable. */
+  .nom a::before {
+    content: '';
     position: absolute;
-    top: 1.25rem;
-    right: 1.25rem;
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.18);
-    transition: transform var(--t-bloc) var(--ease-out);
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
   }
 
-  .fletxa svg {
-    width: 1rem;
-    height: 1rem;
+  .nom a:focus-visible {
+    outline: none;
+  }
+
+  .carta:has(.nom a:focus-visible) {
+    outline: 2px solid var(--gov);
+    outline-offset: 3px;
   }
 
   @media (hover: hover) {
-    a.bloc:hover .fletxa {
-      transform: translate(2px, -2px);
+    .carta:hover .nom a {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--color);
     }
   }
 
+  /* Qui la tria: el punt té el color de qui ho fa, i el text ho diu. */
+  .relacio {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    padding: 0.3125rem 0.75rem;
+    border-radius: 999px;
+    background: var(--tint);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink-2);
+  }
+
+  .relacio::before {
+    content: '';
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--color);
+  }
+
   .xifra {
-    margin-top: auto;
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.5rem;
+    margin-top: 1.25rem;
   }
 
   .valor {
-    font-size: clamp(2.75rem, 5vw, 3.75rem);
+    font-size: clamp(2.5rem, 4.6vw, 3.5rem);
+    font-weight: 650;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color);
+  }
+
+  .unitat {
+    font-size: 1.1875rem;
     font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .context {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  .num {
     font-variant-numeric: tabular-nums;
   }
 
-  .que {
-    font-size: 0.9375rem;
-    line-height: 1.4;
+  .barra {
+    margin-top: 0.875rem;
   }
 
-  .font {
-    font-size: 0.75rem;
-    line-height: 1.4;
+  .part {
+    margin-top: 0.375rem;
+  }
+
+  .que {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    box-shadow: inset 0 1px 0 var(--hair);
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .font-dada {
+    margin-top: auto;
+    padding-top: 0.875rem;
+  }
+
+  /* La font queda per sobre de l'enllaç que cobreix la targeta. */
+  .font-dada a {
+    position: relative;
+    z-index: 2;
   }
 </style>

@@ -1,0 +1,140 @@
+---
+// Com es tria qui governa un ajuntament: de la papereta a l'alcaldia. Les xifres surten de les dades;
+// les regles, de la llei electoral i de la Generalitat, enllaçades al peu.
+import { dia, nombre } from '../../dades/institucions.ts';
+import { eleccions, llistesObertes, municipis } from '../../dades/municipis.ts';
+import { totalRegidors } from '../../dades/municipis-vista.ts';
+import Cadena from '../comu/Cadena.astro';
+import { LOREG, terme } from '../com-funciona/termes.ts';
+/** Les preguntes freqüents de la Generalitat sobre les eleccions municipals. */
+const MUNICIPALS =
+  'https://eleccions.gencat.cat/ca/informacio-electoral/preguntes-frequents/tipologia-deleccions/eleccions-municipals';
+
+const obertes = municipis.filter((m) => llistesObertes(m.candidatures)).length;
+---
+
+<div class="cadena-municipal">
+  <Cadena
+    variant="municipal"
+    titol="Qui tria qui a l’ajuntament"
+    xifres={{
+      ple: { valor: nombre(totalRegidors), que: `regidors i regidores, el ${eleccions.any}` },
+      alcalde: { que: 'un a cada ajuntament' },
+      ajuntament: { valor: nombre(municipis.length), que: 'municipis' },
+    }}
+  />
+</div>
+<p class="cami"><a href="/com-funciona/#ajuntament">Com funciona, pas a pas</a></p>
+
+<div class="detall">
+  <ol class="passos c-mun">
+    <li>
+      <h3 class="titol-bloc">Votes una llista</h3>
+      <p>Cada candidatura presenta una llista de persones, en un ordre. Tries una de les llistes.</p>
+    </li>
+    <li>
+      <h3 class="titol-bloc">Els vots es converteixen en regidors</h3>
+      <p>
+        Cada llista obté regidors segons els vots que treu. Entren les primeres persones de la llista. <a
+          href={MUNICIPALS}>Com es fa, a eleccions.gencat.cat</a
+        >
+      </p>
+    </li>
+    <li>
+      <h3 class="titol-bloc">El ple tria l'alcalde o l'alcaldessa</h3>
+      <p>
+        Ho fa a la primera reunió. Si un candidat té el vot de més de la meitat del ple, és escollit. Si no, la llei diu
+        qui ho és. Als municipis sense llistes obertes, és el cap de la llista més votada.
+      </p>
+    </li>
+    <li>
+      <h3 class="titol-bloc">El ple decideix i controla</h3>
+      <p>
+        Aprova el pressupost i les normes del municipi, i controla el govern. L'alcalde o l'alcaldessa dirigeix el
+        govern de l'ajuntament.
+      </p>
+    </li>
+  </ol>
+
+  <div class="termes">
+    <details class="explica c-mun">
+      <summary>Què vol dir «regidor»?</summary>
+      <p>{terme('regidor').definicio}</p>
+    </details>
+    <details class="explica c-mun">
+      <summary>Què vol dir «ple»?</summary>
+      <p>{terme('ple').definicio}</p>
+    </details>
+    <details class="explica c-mun">
+      <summary>Què vol dir «cap de llista»?</summary>
+      <p>{terme('cap-de-llista').definicio}</p>
+    </details>
+    <details class="explica c-mun">
+      <summary>Què vol dir «llistes obertes»?</summary>
+      <p>{terme('llistes-obertes').definicio} Ho són {nombre(obertes)} municipis.</p>
+    </details>
+    <details class="explica c-mun">
+      <summary>Què vol dir «consell obert»?</summary>
+      <p>{terme('consell-obert').definicio}</p>
+    </details>
+    <details class="explica c-mun">
+      <summary>Què vol dir «tinent d'alcalde»?</summary>
+      <p>{terme('tinent-alcalde').definicio}</p>
+    </details>
+  </div>
+</div>
+
+<p class="font-dada">
+  Font dels regidors i els municipis: <a href={eleccions.url}>eleccions municipals, vots</a>, actualitzades el {
+    dia(eleccions.data_dades)
+  }. Com es tria l'alcalde: <a href={LOREG}>llei orgànica del règim electoral general</a>, article 196. Llistes obertes i
+  consell obert: <a href={MUNICIPALS}>eleccions.gencat.cat</a>.
+</p>
+
+<style>
+  .cadena-municipal {
+    margin-top: 2rem;
+  }
+
+  .cami {
+    margin-top: 0.75rem;
+  }
+
+  .cami a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  .detall {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 3rem;
+    margin-top: 3rem;
+    align-items: flex-start;
+  }
+
+  .detall > .passos {
+    flex: 4 1 24rem;
+  }
+
+  .termes {
+    flex: 3 1 18rem;
+  }
+
+  .passos p {
+    margin-top: 0.25rem;
+    color: var(--ink-2);
+    max-width: 34rem;
+  }
+
+  .termes {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .font-dada {
+    margin-top: 2rem;
+  }
+</style>

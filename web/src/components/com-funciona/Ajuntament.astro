@@ -1,0 +1,65 @@
+---
+// El teu ajuntament: de les eleccions municipals a l'alcalde. La cadena és la mateixa peça que fan servir
+// les altres pàgines; quants regidors té cada ajuntament ho explica el gràfic de Municipis.
+import { dia, nombre } from '../../dades/institucions.ts';
+import { municipal } from '../../dades/com-funciona.ts';
+import Cadena from '../comu/Cadena.astro';
+import Explica from './Explica.astro';
+import { LOREG } from './termes.ts';
+---
+
+<div class="cadena-municipal">
+  <Cadena
+    variant="municipal"
+    titol="Qui tria qui a l’ajuntament"
+    xifres={{
+      ple: { valor: nombre(municipal.regidors), que: `regidors i regidores, el ${municipal.any}` },
+      alcalde: { que: 'a la primera reunió del ple' },
+      ajuntament: { valor: nombre(municipal.municipis), que: 'municipis' },
+    }}
+  />
+</div>
+<p class="font-dada">
+  Font: <a href={municipal.font.url}>eleccions municipals, vots</a>, actualitzades el {dia(municipal.font.dia)}. Com
+  es tria l’alcalde: <a href={LOREG}>llei orgànica del règim electoral general</a>, article 196.
+</p>
+
+<p class="quants">
+  Quants regidors té cada ajuntament depèn dels habitants: com més n’hi ha, més regidors.{' '}
+  <a href="/municipis/#quants-regidors">Quants en té cada municipi</a>
+</p>
+
+<div class="explicacions">
+  <Explica id="regidor" paraula="regidor" color="mun" />
+  <Explica id="alcalde" paraula="alcalde" color="mun" />
+  <Explica id="consell-obert" paraula="consell obert" color="mun" />
+</div>
+
+<p class="mes"><a class="boto c-mun" href="/municipis/">Busca el teu municipi</a></p>
+
+<style>
+  .cadena-municipal {
+    margin: 2.5rem 0 0.75rem;
+  }
+
+  .quants {
+    margin-top: 2rem;
+    max-width: 40rem;
+    color: var(--ink-2);
+  }
+
+  .quants a {
+    font-weight: 600;
+  }
+
+  .explicacions {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    max-width: 40rem;
+  }
+
+  .mes {
+    margin-top: 1.5rem;
+  }
+</style>

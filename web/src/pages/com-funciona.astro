@@ -1,0 +1,190 @@
+---
+// Com funciona: qui tria qui, qui decideix què i com arribes als serveis. Les explicacions són
+// generals i diuen d'on surten; cada xifra es calcula de dades/ en compilar (src/dades/com-funciona.ts).
+import Pagina from '../layouts/Pagina.astro';
+import '../styles/subpagines.css';
+import Cadena from '../components/comu/Cadena.astro';
+import Ajuntament from '../components/com-funciona/Ajuntament.astro';
+import Control from '../components/com-funciona/Control.astro';
+import Glossari from '../components/com-funciona/Glossari.astro';
+import PasAPas from '../components/com-funciona/PasAPas.astro';
+import QuiFaQue from '../components/com-funciona/QuiFaQue.astro';
+import Serveis from '../components/com-funciona/Serveis.astro';
+import Tria from '../components/com-funciona/Tria.astro';
+import { governAra, parlamentAra } from '../dades/com-funciona.ts';
+import { nombre } from '../dades/institucions.ts';
+
+const index = [
+  { href: '#vot', text: 'Del teu vot al Govern' },
+  { href: '#control', text: 'Qui controla qui' },
+  { href: '#ajuntament', text: 'El teu ajuntament' },
+  { href: '#qui-fa-que', text: 'Qui fa què' },
+  { href: '#serveis', text: 'Els serveis' },
+  { href: '#glossari', text: 'Les paraules' },
+];
+---
+
+<Pagina>
+  <main class="contingut com-funciona" id="principal">
+    <section class="capcalera portada-cf" aria-labelledby="titol">
+      <div class="presentacio">
+        <p class="avantitol c-ciu entra">Com funciona</p>
+        <h1 id="titol" class="entra" style="--ordre: 1">Qui tria qui, i qui decideix què</h1>
+        <p class="entradeta entra" style="--ordre: 2">
+          Amb el teu vot tries qui et representa. D’aquí surten el Govern, les lleis i molts serveis públics.
+        </p>
+        <nav class="index entra" style="--ordre: 3" aria-label="En aquesta pàgina">
+          <ol>
+            {
+              index.map((e) => (
+                <li>
+                  <a class="xip" href={e.href}>
+                    {e.text}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </div>
+      <Tria />
+    </section>
+
+    <section class="seccio" id="vot" aria-labelledby="vot-titol">
+      <p class="avantitol c-par">Del teu vot al Govern</p>
+      <h2 class="titol-seccio" id="vot-titol">Votes el Parlament, i el Parlament tria el Govern</h2>
+      <p class="entradeta">
+        No votes directament el president o la presidenta. Votes els diputats i les diputades, i ells el trien.
+      </p>
+      <div class="resum">
+        <Cadena
+          variant="autonomica"
+          titol="Del teu vot al Govern"
+          xifres={{
+            parlament: { valor: nombre(parlamentAra.escons), que: 'diputats i diputades' },
+            president: { que: governAra.president.nom },
+            govern: { valor: nombre(governAra.consellers), que: 'consellers i conselleres' },
+          }}
+          enllacos={{
+            tu: '#pas-tu',
+            parlament: '#pas-parlament',
+            president: '#pas-president',
+            govern: '#pas-govern',
+          }}
+        />
+      </div>
+      <PasAPas />
+    </section>
+
+    <section class="seccio" id="control" aria-labelledby="control-titol">
+      <p class="avantitol c-par">Qui controla qui</p>
+      <h2 class="titol-seccio" id="control-titol">El Parlament fa les lleis i controla el Govern</h2>
+      <p class="entradeta">
+        El Govern governa, però respon davant del Parlament. El Parlament li fa preguntes i, amb una moció de censura,
+        el pot fer cessar.
+      </p>
+      <Control />
+    </section>
+
+    <section class="seccio" id="ajuntament" aria-labelledby="ajuntament-titol">
+      <p class="avantitol c-mun">El teu ajuntament</p>
+      <h2 class="titol-seccio" id="ajuntament-titol">Al teu municipi, votes els regidors</h2>
+      <p class="entradeta">
+        A les eleccions municipals tries els regidors i les regidores. Ells trien l’alcalde o l’alcaldessa.
+      </p>
+      <Ajuntament />
+    </section>
+
+    <section class="seccio" id="qui-fa-que" aria-labelledby="qui-fa-que-titol">
+      <p class="avantitol">Qui fa què</p>
+      <h2 class="titol-seccio" id="qui-fa-que-titol">Cada administració s’encarrega d’unes coses</h2>
+      <p class="entradeta">
+        Són les seves competències. L’Estatut d’autonomia diu quines té la Generalitat i quines tenen els ajuntaments.
+      </p>
+      <QuiFaQue />
+    </section>
+
+    <section class="seccio" id="serveis" aria-labelledby="serveis-titol">
+      <p class="avantitol c-ciu">Els serveis</p>
+      <h2 class="titol-seccio" id="serveis-titol">On trobes el que és per a tu</h2>
+      <Serveis />
+    </section>
+
+    <section class="seccio" id="glossari" aria-labelledby="glossari-titol">
+      <h2 class="titol-seccio" id="glossari-titol">Què vol dir cada paraula</h2>
+      <Glossari />
+    </section>
+  </main>
+</Pagina>
+
+<style>
+  /* Les composicions de la pàgina canvien segons l'amplada del contingut i no la de la finestra: així,
+     amb el text al 200 %, les columnes es tornen a apilar abans que el text quedi encongit. */
+  .com-funciona {
+    container-type: inline-size;
+  }
+
+  .presentacio {
+    display: grid;
+    justify-items: start;
+  }
+
+  .index {
+    margin-top: 1.75rem;
+  }
+
+  .index ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .index .xip {
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
+    color: var(--ink);
+    font-weight: 500;
+    transition: transform var(--t-boto) var(--ease-out);
+  }
+
+  .index .xip:active {
+    transform: scale(0.97);
+  }
+
+  .portada-cf :global(.tria) {
+    margin-top: 2.5rem;
+  }
+
+  @container (min-width: 62em) {
+    .portada-cf {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .portada-cf :global(.tria) {
+      margin-top: 0;
+    }
+  }
+
+  .seccio > .avantitol {
+    margin-bottom: 0.75rem;
+  }
+
+  .seccio > .entradeta {
+    margin-top: 1rem;
+  }
+
+  .resum {
+    margin-top: 2.5rem;
+  }
+
+  /* Al final de cada secció hi ha prou espai; el glossari tanca la pàgina amb el mateix aire. */
+  #glossari {
+    margin-bottom: var(--entre-seccions);
+  }
+</style>

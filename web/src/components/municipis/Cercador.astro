@@ -1,0 +1,207 @@
+---
+// Busca un municipi pel nom. Llegeix els noms de la llista alfabètica de la mateixa pàgina, que és el
+// que funciona sense JavaScript; per això el cercador neix amagat i el script el mostra.
+type Props = { total: number };
+const { total } = Astro.props;
+const totalText = new Intl.NumberFormat('ca').format(total);
+---
+
+<form class="cercador" role="search" aria-label="Municipis" data-cercador hidden>
+  <label class="titol-bloc" for="cerca-municipi">Busca el teu municipi</label>
+  <div class="camp">
+    <svg class="lupa" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <input
+      id="cerca-municipi"
+      type="search"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Escriu el nom"
+      aria-describedby="cerca-estat"
+      aria-controls="cerca-resultats"
+    />
+  </div>
+  <p class="secundari estat" id="cerca-estat" role="status">{totalText} municipis</p>
+  <ul class="resultats" id="cerca-resultats"></ul>
+</form>
+
+<script>
+  // Treu els accents, els apòstrofs i els guionets: «hospitalet» i «lhospitalet» troben «l'Hospitalet».
+  const net = (s: string) =>
+    s
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .toLowerCase()
+      .replace(/[’'·.\-]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  const junt = (s: string) => s.replace(/ /g, '');
+  const MAXIM = 8;
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-cercador]')) {
+    const input = form.querySelector('input')!;
+    const estat = form.querySelector('.estat')!;
+    const llista = form.querySelector('.resultats')!;
+    const textInicial = estat.textContent;
+    const municipis = [...document.querySelectorAll<HTMLAnchorElement>('[data-municipi]')].map((a) => ({
+      nom: a.dataset.municipi!,
+      comarca: a.dataset.comarca!,
+      ruta: a.getAttribute('href')!,
+      clau: net(a.dataset.municipi!),
+      clauJunta: junt(net(a.dataset.municipi!)),
+    }));
+
+    // Primer els noms que comencen pel que s'ha escrit, després els que hi tenen una paraula que hi
+    // comença, i al final els que ho porten al mig; dins de cada grup, per ordre alfabètic.
+    const busca = (text: string) => {
+      const q = net(text);
+      if (q === '') return [];
+      const qJunta = junt(q);
+      const nivell = (m: (typeof municipis)[number]) =>
+        m.clau.startsWith(q) || m.clauJunta.startsWith(qJunta)
+          ? 0
+          : m.clau.includes(` ${q}`)
+            ? 1
+            : m.clauJunta.includes(qJunta)
+              ? 2
+              : 3;
+      return municipis
+        .map((m) => ({ m, n: nivell(m) }))
+        .filter((x) => x.n < 3)
+        .sort((a, b) => a.n - b.n || a.m.clau.localeCompare(b.m.clau, 'ca'))
+        .map((x) => x.m);
+    };
+
+    const pinta = () => {
+      const trobats = busca(input.value);
+      llista.replaceChildren(
+        ...trobats.slice(0, MAXIM).map((m) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = m.ruta;
+          const nom = document.createElement('span');
+          nom.className = 'nom';
+          nom.textContent = m.nom;
+          const comarca = document.createElement('span');
+          comarca.className = 'comarca';
+          comarca.textContent = m.comarca;
+          a.append(nom, comarca);
+          li.append(a);
+          return li;
+        }),
+      );
+      if (input.value.trim() === '') estat.textContent = textInicial;
+      else if (trobats.length === 0) estat.textContent = 'Cap municipi es diu així.';
+      else if (trobats.length === 1) estat.textContent = '1 municipi';
+      else if (trobats.length <= MAXIM) estat.textContent = `${trobats.length} municipis`;
+      else estat.textContent = `${trobats.length} municipis. Escriu-ne més per afinar.`;
+    };
+
+    input.addEventListener('input', pinta);
+    // Amb Retorn s'obre el primer resultat, que és el que la llista posa més amunt.
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const primer = llista.querySelector('a');
+      if (primer !== null) primer.click();
+    });
+    form.hidden = false;
+    pinta();
+  }
+</script>
+
+<style>
+  .cercador {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .cercador[hidden] {
+    display: none;
+  }
+
+  .camp {
+    position: relative;
+  }
+
+  .lupa {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    width: 1.25rem;
+    height: 1.25rem;
+    transform: translateY(-50%);
+    color: var(--ink-3);
+    pointer-events: none;
+  }
+
+  input {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0 1rem 0 3rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--hair);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.125rem;
+    transition: box-shadow var(--t-boto) var(--ease-out);
+  }
+
+  input::placeholder {
+    color: var(--ink-3);
+  }
+
+  input:focus-visible {
+    outline: none;
+    box-shadow:
+      inset 0 0 0 2px var(--mun),
+      0 0 0 4px var(--mun-tint);
+  }
+
+  .estat {
+    padding-left: 1rem;
+  }
+
+  .resultats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .resultats:empty {
+    display: none;
+  }
+
+  .resultats :global(a) {
+    display: grid;
+    min-height: 44px;
+    padding: 0.625rem 1rem;
+    border-radius: var(--r-s);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color var(--t-boto) var(--ease-out);
+  }
+
+  .resultats :global(a:focus-visible) {
+    background: var(--mun-tint);
+  }
+
+  @media (hover: hover) {
+    .resultats :global(a:hover) {
+      background: var(--mun-tint);
+    }
+  }
+
+  .resultats :global(.nom) {
+    font-weight: 600;
+  }
+
+  .resultats :global(.comarca) {
+    font-size: 0.875rem;
+    color: var(--ink-3);
+  }
+</style>

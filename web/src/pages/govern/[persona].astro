@@ -1,6 +1,7 @@
 ---
 import Pagina from '../../layouts/Pagina.astro';
 import '../../styles/subpagines.css';
+import Foto from '../../components/govern/Foto.astro';
 import {
   dia,
   diaCurt,
@@ -14,6 +15,14 @@ import {
   transparenciaDe,
   type Membre,
 } from '../../dades/institucions.ts';
+import { terme } from '../../components/com-funciona/termes.ts';
+import {
+  ambArticle,
+  fitxa,
+  organigrama,
+  percentatgeFi,
+} from '../../dades/govern-organigrama.ts';
+import { milions, percentatge } from '../../dades/pressupost.ts';
 
 export function getStaticPaths() {
   return membres.map((membre) => ({ params: { persona: slug(membre.nom) }, props: { membre } }));
@@ -25,30 +34,64 @@ const t = transparenciaDe(membre);
 const { viatges } = t;
 // Qui fa poc que és al càrrec pot no sortir encara a l'agenda, que es publica per trimestres.
 const agenda = 'agenda' in t ? t.agenda : undefined;
+const { pressupost: p, partDelTotal, companys, anterior, seguent, ruta } = fitxa(membre);
+const esPresident = membre === govern.president;
+const pres = organigrama.pressupost;
 
-const publiques = t.activitats.filter((a) => a.tipus === 'pública');
-const privades = t.activitats.filter((a) => a.tipus === 'privada');
+const grups = [
+  { titol: 'Activitats públiques', apartats: t.activitats.filter((a) => a.tipus === 'pública') },
+  { titol: 'Activitats privades', apartats: t.activitats.filter((a) => a.tipus === 'privada') },
+].filter((g) => g.apartats.length > 0);
 const desDe = `des del ${dia(t.nomenament)}`;
 ---
 
 <Pagina>
   <main class="contingut" id="principal">
-  <section class="capcalera" aria-labelledby="titol">
-    <p class="etiqueta entra"><a href="/govern"><span class="punt gov" aria-hidden="true"></span>Govern</a></p>
-    <div class="persona">
-      <img class="entra" src={membre.foto} alt="" width="338" height="245" decoding="async" />
-      <div>
-        <h1 id="titol" class="entra" style="--ordre: 1">{membre.nom}</h1>
-        <p class="entradeta entra" style="--ordre: 2">{membre.carrec}, {desDe}.</p>
-      </div>
-    </div>
+    <nav class="molles entra" aria-label="Ruta">
+      <ol>
+        <li><a href="/govern/">Govern</a></li>
+        <li><span aria-current="page">{membre.nom}</span></li>
+      </ol>
+    </nav>
 
-    <div class="xifres entra" style="--ordre: 3">
+    <section class="capcalera persona" aria-labelledby="titol">
+      <div class="foto entra" style="--ordre: 1">
+        <Foto nom={membre.nom} src={membre.foto} mida="gran" prioritat />
+      </div>
+      <div class="text">
+        <p class="avantitol c-gov entra" style="--ordre: 1">Govern de la Generalitat</p>
+        <h1 id="titol" class="entra" style="--ordre: 2">{membre.nom}</h1>
+        <p class="entradeta entra" style="--ordre: 3">{membre.carrec}, {desDe}.</p>
+        <ul class="lloc entra" style="--ordre: 4">
+          {
+            esPresident ? (
+              <li>
+                Presideix el Govern, amb{' '}
+                <a href="/govern/#membres-titol">
+                  {nombre(organigrama.consellers.length)} consellers i conselleres
+                </a>
+                .
+              </li>
+            ) : (
+              <li>
+                Forma part del Govern que presideix{' '}
+                <a href={ruta(govern.president)}>{govern.president.nom}</a>.
+              </li>
+            )
+          }
+          <li>
+            És del <a href="#departament-titol">{membre.departament}</a>.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="xifres c-gov entra" style="--ordre: 5">
       <div>
-        <p class="valor">{euros(membre.retribucio_anual)}</p>
-        <p class="que">Sou anual previst</p>
+        <p class="valor euros">{euros(membre.retribucio_anual)}</p>
+        <p class="que">sou anual previst</p>
         <p class="font-dada">
-          <a href={govern.url}>Relació d'alts càrrecs</a>, {dia(govern.data_dades)}
+          Font: <a href={govern.url}>Relació d'alts càrrecs</a>, actualitzades el {dia(govern.data_dades)}.
         </p>
       </div>
       <div>
@@ -56,62 +99,122 @@ const desDe = `des del ${dia(t.nomenament)}`;
           agenda ? (
             <>
               <p class="valor">{nombre(agenda.contactes)}</p>
-              <p class="que">Entrades a l'agenda de grups d'interès</p>
+              <p class="que">entrades a l'agenda amb grups d'interès</p>
             </>
           ) : (
-            <p class="que">Encara no surt a l'agenda de grups d'interès</p>
+            <p class="que">Encara no surt a l'agenda amb grups d'interès.</p>
           )
         }
         <p class="font-dada">
-          <a href={transparencia.agenda.url}>Agenda pública</a>, {dia(transparencia.agenda.data_dades)}
+          Font: <a href={transparencia.agenda.url}>Agenda pública</a>, actualitzades el {
+            dia(transparencia.agenda.data_dades)
+          }.
         </p>
       </div>
       <div>
         <p class="valor">{nombre(viatges.viatges)}</p>
-        <p class="que">Viatges a l'estranger</p>
-        {
-          'despeses' in viatges && (
-            <p class="que">
-              {`${eurosRodons(viatges.despeses)} en despeses${viatges.sense_despeses > 0 ? ` de ${viatges.viatges - viatges.sense_despeses} dels ${viatges.viatges} viatges` : ''}. Pot incloure la comitiva.`}
-            </p>
-          )
-        }
+        <p class="que">
+          {viatges.viatges === 1 ? "viatge a l'estranger" : "viatges a l'estranger"}{
+            'despeses' in viatges &&
+              `, amb ${eurosRodons(viatges.despeses)} de despeses${viatges.sense_despeses > 0 ? ` en ${viatges.viatges - viatges.sense_despeses} dels ${viatges.viatges}` : ''}`
+          }
+        </p>
         <p class="font-dada">
-          <a href={transparencia.viatges.url}>Viatges a l'estranger</a>, {dia(transparencia.viatges.data_dades)}
+          Font: <a href={transparencia.viatges.url}>Viatges a l'estranger</a>, actualitzades el {
+            dia(transparencia.viatges.data_dades)
+          }.
         </p>
       </div>
     </div>
-  </section>
 
-  <section class="seccio" aria-labelledby="cv-titol">
-    <h2 class="titol-seccio" id="cv-titol">Trajectòria</h2>
-    <div class="cv">
-      {membre.cv.map((p) => <p>{p}</p>)}
-    </div>
-    <p class="font-dada">
-      Currículum i foto: <a href={govern.url_perfils}>govern.cat</a>, consultat el {dia(govern.data_perfils)}.
-    </p>
-  </section>
+    <section class="seccio" aria-labelledby="departament-titol" tabindex="-1">
+      <h2 class="titol-seccio" id="departament-titol">{membre.departament}</h2>
+      {
+        companys.length > 0 && (
+          <p class="entradeta companys">
+            També hi és{' '}
+            {companys.map((c, i) => (
+              <>
+                {i > 0 && (i === companys.length - 1 ? ' i ' : ', ')}
+                <a href={ruta(c)}>{c.nom}</a>, {c.carrec.charAt(0).toLowerCase() + c.carrec.slice(1)}
+              </>
+            ))}
+            .
+          </p>
+        )
+      }
+      <div class="targeta diners c-dad" data-apareix>
+        {
+          p === undefined || partDelTotal === undefined ? (
+            <p class="buit">El pressupost del {pres.exercici} no té cap secció amb el nom d'aquest departament.</p>
+          ) : (
+            <>
+              <p class="que-es">Pressupost per al {pres.exercici}</p>
+              <p class="xifra-gran" data-compta>{milions(p.definitiu)}</p>
+              <p class="unitat">d'euros</p>
+              <div class="proporcio">
+                <p>
+                  Tot el pressupost de la Generalitat és de {milions(pres.total)} d'euros. Aquest departament en
+                  té <strong>{ambArticle(percentatgeFi(partDelTotal))}</strong>.
+                </p>
+                <div class="pista" aria-hidden="true">
+                  <span style={`--part: ${partDelTotal.toFixed(4)}`} />
+                </div>
+              </div>
+              {p.partGastada !== undefined && (
+                <div class="proporcio gastat">
+                  <p>
+                    Fins al {dia(pres.finsA)} n'havia gastat{' '}
+                    <strong>{ambArticle(percentatgeFi(p.partGastada))}</strong>: {milions(p.gastat)} d'euros.
+                  </p>
+                  <div class="pista" aria-hidden="true">
+                    <span style={`--part: ${Math.min(p.partGastada, 1).toFixed(4)}`} />
+                  </div>
+                </div>
+              )}
+            </>
+          )
+        }
+        <p class="font-dada">
+          Font: <a href={pres.url}>Execució mensual del pressupost de la Generalitat</a>, actualitzades el {dia(pres.dia)}.
+          Tot el pressupost, a <a href="/pressupost/">Diners</a>. El de cada departament, a{' '}
+          <a href="/govern/#pressupost-titol">Govern</a>.
+        </p>
+      </div>
+      <details class="explica c-dad termes">
+        <summary>Què vol dir «gastat»?</summary>
+        <p>{terme('gastat').definicio}</p>
+      </details>
+    </section>
 
-  <section class="seccio" aria-labelledby="activitats-titol">
-    <h2 class="titol-seccio" id="activitats-titol">Altres activitats que declara</h2>
-    <p class="explica">
-      Els alts càrrecs han de declarar qualsevol altra activitat que facin a més del càrrec, pública o privada.
-    </p>
-    {
-      t.activitats.length === 0 ? (
-        <p class="buit">No declara cap altra activitat, pública ni privada.</p>
-      ) : (
-        [
-          { titol: 'Activitats públiques', apartats: publiques },
-          { titol: 'Activitats privades', apartats: privades },
-        ]
-          .filter((g) => g.apartats.length)
-          .map((g) => (
+    <section class="seccio" aria-labelledby="cv-titol">
+      <h2 class="titol-seccio" id="cv-titol">Trajectòria</h2>
+      <p class="secundari de-qui">Text de govern.cat, tal com el publica.</p>
+      <div class="cv">
+        {membre.cv.map((paragraf) => <p>{paragraf}</p>)}
+      </div>
+      <p class="font-dada">
+        Font del text i de la foto: <a href={govern.url_perfils}>govern.cat</a>, consultades el {
+          dia(govern.data_perfils)
+        }.
+      </p>
+    </section>
+
+    <section class="seccio" aria-labelledby="activitats-titol">
+      <h2 class="titol-seccio" id="activitats-titol">Altres activitats que declara</h2>
+      <details class="explica c-gov termes">
+        <summary>Què vol dir «declaració d'activitats»?</summary>
+        <p>{terme('declaracio-activitats').definicio}</p>
+      </details>
+      {
+        grups.length === 0 ? (
+          <p class="buit">No declara cap altra activitat, pública ni privada.</p>
+        ) : (
+          grups.map((g) => (
             <div class="activitats">
               <h3 class="titol-bloc">{g.titol}</h3>
               {g.apartats.map((a) => (
-                <div class="apartat">
+                <div class="apartat targeta">
                   <p class="secundari">{a.apartat}</p>
                   <ul>
                     {a.items.map((item) => (
@@ -122,113 +225,284 @@ const desDe = `des del ${dia(t.nomenament)}`;
               ))}
             </div>
           ))
-      )
-    }
-    <p class="font-dada">
-      Font: <a href={transparencia.declaracions.url}>{transparencia.declaracions.font}</a>, actualitzada el {
-        dia(transparencia.declaracions.data_dades)
-      }.
-    </p>
-  </section>
+        )
+      }
+      <p class="font-dada">
+        Font: <a href={transparencia.declaracions.url}>{transparencia.declaracions.font}</a>, actualitzades el {
+          dia(transparencia.declaracions.data_dades)
+        }.
+      </p>
+    </section>
 
-  <section class="seccio" aria-labelledby="agenda-titol">
-    <h2 class="titol-seccio" id="agenda-titol">Amb qui s'ha reunit</h2>
-    <p class="explica">
-      Els grups d'interès són empreses, entitats i associacions que volen influir en les decisions públiques. Les
-      reunions que hi tenen els alts càrrecs es publiquen en una agenda.
-    </p>
-    {
-      agenda === undefined ? (
-        <p class="buit">Encara no surt a l'agenda, que es publica per trimestres.</p>
-      ) : agenda.darrers.length === 0 ? (
-        <p class="buit">L'agenda pública no té cap reunió amb grups d'interès {desDe}.</p>
-      ) : (
-        <ol class="files cronologia">
-          {agenda.darrers.map((r) => (
-            <li>
-              <time datetime={r.data}>{diaCurt(r.data)}</time>
-              <div>
+    <section class="seccio" aria-labelledby="agenda-titol">
+      <h2 class="titol-seccio" id="agenda-titol">Amb quins grups d'interès s'ha trobat</h2>
+      <details class="explica c-gov termes">
+        <summary>Què vol dir «grup d'interès»?</summary>
+        <p>
+          {terme('grup-interes').definicio} Les reunions i els actes que hi tenen els alts càrrecs es publiquen en
+          una agenda.
+        </p>
+      </details>
+      {
+        agenda === undefined ? (
+          <p class="buit">Encara no surt a l'agenda, que es publica per trimestres.</p>
+        ) : agenda.darrers.length === 0 ? (
+          <p class="buit">L'agenda pública no té cap entrada amb grups d'interès {desDe}.</p>
+        ) : (
+          <ol class="cronologia">
+            {agenda.darrers.map((r) => (
+              <li class="revela">
+                <p class="quan">
+                  <time datetime={r.data}>{diaCurt(r.data)}</time>
+                  <span class="tipus">{r.activitat}</span>
+                </p>
                 <p class="destacat">{r.grup}</p>
-                <p class="secundari">
-                  {r.activitat}
-                  {'tema' in r && `. ${r.tema}`}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      )
-    }
-    <p class="font-dada">
-      {/* La branca dades pot no tenir encara aquest camp, i Cloudflare construeix amb la publicada. */}
-      {agenda && 'darrera_entrada' in agenda && `La seva agenda arriba fins al ${dia(agenda.darrera_entrada)}. `}
-      {agenda && agenda.contactes > agenda.darrers.length && `Les ${agenda.darrers.length} més recents de ${nombre(agenda.contactes)}. `}
-      L'agenda posa una entrada per grup: una reunió amb tres grups hi surt tres vegades. Font: <a
-        href={transparencia.agenda.url}>{transparencia.agenda.font}</a
-      >, actualitzada el {dia(transparencia.agenda.data_dades)}.
-    </p>
-  </section>
+                {'tema' in r && <p class="secundari">{r.tema}</p>}
+              </li>
+            ))}
+          </ol>
+        )
+      }
+      <p class="font-dada">
+        {/* La branca dades pot no tenir encara aquest camp, i Cloudflare construeix amb la publicada. */}
+        {agenda && 'darrera_entrada' in agenda && `La seva agenda arriba fins al ${dia(agenda.darrera_entrada)}. `}
+        {
+          agenda &&
+            agenda.contactes > agenda.darrers.length &&
+            `Són les ${agenda.darrers.length} entrades més recents de les ${nombre(agenda.contactes)}. `
+        }
+        L'agenda posa una entrada per grup: una reunió amb tres grups hi surt tres vegades. Font: <a
+          href={transparencia.agenda.url}>{transparencia.agenda.font}</a
+        >, actualitzades el {dia(transparencia.agenda.data_dades)}.
+      </p>
+    </section>
 
-  <section class="seccio" aria-labelledby="viatges-titol">
-    <h2 class="titol-seccio" id="viatges-titol">Viatges a l'estranger</h2>
-    {
-      viatges.darrers.length === 0 ? (
-        <p class="buit">No n'hi ha cap de publicat {desDe}.</p>
-      ) : (
-        <ol class="files cronologia">
-          {viatges.darrers.map((v) => (
-            <li>
-              <time datetime={v.inici}>{diaCurt(v.inici)}</time>
-              <div>
-                <p class="destacat">{v.destinacio}</p>
-                <p class="secundari">
-                  {v.motiu}
-                  {'despeses' in v && ` · ${euros(v.despeses)}`}
+    <section class="seccio" aria-labelledby="viatges-titol">
+      <h2 class="titol-seccio" id="viatges-titol">Viatges a l'estranger</h2>
+      {
+        viatges.darrers.length === 0 ? (
+          <p class="buit">No n'hi ha cap de publicat {desDe}.</p>
+        ) : (
+          <ol class="cronologia">
+            {viatges.darrers.map((v) => (
+              <li class="revela">
+                <p class="quan">
+                  <time datetime={v.inici}>{diaCurt(v.inici)}</time>
+                  {'despeses' in v && <span class="tipus">{euros(v.despeses)}</span>}
                 </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      )
-    }
-    <p class="font-dada">
-      {viatges.viatges > viatges.darrers.length && `Els ${viatges.darrers.length} més recents de ${nombre(viatges.viatges)}. `}
-      L'import d'un viatge pot incloure el de la comitiva{
-        viatges.sense_despeses > 0 && `, i ${viatges.sense_despeses} encara no tenen les despeses validades`
-      }. Font: <a href={transparencia.viatges.url}>{transparencia.viatges.font}</a>, actualitzada el {
-        dia(transparencia.viatges.data_dades)
-      }.
-    </p>
-  </section>
+                <p class="destacat">{v.destinacio}</p>
+                <p class="secundari">{v.motiu}</p>
+              </li>
+            ))}
+          </ol>
+        )
+      }
+      <p class="font-dada">
+        {
+          viatges.viatges > viatges.darrers.length &&
+            `Són els ${viatges.darrers.length} viatges més recents dels ${nombre(viatges.viatges)}. `
+        }
+        L'import d'un viatge pot incloure el de les persones que l'acompanyen.{
+          viatges.sense_despeses > 0 &&
+            ` ${viatges.sense_despeses === 1 ? 'Un viatge encara no té' : `${viatges.sense_despeses} viatges encara no tenen`} les despeses validades.`
+        } Font: <a href={transparencia.viatges.url}>{transparencia.viatges.font}</a>, actualitzades el {
+          dia(transparencia.viatges.data_dades)
+        }.
+      </p>
+    </section>
+
+    <nav class="seccio veins" aria-label="Altres membres del Govern">
+      {
+        anterior && (
+          <a class="targeta vei anterior" href={ruta(anterior)} rel="prev">
+            <span class="secundari">Anterior</span>
+            <span class="nom">{anterior.nom}</span>
+            <span class="secundari">{anterior.carrec}</span>
+          </a>
+        )
+      }
+      <a class="targeta vei tots" href="/govern/#membres-titol">
+        <span class="nom">Tot el Govern</span>
+      </a>
+      {
+        seguent && (
+          <a class="targeta vei seguent" href={ruta(seguent)} rel="next">
+            <span class="secundari">Següent</span>
+            <span class="nom">{seguent.nom}</span>
+            <span class="secundari">{seguent.carrec}</span>
+          </a>
+        )
+      }
+    </nav>
   </main>
 </Pagina>
 
 <style>
+  .xifres {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+
+  .xifres .euros {
+    font-size: clamp(1.875rem, 3.2vw, 2.5rem);
+  }
+
+  /* On ets: el Govern i aquesta persona. ------------------------------------------------- */
+  .molles {
+    padding-top: 1.25rem;
+  }
+
+  .molles ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.9375rem;
+    color: var(--ink-3);
+  }
+
+  .molles li + li::before {
+    content: '/';
+    margin: 0 0.625rem;
+    color: var(--ink-3);
+  }
+
+  .molles a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
   .persona {
     display: grid;
     gap: 1.5rem;
-    align-items: end;
+    padding-top: 1rem;
   }
 
   @media (min-width: 48em) {
     .persona {
       grid-template-columns: minmax(14rem, 22rem) 1fr;
       gap: 2.5rem;
+      align-items: center;
     }
   }
 
-  .persona img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 338 / 245;
-    object-fit: cover;
-    object-position: top;
-    border-radius: 22px;
-    background: var(--gov-tint);
+  /* A la pantalla petita la foto no ha d'empènyer el nom fora de la vista. */
+  .persona .foto {
+    max-width: 15rem;
+  }
+
+  @media (min-width: 48em) {
+    .persona .foto {
+      max-width: none;
+    }
+  }
+
+  .persona h1 {
+    max-width: 16ch;
+  }
+
+  .lloc {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+    color: var(--ink-2);
+  }
+
+  /* En línia, perquè el punt no salti sol a la línia següent; el farciment amplia la zona de toc. */
+  .lloc a {
+    padding: 0.625rem 0;
+  }
+
+  /* El departament ----------------------------------------------------------------------- */
+  .companys {
+    margin-top: 1rem;
+  }
+
+  .diners {
+    margin-top: 1.75rem;
+    max-width: 44rem;
+    padding: 1.5rem 1.5rem 1.25rem;
+  }
+
+  .que-es {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .diners .xifra-gran {
+    margin-top: 0.5rem;
+    color: var(--dad);
+  }
+
+  .unitat {
+    margin-top: 0.25rem;
+    color: var(--ink-2);
+  }
+
+  /* Dues proporcions del departament: quina part de tot el pressupost té i quina part n'ha gastat. El
+     fons de la barra és el total; la part plena, la dada. */
+  .proporcio {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 0.625rem;
+    color: var(--ink-2);
+  }
+
+  .proporcio strong {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pista {
+    height: 0.75rem;
+    border-radius: 999px;
+    background: var(--bg-2);
+    overflow: hidden;
+  }
+
+  .pista > span {
+    display: block;
+    width: calc(var(--part) * 100%);
+    min-width: 2px;
+    height: 100%;
+    border-radius: 0 4px 4px 0;
+    background: var(--dad);
+    transform-origin: left;
+    transition: transform 700ms var(--ease-out) 200ms;
+  }
+
+  /* El que ja ha gastat surt quan la primera barra gairebé ha acabat: primer la part del total, després
+     la part gastada, en l'ordre en què es llegeixen. */
+  .gastat .pista > span {
+    transition-delay: 420ms;
+  }
+
+  :global(.moviment) .diners[data-apareix]:not([data-vist], :focus-within) .pista > span {
+    transform: scaleX(0);
+  }
+
+  .diners .font-dada {
+    margin-top: 1rem;
+  }
+
+  .termes {
+    margin-top: 1rem;
+    max-width: 44rem;
+  }
+
+  /* Trajectòria i declaracions ----------------------------------------------------------- */
+  .de-qui {
+    margin-top: 0.75rem;
   }
 
   .cv {
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
     max-width: 44rem;
     display: grid;
     gap: 1rem;
@@ -242,21 +516,6 @@ const desDe = `des del ${dia(t.nomenament)}`;
     color: var(--ink);
   }
 
-  .etiqueta a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .explica {
-    margin-top: 1rem;
-    max-width: 44rem;
-    color: var(--ink-2);
-  }
-
   .buit {
     margin-top: 1.5rem;
     max-width: 36rem;
@@ -265,54 +524,148 @@ const desDe = `des del ${dia(t.nomenament)}`;
 
   .activitats {
     margin-top: 2rem;
+    max-width: 50rem;
   }
 
   .apartat {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    box-shadow: inset 0 1px 0 var(--hair);
+    margin-top: 0.875rem;
+    padding: 1.125rem 1.25rem;
   }
 
   .apartat ul {
-    margin: 0.5rem 0 0;
+    margin: 0.625rem 0 0;
     padding-left: 1.25rem;
   }
 
   .apartat li + li {
-    margin-top: 0.25rem;
+    margin-top: 0.375rem;
+  }
+
+  /* Cronologia: un fil vertical i un punt per entrada. ----------------------------------- */
+  .cronologia {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    max-width: 50rem;
   }
 
   .cronologia li {
-    display: grid;
-    gap: 0.25rem;
+    position: relative;
+    padding: 0 0 1.75rem 1.75rem;
   }
 
-  @media (min-width: 48em) {
-    .cronologia li {
-      grid-template-columns: 110px 1fr;
-      gap: 1.5rem;
-    }
+  .cronologia li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.4rem;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 999px;
+    background: var(--gov);
+  }
+
+  .cronologia li::after {
+    content: '';
+    position: absolute;
+    left: calc(0.3125rem - 1px);
+    top: 1.375rem;
+    bottom: 0.25rem;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--hair);
+  }
+
+  .cronologia li:last-child {
+    padding-bottom: 0;
+  }
+
+  .cronologia li:last-child::after {
+    display: none;
+  }
+
+  .quan {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
   }
 
   time {
     font-size: 0.9375rem;
-    color: var(--ink-3);
+    font-weight: 600;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tipus {
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    background: var(--bg-2);
+    font-size: 0.8125rem;
+    color: var(--ink-2);
     font-variant-numeric: tabular-nums;
   }
 
   .destacat {
-    font-size: 1.1875rem;
-    line-height: 1.45;
+    margin-top: 0.375rem;
+    font-size: 1.125rem;
+    line-height: 1.4;
     letter-spacing: -0.012em;
   }
 
-  .secundari {
+  .cronologia .secundari {
     margin-top: 0.25rem;
-    max-width: 44rem;
+    white-space: pre-line;
   }
 
   .seccio > .font-dada {
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
     max-width: 44rem;
+  }
+
+  /* Anterior, tot el Govern i següent. --------------------------------------------------- */
+  .veins {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 48em) {
+    .veins {
+      grid-template-columns: 1fr auto 1fr;
+      align-items: stretch;
+    }
+
+    .anterior {
+      grid-column: 1;
+    }
+
+    .tots {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .seguent {
+      grid-column: 3;
+      grid-row: 1;
+      text-align: right;
+    }
+  }
+
+  .vei {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.125rem;
+    min-height: 44px;
+    padding: 1rem 1.25rem;
+  }
+
+  .vei .nom {
+    font-weight: 600;
+  }
+
+  .tots {
+    align-items: center;
   }
 </style>
