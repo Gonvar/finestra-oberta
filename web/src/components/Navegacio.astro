@@ -59,7 +59,7 @@ const { url, titol, cerca } = Astro.props;
   </div>
 
   <div id="menu" popover class="menu">
-    <nav aria-label="Seccions">
+    <nav aria-label="Menú">
       <LlistaSeccions />
     </nav>
     <button type="button" class="tanca" popovertarget="menu" popovertargetaction="hide">Tanca</button>
@@ -259,6 +259,11 @@ const { url, titol, cerca } = Astro.props;
     .menu:popover-open::backdrop {
       opacity: 0;
     }
+  }
+
+  /* Al menú del mòbil, la lletra de la llista és la del text: s'ha de llegir i tocar bé. */
+  .menu :global(.llista-seccions a) {
+    font-size: 1.0625rem;
   }
 
   .tanca {

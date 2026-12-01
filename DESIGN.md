@@ -56,10 +56,12 @@ Hi ha cinc colors amb significat, cadascun amb un tint per als fons suaus. Una c
 | `--surface` | `#FFFFFF` | Targetes, xifres, marcs dels gràfics                    |
 | `--hair`    | `#E6E3DA` | Línies que separen files. Decoratiu: no fa de límit sol |
 
+La senyera (`--senyera-groc` `#FCDD09`, `--senyera-vermell` `#DA121A`) només marca la pàgina actual a la navegació. No porta text ni és l'únic senyal (també hi ha el fons i la negreta), i no surt mai en gràfics ni a prop de dades de partits.
+
 Decisions:
 
 - **Els enllaços van en tinta i subratllats**, amb el subratllat al 45 % i d'1 px, que passa a 2 px en passar-hi per sobre. El blau voldria dir «Govern». Els de la navegació i del peu van en `--ink-2` sense subratllat, i passen a `--ink` en passar-hi per sobre.
-- **Els serveis per a la gent són `--ciu`**, perquè són de qui els fa servir, no de cap institució. A la navegació, «Com funciona» inclou ajuts, feina pública i transport, i «Diners» inclou contractes i dades.
+- **Els serveis per a la gent són `--ciu`**, perquè són de qui els fa servir, no de cap institució.
 - **L'agenda va en tinta neutra**, perquè és del Govern i del Parlament alhora. El color de cada institució només és el punt, sempre amb el nom al costat.
 - **Els colors dels grups parlamentaris són dades, no marca.** Surten de la font (el mapa d'escons del Parlament) i no s'escriuen al codi ([NEUTRALITAT.md](NEUTRALITAT.md) §3). Van al seient, a la mostra de la llegenda i al costat de la sigla, sempre amb el nom del grup. Mai com a fons ni per a res més.
 - **Els hemicicles van en tinta neutra.** El marc és una targeta blanca i cada seient té un contorn de tinta al 18 % (`rgb(20 22 31 / 0.18)`), perquè els colors clars de la font es vegin. Les dades municipals no porten colors de partit. El ple d'un ajuntament alterna dos tons de tinta: `--ink-2` i una barreja del 62 % de `--ink-2` amb `--surface`. Mai no s'inventa un color de partit.
@@ -151,8 +153,9 @@ Cada pàgina fa servir [Pagina.astro](web/src/layouts/Pagina.astro): l'enllaç �
 
 - Barra fixa de 60px, translúcida (§2.3). Amb poca alçada (`max-height: 30em`, per exemple amb el text ampliat), deixa de ser fixa.
 - A l'esquerra, el logotip i el nom en pes 650. El logotip són quatre quadrets com els vidres d'una finestra, en `--gov`, `--par`, `--mun` i `--dad`. La icona del web i les imatges per compartir porten el mateix.
-- Al centre, les seccions: Com funciona (`--ciu`), Govern, Parlament, Municipis, Diners (`--dad`) i Agenda (neutra). La secció on ets porta `aria-current="page"` i una línia de 2px del seu color, també a les pàgines que en depenen.
-- A la dreta, «Cerca» a totes les pàgines: a la portada obre el cercador (⌘K o Ctrl+K) i, sense JavaScript, porta a «Què hi pots consultar», i a la resta porta a la portada i l'obre. Després, «Comparteix» i, per sota de 62em, «Menú», que obre un `popover` des de dalt amb les seccions i els enllaços secundaris. Per sota de 36em, els botons es queden amb la icona i el nom amagat.
+- A la dreta, «Cerca» a totes les pàgines: a la portada obre el cercador (⌘K o Ctrl+K) i, sense JavaScript, porta a «Què hi pots consultar», i a la resta porta a la portada i l'obre. Després, «Comparteix» i, per sota de 62em, «Menú», que obre un `popover` des de dalt amb totes les seccions. Per sota de 36em, els botons es queden amb la icona i el nom amagat.
+- Des de 62em, una barra lateral fixa a l'esquerra (`<nav aria-label="Seccions">`) amb totes les seccions, en els mateixos cinc grups que el peu. El menú del mòbil porta la mateixa llista. Totes surten de [navegacio.ts](web/src/dades/navegacio.ts), i una prova falla si una pàgina no hi és: cap secció no pot quedar només al peu.
+- La pàgina on ets porta `aria-current="page"`, fons `--bg-2`, pes 650 i, al costat, una barra de 4px amb la senyera (`--senyera-groc`, `--senyera-vermell`). La fitxa d'una persona o d'un municipi marca la seva secció. Els enllaços fan 44px d'alt.
 
 ### Ruta
 

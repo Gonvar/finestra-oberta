@@ -47,7 +47,7 @@ const actual = enllacActual(decodeURI(Astro.url.pathname).replace(/\/?$/, '/'));
     position: relative;
     display: flex;
     align-items: center;
-    min-height: 40px;
+    min-height: 44px;
     padding: 0.375rem 0.75rem;
     border-radius: var(--r-s);
     font-size: 0.9375rem;
@@ -57,9 +57,12 @@ const actual = enllacActual(decodeURI(Astro.url.pathname).replace(/\/?$/, '/'));
     text-decoration: none;
   }
 
-  a:hover {
-    color: var(--ink);
-    background: var(--bg-2);
+  /* En una pantalla tàctil, el toc deixaria el fons, com si fos la pàgina on ets. */
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      color: var(--ink);
+      background: var(--bg-2);
+    }
   }
 
   /* La pàgina on ets: fons, negreta i la senyera al costat. El color no és l'únic senyal. */
@@ -78,7 +81,7 @@ const actual = enllacActual(decodeURI(Astro.url.pathname).replace(/\/?$/, '/'));
     height: 1.125rem;
     translate: 0 -50%;
     border-radius: 2px;
-    background: repeating-linear-gradient(to bottom, #fcdd09 0 2px, #da121a 2px 4px);
+    background: repeating-linear-gradient(to bottom, var(--senyera-groc) 0 2px, var(--senyera-vermell) 2px 4px);
   }
 
   @media (forced-colors: active) {
