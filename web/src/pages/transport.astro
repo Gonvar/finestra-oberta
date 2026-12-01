@@ -3,6 +3,11 @@ import Pagina from '../layouts/Pagina.astro';
 import Transport from '../components/Transport.tsx';
 import '../styles/subpagines.css';
 import { HISTORIC, POCS_TRENS } from '../dades/transport.ts';
+import { colorsLinies } from '../dades/colors-linies.ts';
+import { textSobre } from '../dades/distintius.ts';
+
+const distintius = (colors: Record<string, string> | undefined) =>
+  Object.fromEntries(Object.entries(colors ?? {}).map(([l, fons]) => [l, { fons, text: textSobre(fons) }]));
 ---
 
 <Pagina>
@@ -15,7 +20,10 @@ import { HISTORIC, POCS_TRENS } from '../dades/transport.ts';
       </p>
     </section>
 
-    <Transport client:load />
+    <Transport
+      client:load
+      colors={{ rodalies: distintius(colorsLinies?.rodalies), fgc: distintius(colorsLinies?.fgc) }}
+    />
 
     <section class="seccio" aria-labelledby="com-titol">
       <h2 class="titol-seccio" id="com-titol">Com es compta</h2>
@@ -324,6 +332,11 @@ import { HISTORIC, POCS_TRENS } from '../dades/transport.ts';
     font-size: 0.875rem;
     font-weight: 650;
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Amb el color oficial de la línia, el contorn sobra: el text ja contrasta amb el fons. */
+  .transport .codi-linia.amb-color {
+    box-shadow: none;
   }
 
   .transport .pocs {

@@ -58,6 +58,11 @@ export async function getJson<T>(fetchImpl: Fetch, url: string) {
   }
 }
 
+/** Els bytes d'una resposta, per als fitxers que no són text, com un ZIP. */
+export async function getBytes(fetchImpl: Fetch, url: string) {
+  return new Uint8Array(await (await get(fetchImpl, url, '*/*')).arrayBuffer());
+}
+
 /** Dades obertes de Catalunya, la plataforma Socrata de la Generalitat. */
 export const SOCRATA = 'https://analisi.transparenciacatalunya.cat';
 
