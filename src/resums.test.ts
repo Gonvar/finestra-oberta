@@ -116,6 +116,10 @@ test('accepta una paraula de la llista si surt als punts oficials', () => {
   assert.match(motiuPerNoPublicar('Va ser una sessió històrica.', s)!, /històric/);
 });
 
+test('les instruccions demanen cometes per a les paraules copiades dels títols', () => {
+  assert.match(INSTRUCCIONS, /entre cometes baixes/);
+});
+
 test('les instruccions demanen com a màxim 299 paraules i un sol paràgraf', () => {
   assert.match(INSTRUCCIONS, /com a màxim 299 paraules/);
   assert.match(INSTRUCCIONS, /un sol paràgraf/);
