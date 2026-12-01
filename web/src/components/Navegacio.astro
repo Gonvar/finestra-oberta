@@ -12,7 +12,7 @@ const { url, titol, cerca } = Astro.props;
 const seccions = [
   { nom: 'Com funciona', href: '/com-funciona/', color: 'ciu', tambe: ['/ajuts/', '/feina-publica/', '/transport/'] },
   { nom: 'Govern', href: '/govern/', color: 'gov', tambe: [] },
-  { nom: 'Parlament', href: '/parlament/', color: 'par', tambe: [] },
+  { nom: 'Parlament', href: '/parlament/', color: 'par', tambe: ['/eleccions/'] },
   { nom: 'Municipis', href: '/municipis/', color: 'mun', tambe: [] },
   { nom: 'Diners', href: '/pressupost/', color: 'dad', tambe: ['/contractes/', '/dades/'] },
   { nom: 'Agenda', href: '/agenda/', color: undefined, tambe: [] },
@@ -100,6 +100,7 @@ const esActual = (s: { href: string; tambe: string[] }) =>
       </ul>
       <ul class="menu-secundari">
         <li><a href="/parlament/decisions/">Què ha decidit el Parlament</a></li>
+        <li><a href="/eleccions/">Eleccions</a></li>
         <li><a href="/ajuts/">Ajuts oberts</a></li>
         <li><a href="/feina-publica/">Feina pública</a></li>
         <li><a href="/contractes/">Contractes públics</a></li>
