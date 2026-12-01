@@ -52,6 +52,79 @@ export function retardSegons(u: TripUpdate['tripUpdate']) {
   return parada ?? null;
 }
 
+export const isoDeSegons = (segons: string) => new Date(Number(segons) * 1000).toISOString();
+
+type Traduccio = { text: string; language: string };
+export type AlertaRenfe = {
+  id: string;
+  alert: {
+    activePeriod?: { start?: string; end?: string }[];
+    informedEntity?: { routeId?: string; stopId?: string }[];
+    headerText?: { translation: Traduccio[] };
+    descriptionText?: { translation: Traduccio[] };
+  };
+};
+
+const textos = (t: { translation: Traduccio[] } | undefined) =>
+  t ? t.translation.map((x) => x.text.trim()) : [];
+
+/**
+ * Els avisos de Rodalies del feed de Renfe, que és de tot l'Estat. Un avís és de Rodalies si afecta
+ * una ruta del nucli 51 o una estació de `nomEstacio`, el codi i el nom de les estacions de Rodalies:
+ * els codis d'estació no porten el nucli. Un mateix avís surt repetit quan afecta moltes rutes, i
+ * s'ajunta per id.
+ */
+export function llegeixAvisosRodalies(
+  feed: RenfeFeed<AlertaRenfe>,
+  nomEstacio: Map<string, string>,
+) {
+  const avisos = new Map<
+    string,
+    {
+      id: string;
+      inici?: string;
+      fi?: string;
+      linies: Set<string>;
+      estacions: Set<string>;
+      textos: string[];
+    }
+  >();
+  for (const { id, alert } of feed.entity ?? []) {
+    const linies: string[] = [];
+    const estacionsAvís: string[] = [];
+    for (const ent of alert.informedEntity ?? []) {
+      if (ent.routeId && nucli(ent.routeId) === NUCLI_RODALIES) {
+        const m = RUTA.exec(ent.routeId);
+        if (!m)
+          throw new SourceError(
+            `Renfe ha publicat un avís amb una ruta d'identificador inesperat: ${ent.routeId}.`,
+          );
+        linies.push(m[2] as string);
+      }
+      const nom = ent.stopId && nomEstacio.get(ent.stopId);
+      if (nom) estacionsAvís.push(nom);
+    }
+    if (linies.length === 0 && estacionsAvís.length === 0) continue;
+    const periode = alert.activePeriod?.[0];
+    const a = avisos.get(id) ?? {
+      id,
+      inici: periode?.start && isoDeSegons(periode.start),
+      fi: periode?.end && isoDeSegons(periode.end),
+      linies: new Set(),
+      estacions: new Set(),
+      textos: [...new Set([...textos(alert.headerText), ...textos(alert.descriptionText)])],
+    };
+    linies.forEach((l) => a.linies.add(l));
+    estacionsAvís.forEach((e) => a.estacions.add(e));
+    avisos.set(id, a);
+  }
+  return [...avisos.values()].map((a) => ({
+    ...a,
+    linies: [...a.linies].sort((x, y) => x.localeCompare(y, 'ca', { numeric: true })),
+    estacions: [...a.estacions],
+  }));
+}
+
 export type Tren = { id: string; lin: string; en_hora: string | null };
 
 /** El camp en_hora del Geotren: «True», «False» o buit. Un altre valor és un error. */
