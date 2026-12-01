@@ -63,7 +63,7 @@ Decisions:
 - **L'agenda va en tinta neutra**, perquè és del Govern i del Parlament alhora. El color de cada institució només és el punt, sempre amb el nom al costat.
 - **Els colors dels grups parlamentaris són dades, no marca.** Surten de la font (el mapa d'escons del Parlament) i no s'escriuen al codi ([NEUTRALITAT.md](NEUTRALITAT.md) §3). Van al seient, a la mostra de la llegenda i al costat de la sigla, sempre amb el nom del grup. Mai com a fons ni per a res més.
 - **Els hemicicles van en tinta neutra.** El marc és una targeta blanca i cada seient té un contorn de tinta al 18 % (`rgb(20 22 31 / 0.18)`), perquè els colors clars de la font es vegin. Les dades municipals no porten colors de partit. El ple d'un ajuntament alterna dos tons de tinta: `--ink-2` i una barreja del 62 % de `--ink-2` amb `--surface`. Mai no s'inventa un color de partit.
-- **On va el color:** com a fons suau, el tint (`.explica`, `.xip`, la fila de «Vull saber…» en passar-hi per sobre); com a color ple, només peces petites (botons, números dels passos, la icona «?», punts, quadrets i barres). Cap targeta no té un fons de color ple.
+- **On va el color:** com a fons suau, el tint (`.explica`, `.xip`); com a color ple, només peces petites (botons, números dels passos, la icona «?», punts, quadrets i barres). Cap targeta no té un fons de color ple.
 - **El text sobre color és sempre blanc**, i només sobre els cinc colors o `--ink`. El text en color (avantítol, xifres de `.xifres`) va en pes 600 o més.
 - **El color mai és l'únic indicador.** Cada punt, quadret o barra de color té el nom al costat.
 - No hi ha cap altre color. Un valor nou es comprova amb el càlcul de contrast de WCAG (§5) abans d'entrar a la taula i a `global.css`. Les imatges per compartir no poden llegir les variables: [pinta.ts](web/src/previsualitzacio/pinta.ts) en repeteix els valors i s'hi ha de canviar alhora.
@@ -115,7 +115,7 @@ Segueix les skills de moviment de `.claude/skills/` (`review-animations`, `anima
 
 **Què es mou i per què:**
 
-- **L'entrada de la pàgina** (`.entra`, amb `--ordre`): situa la mirada. El títol, l'entradeta i el cercador de la portada no es mouen, perquè s'han de poder fer servir de seguida.
+- **L'entrada de la pàgina** (`.entra`, amb `--ordre`): situa la mirada. El títol i l'entradeta de la portada no es mouen, perquè s'han de poder llegir de seguida.
 - **Els gràfics, quan hi arribes, una sola vegada:** les barres creixen fins a la seva mida, els passos i les cadenes es dibuixen en l'ordre en què es llegeixen, i els escons s'omplen en l'ordre de la font. El moviment diu l'ordre o la mida, no decora.
 - **La resposta a un gest:** en prémer, `scale(0.97)` als botons i `scale(0.985)` a les targetes. En passar per sobre d'una targeta enllaç, puja 2px i hi apareix `--ombra-2` (per opacitat).
 - **El canvi de pàgina** es fon en 180ms (`@view-transition`), en lloc de parpellejar en blanc.
@@ -152,7 +152,7 @@ Cada pàgina fa servir [Pagina.astro](web/src/layouts/Pagina.astro): l'enllaç �
 - Barra fixa de 60px, translúcida (§2.3). Amb poca alçada (`max-height: 30em`, per exemple amb el text ampliat), deixa de ser fixa.
 - A l'esquerra, el logotip i el nom en pes 650. El logotip són quatre quadrets com els vidres d'una finestra, en `--gov`, `--par`, `--mun` i `--dad`. La icona del web i les imatges per compartir porten el mateix.
 - Al centre, les seccions: Com funciona (`--ciu`), Govern, Parlament, Municipis, Diners (`--dad`) i Agenda (neutra). La secció on ets porta `aria-current="page"` i una línia de 2px del seu color, també a les pàgines que en depenen.
-- A la dreta, «Cerca» a totes les pàgines: a la portada obre el cercador (⌘K o Ctrl+K), i a la resta porta a la portada i l'obre. Després, «Comparteix» i, per sota de 62em, «Menú», que obre un `popover` des de dalt amb les seccions i els enllaços secundaris. Per sota de 36em, els botons es queden amb la icona i el nom amagat.
+- A la dreta, «Cerca» a totes les pàgines: a la portada obre el cercador (⌘K o Ctrl+K) i, sense JavaScript, porta a «Què hi pots consultar», i a la resta porta a la portada i l'obre. Després, «Comparteix» i, per sota de 62em, «Menú», que obre un `popover` des de dalt amb les seccions i els enllaços secundaris. Per sota de 36em, els botons es queden amb la icona i el nom amagat.
 
 ### Ruta
 

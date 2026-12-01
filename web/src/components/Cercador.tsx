@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Command } from 'cmdk';
 import { Dialog } from '@base-ui/react/dialog';
 import './cercador.css';
@@ -68,14 +68,7 @@ export default function Cercador({ exemple, respostes, llocs, municipis, persone
   // Obrir i tancar amb ⌘K és una drecera: no s'anima, perquè es fa moltes vegades. Amb un clic, sí.
   const [teclat, setTeclat] = useState(false);
   const [consulta, setConsulta] = useState('');
-  const [camp, setCamp] = useState('');
   const desti = useRef<HTMLElement | null>(null);
-
-  function obre(text: string) {
-    setConsulta(text);
-    setTeclat(false);
-    setObert(true);
-  }
 
   useEffect(() => {
     function tecla(e: KeyboardEvent) {
@@ -94,9 +87,8 @@ export default function Cercador({ exemple, respostes, llocs, municipis, persone
     }
     document.addEventListener('keydown', tecla);
     document.addEventListener('obre-cercador', boto);
-    // Els botons de la barra surten desactivats de l'HTML perquè un clic abans que l'illa escolti es perdria.
-    for (const b of document.querySelectorAll<HTMLButtonElement>('[data-obre-cercador]'))
-      b.disabled = false;
+    // Fins ara, «Cerca» de la barra portava a les seccions de la portada; des d'ara obre el diàleg.
+    document.documentElement.dataset.cercador = 'llest';
     // «Cerca» de les altres pàgines porta aquí amb #cerca; es treu perquè tornar enrere no el reobri.
     if (location.hash === '#cerca') {
       history.replaceState(null, '', location.pathname + location.search);
@@ -107,11 +99,6 @@ export default function Cercador({ exemple, respostes, llocs, municipis, persone
       document.removeEventListener('obre-cercador', boto);
     };
   }, []);
-
-  function envia(e: FormEvent) {
-    e.preventDefault();
-    obre(camp);
-  }
 
   function ves(href: string) {
     if (!href.startsWith('#')) {
@@ -173,22 +160,6 @@ export default function Cercador({ exemple, respostes, llocs, municipis, persone
 
   return (
     <>
-      {/* Sense JavaScript, o abans que s'hidrati, enviar porta al bloc on es pot preguntar a una IA. */}
-      <form className="cercador" role="search" action="#ia" onSubmit={envia}>
-        <Lupa />
-        <input
-          type="search"
-          aria-label="Cerca"
-          placeholder={exemple}
-          value={camp}
-          onChange={(e) => setCamp(e.target.value)}
-          enterKeyHint="search"
-        />
-        <button type="submit" className="pregunta">
-          Cerca
-        </button>
-      </form>
-
       <Dialog.Root open={obert} onOpenChange={setObert} onOpenChangeComplete={enTancarse}>
         <Dialog.Portal>
           <Dialog.Backdrop className="paleta-fons" data-teclat={teclat ? '' : undefined} />
