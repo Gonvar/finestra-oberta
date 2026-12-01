@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { alDia, contractesEnText, part, resum, SENSE_PROCEDIMENT } from './contractes.ts';
 import { percentatge } from './pressupost.ts';
 
-const fila = (ambit: string, procediment: string | null, inscripcions: number, import_: number) => ({
+const fila = (
+  ambit: string,
+  procediment: string | null,
+  inscripcions: number,
+  import_: number,
+) => ({
   ambit,
   organisme_codi: '1',
   organisme: 'Un organisme',
@@ -36,7 +41,10 @@ test('suma per procediment i per àmbit, de més a menys import, amb la part de 
 });
 
 test('un procediment sense explicar atura el build, i sense procediment té nom propi', () => {
-  assert.throws(() => resum([fila('A', 'Inventat', 1, 1)] as Parameters<typeof resum>[0]), /sense explicar: Inventat/);
+  assert.throws(
+    () => resum([fila('A', 'Inventat', 1, 1)] as Parameters<typeof resum>[0]),
+    /sense explicar: Inventat/,
+  );
   const r = resum([fila('A', null, 1, 1)] as unknown as Parameters<typeof resum>[0]);
   assert.equal(r.procediments[0]!.nom, SENSE_PROCEDIMENT);
 });
@@ -53,11 +61,17 @@ test('una part petita no surt com a zero', () => {
 });
 
 test('un procediment amb el nom d’una propietat d’objecte no passa per explicat', () => {
-  assert.throws(() => resum([fila('A', 'constructor', 1, 1)] as Parameters<typeof resum>[0]), /sense explicar/);
+  assert.throws(
+    () => resum([fila('A', 'constructor', 1, 1)] as Parameters<typeof resum>[0]),
+    /sense explicar/,
+  );
 });
 
 test('contractes sense cap import aturen el build', () => {
-  assert.throws(() => resum([fila('A', 'Menor', 3, 0)] as Parameters<typeof resum>[0]), /cap import/);
+  assert.throws(
+    () => resum([fila('A', 'Menor', 3, 0)] as Parameters<typeof resum>[0]),
+    /cap import/,
+  );
 });
 
 test('«al» i «a l’» davant del dia, i el singular', () => {

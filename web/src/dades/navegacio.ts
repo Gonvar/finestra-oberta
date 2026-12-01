@@ -23,7 +23,11 @@ export const grups: Grup[] = [
     enllacos: [
       { nom: 'Agenda', href: '/agenda/' },
       { nom: 'Què ha decidit el Parlament', href: '/parlament/decisions/', color: 'par' },
+<<<<<<< HEAD
       { nom: 'Com s’ha votat al Ple', href: '/parlament/votacions/', color: 'par' },
+=======
+      { nom: 'Lleis proposades', href: '/parlament/iniciatives/', color: 'par' },
+>>>>>>> origin/main
       { nom: 'Transport', href: '/transport/', color: 'ciu' },
     ],
   },
@@ -46,6 +50,7 @@ export const grups: Grup[] = [
     titol: 'Sobre el web',
     enllacos: [
       { nom: "D'on surten les dades", href: '/metodologia/' },
+      { nom: 'Bústia de suggeriments', href: '/bustia/' },
       { nom: "Avisa d'un error", href: '/correccions/' },
       { nom: 'Privadesa', href: '/privadesa/' },
       { nom: 'Avís legal', href: '/avis-legal/' },

@@ -3,9 +3,22 @@
   "name": "finestra-oberta",
   "compatibility_date": "2026-11-22",
   // Astro genera la web a dist i Cloudflare la serveix tal com és. Només /mcp, el servidor MCP de les
-  // dades publicades, passa pel codi del Worker.
+  // dades publicades, i /suggeriments, la bústia de la portada, passen pel codi del Worker.
   "main": "src/worker.ts",
-  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/mcp"] },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/mcp", "/suggeriments"],
+  },
+  // Com a molt 3 suggeriments per minut des de cada adreça IP. La bústia també necessita els secrets
+  // GITHUB_TOKEN_SUGGERIMENTS i TURNSTILE_SECRET (wrangler secret put).
+  "ratelimits": [
+    {
+      "name": "LIMIT_SUGGERIMENTS",
+      "namespace_id": "1001",
+      "simple": { "limit": 3, "period": 60 },
+    },
+  ],
   "routes": [{ "pattern": "finestraoberta.cat", "custom_domain": true }],
   "observability": { "enabled": true },
   // La foto del transport als minuts 7 i 37 de cada hora, i les dades cada dia a les 5 (UTC): el Worker

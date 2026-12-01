@@ -1,6 +1,7 @@
-// Els escons de cada candidatura per institució i les subvencions als partits, tal com src/partits.ts
+// Els resultats de les eleccions per institució i les subvencions als partits, tal com src/partits.ts
 // els desa a dades/partits.json, per a /eleccions/. La web es pot construir amb una versió de les
-// dades publicada abans que existís aquest fitxer: aleshores no n'hi ha, i la pàgina ho diu.
+// dades publicada abans que existís aquest fitxer, o abans que les candidatures portessin el color:
+// aleshores no se'n mostra res, i la pàgina diu que no s'han publicat.
 import type { construirPartits } from '../../../src/partits.ts';
 
 export type Partits = Awaited<ReturnType<typeof construirPartits>>;
@@ -11,4 +12,9 @@ const fitxers = import.meta.glob<Partits>('../../../dades/partits.json', {
   eager: true,
 });
 
-export const partits: Partits | undefined = fitxers[FITXER];
+const fitxer = fitxers[FITXER];
+
+export const partits: Partits | undefined =
+  fitxer !== undefined && fitxer.eleccions.institucions.every((i) => i.candidatures.every((c) => 'color' in c))
+    ? fitxer
+    : undefined;

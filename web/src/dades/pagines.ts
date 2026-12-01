@@ -55,6 +55,17 @@ export const pagines: Pagina[] = [
     },
   },
   {
+    ruta: '/parlament/iniciatives/',
+    titol: 'Lleis proposades al Parlament · Finestra Oberta',
+    descripcio:
+      'Les lleis que proposen el Govern, els grups parlamentaris i la ciutadania en aquesta legislatura, i en quin punt són.',
+    previsualitzacio: {
+      titol: 'Quines lleis s’han proposat al Parlament',
+      frase: 'Qui les proposa i en quin punt són, amb dades del Parlament de Catalunya.',
+      institucio: 'par',
+    },
+  },
+  {
     ruta: '/parlament/votacions/',
     titol: 'Com s’ha votat al Ple · Finestra Oberta',
     descripcio:
@@ -182,12 +193,19 @@ export const pagines: Pagina[] = [
   {
     ruta: '/eleccions/',
     titol: 'Eleccions · Finestra Oberta',
-    descripcio:
-      'Quants escons té cada candidatura després de les últimes eleccions de cada institució, i què paga la Generalitat als partits.',
+    descripcio: 'Els resultats a Catalunya de les últimes eleccions al Parlament, al Congrés, al Senat i al Parlament Europeu, i què paga la Generalitat als partits.',
     previsualitzacio: {
-      titol: 'Quants escons té cada candidatura',
-      frase:
-        'Parlament, Congrés, Senat, ajuntaments, consells comarcals i diputacions, amb dades oficials.',
+      titol: 'Resultats de les últimes eleccions',
+      frase: 'Parlament, Congrés, Senat i Parlament Europeu, amb dades oficials.',
+    },
+  },
+  {
+    ruta: '/bustia/',
+    titol: 'Bústia de suggeriments · Finestra Oberta',
+    descripcio: 'Digues-nos què hi trobes a faltar o què no s’entén, sense cap compte.',
+    previsualitzacio: {
+      titol: 'Bústia de suggeriments',
+      frase: 'Una dada, una pàgina o una cosa que no s’entén.',
     },
   },
   {
