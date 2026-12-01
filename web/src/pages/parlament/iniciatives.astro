@@ -6,7 +6,7 @@ import Barres from '../../components/serveis/Barres.astro';
 import Explica from '../../components/com-funciona/Explica.astro';
 import '../../styles/subpagines.css';
 import '../../components/serveis/serveis.css';
-import { dia, nombre } from '../../dades/institucions.ts';
+import { dia, nombre, parlament } from '../../dades/institucions.ts';
 import { ESTATS, iniciatives, perGrup, qui, sigla } from '../../dades/iniciatives.ts';
 
 const llista = iniciatives?.iniciatives ?? [];
@@ -18,13 +18,15 @@ const grups = perGrup(llista).map((g) => ({
   valor: nombre(g.presentades),
 }));
 const senseGrup = llista.filter((i) => i.tipus === 'proposicio' && i.grups.length === 0).length;
+// Els grups amb escons que no n'han signat cap no surten al gràfic: es diu a sota, perquè no semblin oblidats.
+const senseCap = parlament.grups.filter((g) => !perGrup(llista).some((p) => p.grup === g.nom)).map((g) => g.sigla);
 ---
 
 <Pagina>
   <main class="contingut" id="principal">
     <section class="capcalera c-par" aria-labelledby="titol">
       <p class="avantitol entra"><a href="/parlament/">Parlament de Catalunya</a></p>
-      <h1 id="titol" class="entra" style="--ordre: 1">Quines lleis s'han proposat al Parlament</h1>
+      <h1 id="titol" class="entra" style="--ordre: 1">Quines lleis s’han proposat al Parlament</h1>
       <p class="entradeta entra" style="--ordre: 2">
         Les lleis que proposen el Govern, els grups parlamentaris i la ciutadania en aquesta legislatura, i en quin punt
         són.
@@ -66,6 +68,8 @@ const senseGrup = llista.filter((i) => i.tipus === 'proposicio' && i.grups.lengt
             Font: <a href={iniciatives.url}>Parlament de Catalunya</a>, consultat el {dia(iniciatives.data_consulta)}.
             {senseGrup > 0 &&
               ` ${nombre(senseGrup)} ${senseGrup === 1 ? 'proposició la signen' : 'proposicions les signen'} diputats i diputades o la Mesa del Parlament sense el grup, i no compten per a cap grup.`}
+            {senseCap.length > 0 &&
+              ` ${senseCap.join(', ')} no ${senseCap.length === 1 ? 'n’ha' : 'n’han'} signat cap.`}
           </p>
 
           <section class="seccio c-par" aria-labelledby="totes-titol">
@@ -85,6 +89,12 @@ const senseGrup = llista.filter((i) => i.tipus === 'proposicio' && i.grups.lengt
                     <summary>
                       {titol} <span class="quants">{nombre(files.length)}</span>
                     </summary>
+                    {estat === 'tancada' && (
+                      <p class="motius">
+                        Al costat de cada una hi ha el motiu que dona el Parlament. Les més habituals: el Ple la rebutja,
+                        qui l’ha presentat la retira, o el Govern s’hi oposa perquè canviaria el pressupost de l’any.
+                      </p>
+                    )}
                     <ol class="iniciatives">
                       {files.map((i) => (
                         <li>
@@ -104,10 +114,7 @@ const senseGrup = llista.filter((i) => i.tipus === 'proposicio' && i.grups.lengt
                 );
               })}
             </div>
-            <p class="font-dada">
-              Font: <a href={iniciatives.url}>Parlament de Catalunya</a>, consultat el {dia(iniciatives.data_consulta)}.
-              Cada títol enllaça a l’expedient, amb tots els tràmits.
-            </p>
+            <p class="font-dada">Cada títol enllaça a l’expedient, amb tots els tràmits.</p>
           </section>
         </Fragment>
       )
@@ -175,6 +182,13 @@ const senseGrup = llista.filter((i) => i.tipus === 'proposicio' && i.grups.lengt
   .iniciatives a {
     color: var(--ink);
     font-size: 0.9375rem;
+  }
+
+  .motius {
+    margin: 0;
+    padding: 0 1rem 0.875rem;
+    color: var(--ink-3);
+    font-size: 0.875rem;
   }
 
   .detall {

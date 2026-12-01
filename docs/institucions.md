@@ -327,7 +327,7 @@ Les iniciatives legislatives de la legislatura en curs: les que poden acabar en 
   - `expedient`, `titol` (`titol_tramitacio`), `url` a l'expedient del SIAP i `comissio` (`entitat_com_tramitadora`, `null` si encara no en té).
   - `tipus`: `projecte` (tipologia 200, la presenta el Govern), `ilp` (tipologia 202 amb el procediment `I`) o `proposicio` (la resta de la 202).
   - `presentada`: el dia de `data_obertura`, a l'hora de Catalunya. El SIAP la dona en UTC.
-  - `proponents`: el camp `proponents_breu` partit per les comes, tal com l'escriu la font. Els diputats i diputades hi porten la sigla del seu grup. `grups`: els que comencen per «Grup Parlamentari». Una proposició que signen diversos grups surt a cadascun. Les ILP no porten proponents: són les persones de la comissió promotora, que no tenen cap càrrec públic.
+  - `proponents`: el camp `proponents_breu` partit per les comes, tal com l'escriu la font. Els diputats i diputades de vegades hi porten la sigla del seu grup, i de vegades no. `grups`: els que comencen per «Grup Parlamentari». Una proposició que signen diversos grups surt a cadascun. Les ILP no porten proponents: són les persones de la comissió promotora, que no tenen cap càrrec públic.
   - `estat`: `llei` si `codi_tipologia_finalitzacio` és `LLEI`, `tancada` si té `data_cloenda` i no és llei, i `en tràmit` si no en té. `data_cloenda` és aquest dia.
   - `cloenda`: el motiu que escriu la llista del web («Retirada», «Rebuig», «Decaïment», «Caducitat», «Disconformitat del Govern»), o `null` si no n'hi ha cap. El SIAP en dona un codi sense la descripció.
   - `llei`: el títol (`titol_definitiu`) i el dia (`data_promulgacio_llei`) de la llei, si n'és.
