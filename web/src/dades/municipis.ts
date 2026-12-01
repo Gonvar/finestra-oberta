@@ -102,7 +102,3 @@ export const llistesObertes = (candidatures: Municipi['candidatures']) =>
 
 /** Municat dona algunes webs sense «https://»; sense, l'enllaç portaria a una pàgina d'aquest lloc. */
 export const enllacWeb = (web: string) => (/^https?:\/\//i.test(web) ? web : `https://${web}`);
-
-/** Qui té al ple un càrrec que comença per «Alcald», amb la mateixa regla que src/ajuntaments.ts. */
-export const alcaldesDelPle = <P extends { carrec: string | null }>(ple: P[]) =>
-  ple.filter((p) => p.carrec !== null && /^alcald/i.test(p.carrec));

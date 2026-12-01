@@ -1,0 +1,269 @@
+---
+// Els ajuts i les subvencions amb el termini obert, de totes les administracions catalanes. Totes les
+// convocatòries van en un JSON compacte dins de la pàgina, i només les primeres es pinten al servidor:
+// pintar-les totes faria una pàgina de més de 2 MB.
+import Pagina from '../layouts/Pagina.astro';
+import Ajut from '../components/serveis/Ajut.astro';
+import Barres from '../components/serveis/Barres.astro';
+import Cercador from '../components/serveis/Cercador.astro';
+import Faceta from '../components/serveis/Faceta.astro';
+import Passos from '../components/serveis/Passos.astro';
+import { DIES_PROPERS, dia, nombre } from '../components/serveis/format.ts';
+import { trams } from '../components/serveis/termini.ts';
+import { terme } from '../components/com-funciona/termes.ts';
+import {
+  acabenAviat,
+  ajuts,
+  compacta,
+  facetes,
+  organismes,
+  senseFinalLlegible,
+} from '../dades/ajuts.ts';
+import '../styles/subpagines.css';
+import '../components/serveis/serveis.css';
+
+const PAS = 20;
+const avui = ajuts.data_consulta;
+const convocatories = ajuts.convocatories;
+const f = facetes(convocatories);
+const etiquetes = (opcions: { valor: string | null }[]) => opcions.map((o) => o.valor);
+// «<» escapat perquè cap títol no pugui tancar l'etiqueta <script>.
+const dades = JSON.stringify({
+  pas: PAS,
+  ...compacta(convocatories, f),
+  etiquetes: {
+    beneficiaris: etiquetes(f.beneficiaris),
+    finalitat: etiquetes(f.finalitat),
+    tipus: etiquetes(f.tipus),
+  },
+}).replace(/</g, '\\u003c');
+
+const consultat = dia(ajuts.data_consulta);
+const actualitzat = dia(ajuts.data_dades);
+const quanAcaben = trams(
+  convocatories.map((c) => c.fi),
+  avui,
+).map((t) => ({ nom: t.nom, n: t.n, valor: nombre(t.n) }));
+const fora = senseFinalLlegible(ajuts.finals_no_llegibles);
+
+const passos = [
+  {
+    titol: 'Troba la convocatòria',
+    text: 'Cada ajut s’obre amb una convocatòria, que diu per a què és i fins quan es pot demanar.',
+  },
+  {
+    titol: 'Llegeix les bases',
+    text: 'Diuen qui el pot demanar, quins requisits cal complir, quins documents cal presentar i com es reparteix.',
+  },
+  {
+    titol: 'Presenta la sol·licitud',
+    text: 'A la seu electrònica de l’organisme, o on diguin les bases, abans que acabi el termini.',
+  },
+  {
+    titol: 'L’organisme resol',
+    text: 'Valora les sol·licituds com diuen les bases i publica a qui dona l’ajut i quant.',
+  },
+];
+---
+
+<Pagina>
+  <main class="contingut" id="principal">
+    <section class="capcalera c-ciu" aria-labelledby="titol">
+      <p class="avantitol entra">Ajuts i subvencions</p>
+      <h1 id="titol" class="entra" style="--ordre: 1">Quins ajuts pots demanar ara</h1>
+      <p class="entradeta entra" style="--ordre: 2">
+        Les convocatòries de totes les administracions catalanes que encara accepten sol·licituds.
+      </p>
+    </section>
+
+    <div class="xifres c-ciu">
+      <div class="entra" style="--ordre: 3">
+        <p class="valor" data-compta>{nombre(convocatories.length)}</p>
+        <p class="que">convocatòries amb el termini obert</p>
+      </div>
+      <div class="entra" style="--ordre: 4">
+        <p class="valor" data-compta>{nombre(acabenAviat(convocatories, avui))}</p>
+        <p class="que">acaben en {DIES_PROPERS} dies o menys</p>
+      </div>
+      <div class="entra" style="--ordre: 5">
+        <p class="valor" data-compta>{nombre(organismes(convocatories))}</p>
+        <p class="que">organismes que les convoquen</p>
+      </div>
+    </div>
+
+    <div class="grafics-serveis c-ciu">
+      <Barres
+        id="quan-acaben"
+        unitat="convocatòries"
+        titol="Quan s’acaben els terminis"
+        descripcio={`Convocatòries segons els dies que falten, comptats des del ${consultat}.`}
+        files={quanAcaben}
+      />
+    </div>
+    <p class="font-dada font-bloc">
+      Font: <a href={ajuts.url}>RAISC, Registre de subvencions i ajuts de Catalunya</a>, actualitzades el {
+        actualitzat
+      }.
+    </p>
+
+    <section class="seccio" aria-labelledby="com-es-demana">
+      <h2 class="titol-seccio revela" id="com-es-demana">Com es demana un ajut</h2>
+      <Passos passos={passos} />
+      <div class="termes c-ciu">
+        <details class="explica">
+          <summary>Què vol dir «convocatòria»?</summary>
+          <p>{terme('convocatoria').definicio}</p>
+        </details>
+        <details class="explica">
+          <summary>Què vol dir «bases reguladores»?</summary>
+          <p>{terme('bases-reguladores').definicio}</p>
+        </details>
+        <details class="explica">
+          <summary>Què vol dir «seu electrònica»?</summary>
+          <p>{terme('seu-electronica').definicio}</p>
+          <p>
+            <a
+              href="https://web.gencat.cat/ca/seu-electronica/tramitacio/suport-tramitacio/durant-la-tramitacio/signar-i-identificar-digitalment"
+              >Com identificar-se, a gencat.cat</a
+            >
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <Cercador
+      id="cerca"
+      titol="Busca un ajut"
+      nomLlista="Convocatòries obertes"
+      etiquetaCerca="Busca per paraula"
+      exempleCerca="Habitatge, llibres, Lleida…"
+      estat={`Se’n mostren ${nombre(PAS)} de ${nombre(convocatories.length)}, primer les que tanquen abans.`}
+    >
+      <Fragment slot="facetes">
+        <Faceta
+          titol="Qui ho pot demanar"
+          nom="qui"
+          opcions={f.beneficiaris}
+          total={convocatories.length}
+          totes="Tots"
+          unitat="convocatòries"
+          forma="files"
+        >
+          <details class="explica c-ciu">
+            <summary>Què vol dir «persona física» i «jurídica»?</summary>
+            <p>{terme('persona-juridica').definicio}</p>
+            <p>
+              Desenvolupar una activitat econòmica vol dir vendre béns o serveis, com fan els autònoms i
+              les empreses. PYME vol dir petita i mitjana empresa.
+            </p>
+          </details>
+        </Faceta>
+        <Faceta
+          titol="Per a què"
+          nom="per-a"
+          opcions={f.finalitat}
+          total={convocatories.length}
+          totes="Totes"
+          unitat="convocatòries"
+          forma="xips"
+          visibles={6}
+        />
+        <Faceta
+          titol="Com es reparteix"
+          nom="com"
+          opcions={f.tipus}
+          total={convocatories.length}
+          totes="Totes"
+          unitat="convocatòries"
+          forma="files"
+        >
+          <details class="explica c-ciu">
+            <summary>Què vol dir «amb concurrència» i «sense»?</summary>
+            <p>{terme('concurrencia').definicio} La llei en diu concurrència competitiva.</p>
+            <p>
+              Sense concurrència, no es comparen. Una subvenció nominativa ja té destinatari: el
+              pressupost diu a quina entitat va. Una de directa es dona sense comparar sol·licituds, en
+              els casos que preveu la llei.
+            </p>
+            <p>
+              <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2003-20977"
+                >Llei 38/2003, general de subvencions, article 22</a
+              >
+            </p>
+          </details>
+        </Faceta>
+      </Fragment>
+
+      {convocatories.slice(0, PAS).map((c) => <Ajut c={c} avui={avui} />)}
+
+      <p class="font-dada" slot="peu">
+        Font: <a href={ajuts.url}>RAISC, Registre de subvencions i ajuts de Catalunya</a>, actualitzades el {
+          actualitzat
+        }. No hi surten {nombre(fora)} convocatòries perquè la font no en dona el final del termini com una
+        data, i per això no se sap si encara són obertes.
+      </p>
+    </Cercador>
+  </main>
+</Pagina>
+
+<script type="application/json" id="dades-ajuts" set:html={dades} />
+
+<script>
+  import type { Compactes, FilaAjut } from '../dades/ajuts.ts';
+  import { llegeix, munta, posa, posaAdreca, posaTitol } from '../components/serveis/llista.ts';
+  import {
+    DIES_PROPERS,
+    avuiLocal,
+    diaCurt,
+    diesFins,
+    importEuros,
+    nombre,
+    quantFalta,
+  } from '../components/serveis/format.ts';
+
+  type Dades = Compactes & {
+    pas: number;
+    etiquetes: { beneficiaris: string[]; finalitat: string[]; tipus: string[] };
+  };
+  const { pas, files, organismes, administracions, adreces, etiquetes } = llegeix<Dades>('dades-ajuts');
+  const avui = avuiLocal();
+
+  const omple = (node: HTMLElement, fila: FilaAjut) => {
+    const [titol, organisme, admin, beneficiaris, finalitat, tipus, importTotal, fi, seu, bases, codi] =
+      fila;
+    const titolId = `aj-${codi}`;
+    posaTitol(node, titol, titolId);
+    const falta = node.querySelector<HTMLElement>('[data-camp="falta"]')!;
+    const quant = quantFalta(fi, avui);
+    falta.hidden = quant === null;
+    falta.textContent = quant;
+    falta.dataset.aviat = String(diesFins(fi, avui) <= DIES_PROPERS);
+    const data = node.querySelector<HTMLTimeElement>('[data-camp="fi"]')!;
+    data.dateTime = fi;
+    data.textContent = diaCurt(fi, avui);
+    posa(node, 'organisme', organismes[organisme]!);
+    posa(node, 'administracio', administracions[admin]!);
+    posa(node, 'import', importEuros(importTotal));
+    posa(node, 'finalitat', etiquetes.finalitat[finalitat]!);
+    posa(node, 'beneficiaris', beneficiaris.map((b) => etiquetes.beneficiaris[b]).join('; '));
+    posa(node, 'tipus', etiquetes.tipus[tipus]!);
+    posaAdreca(node, 'bases', adreces[bases]!, titolId);
+    posaAdreca(node, 'seu', seu === null ? null : adreces[seu]!, titolId);
+    posa(node, 'codi', codi);
+  };
+
+  munta({
+    arrel: document.getElementById('cerca')!,
+    files,
+    facetes: [(f) => f[3], (f) => [f[4]], (f) => [f[5]]],
+    text: (f) => `${f[0]} ${organismes[f[1]]}`,
+    omple,
+    estat: (visibles, mostrades) =>
+      visibles === 0
+        ? 'Cap convocatòria oberta no coincideix amb la cerca. Prova amb menys filtres o amb una altra paraula.'
+        : visibles === mostrades
+          ? `${nombre(visibles)} ${visibles === 1 ? 'convocatòria' : 'convocatòries'}, primer les que tanquen abans.`
+          : `Se’n mostren ${nombre(mostrades)} de ${nombre(visibles)}, primer les que tanquen abans.`,
+    pas,
+  });
+</script>

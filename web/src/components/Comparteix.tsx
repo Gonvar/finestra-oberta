@@ -69,7 +69,8 @@ export default function Comparteix({ url, titol }: Props) {
     } catch (e) {
       // El navegador pot negar el porta-retalls (permisos, pàgina sense focus).
       if (!(e instanceof DOMException)) throw e;
-      toast("No s'ha pogut copiar. Copia l'adreça de la barra del navegador.");
+      // Un avís llarg que demana fer alguna cosa necessita més temps per llegir-lo que «Enllaç copiat».
+      toast("No s'ha pogut copiar. Copia l'adreça de la barra del navegador.", { duration: 8000 });
     }
   }
 

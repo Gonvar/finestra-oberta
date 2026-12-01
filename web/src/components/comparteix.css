@@ -1,23 +1,35 @@
 .comparteix {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.375rem;
   min-height: 44px;
+  min-width: 44px;
   padding: 0 0.625rem;
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
+  font-weight: 500;
   letter-spacing: 0;
   color: var(--ink-2);
   background: none;
   border: 0;
   border-radius: 999px;
   cursor: pointer;
-  transition: transform var(--t-boto) var(--ease-out);
+  transition:
+    transform var(--t-boto) var(--ease-out),
+    background-color var(--t-boto) var(--ease-out);
 }
 
-.comparteix:hover,
 .comparteix[data-popup-open] {
   color: var(--ink);
+  background: var(--bg-2);
+}
+
+@media (hover: hover) {
+  .comparteix:hover {
+    color: var(--ink);
+    background: var(--bg-2);
+  }
 }
 
 .comparteix:active {
@@ -25,8 +37,15 @@
 }
 
 .comparteix svg {
-  width: 0.875rem;
-  height: 0.875rem;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* A 320 px la barra no té espai per a 44 px d'ample: 40 px, i els 44 d'alt. */
+@media (max-width: 21em) {
+  .comparteix {
+    min-width: 40px;
+  }
 }
 
 @media (max-width: 29.9375em) {
@@ -45,12 +64,13 @@
   z-index: 21;
 }
 
+/* El menú surt del botó: creix des del punt on és, i en tancar-se fa el camí invers. */
 .comparteix-menu {
-  min-width: 12rem;
+  min-width: 13rem;
   padding: 0.375rem;
-  background: var(--bg);
-  border-radius: 14px;
-  box-shadow: 0 12px 40px rgba(29, 29, 31, 0.16);
+  background: var(--surface);
+  border-radius: var(--r-m);
+  box-shadow: var(--ombra-2);
   transform-origin: var(--transform-origin);
   transition:
     opacity var(--t-bloc) var(--ease-out),
@@ -71,8 +91,8 @@
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 0.75rem;
-  border-radius: 10px;
+  padding: 0 0.875rem;
+  border-radius: var(--r-s);
   font-size: 0.9375rem;
   color: var(--ink);
   text-decoration: none;
@@ -82,4 +102,11 @@
 
 .comparteix-opcio[data-highlighted] {
   background: var(--bg-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comparteix-menu[data-starting-style],
+  .comparteix-menu[data-ending-style] {
+    transform: none;
+  }
 }

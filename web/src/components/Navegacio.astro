@@ -2,61 +2,115 @@
 import Comparteix from './Comparteix.tsx';
 
 // El botó de cerca és fora de l'illa de React perquè la barra es pinti sense esperar JavaScript;
-// l'illa del cercador escolta l'esdeveniment que envia. Les pàgines sense cercador no el mostren.
+// l'illa del cercador escolta l'esdeveniment que envia. Només la portada porta l'illa, perquè la
+// llista de municipis i persones pesaria a cada pàgina: a la resta, «Cerca» porta a la portada i l'obre.
 type Props = { url: string; titol: string; cerca: boolean };
 const { url, titol, cerca } = Astro.props;
+
+// `tambe`: les pàgines que pertanyen a la secció encara que no comencin per la seva ruta, perquè
+// la barra digui sempre on ets. L'agenda és del Govern i del Parlament alhora: no porta color.
+const seccions = [
+  { nom: 'Com funciona', href: '/com-funciona/', color: 'ciu', tambe: ['/ajuts/', '/feina-publica/', '/transport/'] },
+  { nom: 'Govern', href: '/govern/', color: 'gov', tambe: [] },
+  { nom: 'Parlament', href: '/parlament/', color: 'par', tambe: [] },
+  { nom: 'Municipis', href: '/municipis/', color: 'mun', tambe: [] },
+  { nom: 'Diners', href: '/pressupost/', color: 'dad', tambe: ['/contractes/', '/dades/'] },
+  { nom: 'Agenda', href: '/agenda/', color: 'neutre', tambe: [] },
+];
+const actual = decodeURI(Astro.url.pathname).replace(/\/?$/, '/');
+const esActual = (s: { href: string; tambe: string[] }) =>
+  [s.href, ...s.tambe].some((ruta) => actual.startsWith(ruta));
 ---
 
 <header class="nav">
   <div class="contingut nav-interior">
     <a class="marca" href="/">
       <svg class="logotip" viewBox="0 0 20 20" aria-hidden="true">
-        <rect x="0" y="0" width="9" height="9" rx="2" fill="var(--gov)"></rect>
-        <rect x="11" y="0" width="9" height="9" rx="2" fill="var(--par)"></rect>
-        <rect x="0" y="11" width="9" height="9" rx="2" fill="var(--dad)"></rect>
-        <rect x="11" y="11" width="9" height="9" rx="2" fill="var(--ink)"></rect>
+        <rect x="0" y="0" width="9" height="9" rx="2.2" fill="var(--gov)"></rect>
+        <rect x="11" y="0" width="9" height="9" rx="2.2" fill="var(--par)"></rect>
+        <rect x="0" y="11" width="9" height="9" rx="2.2" fill="var(--mun)"></rect>
+        <rect x="11" y="11" width="9" height="9" rx="2.2" fill="var(--dad)"></rect>
       </svg>
       Finestra Oberta
     </a>
-    <nav aria-label="Seccions">
+
+    <nav aria-label="Seccions" class="seccions">
       <ul>
-        {/* A la portada, en pantalles estretes no hi cabrien; el Govern i el Parlament ja hi tenen el seu bloc. */}
-        <li class:list={{ 'nomes-escriptori': cerca }}><a href="/govern">Govern</a></li>
-        <li class:list={{ 'nomes-escriptori': cerca }}><a href="/parlament">Parlament</a></li>
-        <li class:list={{ 'nomes-escriptori': cerca }}><a href="/agenda">Agenda</a></li>
-        {/* Per sota de 800 px no hi cap, ni amb el botó de cerca; la portada hi té el seu bloc. */}
-        <li class="nomes-gran"><a href="/municipis">Municipis</a></li>
-        <li class="nomes-molt-gran"><a href="/transport">Transport</a></li>
-        <li class="nomes-ample"><a href="/#ia">Per a la IA</a></li>
         {
-          cerca && (
+          seccions.map((s) => (
             <li>
-              <button type="button" class="cerca" data-obre-cercador disabled aria-keyshortcuts="Meta+K Control+K">
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" />
-                  <path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                </svg>
-                <span class="etiqueta-cerca">Cerca</span>
-              </button>
+              <a href={s.href} class={`c-${s.color}`} aria-current={esActual(s) ? 'page' : undefined}>
+                {s.nom}
+              </a>
             </li>
-          )
+          ))
         }
-        <li>
-          <Comparteix client:load url={url} titol={titol} />
-        </li>
-        <li>
-          <a class="codi" href="https://github.com/Gonvar/finestra-oberta">
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
-              ></path>
-            </svg>
-            <span class="etiqueta-codi">Contribueix</span>
-          </a>
-        </li>
       </ul>
     </nav>
+
+    <div class="accions">
+      {
+        cerca ? (
+          <button
+            type="button"
+            class="icona-boto"
+            data-obre-cercador
+            disabled
+            aria-label="Cerca"
+            aria-keyshortcuts="Meta+K Control+K"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span class="etiqueta-boto" aria-hidden="true">Cerca</span>
+          </button>
+        ) : (
+          <a class="icona-boto" href="/#cerca" aria-label="Cerca">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span class="etiqueta-boto" aria-hidden="true">Cerca</span>
+          </a>
+        )
+      }
+      <Comparteix client:load url={url} titol={titol} />
+      <button type="button" class="icona-boto menu-boto" popovertarget="menu" aria-label="Menú">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span class="etiqueta-boto" aria-hidden="true">Menú</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="menu" popover class="menu">
+    <nav aria-label="Menú">
+      <ul>
+        {
+          seccions.map((s) => (
+            <li>
+              <a href={s.href} class={`c-${s.color}`} aria-current={esActual(s) ? 'page' : undefined}>
+                <span class="quadret" aria-hidden="true" />
+                {s.nom}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="menu-secundari">
+        <li><a href="/parlament/decisions/">Què ha decidit el Parlament</a></li>
+        <li><a href="/ajuts/">Ajuts oberts</a></li>
+        <li><a href="/feina-publica/">Feina pública</a></li>
+        <li><a href="/contractes/">Contractes públics</a></li>
+        <li><a href="/transport/">Transport</a></li>
+        <li><a href="/dades/">Totes les dades</a></li>
+        <li><a href="/#ia">Per a la IA</a></li>
+        <li><a href="https://github.com/Gonvar/finestra-oberta">Contribueix</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="tanca" popovertarget="menu" popovertargetaction="hide">Tanca</button>
   </div>
 </header>
 
@@ -67,30 +121,28 @@ const { url, titol, cerca } = Astro.props;
 </script>
 
 <style>
-  /* Fixa només quan hi cap en una línia: amb el text ampliat, una barra de dues línies taparia la pàgina. */
   .nav {
-    position: relative;
-    z-index: 10;
-    background: rgba(255, 255, 255, 0.72);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgb(251 250 247 / 0.8);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: 0 1px 0 rgb(20 22 31 / 0.06);
   }
 
-  @media (min-width: 23.5em) {
+  /* Amb el text molt ampliat, una barra fixa taparia mitja pantalla. */
+  @media (max-height: 30em) {
     .nav {
-      position: sticky;
-      top: 0;
+      position: relative;
     }
   }
 
-  /* Si no hi cap tot, les seccions passen a una segona línia en lloc de sortir de la pantalla (WCAG 1.4.10). */
   .nav-interior {
-    min-height: 52px;
+    min-height: 60px;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    column-gap: 0.5rem;
+    gap: 1rem;
   }
 
   .marca {
@@ -98,103 +150,154 @@ const { url, titol, cerca } = Astro.props;
     align-items: center;
     gap: 0.5rem;
     color: var(--ink);
-    font-weight: 600;
-    font-size: 1rem;
-    letter-spacing: -0.01em;
+    font-weight: 650;
+    font-size: 1.0625rem;
+    letter-spacing: -0.02em;
     text-decoration: none;
     min-height: 44px;
+    flex: none;
   }
 
   .logotip {
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .marca:hover .logotip {
+    transform: rotate(-8deg);
+  }
+
+  .logotip {
+    transition: transform var(--t-bloc) var(--ease-out);
   }
 
   ul {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  nav a,
-  .cerca {
+  .seccions {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .seccions ul {
+    gap: 0.125rem;
+  }
+
+  .seccions a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-radius: 999px;
+  }
+
+  .seccions a:hover {
+    color: var(--ink);
+  }
+
+  /* La secció on ets: una línia del color de la institució. */
+  .seccions a::after {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 6px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color, var(--ink));
+    transform: scaleX(0);
+    transition: transform var(--t-bloc) var(--ease-out);
+  }
+
+  .seccions a[aria-current='page'] {
+    color: var(--ink);
+  }
+
+  .seccions a[aria-current='page']::after,
+  .seccions a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .accions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+    flex: none;
+  }
+
+  .icona-boto {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
     min-height: 44px;
-    padding: 0 0.625rem;
+    min-width: 44px;
+    justify-content: center;
+    padding: 0 0.75rem;
     font: inherit;
-    font-size: 0.8125rem;
-    letter-spacing: 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
     color: var(--ink-2);
     text-decoration: none;
     background: none;
     border: 0;
     border-radius: 999px;
     cursor: pointer;
-  }
-
-  nav a:hover,
-  .cerca:hover {
-    color: var(--ink);
-  }
-
-  .cerca svg,
-  .codi svg {
-    width: 0.875rem;
-    height: 0.875rem;
-  }
-
-  .cerca:active {
-    transform: scale(0.97);
-  }
-
-  .cerca {
     transition: transform var(--t-boto) var(--ease-out);
   }
 
-  /* Les mides van en em perquè també canviïn amb el text ampliat. A 320 px, a les pàgines de secció no hi cabrien els dos enllaços i els dos botons. */
-  @media (max-width: 22.4375em) {
-    ul {
+  .icona-boto:hover {
+    color: var(--ink);
+    background: var(--bg-2);
+  }
+
+  .icona-boto:active {
+    transform: scale(0.97);
+  }
+
+  .icona-boto svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* El menú desplegable només fa falta quan les seccions no hi caben. */
+  .menu-boto {
+    display: none;
+  }
+
+  @media (max-width: 61.9375em) {
+    .seccions {
+      display: none;
+    }
+
+    .menu-boto {
+      display: inline-flex;
+    }
+  }
+
+  /* Al mòbil, els botons es queden amb la icona: amb el text, la barra no hi cap a 320 px. */
+  @media (max-width: 36em) {
+    .accions {
       gap: 0;
     }
 
-    nav a,
-    .cerca {
-      padding: 0 0.375rem;
-    }
-  }
-
-  /* Per sota de 980 px, a la portada, que té el botó de cerca, la barra passaria a fer una línia més. A les altres pàgines s'amaga igual, perquè la barra sigui la mateixa a tot arreu. */
-  @media (max-width: 61.1875em) {
-    .nomes-molt-gran {
-      display: none;
-    }
-  }
-
-  @media (max-width: 49.9375em) {
-    .nomes-gran {
-      display: none;
-    }
-  }
-
-  @media (max-width: 47.9375em) {
-    .nomes-escriptori {
-      display: none;
-    }
-  }
-
-  @media (max-width: 29.9375em) {
-    .nomes-ample {
-      display: none;
+    .icona-boto {
+      padding: 0;
     }
 
-    /* Al mòbil només hi cap la icona; el text queda per als lectors de pantalla. */
-    .etiqueta-codi {
+    .etiqueta-boto {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -204,15 +307,91 @@ const { url, titol, cerca } = Astro.props;
     }
   }
 
-  /* Per sota de 380 px, ni amb «Cerca» com a únic botó amb text hi cap la marca en una línia. */
-  @media (max-width: 23.6875em) {
-    .etiqueta-cerca {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+  /* El menú: una capa que surt de dalt, damunt de la pàgina. */
+  .menu {
+    inset: 0 0 auto 0;
+    width: 100%;
+    max-height: 100dvh;
+    overflow-y: auto;
+    margin: 0;
+    padding: max(1rem, env(safe-area-inset-top)) var(--marge-d) 1.5rem var(--marge-e);
+    border: 0;
+    border-radius: 0 0 var(--r-l) var(--r-l);
+    background: var(--bg);
+    box-shadow: var(--ombra-2);
+    opacity: 0;
+    transform: translateY(-12px);
+    transition:
+      opacity var(--t-bloc) var(--ease-out),
+      transform var(--t-bloc) var(--ease-out),
+      overlay var(--t-bloc) allow-discrete,
+      display var(--t-bloc) allow-discrete;
+  }
+
+  .menu:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
+      transform: translateY(-12px);
     }
+  }
+
+  .menu::backdrop {
+    background: rgb(20 22 31 / 0.25);
+  }
+
+  .menu ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 52px;
+    padding: 0 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: inset 0 -1px 0 var(--hair);
+  }
+
+  .quadret {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 3px;
+    background: var(--color, var(--ink));
+  }
+
+  .menu-secundari {
+    margin-top: 1rem !important;
+  }
+
+  .menu .menu-secundari a {
+    min-height: 44px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    box-shadow: none;
+  }
+
+  .tanca {
+    margin-top: 1rem;
+    min-height: 44px;
+    width: 100%;
+    border: 0;
+    border-radius: 999px;
+    background: var(--bg-2);
+    font: inherit;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
   }
 </style>

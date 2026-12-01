@@ -1,0 +1,148 @@
+---
+// Com arribes als serveis: les pàgines del web que porten a un tràmit o a un servei, amb el que hi ha
+// obert segons l'última consulta de cada font. Les xifres compten des de zero quan entren a la vista.
+// L'agenda és del Govern i del Parlament alhora: no porta el color de cap dels dos.
+import { dia, nombre } from '../../dades/institucions.ts';
+import { serveis } from '../../dades/com-funciona.ts';
+
+const portes = [
+  {
+    href: '/ajuts/',
+    titol: 'Ajuts oberts',
+    color: 'ciu',
+    xifra: nombre(serveis.ajuts.convocatories),
+    que: 'convocatòries d’ajuts i subvencions amb el termini obert',
+    font: { nom: 'Registre de subvencions i ajuts de Catalunya', url: serveis.ajuts.url, dia: serveis.ajuts.dia },
+  },
+  {
+    href: '/feina-publica/',
+    titol: 'Feina pública',
+    color: 'ciu',
+    xifra: nombre(serveis.feina.processos),
+    que: 'oposicions, concursos i borses de treball amb el termini obert',
+    font: { nom: 'cercador CIDO de la Diputació de Barcelona', url: serveis.feina.url, dia: serveis.feina.dia },
+  },
+  {
+    href: '/transport/',
+    titol: 'Transport',
+    color: 'ciu',
+    que: 'Com van avui els trens de Rodalies i FGC, el metro i el bus.',
+  },
+  {
+    href: '/agenda/',
+    titol: 'Agenda',
+    que: 'Què fan cada dia el Govern i el Parlament.',
+  },
+] as const;
+---
+
+<ul class="portes">
+  {
+    portes.map((p) => (
+      <li class={`porta targeta enllac${'color' in p ? ` c-${p.color}` : ''}`}>
+        <h3 class="titol-bloc">
+          <a href={p.href}>{p.titol}</a>
+        </h3>
+        {'xifra' in p ? (
+          <>
+            <p class="xifra" data-compta>{p.xifra}</p>
+            <p class="que">{p.que}</p>
+            <p class="font-dada">
+              Font: <a href={p.font.url}>{p.font.nom}</a>, consultades el {dia(p.font.dia)}.
+            </p>
+          </>
+        ) : (
+          <p class="que">{p.que}</p>
+        )}
+        {p.href === '/agenda/' && (
+          <p class="qui">
+            <span class="etiqueta">
+              <span class="punt gov" aria-hidden="true" />
+              Govern
+            </span>
+            <span class="etiqueta">
+              <span class="punt par" aria-hidden="true" />
+              Parlament
+            </span>
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .portes {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .porta {
+    display: grid;
+    gap: 0.375rem;
+    align-content: start;
+  }
+
+  .porta .titol-bloc a {
+    color: var(--ink);
+  }
+
+  /* Tota la targeta és l'enllaç del títol; la font té el seu enllaç a sobre. */
+  .porta .titol-bloc a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .porta .titol-bloc a:focus-visible {
+    outline: none;
+  }
+
+  .porta:has(.titol-bloc a:focus-visible) {
+    outline: 2px solid var(--gov);
+    outline-offset: 3px;
+  }
+
+  .porta .font-dada a {
+    position: relative;
+    z-index: 1;
+  }
+
+  .xifra {
+    margin-top: 0.5rem;
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color, var(--ink));
+  }
+
+  .que {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  .qui {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.25rem;
+  }
+
+  @container (min-width: 38em) {
+    .portes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 62em) {
+    .portes {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

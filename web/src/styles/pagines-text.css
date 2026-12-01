@@ -1,0 +1,98 @@
+/* Les pàgines de text (d'on surten les dades, correccions, privadesa, avís legal): una columna
+   d'unes 65 lletres, que és la que es llegeix sense perdre la línia. */
+.prosa {
+  max-width: 65ch;
+}
+
+.prosa h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.prosa h3 {
+  margin-top: 2rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.prosa > p,
+.prosa > ul,
+.prosa > ol,
+.prosa > dl,
+.prosa > details,
+.prosa > pre {
+  margin-top: 1rem;
+}
+
+.prosa p,
+.prosa li,
+.prosa dd {
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.prosa .punts {
+  padding-left: 1.25rem;
+}
+
+.prosa .punts li + li {
+  margin-top: 0.5rem;
+}
+
+.prosa .passos {
+  margin-top: 1.5rem;
+}
+
+.prosa > .passos + p {
+  margin-top: 1.75rem;
+}
+
+.prosa .passos > li {
+  padding-top: 0.125rem;
+}
+
+/* Termes i definicions: el terme en negreta i la definició a sota, separats per una línia fina. */
+.prosa .paraules {
+  margin: 1.5rem 0 0;
+}
+
+.prosa .paraules > div {
+  padding: 1rem 0;
+  box-shadow: inset 0 1px 0 var(--hair);
+}
+
+.prosa .paraules dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prosa .paraules dd {
+  margin: 0.25rem 0 0;
+}
+
+.prosa .paraules dd + dd {
+  margin-top: 0.75rem;
+}
+
+/* L'índex de la pàgina: enllaços a cada secció, que salten de línia quan no hi caben. */
+.index-pagina ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.index-pagina a {
+  color: var(--ink-2);
+}
+
+@media (hover: hover) {
+  .index-pagina a:hover {
+    color: var(--ink);
+  }
+}

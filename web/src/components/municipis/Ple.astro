@@ -1,0 +1,469 @@
+---
+// El ple d'un ajuntament com a semicercle: un seient per persona, agrupats pel partit que diu el
+// registre. Les dades municipals no porten colors de partit, i per això els grups no tenen color propi:
+// s'alternen dos tons de tinta, hi ha un espai entre grup i grup, i cada falca porta el número del grup a
+// la llista del costat, on hi ha el nom i els regidors. Un seient buit voldria dir que ningú no l'ocupa, i
+// per això tots dos tons són plens.
+import { nombre } from '../../dades/institucions.ts';
+import { grupsDelPle, majoria, semicercle, type Persona } from '../../dades/municipis-vista.ts';
+
+type Props = { ple: Persona[]; alcaldia: Persona | null };
+const { ple, alcaldia } = Astro.props;
+
+const grups = grupsDelPle(ple);
+const nomGrup = (g: (typeof grups)[number]) => g.partit ?? 'Sense partit al registre';
+const cal = majoria(ple.length);
+
+// L'amplada del semicercle creix amb els seients, perquè un ple petit no tingui seients enormes.
+const AMPLE_REM = Math.min(32, 8 + ple.length * 1.2);
+// Els números dels grups fan 1,5rem i no s'han de tocar ni quan el semicercle és més estret, uns 232 px a
+// una pantalla de 320. Es calcula en radis del semicercle, que és la unitat del dibuix.
+const ESTRET_PX = Math.min(AMPLE_REM * 16, 232);
+const separacio = (26 * 2 * 1.2) / (ESTRET_PX - 53);
+
+// Amb menys de 3 seients, un semicercle no diu res que la llista no digui.
+const dibuix = ple.length >= 3 ? semicercle(grups.map((g) => g.regidors), separacio) : null;
+
+// El quadre del dibuix: els seients i, al voltant, el lloc dels números.
+const caixa =
+  dibuix === null
+    ? null
+    : (() => {
+        const fora = dibuix.radiEtiquetes + separacio / 2;
+        const sota = Math.max(dibuix.radi, separacio / 2) + 0.04;
+        return { x: -fora, y: -fora, w: 2 * fora, h: fora + sota };
+      })();
+const percent = (v: number, origen: number, mida: number) => `${(((v - origen) / mida) * 100).toFixed(2)}%`;
+
+// S'omplen seient a seient, grup a grup, en poc més de mig segon, sigui quin sigui el ple.
+const ESTESA_MS = 450;
+const retard = (ordre: number) => Math.round((ordre / ple.length) * ESTESA_MS);
+const darrerDelGrup = (g: number) =>
+  dibuix === null ? 0 : Math.max(...dibuix.seients.filter((s) => s.grup === g).map((s) => s.ordre));
+---
+
+<div class="ple" data-ple>
+  {
+    dibuix !== null && caixa !== null && (
+      <figure class="semicercle" style={`--ample: ${AMPLE_REM}rem`}>
+        <div class="dibuix" data-apareix>
+          <svg
+            viewBox={[caixa.x, caixa.y, caixa.w, caixa.h].map((n) => n.toFixed(3)).join(' ')}
+            role="img"
+            aria-labelledby="ple-text"
+          >
+            <title id="ple-text">
+              El ple en un semicercle: {nombre(ple.length)} seients, en {nombre(grups.length)}{' '}
+              {grups.length === 1 ? 'grup' : 'grups'}. La llista de grups en diu el nom i els regidors.
+            </title>
+            {grups.map((_, g) => (
+              <g class:list={['grup', { clar: g % 2 === 1 }]} data-grup={g}>
+                {dibuix.seients
+                  .filter((s) => s.grup === g)
+                  .map((s) => (
+                    <circle
+                      class="seient"
+                      cx={s.x.toFixed(3)}
+                      cy={(-s.y).toFixed(3)}
+                      r={(dibuix.radi * 0.94).toFixed(3)}
+                      style={`--d: ${retard(s.ordre)}ms`}
+                    />
+                  ))}
+              </g>
+            ))}
+          </svg>
+          {dibuix.etiquetes.map((e) => (
+            <span
+              class="numero"
+              data-grup={e.grup}
+              aria-hidden="true"
+              style={`left: ${percent(e.x, caixa.x, caixa.w)}; top: ${percent(-e.y, caixa.y, caixa.h)}; --d: ${retard(darrerDelGrup(e.grup)) + 120}ms`}
+            >
+              {e.grup + 1}
+            </span>
+          ))}
+        </div>
+        <figcaption class="xifres-ple">
+          <span class="xifra-total">
+            <span class="xifra" data-compta>
+              {nombre(ple.length)}
+            </span>
+            <span class="secundari">persones al ple</span>
+          </span>
+          {grups.map((g, i) => (
+            <span class="xifra-grup" data-grup={i} aria-hidden="true">
+              <span class="xifra">{nombre(g.regidors)}</span>
+              <span class="secundari">
+                {g.regidors === 1 ? 'regidor' : 'regidors'} · {nomGrup(g)}
+              </span>
+            </span>
+          ))}
+        </figcaption>
+      </figure>
+    )
+  }
+
+  <div class="grups-i-majoria">
+    <p class="secundari llegenda-ordre" id="ple-ordre">
+      {dibuix === null ? 'De' : "D'esquerra a dreta al semicercle, de"} més a menys regidors. Si n'empaten, per ordre
+      alfabètic.
+    </p>
+    <ol class="grups" aria-labelledby="ple-ordre">
+      {
+        grups.map((g, i) => {
+          const contingut = (
+            <>
+              {dibuix !== null && (
+                <span class:list={['mostra', { clar: i % 2 === 1 }]} aria-hidden="true">
+                  {i + 1}
+                </span>
+              )}
+              <span class="qui">
+                <span class="nom">{nomGrup(g)}</span>
+                {alcaldia !== null && alcaldia.partit === g.partit && <span class="xip c-mun">Alcaldia</span>}
+              </span>
+              <span class="n">
+                {nombre(g.regidors)}{' '}
+                <span class="visualment-amagat">{g.regidors === 1 ? 'regidor' : 'regidors'}</span>
+              </span>
+            </>
+          );
+          return (
+            <li>
+              {dibuix === null ? (
+                <span class="fila">{contingut}</span>
+              ) : (
+                <button
+                  type="button"
+                  class="fila"
+                  data-grup={i}
+                  aria-pressed="false"
+                  aria-describedby="ple-destaca"
+                >
+                  {contingut}
+                </button>
+              )}
+            </li>
+          );
+        })
+      }
+    </ol>
+    {
+      dibuix !== null && (
+        <p class="visualment-amagat" id="ple-destaca">
+          Destaca els seus seients al semicercle.
+        </p>
+      )
+    }
+    {
+      ple.length >= 3 && (
+        <p class="majoria">
+          <strong>Majoria absoluta: {nombre(cal)}</strong> de {nombre(ple.length)}, més de la meitat del ple. Un
+          candidat a l'alcaldia amb aquests vots és escollit.
+        </p>
+      )
+    }
+  </div>
+</div>
+
+<script>
+  // Passar per sobre d'un grup, de la llista o del semicercle, o donar-li el focus amb el teclat, apaga la
+  // resta. Un clic o un toc el deixa destacat fins al clic següent, perquè en una pantalla tàctil no hi ha
+  // «passar per sobre».
+  for (const ple of document.querySelectorAll<HTMLElement>('[data-ple]')) {
+    const botons = [...ple.querySelectorAll<HTMLButtonElement>('button[data-grup]')];
+    const marcables = [...ple.querySelectorAll<HTMLElement | SVGElement>('[data-grup]')];
+    let sobre: string | null = null;
+    let focus: string | null = null;
+    let fixat: string | null = null;
+
+    const pinta = () => {
+      const actiu = sobre ?? focus ?? fixat;
+      if (actiu === null) delete ple.dataset.actiu;
+      else ple.dataset.actiu = actiu;
+      for (const el of marcables) el.classList.toggle('apagat', actiu !== null && el.dataset.grup !== actiu);
+      for (const b of botons) b.setAttribute('aria-pressed', String(b.dataset.grup === fixat));
+    };
+
+    for (const el of ple.querySelectorAll<HTMLElement | SVGElement>('button[data-grup], g[data-grup]')) {
+      el.addEventListener('pointerenter', (e) => {
+        if ((e as PointerEvent).pointerType !== 'mouse') return;
+        sobre = el.dataset.grup!;
+        pinta();
+      });
+      el.addEventListener('pointerleave', () => {
+        sobre = null;
+        pinta();
+      });
+    }
+    for (const b of botons) {
+      b.addEventListener('focus', () => {
+        focus = b.matches(':focus-visible') ? b.dataset.grup! : null;
+        pinta();
+      });
+      b.addEventListener('blur', () => {
+        focus = null;
+        pinta();
+      });
+      b.addEventListener('click', () => {
+        fixat = fixat === b.dataset.grup ? null : b.dataset.grup!;
+        pinta();
+      });
+    }
+  }
+</script>
+
+<style>
+  /* Costat per costat quan hi caben, un sota l'altre quan no: també amb el text ampliat. */
+  .ple {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+    align-items: center;
+    /* Dos tons de tinta, no del color dels municipis: el semicercle no és de cap partit ni de cap institució.
+       El clar té 3,4:1 sobre blanc, perquè cada seient es vegi. */
+    --to-fosc: var(--ink-2);
+    --to-clar: color-mix(in srgb, var(--ink-2) 62%, var(--surface));
+  }
+
+  .grups-i-majoria {
+    flex: 1 1 15rem;
+  }
+
+  .semicercle {
+    flex: 1 1 15rem;
+    margin: 0 auto;
+    max-width: var(--ample);
+  }
+
+  .dibuix {
+    position: relative;
+  }
+
+  .semicercle svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .grup {
+    fill: var(--to-fosc);
+    transition: opacity var(--t-bloc) var(--ease-out);
+  }
+
+  .grup.clar {
+    fill: var(--to-clar);
+  }
+
+  .grup.apagat,
+  .numero.apagat {
+    opacity: 0.16;
+  }
+
+  @media (hover: hover) {
+    .grup {
+      cursor: default;
+    }
+  }
+
+  /* El número de cada grup, a fora de l'arc i a sobre de la seva falca. */
+  .numero {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--hair);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+    transition: opacity var(--t-bloc) var(--ease-out);
+  }
+
+  /* El total, al buit del semicercle; en destacar un grup, hi surten els seus regidors. */
+  .xifres-ple {
+    display: grid;
+    margin-top: 0.75rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .xifra-total,
+  .xifra-grup {
+    grid-area: 1 / 1;
+    display: grid;
+    justify-items: center;
+    transition:
+      opacity var(--t-boto) var(--ease-out),
+      visibility var(--t-boto);
+  }
+
+  .xifra-grup {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .ple[data-actiu] .xifra-total,
+  .xifra-grup.apagat {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .ple[data-actiu] .xifra-grup:not(.apagat) {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .xifres-ple .xifra {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .xifres-ple .secundari {
+    max-width: 16rem;
+  }
+
+  .llegenda-ordre {
+    margin-bottom: 0.5rem;
+  }
+
+  .grups {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .grups li {
+    box-shadow: inset 0 -1px 0 var(--hair);
+  }
+
+  .fila {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.5rem;
+    margin: 0;
+    border: 0;
+    border-radius: var(--r-s);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    transition: background-color var(--t-boto) var(--ease-out);
+  }
+
+  button.fila {
+    cursor: pointer;
+  }
+
+  .ple[data-actiu] button.fila:not(.apagat) {
+    background: var(--bg-2);
+  }
+
+  .mostra {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 999px;
+    background: var(--to-fosc);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 650;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mostra.clar {
+    background: var(--to-clar);
+    color: var(--ink);
+  }
+
+  .qui {
+    flex: 1 1 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    min-width: 0;
+  }
+
+  .nom {
+    font-weight: 600;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  .grups .xip {
+    min-height: 0;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.8125rem;
+    color: var(--mun);
+    font-weight: 600;
+  }
+
+  .n {
+    margin-left: auto;
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .majoria {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .majoria strong {
+    color: var(--ink);
+  }
+
+  /* Els seients s'asseuen grup a grup quan el semicercle arriba a la vista, i el número de cada grup
+     surt quan el seu grup és complet. Sense JavaScript o amb el moviment reduït, la pàgina no té
+     .moviment i tot hi és des del principi. */
+  @keyframes seu {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  @keyframes apareix {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .seient {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  :global(.moviment) [data-apareix]:not([data-vist]) :is(.seient, .numero) {
+    opacity: 0;
+  }
+
+  :global(.moviment) [data-apareix][data-vist] .seient {
+    animation: seu 280ms var(--ease-out) backwards;
+    animation-delay: var(--d);
+  }
+
+  :global(.moviment) [data-apareix][data-vist] .numero {
+    animation: apareix 240ms var(--ease-out) backwards;
+    animation-delay: var(--d);
+  }
+</style>

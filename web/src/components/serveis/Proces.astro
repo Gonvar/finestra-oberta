@@ -1,0 +1,54 @@
+---
+// Un procés de selecció, en una fila curta: el títol, qui el convoca, el termini i les places. La resta
+// de dades són a «Més dades». El navegador clona la primera fila per pintar les altres (llista.ts), així
+// que cada camp que canvia porta un data-camp i hi és sempre, encara que sigui buit.
+import type { Proces } from '../../dades/oposicions.ts';
+import Adreca from './Adreca.astro';
+import { quantesPlaces } from './format.ts';
+import { SENSE_VALOR, termini } from './termini.ts';
+
+type Props = { p: Proces; avui: string };
+const { p, avui } = Astro.props;
+const t = termini(p.fi, p.hora_fi, p.observacions_termini, avui);
+const titolId = `op-${p.id}`;
+---
+
+<li class="servei" data-fila>
+  <h3 class="titol-servei" data-camp="titol" id={titolId}>{p.titol}</h3>
+  <p class="qui" data-camp="institucio">{p.institucio}</p>
+  <p class="termini">
+    <span class="falta" data-camp="falta" data-aviat={String(t.aviat)} hidden={t.falta === null}
+      >{t.falta}</span
+    >{' '}
+    <span><span class="fins" data-camp="fins" hidden={!t.fins}>Fins al </span><span data-camp="termini"
+        >{t.text}</span
+      ></span
+    >
+  </p>
+  <p class="quantitat">
+    <span class="xifra" data-camp="places">{quantesPlaces(p.places)}</span>
+    <span class="unitat" data-camp="borsa" hidden={!p.borsa_treball}>borsa de treball</span>
+  </p>
+  <details class="detall">
+    <summary aria-describedby={titolId}><span class="visualment-amagat">Més dades</span></summary>
+    <dl class="dades-servei">
+      <div>
+        <dt>Administració</dt>
+        <dd data-camp="ambit">{p.ambit}</dd>
+      </div>
+      <div>
+        <dt>Personal</dt>
+        <dd data-camp="personal">{p.tipus_personal ?? SENSE_VALOR}</dd>
+      </div>
+      <div>
+        <dt>Titulació</dt>
+        <dd data-camp="grup">{p.grup_titulacio ?? SENSE_VALOR}</dd>
+      </div>
+      <div>
+        <dt>Com es tria</dt>
+        <dd data-camp="sistema">{p.sistema_seleccio ?? SENSE_VALOR}</dd>
+      </div>
+      <Adreca clau="fitxa" nom="Fitxa al CIDO" valor={p.url} titolId={titolId} />
+    </dl>
+  </details>
+</li>

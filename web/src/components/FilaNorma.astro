@@ -4,12 +4,17 @@ import { diaCurt } from '../dades/institucions.ts';
 
 type Props = { n: Norma };
 const { n } = Astro.props;
+// La llei la fa el Parlament i el decret llei, el Govern: el color diu de quina institució és, i el text també.
+const llei = n.rang === 'Llei';
 ---
 
 <li class="fila">
   <time datetime={n.data_publicacio}>{diaCurt(n.data_publicacio)}</time>
   <div>
-    <p class="tipus"><span class:list={['punt', n.rang === 'Llei' ? 'par' : 'gov']} aria-hidden="true" />{n.rang}</p>
+    <p class:list={['tipus', llei ? 'c-par' : 'c-gov']}>
+      <span class="punt" aria-hidden="true"></span>{n.rang}
+      <span class="qui">{llei ? '· del Parlament' : '· del Govern'}</span>
+    </p>
     <p class="frase"><a href={n.url}>{n.titol}</a></p>
     <p class="secundari">
       DOGC núm. {n.dogc}{n.vigencia !== 'Vigent' && ` · ${n.vigencia}`}
@@ -25,7 +30,7 @@ const { n } = Astro.props;
 
   @media (min-width: 40em) {
     .fila {
-      grid-template-columns: 110px 1fr;
+      grid-template-columns: 7rem minmax(0, 1fr);
       gap: 1rem;
     }
   }
@@ -42,14 +47,18 @@ const { n } = Astro.props;
     gap: 0.5rem;
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--ink-2);
+    color: var(--color);
+  }
+
+  .qui {
+    font-weight: 400;
+    color: var(--ink-3);
   }
 
   .frase {
     margin-top: 0.125rem;
-    font-size: 1.1875rem;
+    font-size: 1.0625rem;
     line-height: 1.45;
-    letter-spacing: -0.012em;
   }
 
   .frase a {

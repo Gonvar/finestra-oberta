@@ -1,36 +1,23 @@
-// El que mostra la portada. Cada dada porta la font i la data: una dada sense totes dues no es publica.
-// Mentre el repo no tingui les dades del Govern i del Parlament, els camps queden buits i la portada
-// ho diu, en lloc d'omplir-los amb exemples.
+// El que mostra la portada. Cada xifra es calcula a partir dels fitxers de dades/ i porta la font i
+// la data: una xifra sense totes dues no es publica.
 
-import { dia } from './institucions.ts';
-import {
-  despesa,
-  finsA,
-  milions,
-  percentatge,
-  pressupost,
-  seccionsGeneralitat,
-} from './pressupost.ts';
+import { perfils, presentacio } from './diputats.ts';
+import { dia, govern, membres, nombre, parlament, slug } from './institucions.ts';
+import { ajuntaments, municipis } from './municipis.ts';
+import { despesa, finsA, percentatge, pressupost, seccionsGeneralitat } from './pressupost.ts';
 
 export type Institucio = 'gov' | 'par' | 'dad';
 
+/** El color de cada peça de la web: una institució, els diners o la ciutadania. */
+export type Color = 'gov' | 'par' | 'mun' | 'dad' | 'ciu';
+
 export type Font = { nom: string; url: string };
 
-export type Xifra = {
-  valor: string;
-  que: string;
-  periode: string;
-  font: Font;
-  mes?: { text: string; href: string };
-};
-
-export type Bloc = {
-  institucio: Institucio;
-  titol: string;
-  frase: string;
-  href?: string;
-  xifra?: Xifra;
-};
+/**
+ * - `dades`: la data en què la font va actualitzar les dades.
+ * - `consulta`: la font no publica cap data, i és el dia en què el workflow la va llegir.
+ */
+export type FontDatada = Font & { tipus: 'dades' | 'consulta'; dia: string };
 
 export type Fet = {
   data: string;
@@ -44,59 +31,175 @@ export type Fet = {
 
 export const REPO = 'https://github.com/Gonvar/finestra-oberta';
 
-export const blocs: Bloc[] = [
-  {
-    institucio: 'gov',
-    titol: 'Govern',
-    frase: 'Qui forma el Govern i què decideix.',
-    href: '/govern',
-  },
-  {
-    institucio: 'par',
-    titol: 'Parlament',
-    frase: 'Qui seu a cada escó i de quin grup és.',
-    href: '/parlament',
-  },
-  {
-    institucio: 'dad',
-    titol: 'Municipis',
-    frase: 'Qui hi viu, qui governa l’ajuntament i com s’hi va votar, en un mapa.',
-    href: '/municipis',
-  },
-  {
-    institucio: 'dad',
-    titol: 'Dades',
-    frase: 'Els diners de la Generalitat, els contractes públics, els trens i els municipis.',
-    href: '/dades',
-  },
-];
-
 export const cronologia: Fet[] = [];
+
+/** Els departaments diferents: el president i un conseller poden portar el mateix. */
+export const departaments = (persones: { departament: string }[]) =>
+  new Set(persones.map((p) => p.departament)).size;
+
+/** Totes les persones dels plens: l'alcalde o l'alcaldessa també és regidor o regidora. */
+export const regidors = (llista: { ple: unknown[] }[]) =>
+  llista.reduce((total, m) => total + m.ple.length, 0);
+
+export function quanFont(font: FontDatada): string {
+  return font.tipus === 'dades'
+    ? `actualitzades el ${dia(font.dia)}`
+    : `consultades el ${dia(font.dia)}`;
+}
+
+/** Una peça del mapa de qui decideix què. */
+export type Peca = {
+  id: 'par' | 'gov' | 'mun' | 'din';
+  color: Color;
+  titol: string;
+  href: string;
+  /** Qui la tria o l'aprova. El color és el de qui ho fa, i el text ho diu igualment. */
+  relacio: { text: string; color: Color };
+  xifra: { valor: string; unitat: string };
+  context: string;
+  /** Una part del total que es pinta com a barra. El percentatge va a part perquè compta amb la barra. */
+  part?: { proporcio: number; percentatge: string; finsA: string };
+  que: string;
+  font: FontDatada;
+};
 
 const despesaGeneralitat = despesa(seccionsGeneralitat(pressupost.despeses.seccions));
 
-export const xifra: Xifra | undefined = {
-  valor: `${milions(despesaGeneralitat.total)} d’euros`,
-  que: `és el que pot gastar la Generalitat el ${pressupost.despeses.exercici}`,
-  periode: `n’ha gastat el ${percentatge(despesaGeneralitat.partGastada)} fins al ${dia(finsA(pressupost.despeses.exercici, pressupost.despeses.mes))}`,
-  font: { nom: 'execució mensual del pressupost', url: pressupost.url_despeses },
-  mes: { text: 'On van els diners', href: '/pressupost' },
+export const pressupostGeneralitat = {
+  total: despesaGeneralitat.total,
+  partGastada: despesaGeneralitat.partGastada,
+  exercici: pressupost.despeses.exercici,
+  finsA: finsA(pressupost.despeses.exercici, pressupost.despeses.mes),
+};
+
+// L'ordre és el del camí que fa el vot: tu tries el Parlament, el Parlament tria qui presideix el
+// Govern i el Govern gasta el pressupost. Els ajuntaments també els tries tu. La relació de cada
+// peça és la que dibuixa la línia que hi arriba.
+export const peces: Peca[] = [
+  {
+    id: 'par',
+    color: 'par',
+    titol: 'Parlament',
+    href: '/parlament/',
+    relacio: { text: 'El votes tu', color: 'ciu' },
+    xifra: { valor: nombre(parlament.escons), unitat: 'escons' },
+    context: `Cada escó és un diputat o una diputada. Es reparteixen en ${parlament.grups.length} grups.`,
+    que: 'Fa les lleis, aprova el pressupost i tria el president o la presidenta de la Generalitat.',
+    font: {
+      nom: parlament.font,
+      url: parlament.url,
+      tipus: 'consulta',
+      dia: parlament.data_consulta,
+    },
+  },
+  {
+    id: 'gov',
+    color: 'gov',
+    titol: 'Govern',
+    href: '/govern/',
+    relacio: { text: 'El Parlament tria qui el presideix', color: 'par' },
+    xifra: { valor: nombre(departaments(membres)), unitat: 'departaments' },
+    context: `${govern.president.carrec}: ${govern.president.nom}. Cada departament el porta un conseller o una consellera.`,
+    que: 'Dirigeix l’Administració de la Generalitat i aplica les lleis.',
+    font: { nom: govern.font, url: govern.url, tipus: 'dades', dia: govern.data_dades },
+  },
+  {
+    id: 'din',
+    color: 'dad',
+    titol: 'Diners',
+    href: '/pressupost/',
+    relacio: { text: 'El gasta el Govern', color: 'gov' },
+    // La xifra i la unitat van a part, com a les altres peces, perquè «milions» no faci la xifra
+    // tan llarga que la unitat salti de línia al mòbil.
+    xifra: {
+      valor: nombre(Math.round(pressupostGeneralitat.total / 1e6)),
+      unitat: 'milions d’euros',
+    },
+    context: `És el que pot gastar la Generalitat el ${pressupostGeneralitat.exercici}.`,
+    part: {
+      proporcio: pressupostGeneralitat.partGastada,
+      percentatge: percentatge(pressupostGeneralitat.partGastada),
+      finsA: dia(pressupostGeneralitat.finsA),
+    },
+    que: 'El Govern prepara el pressupost i el Parlament l’aprova.',
+    font: {
+      nom: pressupost.font_despeses,
+      url: pressupost.url_despeses,
+      tipus: 'dades',
+      dia: pressupost.data_despeses,
+    },
+  },
+  {
+    id: 'mun',
+    color: 'mun',
+    titol: 'Municipis',
+    href: '/municipis/',
+    relacio: { text: 'L’ajuntament el votes tu', color: 'ciu' },
+    xifra: { valor: nombre(municipis.length), unitat: 'municipis' },
+    // Compta qui seu avui als plens, que no és el mateix que qui va sortir elegit el 2023 (la xifra de
+    // «Com funciona» i de «Municipis»): per això el text diu «avui, als plens».
+    context: `Cada un té el seu ajuntament. Avui, als plens, hi ha ${nombre(regidors(ajuntaments.municipis))} regidors i regidores.`,
+    que: 'Els regidors i regidores formen el ple, l’assemblea de l’ajuntament. El ple tria l’alcalde o l’alcaldessa.',
+    font: {
+      nom: ajuntaments.font,
+      url: ajuntaments.url,
+      tipus: 'dades',
+      dia: ajuntaments.data_dades,
+    },
+  },
+];
+
+/** Les preguntes que es fa la gent, amb la pàgina que les respon. */
+export const preguntes: { text: string; href: string; color: Color }[] = [
+  { text: 'Qui governa el meu municipi?', href: '/municipis/', color: 'mun' },
+  { text: 'Qui són els diputats?', href: '/parlament/', color: 'par' },
+  { text: 'Què ha aprovat el Parlament?', href: '/parlament/decisions/', color: 'par' },
+  { text: 'On van els diners?', href: '/pressupost/', color: 'dad' },
+  { text: 'Quins ajuts hi ha oberts?', href: '/ajuts/', color: 'ciu' },
+  { text: 'Hi ha oposicions obertes?', href: '/feina-publica/', color: 'ciu' },
+];
+
+export type Enllac = { nom: string; href: string; detall?: string };
+
+/** El que troba el cercador: les seccions, cada municipi i cada persona del Govern i del Parlament. */
+export const cercables = {
+  seccions: [
+    { nom: 'Com funciona', href: '/com-funciona/' },
+    { nom: 'Govern', href: '/govern/' },
+    { nom: 'Parlament', href: '/parlament/' },
+    { nom: 'Què ha decidit el Parlament', href: '/parlament/decisions/' },
+    { nom: 'Municipis', href: '/municipis/' },
+    { nom: 'Pressupost de la Generalitat', href: '/pressupost/' },
+    { nom: 'Contractes públics', href: '/contractes/' },
+    { nom: 'Ajuts oberts', href: '/ajuts/' },
+    { nom: 'Feina pública', href: '/feina-publica/' },
+    { nom: 'Agenda', href: '/agenda/' },
+    { nom: 'Com van els trens', href: '/transport/' },
+  ] satisfies Enllac[],
+  // L'ordre és el de les fonts: el cercador només hi afegeix el de la coincidència amb el que s'escriu.
+  municipis: municipis.map((m) => ({ nom: m.nom, href: m.ruta, detall: m.comarca })),
+  persones: [
+    ...membres.map((m) => ({ nom: m.nom, href: `/govern/${slug(m.nom)}/`, detall: m.carrec })),
+    ...perfils.map((p) => ({
+      nom: p.composicio.nom,
+      href: p.ruta,
+      detall: presentacio(p.composicio),
+    })),
+  ] satisfies Enllac[],
+};
+
+const osona: Enllac = {
+  nom: "Quantes dones vivien a Osona l'1 de gener de 2025?",
+  href: `${REPO}/blob/main/docs/exemples.md#quantes-dones-vivien-a-osona-l1-de-gener-de-2025`,
+};
+
+const transit: Enllac = {
+  nom: 'Quina comarca va tenir més morts en accidents de trànsit el 2023?',
+  href: `${REPO}/blob/main/docs/exemples.md#quina-comarca-va-tenir-més-morts-en-accidents-de-trànsit-el-2023`,
 };
 
 /** Preguntes amb la resposta real, obtinguda dels servidors, a docs/exemples.md. */
-export const respostes: { nom: string; href: string }[] = [
-  {
-    nom: "Quantes dones vivien a Osona l'1 de gener de 2025?",
-    href: `${REPO}/blob/main/docs/exemples.md#quantes-dones-vivien-a-osona-l1-de-gener-de-2025`,
-  },
-  {
-    nom: 'Quina comarca va tenir més morts en accidents de trànsit el 2023?',
-    href: `${REPO}/blob/main/docs/exemples.md#quina-comarca-va-tenir-més-morts-en-accidents-de-trànsit-el-2023`,
-  },
-];
+export const respostes: Enllac[] = [osona, transit];
 
-export const preguntes = [
-  "Quantes dones vivien a Osona l'1 de gener de 2025?",
-  'Quina comarca va tenir més morts en accidents de trànsit el 2023?',
-  "Com ha variat el PIB de Catalunya l'últim trimestre?",
-];
+/** La conversa d'exemple del bloc per a la IA. Les xifres de la resposta són a docs/exemples.md, no a la web. */
+export const exempleIA = transit;
