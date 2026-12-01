@@ -1,0 +1,38 @@
+---
+import LlistaSeccions from './LlistaSeccions.astro';
+---
+
+<aside class="barra-lateral">
+  <nav aria-label="Seccions">
+    <LlistaSeccions />
+  </nav>
+</aside>
+
+<style>
+  /* Només a l'escriptori: a les pantalles estretes, les mateixes seccions són al menú. */
+  .barra-lateral {
+    display: none;
+  }
+
+  @media (min-width: 62em) {
+    .barra-lateral {
+      display: block;
+      position: sticky;
+      top: 60px;
+      align-self: start;
+      max-height: calc(100dvh - 60px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 1.5rem 0.75rem 2rem var(--marge-e);
+      box-shadow: inset -1px 0 0 var(--hair);
+    }
+  }
+
+  /* Amb el text molt ampliat, la barra de dalt deixa de ser fixa: la lateral puja fins a dalt. */
+  @media (min-width: 62em) and (max-height: 30em) {
+    .barra-lateral {
+      top: 0;
+      max-height: 100dvh;
+    }
+  }
+</style>

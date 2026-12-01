@@ -100,3 +100,23 @@ test('construirColorsLinies: dos colors d’FGC per a la mateixa línia són un 
         ]);
   await assert.rejects(construirColorsLinies(fetchFals), SourceError);
 });
+
+test('construirColorsLinies: demana la font d’FGC quan ja té la de Renfe, perquè les còpies surtin en ordre', async () => {
+  const demanades: string[] = [];
+  let renfeRebuda = false;
+  const fetchImpl: Fetch = async (input) => {
+    const url = String(input);
+    demanades.push(url);
+    if (url === GTFS_RENFE) {
+      // Renfe tarda més que FGC: amb les dues consultes alhora, FGC respondria primer.
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      renfeRebuda = true;
+      return new Response(zip('routes.txt', ROUTES));
+    }
+    assert.equal(renfeRebuda, true, 'FGC es demana abans que Renfe hagi respost');
+    return Response.json([{ route_short_name: 'S1', route_color: '0BA0E0' }]);
+  };
+  await construirColorsLinies(fetchImpl);
+  assert.equal(demanades[0], GTFS_RENFE);
+  assert.equal(demanades.length, 2);
+});
