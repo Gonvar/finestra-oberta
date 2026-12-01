@@ -24,6 +24,7 @@ import {
 import { construirMapa } from './mapa.ts';
 import { construirMunicipis } from './municipis.ts';
 import { construirOposicions } from './oposicions.ts';
+import { construirPartits } from './partits.ts';
 import { construirPressupost } from './pressupost.ts';
 
 export const FONTS = {
@@ -75,6 +76,9 @@ export const FONTS = {
   }),
   acords: async (fetchImpl: Fetch) => ({
     'acords-govern.json': await construirAcords(fetchImpl),
+  }),
+  partits: async (fetchImpl: Fetch) => ({
+    'partits.json': await construirPartits(fetchImpl),
   }),
   linies: async (fetchImpl: Fetch) => ({
     'colors-linies.json': await construirColorsLinies(fetchImpl),
