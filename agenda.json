@@ -6647,6 +6647,10 @@
         ],
         "enllacos": [
           {
+            "text": "Video",
+            "url": "https://www.parlament.cat/ext/f?p=CP19:DETALL_VIDEO:0:::15:P15_ID_VIDEO:17884604"
+          },
+          {
             "text": "Ordre del dia",
             "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0141115007"
           }
@@ -6664,6 +6668,10 @@
           "Emissió en directe"
         ],
         "enllacos": [
+          {
+            "text": "Video",
+            "url": "https://www.parlament.cat/ext/f?p=CP19:DETALL_VIDEO:0:::15:P15_ID_VIDEO:17886175"
+          },
           {
             "text": "Ordre del dia",
             "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0131615048"
@@ -6709,6 +6717,18 @@
       },
       {
         "data": "2026-12-01",
+        "hora": "11:40",
+        "titol": "Conferència de premsa del grup de Junts per valorar l'actualitat política",
+        "detalls": [
+          "Sala de conferències de premsa",
+          "Emissió en directe"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-01",
+        "categoria": "Conferències de premsa"
+      },
+      {
+        "data": "2026-12-01",
         "hora": "12:00",
         "titol": "Conferència de premsa de la portaveu del grup d'ERC, Ester Capella, per valorar l'actualitat política",
         "detalls": [
@@ -6730,18 +6750,6 @@
         "enllacos": [],
         "publicat": "2026-11-27",
         "categoria": "Sessions dels òrgans"
-      },
-      {
-        "data": "2026-12-01",
-        "hora": "12:20",
-        "titol": "Conferència de premsa del grup de Junts per valorar l'actualitat política",
-        "detalls": [
-          "Sala de conferències de premsa",
-          "Emissió en directe"
-        ],
-        "enllacos": [],
-        "publicat": "2026-11-30",
-        "categoria": "Conferències de premsa"
       },
       {
         "data": "2026-12-01",
@@ -6916,6 +6924,24 @@
           }
         ],
         "publicat": "2026-11-25",
+        "categoria": "Sessions dels òrgans"
+      },
+      {
+        "data": "2026-12-09",
+        "hora": "15:00",
+        "titol": "Comissió de Cultura",
+        "detalls": [
+          "Sessió ordinària",
+          "Sala 1",
+          "Emissió en directe"
+        ],
+        "enllacos": [
+          {
+            "text": "Ordre del dia",
+            "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0083815032"
+          }
+        ],
+        "publicat": "2026-12-01",
         "categoria": "Sessions dels òrgans"
       },
       {
