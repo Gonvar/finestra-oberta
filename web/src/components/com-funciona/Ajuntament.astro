@@ -1,7 +1,7 @@
 ---
 // El teu ajuntament: de les eleccions municipals a l'alcalde. La cadena és la mateixa peça que fan servir
 // les altres pàgines; quants regidors té cada ajuntament ho explica el gràfic de Municipis.
-import { dia, nombre } from '../../dades/institucions.ts';
+import { nombre } from '../../dades/institucions.ts';
 import { municipal } from '../../dades/com-funciona.ts';
 import Cadena from '../comu/Cadena.astro';
 import Explica from './Explica.astro';
@@ -20,7 +20,7 @@ import { LOREG } from './termes.ts';
   />
 </div>
 <p class="font-dada">
-  Font: <a href={municipal.font.url}>eleccions municipals, vots</a>, actualitzades el {dia(municipal.font.dia)}. Com
+  Font: <a href={municipal.font.url}>eleccions municipals del {municipal.any}, vots</a>. Com
   es tria l’alcalde: <a href={LOREG}>llei orgànica del règim electoral general</a>, article 196.
 </p>
 

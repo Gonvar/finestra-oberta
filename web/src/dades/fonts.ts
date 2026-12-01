@@ -174,7 +174,7 @@ export const seccions: Seccio[] = [
         data: { tipus: 'dades', dia: ajuntaments.data_municipis },
       },
       {
-        que: 'Els vots de les últimes eleccions municipals',
+        que: `Els vots de les eleccions municipals del ${eleccions.any}`,
         nom: eleccions.font,
         url: eleccions.url,
         data: { tipus: 'dades', dia: eleccions.data_dades },
