@@ -2,7 +2,7 @@
   "font": "CIDO, Cercador d'informació i documentació oficials (Diputació de Barcelona)",
   "url": "https://cido.diba.cat/oposicions",
   "data_consulta": "2026-12-01",
-  "nota": "Els processos de selecció de personal (oposicions, concursos i borses de treball) de les administracions catalanes que el CIDO marca amb el termini de presentació obert el dia de la consulta. L’estat el posa el CIDO, i no es compara amb les dates. Els camps són tal com els escriu la font; el que no dona és null. Si un procés no té data de finalització, observacions_termini sol dir per què (per exemple, que és obert permanentment). Van ordenats per la data de finalització, els que no en tenen al final, i després per l’identificador del CIDO.",
+  "nota": "Els processos de selecció de personal (oposicions, concursos i borses de treball) de les administracions a Catalunya que el CIDO marca amb el termini de presentació obert el dia de la consulta. No són només de les administracions catalanes: n’hi ha de l’Estat i d’altres entitats públiques, i `ambit` diu de quin tipus és cada una, tal com el classifica el CIDO. L’estat el posa el CIDO, i no es compara amb les dates. Els camps són tal com els escriu la font; el que no dona és null. Si un procés no té data de finalització, observacions_termini sol dir per què (per exemple, que és obert permanentment). Van ordenats per la data de finalització, els que no en tenen al final, i després per l’identificador del CIDO.",
   "processos": [
     {
       "id": "17035449",
@@ -16138,6 +16138,23 @@
       "url": "https://cido.diba.cat/oposicions/22538776"
     },
     {
+      "id": "22547767",
+      "identificador": "20261124O21",
+      "titol": "Borsa de treball de places d'Auxiliar polivalent de mitjans de comunicació ",
+      "institucio": "Ajuntament de Vandellòs i l'Hospitalet de l'Infant - Patronat de Mitjans de Comunicació",
+      "ambit": "Municipis província de Tarragona i ens adscrits",
+      "borsa_treball": true,
+      "tipus_personal": "Interí o temporal",
+      "grup_titulacio": "C2 - ESO, graduat escolar, FP 1r grau, cicles formatius grau mitjà",
+      "sistema_seleccio": "Concurs oposició o valoració de mèrits i prova",
+      "places": 0,
+      "inici": null,
+      "fi": "2026-12-16",
+      "hora_fi": null,
+      "observacions_termini": null,
+      "url": "https://cido.diba.cat/oposicions/22547767"
+    },
+    {
       "id": "22552682",
       "identificador": "20261125O10",
       "titol": "Borsa de treball de places d'Encarregat de paleteria",
@@ -17379,6 +17396,23 @@
       "url": "https://cido.diba.cat/oposicions/22547669"
     },
     {
+      "id": "22563022",
+      "identificador": "20261126O11",
+      "titol": "Borsa de treball de places de Secretari interventor al Servei d'Assistència Tècnica (SAT) ",
+      "institucio": "Consell Comarcal del Solsonès",
+      "ambit": "Consells comarcals i els seus ens adscrits",
+      "borsa_treball": true,
+      "tipus_personal": "Funcionari interí",
+      "grup_titulacio": "A1 - Grau universitari (correspondència amb llicenciatures)",
+      "sistema_seleccio": "Concurs oposició o valoració de mèrits i prova",
+      "places": 0,
+      "inici": null,
+      "fi": "2026-12-21",
+      "hora_fi": null,
+      "observacions_termini": null,
+      "url": "https://cido.diba.cat/oposicions/22563022"
+    },
+    {
       "id": "22570539",
       "identificador": "20261127O11",
       "titol": "Borsa de treball de places d'Auxiliar de serveis",
@@ -17819,6 +17853,23 @@
       "hora_fi": null,
       "observacions_termini": null,
       "url": "https://cido.diba.cat/oposicions/22586983"
+    },
+    {
+      "id": "22590392",
+      "identificador": "20261201O13",
+      "titol": "1 plaça de Director d'Ensenyaments Postobligatoris",
+      "institucio": "Consorci d'Educació de Barcelona (CEB)",
+      "ambit": "Municipis província de Barcelona i ens adscrits",
+      "borsa_treball": false,
+      "tipus_personal": "Alta direcció",
+      "grup_titulacio": "A1 - Grau universitari (correspondència amb llicenciatures)",
+      "sistema_seleccio": "Lliure designació",
+      "places": 1,
+      "inici": null,
+      "fi": "2026-12-23",
+      "hora_fi": null,
+      "observacions_termini": null,
+      "url": "https://cido.diba.cat/oposicions/22590392"
     },
     {
       "id": "15199257",
@@ -19147,6 +19198,23 @@
       "url": "https://cido.diba.cat/oposicions/20565249"
     },
     {
+      "id": "20777079",
+      "identificador": "20250220O178",
+      "titol": "1 plaça d'Enginyer tècnic per activitats i inspecció",
+      "institucio": "Ajuntament de Piera",
+      "ambit": "Municipis província de Barcelona i ens adscrits",
+      "borsa_treball": true,
+      "tipus_personal": "Funcionari",
+      "grup_titulacio": "A2 - Grau universitari (correspondència amb diplomatures)",
+      "sistema_seleccio": "Concurs oposició o valoració de mèrits i prova",
+      "places": 1,
+      "inici": null,
+      "fi": "2026-12-31",
+      "hora_fi": null,
+      "observacions_termini": null,
+      "url": "https://cido.diba.cat/oposicions/20777079"
+    },
+    {
       "id": "20888451",
       "identificador": "20260108O76",
       "titol": "Borsa de treball de places d'Infermer",
@@ -19893,6 +19961,23 @@
       "hora_fi": null,
       "observacions_termini": null,
       "url": "https://cido.diba.cat/oposicions/21683363"
+    },
+    {
+      "id": "21716275",
+      "identificador": "20260608O36",
+      "titol": "1 plaça de Conserge",
+      "institucio": "Ajuntament de Sitges",
+      "ambit": "Municipis província de Barcelona i ens adscrits",
+      "borsa_treball": true,
+      "tipus_personal": "Funcionari",
+      "grup_titulacio": "Agrupacions professionals",
+      "sistema_seleccio": "Concurs oposició o valoració de mèrits i prova",
+      "places": 1,
+      "inici": null,
+      "fi": "2026-12-31",
+      "hora_fi": null,
+      "observacions_termini": null,
+      "url": "https://cido.diba.cat/oposicions/21716275"
     },
     {
       "id": "21776886",
@@ -20709,6 +20794,40 @@
       "hora_fi": null,
       "observacions_termini": null,
       "url": "https://cido.diba.cat/oposicions/22539489"
+    },
+    {
+      "id": "22545546",
+      "identificador": "20261124O7",
+      "titol": "Borsa de treball de places de Peó de brigada municipal",
+      "institucio": "Ajuntament de Santa Margarida i els Monjos",
+      "ambit": "Municipis província de Barcelona i ens adscrits",
+      "borsa_treball": true,
+      "tipus_personal": "Interí o temporal",
+      "grup_titulacio": "Agrupacions professionals",
+      "sistema_seleccio": "Concurs oposició o valoració de mèrits i prova",
+      "places": 0,
+      "inici": null,
+      "fi": "2026-12-31",
+      "hora_fi": null,
+      "observacions_termini": null,
+      "url": "https://cido.diba.cat/oposicions/22545546"
+    },
+    {
+      "id": "22545552",
+      "identificador": "20261124O8",
+      "titol": "Borsa de treball de places d'Oficial de brigada municipal",
+      "institucio": "Ajuntament de Santa Margarida i els Monjos",
+      "ambit": "Municipis província de Barcelona i ens adscrits",
+      "borsa_treball": true,
+      "tipus_personal": "Interí o temporal",
+      "grup_titulacio": "C2 - ESO, graduat escolar, FP 1r grau, cicles formatius grau mitjà",
+      "sistema_seleccio": "Concurs oposició o valoració de mèrits i prova",
+      "places": 0,
+      "inici": null,
+      "fi": "2026-12-31",
+      "hora_fi": null,
+      "observacions_termini": null,
+      "url": "https://cido.diba.cat/oposicions/22545552"
     },
     {
       "id": "22547597",

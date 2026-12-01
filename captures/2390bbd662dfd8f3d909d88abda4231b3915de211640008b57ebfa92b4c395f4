@@ -1,0 +1,805 @@
+{
+  "id" : "pgq8-2pgt",
+  "name" : "Relació de llocs de treball del personal eventual dels departaments de l’Administració de la Generalitat de Catalunya",
+  "assetType" : "dataset",
+  "attribution" : "Direcció General de Funció Pública",
+  "attributionLink" : "https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
+  "averageRating" : 0,
+  "category" : "Treball",
+  "createdAt" : 1685627623,
+  "description" : "Relació de llocs de treball (RLT) del personal eventual dels departaments de l’Administració de la Generalitat de Catalunya vigent on consten, entre altres informacions, la denominació i les característiques essencials dels llocs i els requisits per ocupar-los.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 1131,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "SEE_TERMS_OF_USE",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 3082341,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1765874807,
+  "publicationGroup" : 1805047,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1765874796,
+  "rowsUpdatedBy" : "a4b5-gx6v",
+  "tableId" : 2071616,
+  "totalTimesRated" : 0,
+  "viewCount" : 5562,
+  "viewLastModified" : 1765874807,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1685687524,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 1536482,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1685687524,
+    "targetAudience" : "public",
+    "workflowId" : 182,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1685687525,
+      "failureCount" : 0,
+      "startedAt" : 1685687524,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "3c3u-s965",
+      "displayName" : "SGOID"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 27142284,
+    "name" : "Any",
+    "dataTypeName" : "text",
+    "description" : "Any de publicació del lloc de treball a la RLT",
+    "fieldName" : "any",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15151582,
+    "cachedContents" : {
+      "non_null" : "181",
+      "largest" : "2025",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2025",
+        "count" : "181"
+      } ],
+      "smallest" : "2025",
+      "count" : "181",
+      "cardinality" : "181"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142285,
+    "name" : "Departament",
+    "dataTypeName" : "text",
+    "description" : "Nom del departament del lloc de treball",
+    "fieldName" : "departament",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15151563,
+    "cachedContents" : {
+      "non_null" : "181",
+      "largest" : "Unió Europea I Acció Exterior",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Presidència",
+        "count" : "65"
+      }, {
+        "item" : "Economia I Finances",
+        "count" : "10"
+      }, {
+        "item" : "Territori, Habitatge I Transició Ecològica",
+        "count" : "10"
+      }, {
+        "item" : "Drets Socials I Inclusió",
+        "count" : "9"
+      }, {
+        "item" : "Agricultura, Ramaderia, Pesca I Alimentació",
+        "count" : "8"
+      }, {
+        "item" : "Interior I Seguretat Pública",
+        "count" : "8"
+      }, {
+        "item" : "Unió Europea I Acció Exterior",
+        "count" : "8"
+      }, {
+        "item" : "Igualtat I Feminisme",
+        "count" : "8"
+      }, {
+        "item" : "Empresa I Treball",
+        "count" : "8"
+      }, {
+        "item" : "Educació I Formació Professional",
+        "count" : "8"
+      }, {
+        "item" : "Cultura",
+        "count" : "7"
+      }, {
+        "item" : "Recerca I Universitats",
+        "count" : "7"
+      }, {
+        "item" : "Salut",
+        "count" : "7"
+      }, {
+        "item" : "Justícia I Qualitat Democràtica",
+        "count" : "7"
+      }, {
+        "item" : "Esports",
+        "count" : "6"
+      }, {
+        "item" : "Política Lingüística",
+        "count" : "5"
+      } ],
+      "smallest" : "Agricultura, Ramaderia, Pesca I Alimentació",
+      "count" : "181",
+      "cardinality" : "181"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142297,
+    "name" : "Unitat directiva",
+    "dataTypeName" : "text",
+    "description" : "Nom de la unitat directiva del lloc de treball",
+    "fieldName" : "unitat_directiva",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 16402398,
+    "cachedContents" : {
+      "non_null" : "181",
+      "largest" : "Secretaria General",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Gabinet del Conseller o Consellera",
+        "count" : "120"
+      }, {
+        "item" : "Gabinet del President o Presidenta",
+        "count" : "16"
+      }, {
+        "item" : "Oficina de l'Expresident de la Generalitat",
+        "count" : "15"
+      }, {
+        "item" : "Conselleria",
+        "count" : "8"
+      }, {
+        "item" : "Direcció General d'Estratègia, Anàlisi i Prospectiva",
+        "count" : "5"
+      }, {
+        "item" : "Secretaria General",
+        "count" : "4"
+      }, {
+        "item" : "Secretaria del Govern",
+        "count" : "2"
+      }, {
+        "item" : "Delegació Territorial del Govern a Barcelona",
+        "count" : "2"
+      }, {
+        "item" : "Delegació Territorial del Govern a Les Terres de l'Ebre",
+        "count" : "1"
+      }, {
+        "item" : "Secretaria de Mitjans de Comunicació i Difusió",
+        "count" : "1"
+      }, {
+        "item" : "Delegació Territorial del Govern a Girona",
+        "count" : "1"
+      }, {
+        "item" : "Delegació Territorial del Govern a Tarragona",
+        "count" : "1"
+      }, {
+        "item" : "Delegació Territorial del Govern Al Penedès",
+        "count" : "1"
+      }, {
+        "item" : "Delegació del Govern de la Generalitat a Madrid",
+        "count" : "1"
+      }, {
+        "item" : "Delegació Territorial del Govern a l'Alt Pirineu I'Aran",
+        "count" : "1"
+      }, {
+        "item" : "Delegació Territorial del Govern a Lleida",
+        "count" : "1"
+      }, {
+        "item" : "Delegació Territorial del Govern a la Catalunya Central",
+        "count" : "1"
+      } ],
+      "smallest" : "Conselleria",
+      "count" : "181",
+      "cardinality" : "181"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142286,
+    "name" : "Codi lloc",
+    "dataTypeName" : "text",
+    "description" : "Codi del lloc de treball",
+    "fieldName" : "codi",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15151562,
+    "cachedContents" : {
+      "non_null" : "181",
+      "largest" : "96679",
+      "null" : "0",
+      "top" : [ {
+        "item" : "140376",
+        "count" : "1"
+      }, {
+        "item" : "297440",
+        "count" : "1"
+      }, {
+        "item" : "86139",
+        "count" : "1"
+      }, {
+        "item" : "108827",
+        "count" : "1"
+      }, {
+        "item" : "143587",
+        "count" : "1"
+      }, {
+        "item" : "62312",
+        "count" : "1"
+      }, {
+        "item" : "72201",
+        "count" : "1"
+      }, {
+        "item" : "150336",
+        "count" : "1"
+      }, {
+        "item" : "144322",
+        "count" : "1"
+      }, {
+        "item" : "110546",
+        "count" : "1"
+      }, {
+        "item" : "93711",
+        "count" : "1"
+      }, {
+        "item" : "122766",
+        "count" : "1"
+      }, {
+        "item" : "18787",
+        "count" : "1"
+      }, {
+        "item" : "188770",
+        "count" : "1"
+      }, {
+        "item" : "234840",
+        "count" : "1"
+      }, {
+        "item" : "92465",
+        "count" : "1"
+      }, {
+        "item" : "140377",
+        "count" : "1"
+      }, {
+        "item" : "86184",
+        "count" : "1"
+      }, {
+        "item" : "88892",
+        "count" : "1"
+      }, {
+        "item" : "86276",
+        "count" : "1"
+      } ],
+      "smallest" : "1000208",
+      "count" : "181",
+      "cardinality" : "181"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142287,
+    "name" : "Nom lloc",
+    "dataTypeName" : "text",
+    "description" : "Nom del lloc de treball",
+    "fieldName" : "nom_lloc",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15124272,
+    "cachedContents" : {
+      "non_null" : "181",
+      "largest" : "Secretari/ària",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Oficina de Relacions Externes i Protocol",
+        "count" : "16"
+      }, {
+        "item" : "Oficina de Comunicació",
+        "count" : "16"
+      }, {
+        "item" : "Oficina de la Secretaria del Conseller o de la Consellera",
+        "count" : "16"
+      }, {
+        "item" : "Oficina de Relacions Institucionals",
+        "count" : "15"
+      }, {
+        "item" : "Gabinet del Conseller o de la Consellera",
+        "count" : "14"
+      }, {
+        "item" : "Responsable de l'Oficina del/de la Delegat/ada",
+        "count" : "8"
+      }, {
+        "item" : "Assessor/a  al Gabinet del Conseller o Consellera",
+        "count" : "6"
+      }, {
+        "item" : "Secretari/ària",
+        "count" : "5"
+      }, {
+        "item" : "Responsable de l'Oficina de l'Expresident",
+        "count" : "5"
+      }, {
+        "item" : "Assessor/a en Projectes Transversals",
+        "count" : "4"
+      }, {
+        "item" : "Adjunt/a al/a la Cap del Gabinet del Conseller o de la Conseller/a",
+        "count" : "3"
+      }, {
+        "item" : "Responsable Tècnic/a",
+        "count" : "3"
+      }, {
+        "item" : "Assessor/a del/de la Secretari/ària del Govern",
+        "count" : "2"
+      }, {
+        "item" : "Assessor/a en Polítiques Feministes i d'Igualtat de Tracte",
+        "count" : "2"
+      }, {
+        "item" : "Assessor/a de Polítiques Transversals d'Anàlisi i Prospectiva",
+        "count" : "2"
+      }, {
+        "item" : "Adjunt/a al Gabinet de Relacions Externes i Protocol",
+        "count" : "2"
+      }, {
+        "item" : "Assessor/a en Comunicació",
+        "count" : "2"
+      }, {
+        "item" : "Assessor/a en Matèria de Seguiment i Comunicació en l'Àmbit Ensenyament",
+        "count" : "1"
+      }, {
+        "item" : "Adjunt/a a la Secretaria del President o Presidenta",
+        "count" : "1"
+      }, {
+        "item" : "Assessor/a del/de la Conseller/a en Matèria de Pesca",
+        "count" : "1"
+      } ],
+      "smallest" : "Adjunt/a al/a la Cap del Gabinet del Conseller o de la Conseller/a",
+      "count" : "181",
+      "cardinality" : "181"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142288,
+    "name" : "Condició",
+    "dataTypeName" : "text",
+    "description" : "Condicions o característiques essencials: ES=lloc estructural, AE=lloc d'assessorament especial, PS=lloc de polítiques sectorials, PT=lloc de polítiques transversals.",
+    "fieldName" : "condicio",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15124271,
+    "cachedContents" : {
+      "non_null" : "181",
+      "largest" : "PT",
+      "null" : "0",
+      "top" : [ {
+        "item" : "ES",
+        "count" : "102"
+      }, {
+        "item" : "AE",
+        "count" : "74"
+      }, {
+        "item" : "PT",
+        "count" : "5"
+      } ],
+      "smallest" : "AE",
+      "count" : "181",
+      "cardinality" : "181"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142289,
+    "name" : "Assimilació retributiva",
+    "dataTypeName" : "number",
+    "description" : "Assimilació a efectes retributius: 1=lloc amb retribució assimilada a l'estructura retributiva de personal funcionari, 2=lloc amb retribució assimilada a l'estructura retributiva d'alt càrrec.",
+    "fieldName" : "assim_retributiva",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 15124270,
+    "cachedContents" : {
+      "non_null" : "181",
+      "largest" : "2",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1",
+        "count" : "180"
+      }, {
+        "item" : "2",
+        "count" : "1"
+      } ],
+      "smallest" : "1",
+      "count" : "181",
+      "cardinality" : "181"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 27142290,
+    "name" : "Grup",
+    "dataTypeName" : "text",
+    "description" : "Grup del lloc de treball",
+    "fieldName" : "grup",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15124269,
+    "cachedContents" : {
+      "non_null" : "181",
+      "largest" : "NA",
+      "null" : "0",
+      "top" : [ {
+        "item" : "A",
+        "count" : "175"
+      }, {
+        "item" : "C",
+        "count" : "4"
+      }, {
+        "item" : "B",
+        "count" : "1"
+      }, {
+        "item" : "NA",
+        "count" : "1"
+      } ],
+      "smallest" : "A",
+      "count" : "181",
+      "cardinality" : "181"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142291,
+    "name" : "Nivell",
+    "dataTypeName" : "text",
+    "description" : "Nivell de destinació",
+    "fieldName" : "nivell",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15124268,
+    "cachedContents" : {
+      "non_null" : "181",
+      "largest" : "NA",
+      "null" : "0",
+      "top" : [ {
+        "item" : "27",
+        "count" : "80"
+      }, {
+        "item" : "30",
+        "count" : "39"
+      }, {
+        "item" : "24",
+        "count" : "26"
+      }, {
+        "item" : "26",
+        "count" : "14"
+      }, {
+        "item" : "22",
+        "count" : "10"
+      }, {
+        "item" : "28",
+        "count" : "8"
+      }, {
+        "item" : "29",
+        "count" : "2"
+      }, {
+        "item" : "21",
+        "count" : "1"
+      }, {
+        "item" : "NA",
+        "count" : "1"
+      } ],
+      "smallest" : "21",
+      "count" : "181",
+      "cardinality" : "181"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 27142292,
+    "name" : "Complement específic",
+    "dataTypeName" : "number",
+    "description" : "Complement específic del lloc de treball",
+    "fieldName" : "complement_espec_fic",
+    "position" : 10,
+    "renderTypeName" : "number",
+    "tableColumnId" : 15124267,
+    "cachedContents" : {
+      "non_null" : "181",
+      "largest" : "71250",
+      "null" : "0",
+      "top" : [ {
+        "item" : "36181.68",
+        "count" : "49"
+      }, {
+        "item" : "39846.12",
+        "count" : "29"
+      }, {
+        "item" : "46788.6",
+        "count" : "23"
+      }, {
+        "item" : "31035.36",
+        "count" : "18"
+      }, {
+        "item" : "33865.44",
+        "count" : "10"
+      }, {
+        "item" : "37006.08",
+        "count" : "9"
+      }, {
+        "item" : "42365.04",
+        "count" : "8"
+      }, {
+        "item" : "71250",
+        "count" : "4"
+      }, {
+        "item" : "28433.28",
+        "count" : "4"
+      }, {
+        "item" : "26250.12",
+        "count" : "3"
+      }, {
+        "item" : "11324.52",
+        "count" : "3"
+      }, {
+        "item" : "27672.36",
+        "count" : "3"
+      }, {
+        "item" : "44656.44",
+        "count" : "3"
+      }, {
+        "item" : "16026.12",
+        "count" : "3"
+      }, {
+        "item" : "43965.12",
+        "count" : "2"
+      }, {
+        "item" : "21084.12",
+        "count" : "2"
+      }, {
+        "item" : "25287.24",
+        "count" : "1"
+      }, {
+        "item" : "19662.12",
+        "count" : "1"
+      }, {
+        "item" : "0",
+        "count" : "1"
+      }, {
+        "item" : "11633.28",
+        "count" : "1"
+      } ],
+      "smallest" : "0",
+      "count" : "181",
+      "cardinality" : "181"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "precision" : "2",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 27142293,
+    "name" : "Prefix",
+    "dataTypeName" : "text",
+    "description" : "Prefix de tractament: DG=assimilat a director/a general a efectes retributius.",
+    "fieldName" : "prefix",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15124266,
+    "cachedContents" : {
+      "non_null" : "181",
+      "largest" : "NA",
+      "null" : "0",
+      "top" : [ {
+        "item" : "NA",
+        "count" : "180"
+      }, {
+        "item" : "DG",
+        "count" : "1"
+      } ],
+      "smallest" : "DG",
+      "count" : "181",
+      "cardinality" : "181"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142294,
+    "name" : "Norma",
+    "dataTypeName" : "text",
+    "description" : "Número del DOGC en què es publica la norma que defineix les funcions dels llocs de treball",
+    "fieldName" : "norma",
+    "position" : 12,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15124265,
+    "cachedContents" : {
+      "non_null" : "181",
+      "largest" : "NA",
+      "null" : "0",
+      "top" : [ {
+        "item" : "NA",
+        "count" : "84"
+      }, {
+        "item" : "3945",
+        "count" : "15"
+      }, {
+        "item" : "9423",
+        "count" : "10"
+      }, {
+        "item" : "8638",
+        "count" : "9"
+      }, {
+        "item" : "9309",
+        "count" : "6"
+      }, {
+        "item" : "8714",
+        "count" : "6"
+      }, {
+        "item" : "9428",
+        "count" : "6"
+      }, {
+        "item" : "8841",
+        "count" : "5"
+      }, {
+        "item" : "9299",
+        "count" : "5"
+      }, {
+        "item" : "9122",
+        "count" : "5"
+      }, {
+        "item" : "8628",
+        "count" : "5"
+      }, {
+        "item" : "9290",
+        "count" : "5"
+      }, {
+        "item" : "8685",
+        "count" : "5"
+      }, {
+        "item" : "8699",
+        "count" : "5"
+      }, {
+        "item" : "9255",
+        "count" : "5"
+      }, {
+        "item" : "8442",
+        "count" : "5"
+      } ],
+      "smallest" : "3945",
+      "count" : "181",
+      "cardinality" : "181"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142295,
+    "name" : "Horari",
+    "dataTypeName" : "text",
+    "description" : "Horari del lloc de treball: D=dedicació especial, E=especial, N=normal, X=altres.",
+    "fieldName" : "horari",
+    "position" : 13,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15124264,
+    "cachedContents" : {
+      "non_null" : "181",
+      "largest" : "X",
+      "null" : "0",
+      "top" : [ {
+        "item" : "D",
+        "count" : "164"
+      }, {
+        "item" : "N",
+        "count" : "15"
+      }, {
+        "item" : "X",
+        "count" : "1"
+      }, {
+        "item" : "E",
+        "count" : "1"
+      } ],
+      "smallest" : "D",
+      "count" : "181",
+      "cardinality" : "181"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142296,
+    "name" : "Observacions",
+    "dataTypeName" : "text",
+    "description" : "Per llocs no computables, es refereix a llocs eventuals o de confiança política que no formen part de la plantilla estructural de funcionaris o laborals i, per tant, no computen a efectes de plantilla pressupostària ni de carrera administrativa",
+    "fieldName" : "observacions",
+    "position" : 14,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15124263,
+    "cachedContents" : {
+      "non_null" : "181",
+      "largest" : "N1",
+      "null" : "0",
+      "top" : [ {
+        "item" : "N0",
+        "count" : "152"
+      }, {
+        "item" : "N1",
+        "count" : "29"
+      } ],
+      "smallest" : "N0",
+      "count" : "181",
+      "cardinality" : "181"
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "See Terms of Use"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Freqüència d'actualització" : {
+        "Freqüència d'actualització" : "Anual"
+      },
+      "Idioma" : {
+        "Idioma" : "Català",
+        "Dataset name (EN)" : "List of temporary staff jobs in the departments of the Administration of the Generalitat de Catalunya",
+        "Nombre del conjunto de datos (ES)" : "Relación de puestos de trabajo del personal eventual de los departamentos de la Administración de la Generalidad de Cataluña"
+      },
+      "Informació de gènere o sexe" : {
+        "Informació de gènere o sexe" : "No aplicable"
+      },
+      "Dades d'Alt Valor" : {
+        "Categoria" : "No són dades d’alt valor"
+      },
+      "Actors" : {
+        "Departament" : "Presidència",
+        "Tipus actor" : "Generalitat de Catalunya"
+      },
+      "Àmbit geogràfic" : {
+        "Informació geogràfica" : "Sense informació geogràfica",
+        "Àmbit geogràfic" : "Catalunya"
+      }
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "a4b5-gx6v",
+    "displayName" : "Dades Obertes Catalunya",
+    "profileImageUrlLarge" : "/api/users/a4b5-gx6v/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/a4b5-gx6v/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/a4b5-gx6v/profile_images/TINY",
+    "screenName" : "Dades Obertes Catalunya",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "a4b5-gx6v",
+    "displayName" : "Dades Obertes Catalunya",
+    "profileImageUrlLarge" : "/api/users/a4b5-gx6v/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/a4b5-gx6v/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/a4b5-gx6v/profile_images/TINY",
+    "screenName" : "Dades Obertes Catalunya",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "tags" : [ "eventual", "relació de llocs de treball", "rlt", "funció pública", "treball", "ods16_pau justícies i institucions sòlides", "ods8_treball decent i creixement econòmic" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

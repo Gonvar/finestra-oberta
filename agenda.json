@@ -6786,6 +6786,10 @@
         ],
         "enllacos": [
           {
+            "text": "Video",
+            "url": "https://www.parlament.cat/ext/f?p=CP19:DETALL_VIDEO:0:::15:P15_ID_VIDEO:17889896"
+          },
+          {
             "text": "Ordre del dia",
             "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0131315029"
           }
@@ -6840,6 +6844,18 @@
       },
       {
         "data": "2026-12-02",
+        "hora": "12:10",
+        "titol": "Conferència de premsa del grup d'ERC amb la Plataforma d'Usuaris Avant Catalunya",
+        "detalls": [
+          "Sala de conferències de premsa",
+          "Emissió en directe"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-01",
+        "categoria": "Conferències de premsa"
+      },
+      {
+        "data": "2026-12-02",
         "hora": "13:00",
         "titol": "Conferència de premsa de la consellera de Cultura, Sònia Hernández, després del debat i la votació finals del Projecte de llei del patrimoni cultural immaterial",
         "detalls": [
@@ -6849,6 +6865,17 @@
         "enllacos": [],
         "publicat": "2026-11-30",
         "categoria": "Conferències de premsa"
+      },
+      {
+        "data": "2026-12-02",
+        "hora": "14:00",
+        "titol": "Minut de silenci en record de la darrera víctima de violència masclista",
+        "detalls": [
+          "(Durant la suspensió al migdia de la sessió plenària)"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-01",
+        "categoria": "Actes institucionals"
       },
       {
         "data": "2026-12-04",
