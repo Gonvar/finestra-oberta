@@ -31,6 +31,12 @@ export const termes: Terme[] = [
       'Qui presideix l’ajuntament i en dirigeix el govern. El trien els regidors i les regidores al ple.',
   },
   {
+    id: 'alt-carrec',
+    nom: 'Alt càrrec',
+    definicio:
+      'Qui dirigeix un departament de la Generalitat o una part d’un departament: els consellers i les conselleres, els secretaris generals, els directors generals i els càrrecs que s’hi assimilen. Els nomena el Govern.',
+  },
+  {
     id: 'bases-reguladores',
     nom: 'Bases reguladores',
     definicio:
@@ -263,6 +269,12 @@ export const termes: Terme[] = [
       'Una entitat, com una associació, una fundació o una empresa. Una persona física, en canvi, és una persona.',
   },
   {
+    id: 'personal-eventual',
+    nom: 'Personal eventual',
+    definicio:
+      'Les persones nomenades per a feines de confiança o d’assessorament especial. Qui les nomena les tria i les cessa lliurement, i deixen el lloc quan aquesta persona deixa el seu.',
+  },
+  {
     id: 'personal-laboral',
     nom: 'Personal laboral',
     definicio:
@@ -314,6 +326,12 @@ export const termes: Terme[] = [
     nom: 'Secció del pressupost',
     definicio:
       'Cada part del pressupost amb diners propis. La majoria són departaments del Govern. D’altres són institucions, com el Parlament, o despeses comunes, com el deute.',
+  },
+  {
+    id: 'sector-public',
+    nom: 'Sector públic de la Generalitat',
+    definicio:
+      'Els departaments i les empreses, els consorcis, les fundacions i els altres organismes que depenen de la Generalitat.',
   },
   {
     id: 'sessio',

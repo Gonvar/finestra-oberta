@@ -1,6 +1,7 @@
 // Els alts càrrecs, el personal directiu del sector públic i els llocs de personal eventual de la
 // Generalitat, tal com src/carrecs.ts els desa a dades/, preparats per a /govern/carrecs/. Les files
-// no es treuen ni s'afegeixen: només s'agrupen per departament.
+// no s'afegeixen: s'agrupen per departament, i dels llocs eventuals només es mostra la relació més
+// recent, perquè la font en pot portar una per any i cada lloc sortiria repetit.
 import alts from '../../../dades/alts-carrecs.json' with { type: 'json' };
 import directius from '../../../dades/directius.json' with { type: 'json' };
 import eventuals from '../../../dades/personal-eventual.json' with { type: 'json' };
@@ -31,3 +32,9 @@ export const quantsPerDepartament = <T extends { departament: string }>(files: r
 
 /** La font escriu «N/A» al nom d'un lloc que no diu qui ocupa. */
 export const nomDeLaFont = (nom: string) => (nom === 'N/A' ? null : nom);
+
+/** Els llocs de la relació de l'any més recent de la font. */
+export function delDarrerAny<T extends { any: string }>(llocs: readonly T[]) {
+  const any = llocs.map((l) => l.any).reduce((a, b) => (b > a ? b : a));
+  return { any, llocs: llocs.filter((l) => l.any === any) };
+}

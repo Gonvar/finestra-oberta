@@ -3,12 +3,14 @@
 // eventual. Una taula per departament, plegada, perquè la pàgina no faci centenars de files de llarg.
 import Pagina from '../../layouts/Pagina.astro';
 import Barres from '../../components/serveis/Barres.astro';
+import Explica from '../../components/com-funciona/Explica.astro';
 import '../../styles/subpagines.css';
 import '../../components/serveis/serveis.css';
 import '../../components/diners/diners.css';
 import { dia, euros, nombre } from '../../dades/institucions.ts';
 import {
   alts,
+  delDarrerAny,
   directius,
   eventuals,
   nomDeLaFont,
@@ -22,6 +24,7 @@ const perAlts = quantsPerDepartament(alts.persones).map((d) => ({
   valor: nombre(d.n),
 }));
 const SENSE_NOM = 'Sense nom a la font';
+const eventualsAra = delDarrerAny(eventuals.llocs);
 ---
 
 <Pagina>
@@ -45,8 +48,8 @@ const SENSE_NOM = 'Sense nom a la font';
         <p class="que">directius al sector públic</p>
       </div>
       <div class="entra" style="--ordre: 5">
-        <p class="valor" data-compta>{nombre(eventuals.llocs.length)}</p>
-        <p class="que">llocs de personal de confiança</p>
+        <p class="valor" data-compta>{nombre(eventualsAra.llocs.length)}</p>
+        <p class="que">llocs de personal eventual</p>
       </div>
     </div>
 
@@ -59,14 +62,19 @@ const SENSE_NOM = 'Sense nom a la font';
         files={perAlts}
       />
     </div>
+    <p class="font-dada c-gov">
+      Font: <a href={alts.url}>Relació d'alts càrrecs i les seves retribucions</a>, actualitzada el {
+        dia(alts.data_dades)
+      }. Les altres dues xifres surten de les relacions enllaçades a cada apartat.
+    </p>
 
     <section class="seccio c-gov" aria-labelledby="alts-titol">
       <h2 class="titol-seccio" id="alts-titol">Alts càrrecs dels departaments</h2>
-      <p class="entradeta">De la presidència a les direccions generals, departament a departament.</p>
+      <Explica id="alt-carrec" paraula="alt càrrec" color="gov" />
       <div class="departaments">
         {
           perDepartament(alts.persones).map((d) => (
-            <details class="explica departament">
+            <details class="departament">
               <summary>
                 {d.departament} <span class="quants">{nombre(d.files.length)}</span>
               </summary>
@@ -75,7 +83,7 @@ const SENSE_NOM = 'Sense nom a la font';
                   <thead>
                     <tr>
                       <th scope="col">Persona i lloc</th>
-                      <th scope="col">Sou anual</th>
+                      <th scope="col">Sou anual previst</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -98,7 +106,7 @@ const SENSE_NOM = 'Sense nom a la font';
       <p class="font-dada">
         Font: <a href={alts.url}>Relació d'alts càrrecs i les seves retribucions</a>, actualitzada el {
           dia(alts.data_dades)
-        }. Els noms i els llocs són tal com els escriu la font.
+        }.
       </p>
     </section>
 
@@ -107,10 +115,11 @@ const SENSE_NOM = 'Sense nom a la font';
       <p class="entradeta">
         Les empreses, els consorcis, les fundacions i les autoritats que depenen de cada departament.
       </p>
+      <Explica id="sector-public" paraula="sector públic" color="gov" />
       <div class="departaments">
         {
           perDepartament(directius.persones).map((d) => (
-            <details class="explica departament">
+            <details class="departament">
               <summary>
                 {d.departament} <span class="quants">{nombre(d.files.length)}</span>
               </summary>
@@ -144,20 +153,20 @@ const SENSE_NOM = 'Sense nom a la font';
       </div>
       <p class="font-dada">
         Font: <a href={directius.url}>Relació del personal directiu de les entitats del sector públic</a>,
-        actualitzada el {dia(directius.data_dades)}. Els sous són els que dona la font, també quan diu 0 €.
+        actualitzada el {dia(directius.data_dades)}.
       </p>
     </section>
 
     <section class="seccio c-gov" aria-labelledby="eventuals-titol">
-      <h2 class="titol-seccio" id="eventuals-titol">Personal de confiança</h2>
+      <h2 class="titol-seccio" id="eventuals-titol">Personal eventual</h2>
       <p class="entradeta">
-        Els llocs de confiança política dels gabinets i les oficines del Govern. La Generalitat no publica qui els
-        ocupa.
+        Els llocs de personal eventual de cada departament el {eventualsAra.any}. La relació no diu qui els ocupa.
       </p>
+      <Explica id="personal-eventual" paraula="personal eventual" color="gov" />
       <div class="departaments">
         {
-          perDepartament(eventuals.llocs).map((d) => (
-            <details class="explica departament">
+          perDepartament(eventualsAra.llocs).map((d) => (
+            <details class="departament">
               <summary>
                 {d.departament} <span class="quants">{nombre(d.files.length)}</span>
               </summary>
@@ -202,12 +211,35 @@ const SENSE_NOM = 'Sense nom a la font';
     margin-top: 1.25rem;
   }
 
+  .departament {
+    border-radius: var(--r-m);
+    background: var(--tint, var(--bg-2));
+  }
+
   .departament > summary {
-    justify-content: space-between;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    padding: 0.625rem 1rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .departament > summary::-webkit-details-marker {
+    display: none;
   }
 
   .departament > summary::before {
     content: '+';
+    flex: none;
+    width: 1rem;
+    color: var(--color, var(--ink));
+    font-weight: 650;
+    text-align: center;
   }
 
   .departament[open] > summary::before {
@@ -234,6 +266,10 @@ const SENSE_NOM = 'Sense nom a la font';
 
   .seccio > .font-dada {
     margin-top: 1.25rem;
+  }
+
+  .seccio > .explica {
+    margin-top: 0.875rem;
   }
 
   .seccio > .entradeta {

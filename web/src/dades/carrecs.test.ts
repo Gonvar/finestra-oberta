@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { nomDeLaFont, perDepartament, quantsPerDepartament } from './carrecs.ts';
+import { delDarrerAny, nomDeLaFont, perDepartament, quantsPerDepartament } from './carrecs.ts';
 
 // Files sintètiques, amb només el camp que fa servir l'agrupació.
 const files = [
@@ -33,4 +33,19 @@ test('compta de més a menys i, si empaten, per ordre alfabètic', () => {
 test('un nom «N/A» de la font és un lloc sense nom', () => {
   assert.equal(nomDeLaFont('N/A'), null);
   assert.equal(nomDeLaFont('PROVA PROVA, FULANA'), 'PROVA PROVA, FULANA');
+});
+
+test('dels llocs eventuals, només la relació de l’any més recent', () => {
+  const llocs = [
+    { any: '2025', codi: '279' },
+    { any: '2026', codi: '279' },
+    { any: '2026', codi: '280' },
+  ];
+  assert.deepEqual(delDarrerAny(llocs), {
+    any: '2026',
+    llocs: [
+      { any: '2026', codi: '279' },
+      { any: '2026', codi: '280' },
+    ],
+  });
 });
