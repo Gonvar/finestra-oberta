@@ -154,6 +154,15 @@ export const pagines: Pagina[] = [
     },
   },
   {
+    ruta: '/eleccions/',
+    titol: 'Eleccions · Finestra Oberta',
+    descripcio: 'Quants escons té cada candidatura després de les últimes eleccions de cada institució, i què paga la Generalitat als partits.',
+    previsualitzacio: {
+      titol: 'Quants escons té cada candidatura',
+      frase: 'Parlament, Congrés, Senat, ajuntaments, consells comarcals i diputacions, amb dades oficials.',
+    },
+  },
+  {
     ruta: '/correccions/',
     titol: 'Avisa d’un error · Finestra Oberta',
     descripcio: 'Com avisar d’una dada equivocada i què en fem.',

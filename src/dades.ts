@@ -1,4 +1,4 @@
-// Regenera govern.json, parlament.json, diputats.json, ajuntaments.json, municipis.json, eleccions-municipals.json, mapa-municipis.json, agenda.json, activitat.json, ajuts.json, pressupost.json, contractes.json, adjudicataris.json, oposicions.json, acords-govern.json, alts-carrecs.json, directius.json, personal-eventual.json, carrecs-transparencia.json i colors-linies.json des de les fonts oficials, amb la còpia de cada resposta:
+// Regenera govern.json, parlament.json, diputats.json, ajuntaments.json, municipis.json, eleccions-municipals.json, mapa-municipis.json, agenda.json, activitat.json, ajuts.json, pressupost.json, contractes.json, adjudicataris.json, oposicions.json, acords-govern.json, alts-carrecs.json, directius.json, personal-eventual.json, carrecs-transparencia.json, partits.json i colors-linies.json des de les fonts oficials, amb la còpia de cada resposta:
 //   node src/dades.ts [carpeta]
 // La carpeta és dades/ si no se'n diu cap altra. Primer ho llegeix i ho comprova tot, i després ho
 // escriu. Si una font no respon, se'n manté el que s'hi va publicar l'última vegada i se'n deixa un
@@ -36,6 +36,7 @@ try {
       'directius.json': directius,
       'personal-eventual.json': eventuals,
       'carrecs-transparencia.json': obligacions,
+      'partits.json': partits,
       'colors-linies.json': colors,
     },
     fallades,
@@ -66,6 +67,7 @@ try {
       `Oposicions: ${oposicions.processos.length} processos de selecció amb el termini obert al CIDO. ` +
       `Acords del Govern: ${acords.sessions.reduce((n, s) => n + s.acords.length, 0)} en ${acords.sessions.length} sessions des del ${acords.inici} (dades del ${acords.data_dades}). ` +
       `Alts càrrecs: ${altsCarrecs.persones.length} dels departaments, ${directius.persones.length} directius del sector públic, ${eventuals.llocs.length} llocs de personal eventual i ${obligacions.carrecs.length} càrrecs amb obligacions de transparència. ` +
+      `Partits: ${partits.eleccions.institucions.map((i) => `${i.institucio} ${i.data.slice(0, 4)}`).join(', ')}; ${partits.subvencions.files.length} subvencions. ` +
       `Colors de les línies: ${Object.keys(colors.rodalies).length} de Rodalies i ${Object.keys(colors.fgc).length} d’FGC.`,
   );
   if (Object.keys(incoherencies).length > 0) process.exitCode = 4;

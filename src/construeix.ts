@@ -30,6 +30,7 @@ import {
 import { construirMapa } from './mapa.ts';
 import { construirMunicipis } from './municipis.ts';
 import { construirOposicions } from './oposicions.ts';
+import { construirPartits } from './partits.ts';
 import { construirPressupost } from './pressupost.ts';
 
 export const FONTS = {
@@ -93,6 +94,9 @@ export const FONTS = {
   }),
   obligacions: async (fetchImpl: Fetch) => ({
     'carrecs-transparencia.json': await construirCarrecsTransparencia(fetchImpl),
+  }),
+  partits: async (fetchImpl: Fetch) => ({
+    'partits.json': await construirPartits(fetchImpl),
   }),
   linies: async (fetchImpl: Fetch) => ({
     'colors-linies.json': await construirColorsLinies(fetchImpl),

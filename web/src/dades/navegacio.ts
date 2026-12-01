@@ -14,6 +14,7 @@ export const grups: Grup[] = [
       { nom: 'Govern', href: '/govern/', color: 'gov' },
       { nom: 'Parlament', href: '/parlament/', color: 'par' },
       { nom: 'Municipis', href: '/municipis/', color: 'mun' },
+      { nom: 'Eleccions', href: '/eleccions/' },
     ],
   },
   {

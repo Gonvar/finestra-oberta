@@ -1,0 +1,219 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import '../styles/subpagines.css';
+import '../components/diners/diners.css';
+import { dia, euros, nombre } from '../dades/institucions.ts';
+import { partits } from '../dades/partits.ts';
+
+const institucions = partits?.eleccions.institucions ?? [];
+const subvencions = partits?.subvencions.files ?? [];
+const ultimAny = Math.max(...subvencions.map((f) => f.any));
+const recents = subvencions.filter((f) => f.any === ultimAny);
+---
+
+<Pagina>
+  <main class="contingut" id="principal">
+    <section class="capcalera" aria-labelledby="titol">
+      <p class="avantitol entra">Eleccions</p>
+      <h1 id="titol" class="entra" style="--ordre: 1">Quants escons té cada candidatura</h1>
+      <p class="entradeta entra" style="--ordre: 2">
+        Els resultats de les últimes eleccions al Parlament, al Congrés, al Senat, als ajuntaments, als consells
+        comarcals i a les diputacions, i el que la Generalitat paga als partits.
+      </p>
+    </section>
+
+    {
+      partits === undefined ? (
+        <section class="seccio">
+          <p>Aquestes dades encara no s’han publicat.</p>
+        </section>
+      ) : (
+        <Fragment>
+          <section class="seccio diners-notes" aria-labelledby="com-llegir">
+            <h2 class="titol-seccio" id="com-llegir">Com es llegeix</h2>
+            <p>
+              Un escó és un lloc a la institució: un diputat o diputada, un senador o senadora, un regidor o regidora,
+              un conseller o consellera comarcal. Cada elecció té les seves candidatures, amb el nom que els dona la
+              font oficial. Un mateix partit pot tenir un altre nom a cada elecció, o anar amb altres partits, i aquí no
+              s’ajunten.
+            </p>
+            <p>
+              L’ordre és de més a menys escons i, si empaten, de més a menys vots. Només surten les candidatures que han
+              tret algun escó.
+            </p>
+          </section>
+
+          {institucions.map((i) => {
+            const amb = i.candidatures.filter((c) => c.escons > 0);
+            const maxim = Math.max(...amb.map((c) => c.escons));
+            const ambVots = amb.some((c) => c.vots !== null);
+            return (
+              <section class="seccio" aria-labelledby={`inst-${i.tipus}`}>
+                <h2 class="titol-seccio" id={`inst-${i.tipus}`}>
+                  {i.institucio}
+                </h2>
+                <p class="entradeta mitjana">
+                  {i.nom}, el {dia(i.data)}. {nombre(i.escons)} escons
+                  {i.tipus === 'G' || i.tipus === 'S' ? ' de Catalunya' : ''}.
+                  {i.tipus === 'S' && ' Al Senat es vota cada persona, i per això no hi ha vots de la candidatura.'}
+                  {(i.tipus === 'C' || i.tipus === 'D') &&
+                    ' Aquests escons es reparteixen amb els vots de les eleccions municipals.'}
+                </p>
+                <div class="diners-taula targeta" tabindex="0" role="region" aria-labelledby={`taula-${i.tipus}`}>
+                  <table aria-labelledby={`taula-${i.tipus}`}>
+                    <caption class="visualment-amagat" id={`taula-${i.tipus}`}>
+                      Escons de cada candidatura: {i.institucio}
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Candidatura</th>
+                        <th scope="col">Escons</th>
+                        {ambVots && <th scope="col">Vots</th>}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {amb.map((c) => (
+                        <tr>
+                          <th scope="row">
+                            <span class="sigles">{c.sigles}</span>
+                            {c.denominacio !== c.sigles && <span class="nom">{c.denominacio}</span>}
+                          </th>
+                          <td>
+                            <span class="barra" style={`--part: ${c.escons / maxim}`} aria-hidden="true" />
+                            {nombre(c.escons)}
+                          </td>
+                          {ambVots && <td>{c.vots === null ? '' : nombre(c.vots)}</td>}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {i.candidatures.length - amb.length > 0 && (
+                  <p class="font-dada">
+                    {i.candidatures.length - amb.length === 1
+                      ? 'Una candidatura més no va treure cap escó.'
+                      : `${nombre(i.candidatures.length - amb.length)} candidatures més no van treure cap escó.`}
+                  </p>
+                )}
+              </section>
+            );
+          })}
+          <p class="font-dada">
+            Font: <a href={partits.eleccions.url}>{partits.eleccions.font}</a>, actualitzada el{' '}
+            {dia(partits.eleccions.data_dades)}.
+          </p>
+
+          <section class="seccio" aria-labelledby="subvencions">
+            <h2 class="titol-seccio" id="subvencions">
+              Subvencions als partits
+            </h2>
+            <p class="entradeta mitjana">
+              La Generalitat paga als partits les despeses de les eleccions al Parlament i, als que hi tenen representació,
+              part del seu funcionament. Aquestes són les del {ultimAny}, amb el nom de cada formació com l’escriu la
+              font.
+            </p>
+            <div class="diners-taula targeta" tabindex="0" role="region" aria-labelledby="taula-subvencions">
+              <table aria-labelledby="taula-subvencions">
+                <caption class="visualment-amagat" id="taula-subvencions">
+                  Subvencions als partits del {ultimAny}
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Formació</th>
+                    <th scope="col">Per a</th>
+                    <th scope="col">Import</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {recents.map((f) => (
+                    <tr>
+                      <th scope="row">{f.formacio}</th>
+                      <td>
+                        {f.tipus === 'Electoral' ? 'Eleccions' : 'Funcionament'} ({f.proces})
+                      </td>
+                      <td>{euros(f.import)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <details class="totes">
+              <summary>Totes les subvencions des del {Math.min(...subvencions.map((f) => f.any))}</summary>
+              <div class="diners-taula targeta" tabindex="0" role="region" aria-labelledby="taula-totes">
+                <table aria-labelledby="taula-totes">
+                  <caption class="visualment-amagat" id="taula-totes">
+                    Totes les subvencions als partits
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Any</th>
+                      <th scope="col">Formació</th>
+                      <th scope="col">Per a</th>
+                      <th scope="col">Import</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {subvencions.map((f) => (
+                      <tr>
+                        <td>{f.any}</td>
+                        <th scope="row">{f.formacio}</th>
+                        <td>
+                          {f.tipus === 'Electoral' ? 'Eleccions' : 'Funcionament'} ({f.proces})
+                        </td>
+                        <td>{euros(f.import)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <p class="font-dada">
+              Font: <a href={partits.subvencions.url}>{partits.subvencions.font}</a>, actualitzada el{' '}
+              {dia(partits.subvencions.data_dades)}.
+            </p>
+          </section>
+        </Fragment>
+      )
+    }
+  </main>
+</Pagina>
+
+<style>
+  .mitjana {
+    margin-top: 0.75rem;
+    font-size: 1.0625rem;
+  }
+
+  .sigles {
+    display: block;
+    font-weight: 600;
+  }
+
+  .nom {
+    display: block;
+    color: var(--ink-3);
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+
+  .barra {
+    display: inline-block;
+    width: calc(var(--part) * 6rem);
+    min-width: 2px;
+    height: 0.625rem;
+    margin-right: 0.5rem;
+    border-radius: 2px;
+    background: var(--ink-3);
+    vertical-align: middle;
+  }
+
+  .totes {
+    margin-top: 1.25rem;
+  }
+
+  .totes summary {
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+</style>
