@@ -1,6 +1,6 @@
 ---
 import { dia, nombre } from '../dades/institucions.ts';
-import { ESCONS, perAssumpte, resultatEnText, type Diari } from '../dades/votacions-vista.ts';
+import { ESCONS, perAssumpte, recompteEnText, resultatEnText, type Diari } from '../dades/votacions-vista.ts';
 
 type Props = { d: Diari; assumptes: Map<string, { titol: string; url: string }> };
 const { d, assumptes } = Astro.props;
@@ -32,15 +32,14 @@ const amplada = (n: number) => `width: ${((n / ESCONS) * 100).toFixed(1)}%`;
                   <p class="recompte">Per unanimitat. El Diari no diu quants vots hi va haver.</p>
                 ) : (
                   <>
-                    <p class="recompte">
-                      {nombre(v.a_favor)} a favor · {nombre(v.en_contra)} en contra · {nombre(v.abstencions)}{' '}
-                      {v.abstencions === 1 ? 'abstenció' : 'abstencions'}
-                    </p>
-                    <span class="barra" aria-hidden="true">
-                      <span class="favor" style={amplada(v.a_favor)} />
-                      <span class="contra" style={amplada(v.en_contra)} />
-                      <span class="abst" style={amplada(v.abstencions)} />
-                    </span>
+                    <p class="recompte">{recompteEnText(v, nombre) ?? `El Diari diu: «${v.text}»`}</p>
+                    {v.a_favor !== null && v.en_contra !== null && v.abstencions !== null && (
+                      <span class="barra" aria-hidden="true">
+                        <span class="favor" style={amplada(v.a_favor)} />
+                        <span class="contra" style={amplada(v.en_contra)} />
+                        <span class="abst" style={amplada(v.abstencions)} />
+                      </span>
+                    )}
                   </>
                 )}
               </li>

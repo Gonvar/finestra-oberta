@@ -50,3 +50,21 @@ export function perAny<D extends { data: string }>(diaris: D[]) {
 /** «Aprovat», «Rebutjat» o «Convalidat», o null si la frase del Diari diu un altre verb. */
 export const resultatEnText = (r: string | null) =>
   r === null ? null : `${r.charAt(0).toUpperCase()}${r.slice(1)}`;
+
+/**
+ * El recompte en text, amb només el que diu la frase del Diari: «74 a favor · 35 en contra» si no diu
+ * les abstencions. Si no se'n pot dir res, null.
+ */
+export function recompteEnText(
+  v: { a_favor: number | null; en_contra: number | null; abstencions: number | null },
+  nombre: (n: number) => string,
+) {
+  const parts = [
+    v.a_favor === null ? null : `${nombre(v.a_favor)} a favor`,
+    v.en_contra === null ? null : `${nombre(v.en_contra)} en contra`,
+    v.abstencions === null
+      ? null
+      : `${nombre(v.abstencions)} ${v.abstencions === 1 ? 'abstenció' : 'abstencions'}`,
+  ].filter((p) => p !== null);
+  return parts.length === 0 ? null : parts.join(' · ');
+}
