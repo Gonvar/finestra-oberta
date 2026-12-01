@@ -17,7 +17,7 @@
   cursor: pointer;
   transition:
     transform var(--t-boto) var(--ease-out),
-    background-color var(--t-boto) var(--ease-out);
+    background-color var(--t-boto) ease;
 }
 
 .comparteix[data-popup-open] {

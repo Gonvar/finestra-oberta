@@ -234,7 +234,6 @@ import { HISTORIC, POCS_TRENS } from '../dades/transport.ts';
     font-size: 0.9375rem;
     color: var(--ink-2);
     cursor: pointer;
-    transition: background-color var(--t-boto) var(--ease-out);
   }
 
   .transport .periode label:has(input:checked) {
@@ -345,7 +344,6 @@ import { HISTORIC, POCS_TRENS } from '../dades/transport.ts';
   /* Les barres creixen un cop, quan la llista arriba a la vista, línia a línia. Canviar el període
      no les torna a fer créixer: la xifra canvia al moment, com la barra. */
   .transport [data-apareix] .barra > span {
-    animation: none;
     transition: transform 600ms var(--ease-out);
     transition-delay: calc(var(--i, 0) * 25ms);
   }

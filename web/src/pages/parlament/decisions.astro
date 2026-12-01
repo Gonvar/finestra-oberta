@@ -150,7 +150,7 @@ const anysOberts = new Set(sessionsAmbDecisions.slice(0, OBERTES).map((s) => s.d
       <ol class="linia" aria-label="Sessions del Ple, de la més nova a la més antiga">
         {
           sessionsAmbDecisions.slice(0, OBERTES).map((s) => (
-            <li class="revela">
+            <li>
               <Sessio s={s} />
             </li>
           ))

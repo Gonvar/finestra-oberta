@@ -1,13 +1,15 @@
 ---
-// Les peces de moviment compartides per tot el web:
-// - `data-apareix`: quan l'element entra a la vista, o quan el focus del teclat hi entra, rep `data-vist`. El
-//   CSS de cada component decideix què passa. L'estat inicial s'escriu amb
-//   `.moviment [data-apareix]:not([data-vist])`, i la transició només al selector amb `[data-vist]`: així, sense
-//   JavaScript o amb el moviment reduït (el script no posa `.moviment`), el gràfic es veu sencer i quiet, i
-//   res no s'esvaeix quan el script arriba després del primer pintat.
-// - `.barra` (global.css): les barres que no són dins d'un `[data-apareix]` creixen una vegada en arribar-hi.
+// Les peces de moviment compartides per tot el web. `.moviment` la posa el <head> de Pagina.astro abans del
+// primer pintat: si la posés aquest script, que arriba després, el que ja es veu es buidaria per tornar a entrar.
+// - `data-apareix`: quan l'element entra a la vista rep `data-vist`, i quan hi entra el focus del teclat,
+//   `data-vist="teclat"`, que no s'anima (global.css). El CSS de cada component decideix què passa. L'estat inicial
+//   s'escriu amb `.moviment [data-apareix]:not([data-vist])`, i la transició només al selector amb `[data-vist]`:
+//   així, sense JavaScript o amb el moviment reduït (no hi ha `.moviment`), el gràfic es veu sencer i quiet.
+// - `.barra` (global.css) i `.revela`: les que no són dins d'un `[data-apareix]` entren una vegada en arribar-hi.
+//   Les que ja es veuen en carregar es queden com són.
 // - `data-compta`: el número compta des de zero fins al valor que ja hi ha escrit. El text de l'HTML és el
 //   valor final, i és el que llegeixen els lectors de pantalla i qui no té JavaScript.
+// - En imprimir, es treu `.moviment`: el paper no pot esperar que hi arribis, i ha de sortir tot sencer.
 ---
 
 <script>
@@ -16,31 +18,43 @@
   if (!quiet.matches && 'IntersectionObserver' in window) {
     const esVeu = (el: Element) => el.getBoundingClientRect().top < innerHeight;
 
-    // Una barra que ja es veu en carregar es queda plena: si s'hagués de buidar per tornar a créixer, parpellejaria.
-    for (const barra of document.querySelectorAll<HTMLElement>('.barra')) {
-      if (barra.closest('[data-apareix]')) continue;
-      barra.dataset.apareix = '';
-      if (esVeu(barra)) barra.dataset.vist = '';
+    // Una barra o un `.revela` que ja es veu en carregar es queda com és: si s'hagués de buidar per tornar a
+    // entrar, parpellejaria. Les barres van primer perquè les d'un `.revela` creixin pel seu compte. Es mira
+    // si es veu abans de posar `data-apareix`: mesurar aplica els estils, i l'element ja s'hauria buidat.
+    for (const peca of ['.barra', '.revela']) {
+      for (const el of document.querySelectorAll<HTMLElement>(peca)) {
+        if (el.closest('[data-apareix]')) continue;
+        const veu = esVeu(el);
+        el.dataset.apareix = '';
+        if (veu) el.dataset.vist = '';
+      }
     }
-
-    document.documentElement.classList.add('moviment');
 
     const observa = new IntersectionObserver(
       (entrades) => {
         for (const e of entrades) {
           if (!e.isIntersecting) continue;
           observa.unobserve(e.target);
-          (e.target as HTMLElement).dataset.vist = '';
+          // Si el focus del teclat hi ha arribat abans, ja és `teclat`: tornar-lo a '' en reprendria l'entrada.
+          const el = e.target as HTMLElement;
+          if (el.dataset.vist === undefined) el.dataset.vist = '';
         }
       },
       { rootMargin: '0px 0px -12% 0px' },
     );
     for (const el of document.querySelectorAll('[data-apareix]:not([data-vist])')) observa.observe(el);
 
-    // Amb el teclat es pot arribar a un enllaç d'un gràfic que encara no ha aparegut: el focus no pot quedar amagat.
+    // Amb el teclat es pot arribar a un enllaç d'un gràfic que encara no ha aparegut, o que encara entra perquè
+    // el tabulador hi ha fet arribar la pàgina: el focus no pot quedar sobre una cosa amagada o que es mou. Per
+    // això `teclat`: el gràfic surt sencer de cop, i el que encara entrava s'acaba.
+    // Que encara entra només es mira amb el focus del teclat: amb el ratolí, prémer una targeta ja engega la seva
+    // transició, que no és cap entrada.
     document.addEventListener('focusin', (e) => {
-      const bloc = (e.target as Element).closest<HTMLElement>('[data-apareix]:not([data-vist])');
-      if (bloc) bloc.dataset.vist = '';
+      const desti = e.target as Element;
+      const bloc = desti.closest<HTMLElement>('[data-apareix]');
+      if (bloc === null || bloc.dataset.vist === 'teclat') return;
+      const entra = desti.matches(':focus-visible') && bloc.getAnimations({ subtree: true }).length > 0;
+      if (bloc.dataset.vist === undefined || entra) bloc.dataset.vist = 'teclat';
     });
 
     // «9.147», «1.234,5 milions», «45 %»: només canvia la part numèrica, amb el mateix format català.
@@ -114,5 +128,17 @@
       comptes.set(el, c);
       comptador.observe(el);
     }
+
+    // Sense `.moviment`, els gràfics que encara no s'han vist surten sencers, i els números que encara no han
+    // comptat tornen al valor final.
+    addEventListener('beforeprint', () => {
+      document.documentElement.classList.remove('moviment');
+      for (const [el, c] of comptes) {
+        comptador.unobserve(el);
+        el.textContent = c.text;
+      }
+      comptes.clear();
+    });
+    addEventListener('afterprint', () => document.documentElement.classList.add('moviment'));
   }
 </script>
