@@ -4,6 +4,7 @@
 // això cada grup és tan petit com permeten les dependències: un municipi que no quadra no ha de
 // deixar el Govern ni el Parlament sense actualitzar.
 import { readFile } from 'node:fs/promises';
+import { construirAcords } from './acords.ts';
 import { construirActivitat } from './activitat.ts';
 import { construirAgenda } from './agenda.ts';
 import { construirAjuntaments } from './ajuntaments.ts';
@@ -70,5 +71,8 @@ export const FONTS = {
   contractes: (fetchImpl: Fetch) => construirContractes(fetchImpl),
   oposicions: async (fetchImpl: Fetch, avui: string) => ({
     'oposicions.json': await construirOposicions(fetchImpl, avui),
+  }),
+  acords: async (fetchImpl: Fetch) => ({
+    'acords-govern.json': await construirAcords(fetchImpl),
   }),
 };

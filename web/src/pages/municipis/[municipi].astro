@@ -67,6 +67,8 @@ const obertes = llistesObertes(m.candidatures);
 const vots = m.candidatures.reduce((n, c) => n + c.vots, 0);
 const ple = m.ple;
 const alcalde = alcaldia(ple);
+// L'alcaldia segons el registre d'ens locals. És null mentre la branca dades no la publiqui.
+const registre = m.alcalde;
 const fontIdescat = `${indicadors.url}?id=${m.codi}`;
 ---
 
@@ -94,12 +96,37 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
     </section>
 
     <section class="seccio" aria-labelledby="governa-titol">
-      <h2 class="titol-seccio" id="governa-titol">Qui governa {m.nom}</h2>
+      <h2 class="titol-seccio entra" style="--ordre: 3" id="governa-titol">Qui governa {m.nom}</h2>
 
       <div class="governa">
-        <div class="alcaldia targeta entra" style="--ordre: 3">
+        <div class="alcaldia targeta entra" style="--ordre: 4">
           {
-            alcalde === null ? (
+            registre !== null ? (
+              <>
+                <p class="avantitol c-mun">{registre.carrec ?? 'Alcaldia'}</p>
+                <p class="persona-nom">{registre.nom ?? 'Sense nom al registre'}</p>
+                <p class="secundari">{registre.partit ?? 'Sense partit al registre'}</p>
+                <p class="font-dada">
+                  Font: <a href={ajuntaments.url_municipis}>registre d'ens locals</a>
+                  {registre.data_actualitzacio !== null &&
+                    `, actualitzat per a aquest municipi el ${dia(registre.data_actualitzacio)}`}
+                  .
+                </p>
+                {registre.coincideix_amb_ple === false && alcalde !== null && (
+                  <div class="altre-nom">
+                    <p class="secundari">La composició dels plens hi posa un altre nom:</p>
+                    <p class="titol-bloc">{alcalde.nom ?? 'Sense nom al registre'}</p>
+                    <p class="secundari">{[alcalde.carrec, alcalde.partit].filter((x) => x !== null).join(' · ')}</p>
+                    <p class="font-dada">
+                      Font: <a href={ajuntaments.url}>composició dels plens</a>, {dia(ajuntaments.data_dades)}.
+                    </p>
+                  </div>
+                )}
+                {registre.coincideix_amb_ple === null && (
+                  <p class="secundari">A la composició dels plens, ningú no hi té el càrrec d'alcalde.</p>
+                )}
+              </>
+            ) : alcalde === null ? (
               <>
                 <p class="avantitol c-mun">Alcaldia</p>
                 <p class="sense-alcaldia">El registre no diu qui té l'alcaldia d'aquest ajuntament.</p>
@@ -118,7 +145,7 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
           </p>
         </div>
 
-        <div class="ple-bloc entra" style="--ordre: 4">
+        <div class="ple-bloc entra" style="--ordre: 5">
           <h3 class="titol-bloc">El ple</h3>
           <p class="secundari">
             Tots els regidors i regidores. Hi voten les decisions principals, com el pressupost.
@@ -295,6 +322,14 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
     line-height: 1.12;
     letter-spacing: -0.03em;
     overflow-wrap: anywhere;
+  }
+
+  .altre-nom {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    box-shadow: inset 0 1px 0 var(--hair);
   }
 
   .sense-alcaldia {

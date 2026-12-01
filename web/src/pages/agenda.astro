@@ -267,17 +267,7 @@ const governPrevist = propers.some((d) => d.actes.some((a) => a.institucio === '
             : `${visibles} actes.`;
   }
 
-  // Canviar d'institució és triar què es vol veure: la llista es fon en lloc de saltar. Escriure no,
-  // perquè cada lletra tornaria a començar el fos.
-  form.addEventListener('input', (e) => {
-    const fon =
-      e.target instanceof HTMLInputElement &&
-      e.target.type === 'radio' &&
-      'startViewTransition' in document &&
-      document.documentElement.classList.contains('moviment');
-    if (fon) document.startViewTransition(filtra);
-    else filtra();
-  });
+  form.addEventListener('input', filtra);
   form.addEventListener('submit', (e) => e.preventDefault());
 </script>
 
@@ -354,16 +344,25 @@ const governPrevist = propers.some((d) => d.actes.some((a) => a.institucio === '
     background: var(--surface);
   }
 
-  @media (hover: hover) {
+  /* Com a les targetes: l'ombra gran ja hi és, amagada, i puja amb la cel·la en lloc d'aparèixer de cop. */
+  a.cel-interior::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--ombra-2);
+    opacity: 0;
+    transition: opacity var(--t-bloc) var(--ease-out);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
     a.cel-interior:hover {
       transform: translateY(-2px);
-      box-shadow: var(--ombra-2);
     }
 
-    .avui a.cel-interior:hover {
-      box-shadow:
-        0 0 0 2px var(--ink),
-        var(--ombra-2);
+    a.cel-interior:hover::after {
+      opacity: 1;
     }
   }
 
@@ -535,7 +534,6 @@ const governPrevist = propers.some((d) => d.actes.some((a) => a.institucio === '
     font-size: 0.9375rem;
     color: var(--ink-2);
     cursor: pointer;
-    transition: background-color var(--t-boto) var(--ease-out);
   }
 
   fieldset label:has(:checked) {
@@ -595,9 +593,7 @@ const governPrevist = propers.some((d) => d.actes.some((a) => a.institucio === '
     border: 0;
     border-radius: 999px;
     background: var(--surface);
-    box-shadow:
-      inset 0 0 0 1px var(--hair),
-      var(--ombra-1);
+    box-shadow: inset 0 0 0 1px var(--ink-3);
     font: inherit;
     font-size: 1rem;
     color: var(--ink);

@@ -223,6 +223,9 @@ const capes = [
      20 ms) perquè la pila es llegeixi com un sol gest. Tot acaba en uns 560 ms. */
   .capa {
     --retard: 0ms;
+  }
+
+  :global(.moviment) .capes[data-vist] .capa {
     transition:
       opacity 360ms var(--ease-out),
       transform 360ms var(--ease-out);

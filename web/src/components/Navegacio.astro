@@ -15,7 +15,7 @@ const seccions = [
   { nom: 'Parlament', href: '/parlament/', color: 'par', tambe: [] },
   { nom: 'Municipis', href: '/municipis/', color: 'mun', tambe: [] },
   { nom: 'Diners', href: '/pressupost/', color: 'dad', tambe: ['/contractes/', '/dades/'] },
-  { nom: 'Agenda', href: '/agenda/', color: 'neutre', tambe: [] },
+  { nom: 'Agenda', href: '/agenda/', color: undefined, tambe: [] },
 ];
 const actual = decodeURI(Astro.url.pathname).replace(/\/?$/, '/');
 const esActual = (s: { href: string; tambe: string[] }) =>
@@ -39,7 +39,7 @@ const esActual = (s: { href: string; tambe: string[] }) =>
         {
           seccions.map((s) => (
             <li>
-              <a href={s.href} class={`c-${s.color}`} aria-current={esActual(s) ? 'page' : undefined}>
+              <a href={s.href} class={s.color && `c-${s.color}`} aria-current={esActual(s) ? 'page' : undefined}>
                 {s.nom}
               </a>
             </li>
@@ -91,7 +91,7 @@ const esActual = (s: { href: string; tambe: string[] }) =>
         {
           seccions.map((s) => (
             <li>
-              <a href={s.href} class={`c-${s.color}`} aria-current={esActual(s) ? 'page' : undefined}>
+              <a href={s.href} class={s.color && `c-${s.color}`} aria-current={esActual(s) ? 'page' : undefined}>
                 <span class="quadret" aria-hidden="true" />
                 {s.nom}
               </a>
@@ -163,12 +163,15 @@ const esActual = (s: { href: string; tambe: string[] }) =>
     height: 1.25rem;
   }
 
-  .marca:hover .logotip {
-    transform: rotate(-8deg);
-  }
-
   .logotip {
     transition: transform var(--t-bloc) var(--ease-out);
+  }
+
+  /* En una pantalla tàctil, el toc deixaria el logotip girat. */
+  @media (hover: hover) and (pointer: fine) {
+    .marca:hover .logotip {
+      transform: rotate(-8deg);
+    }
   }
 
   ul {
@@ -225,9 +228,15 @@ const esActual = (s: { href: string; tambe: string[] }) =>
     color: var(--ink);
   }
 
-  .seccions a[aria-current='page']::after,
-  .seccions a:hover::after {
+  .seccions a[aria-current='page']::after {
     transform: scaleX(1);
+  }
+
+  /* En una pantalla tàctil, el toc deixaria la línia dibuixada, com si fos la secció on ets. */
+  @media (hover: hover) and (pointer: fine) {
+    .seccions a:hover::after {
+      transform: scaleX(1);
+    }
   }
 
   .accions {
@@ -340,8 +349,24 @@ const esActual = (s: { href: string; tambe: string[] }) =>
     }
   }
 
+  /* El vel es fon amb el menú: si aparegués i marxés de cop, la pàgina quedaria fosca sense menú. */
   .menu::backdrop {
     background: rgb(20 22 31 / 0.25);
+    opacity: 0;
+    transition:
+      opacity var(--t-bloc) var(--ease-out),
+      overlay var(--t-bloc) allow-discrete,
+      display var(--t-bloc) allow-discrete;
+  }
+
+  .menu:popover-open::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .menu:popover-open::backdrop {
+      opacity: 0;
+    }
   }
 
   .menu ul {

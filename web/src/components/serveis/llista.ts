@@ -41,19 +41,25 @@ export function munta<F>(c: Config<F>) {
       return triat === '' ? null : Number(triat);
     });
 
+  // Amb el teclat res no es fon: les fletxes recorren les opcions i escriure també repinta, i cada tecla
+  // tornaria a començar el fos.
+  let ambTeclat = false;
+  arrel.addEventListener('keydown', () => (ambTeclat = true));
+  arrel.addEventListener('pointerdown', () => (ambTeclat = false));
+
   // La primera vegada les files ja hi són, pintades pel servidor: no han d'entrar de nou.
   let inicial = true;
   const nova = (fila: F) => {
     const node = model.cloneNode(true) as HTMLElement;
     c.omple(node, fila);
-    if (!inicial) node.classList.add('nova');
+    if (!inicial && !ambTeclat) node.classList.add('nova');
     return node;
   };
 
   // Un número que canvia en filtrar es fon un instant, perquè es vegi quins han canviat. Només quan la
-  // pàgina té moviment (Moviment.astro), i mai la primera vegada.
+  // pàgina té moviment (Moviment.astro), i mai la primera vegada ni amb el teclat.
   const fon = (el: HTMLElement) => {
-    if (inicial || !document.documentElement.classList.contains('moviment')) return;
+    if (inicial || ambTeclat || !document.documentElement.classList.contains('moviment')) return;
     el.animate([{ opacity: 0.25 }, { opacity: 1 }], {
       duration: 180,
       easing: 'cubic-bezier(0.23, 1, 0.32, 1)',

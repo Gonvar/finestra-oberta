@@ -347,19 +347,19 @@ const baules = BAULES[variant];
      així que sense JavaScript o amb el moviment reduït la cadena és sencera des del principi. Si el focus
      del teclat hi arriba abans que la cadena rebi data-vist (a la franja de baix de la pantalla), es
      mostra: un enllaç amb el focus no pot ser invisible. */
-  .node {
+  :global(.moviment) .baules[data-vist] .node {
     transition:
       opacity 300ms var(--ease-out),
       transform 300ms var(--ease-out);
     transition-delay: calc(var(--n) * 130ms);
   }
 
-  .linia {
+  :global(.moviment) .baules[data-vist] .linia {
     transition: transform 150ms var(--ease-out);
     transition-delay: calc(var(--n) * 130ms - 100ms);
   }
 
-  .verb {
+  :global(.moviment) .baules[data-vist] .verb {
     transition: opacity 200ms var(--ease-out);
     transition-delay: calc(var(--n) * 130ms - 80ms);
   }

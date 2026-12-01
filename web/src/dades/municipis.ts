@@ -14,10 +14,22 @@ type Eleccio = (typeof eleccions.municipis)[number];
 type Limits = (typeof mapa.municipis)[number];
 export type IdIndicador = keyof (typeof indicadors.municipis)[number]['valors'];
 
+/** L'alcalde o l'alcaldessa segons el registre d'ens locals, com el publica src/ajuntaments.ts. */
+export type Alcalde = {
+  nom: string | null;
+  sense_persona: boolean;
+  carrec: string | null;
+  partit: string | null;
+  data_actualitzacio: string | null;
+  coincideix_amb_ple: boolean | null;
+};
+
 // El tipus que TypeScript dedueix del JSON només coneix els valors d'avui. src/ajuntaments.ts i
 // src/municipis.ts publiquen null quan la font no dona la dada, i la web ho ha de saber mostrar.
-export type Municipi = Omit<Ajuntament, 'web'> & {
+export type Municipi = Omit<Ajuntament, 'web' | 'alcalde'> & {
   web: string | null;
+  /** null mentre la branca dades no el tingui: Cloudflare construeix amb la publicada. */
+  alcalde: Alcalde | null;
   /** Com l'escriu l'ICGC, per al títol: «l'Albagés». */
   nom: string;
   /** Com l'escriu l'Idescat, per ordenar: «Albagés, l'». */
@@ -56,6 +68,7 @@ for (const [fitxer, n] of [
 // municipi és el de l'ICGC, que és qui fixa la toponímia oficial.
 export const municipis: Municipi[] = ajuntaments.municipis.map((m) => ({
   ...m,
+  alcalde: 'alcalde' in m ? (m.alcalde as Alcalde) : null,
   nom: deMapa(m.codi).nom,
   nomOrdenat: deIndicadors(m.codi).nom,
   ruta: `/municipis/${slug(deMapa(m.codi).nom)}/`,

@@ -1,4 +1,4 @@
-name: Dades del Govern, del Parlament, dels ajuntaments, de l'activitat del Parlament, dels ajuts, del pressupost, dels contractes i de les oposicions
+name: Dades del Govern, del Parlament, dels ajuntaments, de l'activitat del Parlament, dels ajuts, del pressupost, dels contractes, de les oposicions i dels acords del Govern
 
 # Cada dia torna a llegir les fonts oficials i, si la composició o l'agenda han canviat, la desa a la branca
 # `dades` amb la còpia de cada resposta. Les dades no passen per pull request perquè no les escriu
@@ -98,7 +98,7 @@ jobs:
           # Una font que deixa de respondre, o que hi torna, també és un canvi: procedencia.json ho diu,
           # encara que els JSON siguin els mateixos.
           FALLADES='[.grups | to_entries[] | [.key, .value.fallada]]'
-          if [ "$BONES" = true ] && git diff --cached --quiet -I '"data_consulta"' -- govern.json transparencia.json parlament.json diputats.json ajuntaments.json activitat.json ajuts.json pressupost.json municipis.json eleccions-municipals.json mapa-municipis.json contractes.json adjudicataris.json oposicions.json \
+          if [ "$BONES" = true ] && git diff --cached --quiet -I '"data_consulta"' -- govern.json transparencia.json parlament.json diputats.json ajuntaments.json activitat.json ajuts.json pressupost.json municipis.json eleccions-municipals.json mapa-municipis.json contractes.json adjudicataris.json oposicions.json acords-govern.json \
             && git diff --cached --quiet -- agenda.json \
             && [ "$(git show HEAD:procedencia.json | jq -c "$FALLADES")" = "$(jq -c "$FALLADES" procedencia.json)" ]; then
             echo "Ni la composició ni l'agenda han canviat."
@@ -211,7 +211,7 @@ jobs:
           git add -A
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore(dades): actualitza el Govern, el Parlament, els ajuntaments, l’agenda, l’activitat i els resums del Parlament, els ajuts, el pressupost, els contractes i les oposicions' \
+          git commit -m 'chore(dades): actualitza el Govern, el Parlament, els ajuntaments, l’agenda, l’activitat i els resums del Parlament, els ajuts, el pressupost, els contractes, les oposicions i els acords del Govern' \
             -m "Execució: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           git push origin dades
 
@@ -306,6 +306,8 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_DADES_SECRET_ACCESS_KEY }}
           AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
         run: |
+          # Una clau d'R2 no té espais: si n'hi ha, són d'haver-la enganxada al secret amb un salt de línia.
+          export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID//[[:space:]]/}" AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY//[[:space:]]/}"
           if sortida=$(aws s3api get-object --bucket "$BUCKET" --key actual.json publicat.json 2>&1); then
             echo "etag=$(jq -r .ETag <<< "$sortida")" >> "$GITHUB_OUTPUT"
             PUBLICADA=$(jq -r .versio publicat.json)
@@ -332,6 +334,8 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_DADES_SECRET_ACCESS_KEY }}
           AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
         run: |
+          # Una clau d'R2 no té espais: si n'hi ha, són d'haver-la enganxada al secret amb un salt de línia.
+          export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID//[[:space:]]/}" AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY//[[:space:]]/}"
           PROVA="proves/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           rebutja() {
             if sortida=$(aws s3api put-object --bucket "$BUCKET" --key "$PROVA" --body actual.json "$@" 2>&1); then
@@ -361,6 +365,8 @@ jobs:
           AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
           ETAG: ${{ steps.publicat.outputs.etag }}
         run: |
+          # Una clau d'R2 no té espais: si n'hi ha, són d'haver-la enganxada al secret amb un salt de línia.
+          export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID//[[:space:]]/}" AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY//[[:space:]]/}"
           # Es desa comprimit (Cloudflare el descomprimeix per a qui no accepta gzip) i amb l'empremta
           # del contingut sense comprimir, que és la que es compara: un altre gzip donaria uns altres bytes.
           puja() {
@@ -399,6 +405,8 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_DADES_SECRET_ACCESS_KEY }}
           AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
         run: |
+          # Una clau d'R2 no té espais: si n'hi ha, són d'haver-la enganxada al secret amb un salt de línia.
+          export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID//[[:space:]]/}" AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY//[[:space:]]/}"
           aws s3api get-object --bucket "$BUCKET" --key actual.json publicat.json > /dev/null
           ESPERAT=$(sha256sum < branca/procedencia.json | cut -d' ' -f1)
           if [ "$(jq -r .procedencia_sha256 publicat.json)" != "$ESPERAT" ] || [ "$(jq -r .versio publicat.json)" != "$VERSIO" ]; then

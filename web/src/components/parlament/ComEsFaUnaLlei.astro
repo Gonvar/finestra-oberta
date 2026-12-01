@@ -8,35 +8,35 @@ import { terme } from '../com-funciona/termes.ts';
 ---
 
 <ol class="passos c-par llei" data-apareix>
-  <li style="--n: 0">
+  <li style="--retard: 0ms">
     <h3 class="titol-bloc">Algú la proposa</h3>
     <p>
       Si la proposa el Govern, es diu <strong>projecte de llei</strong>. Si la proposen diputats, grups parlamentaris,
       la ciutadania amb signatures o institucions locals, es diu <strong>proposició de llei</strong>.
     </p>
   </li>
-  <li style="--n: 1">
+  <li style="--retard: 80ms">
     <h3 class="titol-bloc">Debat de totalitat</h3>
     <p>
       El Ple, la reunió de tots els diputats, pot debatre la llei sencera. Decideix si continua o si es retorna a qui l’ha
       presentada.
     </p>
   </li>
-  <li style="--n: 2">
+  <li style="--retard: 150ms">
     <h3 class="titol-bloc">Esmenes en comissió</h3>
     <p>
       Els grups proposen canvis al text, que es diuen <strong>esmenes</strong>. Una comissió, amb diputats de tots els
       grups, les estudia i prepara el text final.
     </p>
   </li>
-  <li style="--n: 3">
+  <li style="--retard: 210ms">
     <h3 class="titol-bloc">Votació al Ple</h3>
     <p>
       El Ple vota el text final. Algunes lleis, com les que desenvolupen l’Estatut, necessiten la majoria absoluta,
       que és de {nombre(majoria)} vots.
     </p>
   </li>
-  <li style="--n: 4">
+  <li style="--retard: 260ms">
     <h3 class="titol-bloc">Publicació</h3>
     <p>
       El president o la presidenta de la Generalitat la promulga, és a dir, la signa. Llavors es publica al Diari Oficial de la Generalitat de
@@ -80,24 +80,28 @@ import { terme } from '../com-funciona/termes.ts';
   }
 
   /* Els passos s'encenen un darrere l'altre quan la llista arriba a la vista, i el fil que els uneix
-     es dibuixa cap avall: es llegeix com un camí. El text hi és des del principi; sense JavaScript o
-     amb el moviment reduït, els passos ja hi són encesos. */
-  .llei > li::before {
-    transition:
-      background-color 300ms var(--ease-out),
-      color 300ms var(--ease-out);
-    transition-delay: calc(var(--n) * 110ms);
-  }
-
+     es dibuixa cap avall amb el seu pas: es llegeix com un camí. Els retards s'escurcen cap al final, perquè
+     el grup no avanci com un metrònom. El text hi és des del principi; sense JavaScript o amb el moviment
+     reduït, els passos ja hi són encesos. */
   .llei > li::after {
     transform-origin: top;
+  }
+
+  :global(.moviment) .llei[data-vist] > li::before {
+    transition:
+      opacity 300ms var(--ease-out),
+      transform 300ms var(--ease-out);
+    transition-delay: var(--retard);
+  }
+
+  :global(.moviment) .llei[data-vist] > li::after {
     transition: transform 260ms var(--ease-out);
-    transition-delay: calc(var(--n) * 110ms + 60ms);
+    transition-delay: var(--retard);
   }
 
   :global(.moviment) .llei[data-apareix]:not([data-vist]) > li::before {
-    background-color: var(--bg-2);
-    color: var(--ink-3);
+    opacity: 0;
+    transform: scale(0.9);
   }
 
   :global(.moviment) .llei[data-apareix]:not([data-vist]) > li::after {

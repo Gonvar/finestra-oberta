@@ -131,7 +131,7 @@ const capes = llegenda.map((_, t) => municipis.filter((m) => tram(regidorsEscoll
     --to: color-mix(in oklab, var(--mun) 80%, var(--mun-tint));
   }
   .t4 {
-    --to: color-mix(in oklab, var(--mun) 70%, #2a1500);
+    --to: color-mix(in oklab, var(--mun) 70%, var(--ink));
   }
 
   path {
@@ -139,7 +139,6 @@ const capes = llegenda.map((_, t) => municipis.filter((m) => tram(regidorsEscoll
     stroke: var(--surface);
     stroke-width: 0.45;
     stroke-linejoin: round;
-    transition: fill var(--t-boto) var(--ease-out);
   }
 
   @media (hover: hover) {
