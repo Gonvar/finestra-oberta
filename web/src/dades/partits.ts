@@ -4,7 +4,6 @@
 import type { construirPartits } from '../../../src/partits.ts';
 
 export type Partits = Awaited<ReturnType<typeof construirPartits>>;
-export type Institucio = Partits['eleccions']['institucions'][number];
 
 const FITXER = '../../../dades/partits.json';
 const fitxers = import.meta.glob<Partits>('../../../dades/partits.json', {

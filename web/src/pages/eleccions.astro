@@ -15,7 +15,7 @@ const recents = subvencions.filter((f) => f.any === ultimAny);
   <main class="contingut" id="principal">
     <section class="capcalera" aria-labelledby="titol">
       <p class="avantitol entra">Eleccions</p>
-      <h1 id="titol" class="entra" style="--ordre: 1">Qui va guanyar escons a cada institució</h1>
+      <h1 id="titol" class="entra" style="--ordre: 1">Quants escons té cada candidatura</h1>
       <p class="entradeta entra" style="--ordre: 2">
         Els resultats de les últimes eleccions al Parlament, al Congrés, al Senat, als ajuntaments, als consells
         comarcals i a les diputacions, i el que la Generalitat paga als partits.
@@ -25,19 +25,20 @@ const recents = subvencions.filter((f) => f.any === ultimAny);
     {
       partits === undefined ? (
         <section class="seccio">
-          <p>Aquestes dades encara no s'han publicat.</p>
+          <p>Aquestes dades encara no s’han publicat.</p>
         </section>
       ) : (
         <Fragment>
           <section class="seccio diners-notes" aria-labelledby="com-llegir">
             <h2 class="titol-seccio" id="com-llegir">Com es llegeix</h2>
             <p>
-              Un escó és un lloc a la institució: un diputat, un senador, un regidor o un conseller. A cada elecció, les
-              candidatures surten amb el nom que els dona la font oficial. Un mateix partit pot tenir un nom diferent a
-              cada elecció, o anar amb altres partits, i aquí no s'ajunten.
+              Un escó és un lloc a la institució: un diputat o diputada, un senador o senadora, un regidor o regidora,
+              un conseller o consellera comarcal. Cada elecció té les seves candidatures, amb el nom que els dona la
+              font oficial. Un mateix partit pot tenir un altre nom a cada elecció, o anar amb altres partits, i aquí no
+              s’ajunten.
             </p>
             <p>
-              L'ordre és de més a menys escons i, si empaten, de més a menys vots. Només surten les candidatures que han
+              L’ordre és de més a menys escons i, si empaten, de més a menys vots. Només surten les candidatures que han
               tret algun escó.
             </p>
           </section>
@@ -87,9 +88,13 @@ const recents = subvencions.filter((f) => f.any === ultimAny);
                     </tbody>
                   </table>
                 </div>
-                <p class="font-dada">
-                  {nombre(i.candidatures.length - amb.length)} candidatures més no van treure cap escó.
-                </p>
+                {i.candidatures.length - amb.length > 0 && (
+                  <p class="font-dada">
+                    {i.candidatures.length - amb.length === 1
+                      ? 'Una candidatura més no va treure cap escó.'
+                      : `${nombre(i.candidatures.length - amb.length)} candidatures més no van treure cap escó.`}
+                  </p>
+                )}
               </section>
             );
           })}
@@ -103,8 +108,8 @@ const recents = subvencions.filter((f) => f.any === ultimAny);
               Subvencions als partits
             </h2>
             <p class="entradeta mitjana">
-              La Generalitat paga als partits les despeses de les eleccions al Parlament i, als que hi tenen diputats,
-              part del seu funcionament. Aquestes són les del {ultimAny}, amb el nom de cada formació com l'escriu la
+              La Generalitat paga als partits les despeses de les eleccions al Parlament i, als que hi tenen representació,
+              part del seu funcionament. Aquestes són les del {ultimAny}, amb el nom de cada formació com l’escriu la
               font.
             </p>
             <div class="diners-taula targeta" tabindex="0" role="region" aria-labelledby="taula-subvencions">
