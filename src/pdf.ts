@@ -99,11 +99,18 @@ function objectes(pdf: string, bytes: Uint8Array, nom: string) {
       capcalera.lastIndex = fi;
       continue;
     }
-    // Les dades d'un flux poden contenir «endobj»: el final és el d'«endstream».
+    // Les dades d'un flux poden contenir «endobj», i fins i tot «endstream»: si el diccionari en diu
+    // la llargada, és aquesta.
     const dades = inici + flux.index + flux[0].length;
-    const final = pdf.indexOf('endstream', dades);
-    if (final === -1) throw new SourceError(`${nom} té un flux sense final.`);
     const dic = pdf.slice(inici, inici + flux.index).trim();
+    const longitud = valor(dic, 'Length');
+    const final =
+      longitud !== null &&
+      /^\d+$/.test(longitud) &&
+      /^\s*endstream/.test(pdf.slice(dades + Number(longitud), dades + Number(longitud) + 12))
+        ? dades + Number(longitud)
+        : pdf.indexOf('endstream', dades);
+    if (final === -1) throw new SourceError(`${nom} té un flux sense final.`);
     dics.set(num, dic);
     fluxos.set(num, { dic, dades: bytes.subarray(dades, final) });
     capcalera.lastIndex = final;

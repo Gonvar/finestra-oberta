@@ -170,7 +170,12 @@ export function textDelDiari(linies: string[]) {
   return { text: net.join(' ').replace(/\s+/g, ' '), pagines };
 }
 
-/** Una votació del Diari. Quan és per unanimitat, el Diari no diu quants vots hi ha hagut. */
+/**
+ * Una votació del Diari. Quan és per unanimitat, el Diari no diu quants vots hi ha hagut. Un recompte
+ * que la frase no diu («aprovat per 74 vots a favor i 35 en contra», sense abstencions) és null, no
+ * zero; i si la frase no quadra (un nombre que no se sap de què és, o més vots que escons), els tres
+ * són null i només queda la frase.
+ */
 export type Votacio = {
   expedient: string;
   anunci: string | null;
@@ -178,8 +183,16 @@ export type Votacio = {
   resultat: 'aprovat' | 'rebutjat' | 'convalidat' | null;
 } & (
   | { unanimitat: true; a_favor: null; en_contra: null; abstencions: null }
-  | { unanimitat: false; a_favor: number; en_contra: number; abstencions: number }
+  | {
+      unanimitat: false;
+      a_favor: number | null;
+      en_contra: number | null;
+      abstencions: number | null;
+    }
 );
+
+/** Els escons del Parlament: un recompte més gran és una frase mal dita o mal transcrita. */
+const ESCONS = 135;
 
 /** Una frase sense el marcador d'expedient ni el nom de la presidència que la diu. */
 const senseQuiParla = (frase: string) =>
@@ -217,7 +230,7 @@ const nombre = (paraula: string) =>
 const FI_DE_FRASE = /(?<=[.?!])\s+(?=[\p{Lu}«¿¡])/gu;
 
 const sentitDelVerb = (verb: string) =>
-  /^aprova|^adopta/.test(verb)
+  /^aprova|^adopta|^acorda/.test(verb)
     ? 'aprovat'
     : /^rebutja/.test(verb)
       ? 'rebutjat'
@@ -225,34 +238,95 @@ const sentitDelVerb = (verb: string) =>
         ? 'convalidat'
         : null;
 
+// Les frases de resultat que diu la presidència: «Aquest punt ha estat aprovat per 70 vots…», «Ha
+// quedat aprovada per…», «Aquests punts s’han aprovat per…», «El resultat de la votació ha estat el
+// següent: 70 vots…» o «… és el següent:», i la correcció «el resultat, computant aquest vot, seria…».
+// Només compten si després hi ha un recompte o «unanimitat»: «ha estat aprovat per aquest Parlament»,
+// dins d'un discurs, no és un resultat.
+const RESULTAT = new RegExp(
+  `(?:${[
+    `\\b(?:[Hh]an?|[Ss][’']han?) (?:(?:estat|quedat) )?(\\p{L}+) (?:per|amb) (${NOMBRE} vots? [^.]*|unanimitat[^.]*)`,
+    `\\b[Ee]l resultat(?: de la votació)? (?:ha estat|és|són)(?: el següent:)? (${NOMBRE} vots? [^.]*)`,
+    `\\b[Ee]l resultat, computant [^,.]*, seria (${NOMBRE} vots? [^.]*)`,
+  ]
+    .map((r) => `(?:${r})`)
+    .join('|')})\\.`,
+  'gu',
+);
+const A_FAVOR = new RegExp(`\\b(${NOMBRE})(?: vots?)? (?:a favor|favor|favorables?)\\b`, 'g');
+const EN_CONTRA = new RegExp(`\\b(${NOMBRE})(?: vots?)? (?:en contra|contraris?)\\b`, 'g');
+const ABSTENCIONS = new RegExp(`\\b(${NOMBRE})(?: vots? d’)? abs-? ?ten`, 'g');
+
+/** Els tres recomptes d'una frase, o null si no quadra. */
+function recomptes(frase: string) {
+  const compta = (re: RegExp) => {
+    const trobats = [...frase.matchAll(re)];
+    return { n: trobats.length === 1 ? nombre(trobats[0]![1]!) : null, trobats: trobats.length };
+  };
+  const [a_favor, en_contra, abstencions] = [A_FAVOR, EN_CONTRA, ABSTENCIONS].map(compta);
+  const xifres = [...frase.matchAll(new RegExp(`\\b${NOMBRE}\\b`, 'g'))].length;
+  const llegits = a_favor!.trobats + en_contra!.trobats + abstencions!.trobats;
+  const suma = [a_favor!.n, en_contra!.n, abstencions!.n].reduce((t: number, n) => t + (n ?? 0), 0);
+  // Cada nombre de la frase ha de ser d'un recompte, una sola vegada, i no poden passar dels escons.
+  if (
+    llegits !== xifres ||
+    [a_favor, en_contra, abstencions].some((c) => c!.trobats > 1) ||
+    suma > ESCONS
+  )
+    return { a_favor: null, en_contra: null, abstencions: null };
+  return { a_favor: a_favor!.n, en_contra: en_contra!.n, abstencions: abstencions!.n };
+}
+
 /**
  * Cada votació d'un Diari: el número d'expedient de l'encapçalament sota el qual es vota, la frase de
- * la presidència que anuncia què es vota, la frase que en diu el resultat, i el recompte. Només compta
- * com a votació una frase «… ha estat aprovat per 70 vots a favor …» o «… per unanimitat»: «ha
- * estat aprovat per aquest Parlament», dins d'un discurs, no és un resultat.
+ * la presidència que anuncia què es vota, la frase que en diu el resultat, i el recompte.
  */
 export function llegirVotacions(text: string, nom: string) {
   const votacions: Votacio[] = [];
-  // Tres frases: «… ha estat aprovat per 70 vots …», «El resultat de la votació ha estat el següent:
-  // 70 vots …», i la correcció d'un recompte quan s'hi afegeix un vot que no s'havia comptat.
-  const resultat = new RegExp(
-    `(?:\\b(?:ha|han) estat (\\p{L}+) per (${NOMBRE} vots? [^.]*|unanimitat[^.]*)|\\b[Ee]l resultat de la votació ha estat el següent: (${NOMBRE} vots? [^.]*)|\\b[Ee]l resultat, computant [^,.]*, seria (${NOMBRE} vots? [^.]*))\\.`,
-    'gu',
-  );
   let anterior = 0;
-  for (const m of text.matchAll(resultat)) {
+  for (const m of text.matchAll(RESULTAT)) {
     const abans = text.slice(0, m.index);
     const expedients = [...abans.matchAll(/⟦(\d{3}-\d{5}\/\d{2})⟧/g)];
     const expedient = expedients.at(-1);
     if (expedient === undefined)
       throw new SourceError(`${nom} té una votació abans de cap encapçalament: ${m[0]}`);
-    // La frase sencera: des del punt anterior, sense l'encapçalament ni el nom de qui presideix.
-    const inicis = [...abans.matchAll(FI_DE_FRASE)];
-    const inici = inicis.length === 0 ? 0 : inicis.at(-1)!.index + inicis.at(-1)![0].length;
+    // La frase sencera: des del final de l'anterior, sense l'encapçalament ni el nom de qui presideix.
+    const finals = [...text.slice(0, m.index + 1).matchAll(FI_DE_FRASE)];
+    const inici = finals.length === 0 ? 0 : finals.at(-1)!.index + finals.at(-1)![0].length;
     const frase = senseQuiParla(text.slice(inici, m.index + m[0].length));
-    const correccio = m[4];
-    const recompte = m[2] ?? m[3] ?? correccio!;
     const tram = text.slice(Math.max(anterior, expedient.index), m.index);
+    anterior = m.index + m[0].length;
+    // Si la frase del recompte no diu el resultat, el diu la següent: «Vist el resultat de la votació,
+    // el Decret llei 4/2026 ha estat validat.» Si n'hi ha més d'una cosa («… i d'acord amb l'article
+    // 158.4 …»), no es dedueix res.
+    const seguent = text
+      .slice(anterior)
+      .match(/^\s*Vist el resultat de la votació, [^.]*?\b(?:ha|han) (?:estat|quedat) (\p{L}+)\./u);
+    const verb = m[1] ?? (seguent === null ? null : seguent[1]!);
+    const resultat = verb === null ? null : sentitDelVerb(verb);
+    const recompte = m[2] ?? m[3] ?? m[4]!;
+    const vots = /^unanimitat/.test(recompte)
+      ? { unanimitat: true as const, a_favor: null, en_contra: null, abstencions: null }
+      : { unanimitat: false as const, ...recomptes(recompte) };
+
+    // Un resultat just després d'un altre, sense cap «Comença la votació.» entremig, el corregeix:
+    // «… per unanimitat. (Remor de veus.) Ah, no… Aquests punts s’han aprovat per 133 vots…», o un
+    // vot a distància que s'hi afegeix.
+    const darrera = votacions.at(-1);
+    if (
+      darrera !== undefined &&
+      darrera.expedient === expedient[1] &&
+      !tram.includes('Comença la votació.') &&
+      tram.length < 400
+    ) {
+      votacions[votacions.length - 1] = {
+        ...darrera,
+        ...vots,
+        text: `${darrera.text} ${frase}`,
+        resultat: resultat === null ? darrera.resultat : resultat,
+      };
+      continue;
+    }
     // La frase de la presidència que diu què es vota és just abans de «Comença la votació.», si n'hi ha.
     const trossos = tram.split('Comença la votació.');
     const anuncis =
@@ -263,66 +337,7 @@ export function llegirVotacions(text: string, nom: string) {
             .split(FI_DE_FRASE)
             .filter((f) => /\bvot/i.test(f));
     const anunci = anuncis.length === 0 ? null : senseQuiParla(anuncis.at(-1)!);
-    anterior = m.index + m[0].length;
-    // Si la frase del recompte no diu el resultat, el diu la següent: «Vist el resultat de la votació,
-    // el Decret llei 4/2026 ha estat validat.» Si n'hi ha més d'una cosa («… i d'acord amb l'article
-    // 158.4 …»), no es dedueix res.
-    const seguent = text
-      .slice(m.index + m[0].length)
-      .match(/^\s*Vist el resultat de la votació, [^.]*?\b(?:ha|han) (?:estat|quedat) (\p{L}+)\./u);
-    const verb = m[1] ?? (seguent === null ? null : seguent[1]!);
-    const sentit = verb === null ? null : sentitDelVerb(verb);
-    if (/^unanimitat/.test(recompte)) {
-      votacions.push({
-        expedient: expedient[1]!,
-        anunci,
-        text: frase,
-        resultat: sentit,
-        unanimitat: true,
-        a_favor: null,
-        en_contra: null,
-        abstencions: null,
-      });
-      continue;
-    }
-    const compta = (re: RegExp, que: string) => {
-      const n = recompte.match(re);
-      if (n === null)
-        throw new SourceError(`${nom}: no es poden llegir els vots ${que} de «${frase}».`);
-      return nombre(n[1]!);
-    };
-    const a_favor = compta(new RegExp(`\\b(${NOMBRE}) vots? a favor`), 'a favor');
-    const en_contra = compta(new RegExp(`\\b(${NOMBRE})(?: vots?)? en contra`), 'en contra');
-    const abstencions = compta(new RegExp(`\\b(${NOMBRE}) abstenci`), "d'abstenció");
-    // El Parlament té 135 escons: un recompte més gran és una frase mal llegida.
-    if (a_favor + en_contra + abstencions > 135)
-      throw new SourceError(`${nom}: el recompte de «${frase}» passa de 135 vots.`);
-    if (correccio !== undefined) {
-      // La correcció és de l'última votació, i només en canvia el recompte.
-      const corregida = votacions.at(-1);
-      if (corregida === undefined || corregida.expedient !== expedient[1])
-        throw new SourceError(`${nom} corregeix un recompte que no té: ${frase}`);
-      votacions[votacions.length - 1] = {
-        ...corregida,
-        text: `${corregida.text} ${frase}`,
-        resultat: corregida.resultat === null ? sentit : corregida.resultat,
-        unanimitat: false,
-        a_favor,
-        en_contra,
-        abstencions,
-      };
-      continue;
-    }
-    votacions.push({
-      expedient: expedient[1]!,
-      anunci,
-      text: frase,
-      resultat: sentit,
-      unanimitat: false,
-      a_favor,
-      en_contra,
-      abstencions,
-    });
+    votacions.push({ expedient: expedient[1]!, anunci, text: frase, resultat, ...vots });
   }
   return votacions;
 }

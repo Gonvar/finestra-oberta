@@ -40,12 +40,14 @@ jobs:
               const parts = text.split('Comença la votació.');
               for (let k = 1; k < parts.length; k++) {
                 const despres = parts[k]!.slice(0, 700);
-                if (!/(?:ha|han) estat \p{L}+ per|resultat de la votació ha estat/u.test(despres)) console.log('   SENSE RESULTAT:', despres.slice(0, 400));
+                if (!/(?:[Hh]an?|[Ss][’']han?) (?:(?:estat|quedat) )?\p{L}+ (?:per|amb)|[Ee]l resultat/u.test(despres)) console.log('   SENSE RESULTAT:', despres.slice(0, 400));
               }
               for (const x of v.filter((x) => x.resultat === null)) console.log('   NULL:', x.text.slice(0, 200));
+              for (const x of v.filter((x) => !x.unanimitat && (x.a_favor === null || x.en_contra === null || x.abstencions === null))) console.log('   BUIT:', x.a_favor, x.en_contra, x.abstencions, x.text.slice(0, 200));
               bo ??= cos;
             } catch (e) {
               console.log(`${url.slice(-7)} ERROR ${(e as Error).message.slice(0, 400)}`);
+              try { console.log('   LINIES:', JSON.stringify(liniesDelPdf(bytes, url).slice(0, 40))); } catch {}
               if (bo !== null) return new Response(bo, { status: 200 });
             }
             return new Response(cos, { status: r.status, headers: r.headers });

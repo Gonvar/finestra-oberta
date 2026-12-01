@@ -166,22 +166,30 @@ test('cada votació té el seu expedient, l’anunci, la frase literal i el reco
   ]);
 });
 
-test('un recompte que no es pot llegir o que passa de 135 vots és un error, no un zero', () => {
-  assert.throws(
-    () =>
-      llegirVotacions(
-        '⟦302-00001/15⟧ Aquest punt ha estat aprovat per 70 vots a favor i 3 abstencions.',
-        'prova',
-      ),
-    /vots en contra/,
+test('un recompte que la frase no diu és null, no zero, i una frase que no quadra no en dona cap', () => {
+  const recompte = (frase: string) =>
+    llegirVotacions(`⟦302-00001/15⟧ Votem el punt 1. Comença la votació. ${frase}`, 'prova').map(
+      (v) => [v.a_favor, v.en_contra, v.abstencions],
+    );
+  assert.deepEqual(recompte('Aquest punt ha estat aprovat per 70 vots a favor i 3 abstencions.'), [
+    [70, null, 3],
+  ]);
+  // Més vots que escons, i un nombre que no se sap de què és: es desa la frase, sense recompte.
+  assert.deepEqual(
+    recompte(
+      'Aquest punt ha estat aprovat per 100 vots a favor, 40 vots en contra i cap abstenció.',
+    ),
+    [[null, null, null]],
   );
-  assert.throws(
-    () =>
-      llegirVotacions(
-        '⟦302-00001/15⟧ Aquest punt ha estat aprovat per 100 vots a favor, 40 vots en contra i cap abstenció.',
-        'prova',
-      ),
-    /passa de 135/,
+  assert.deepEqual(
+    recompte(
+      'El decret llei ha estat aprovat per 52 vots a vots a favor, 28 vots en contra i 55 vots a favor.',
+    ),
+    [[null, null, null]],
+  );
+  assert.deepEqual(
+    recompte('Han estat rebutjades per 73 vots en contra, 62 favorables i cap abs- tenció.'),
+    [[62, 73, 0]],
   );
   assert.throws(
     () => llegirVotacions('Aquest punt ha estat aprovat per unanimitat.', 'prova'),
