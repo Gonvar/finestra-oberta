@@ -23,13 +23,14 @@ const fila = (codi: string, sigles: string, vots: string, escons: string, territ
   candidatura_codi: codi,
   candidatura_sigles: sigles,
   candidatura_denominacio: `Candidatura ${sigles}`,
+  candidatura_color: '#e20a16',
   vots,
   escons,
 });
 const RESULTATS: Record<string, Fila[]> = {
   A20231: [fila('2', 'B', '100', '3'), fila('1', 'A', '300', '3'), fila('3', 'C', '50', '0')],
   S20231: [fila('1', 'A', '900', '1'), fila('1', 'A', '800', '1'), fila('2', 'B', '700', '0')],
-  C20231: [fila('1', 'A', '10', '2', '01'), fila('1', 'A', '20', '3', '02')],
+  E20231: [fila('1', 'A', '10', ''), fila('2', 'B', '20', '')],
 };
 
 const SUBV = [
@@ -98,8 +99,12 @@ test('llegeix l’última elecció de cada institució i ordena per escons, vots
   );
 });
 
-test('al Senat i als consells comarcals suma els escons i no dona vots', async () => {
-  const { eleccions } = await construirPartits(fake());
+test('al Senat suma els escons de cada persona i no dona vots', async () => {
+  const { eleccions } = await construirPartits(
+    fake({
+      resultats: { ...RESULTATS, S20231: RESULTATS.S20231!.map((f) => ({ ...f, vots: '' })) },
+    }),
+  );
   const senat = eleccions.institucions.find((i) => i.tipus === 'S')!;
   assert.deepEqual(
     senat.candidatures.map((c) => [c.sigles, c.vots, c.escons]),
@@ -108,35 +113,24 @@ test('al Senat i als consells comarcals suma els escons i no dona vots', async (
       ['B', null, 0],
     ],
   );
-  const consells = eleccions.institucions.find((i) => i.tipus === 'C')!;
-  assert.deepEqual(consells.candidatures[0]!.escons, 5);
-  assert.equal(consells.candidatures[0]!.vots, null);
 });
 
-test('al Senat i als consells comarcals no cal que hi hagi vots', async () => {
-  const sensevots = (f: Fila) => ({ ...f, vots: '' });
-  const { eleccions } = await construirPartits(
-    fake({
-      resultats: {
-        ...RESULTATS,
-        S20231: RESULTATS.S20231!.map(sensevots),
-        C20231: RESULTATS.C20231!.map(sensevots),
-      },
-    }),
+test('al Parlament Europeu ordena per vots i no dona escons', async () => {
+  const { eleccions } = await construirPartits(fake());
+  const europeu = eleccions.institucions.find((i) => i.tipus === 'E')!;
+  assert.equal(europeu.escons, null);
+  assert.deepEqual(
+    europeu.candidatures.map((c) => [c.sigles, c.vots, c.escons]),
+    [
+      ['B', 20, null],
+      ['A', 10, null],
+    ],
   );
-  assert.equal(eleccions.institucions.find((i) => i.tipus === 'S')!.escons, 2);
 });
 
-test('a les diputacions suma dues files diferents del mateix codi en un territori', async () => {
-  const { eleccions } = await construirPartits(
-    fake({
-      resultats: {
-        ...RESULTATS,
-        D20231: [fila('1', 'A', '229', '1', '08'), fila('1', 'A', '212', '2', '08')],
-      },
-    }),
-  );
-  assert.equal(eleccions.institucions.find((i) => i.tipus === 'D')!.candidatures[0]!.escons, 3);
+test('dona el color de la font en majúscules', async () => {
+  const { eleccions } = await construirPartits(fake());
+  assert.equal(eleccions.institucions[0]!.candidatures[0]!.color, '#E20A16');
 });
 
 test('una elecció convocada sense resultats no compta', async () => {
@@ -167,10 +161,6 @@ test('les subvencions van de la més recent a la més antiga i de més a menys i
 test('atura el grup quan la font no quadra', async () => {
   const casos: [string, Parameters<typeof fake>[0]][] = [
     [
-      'una fila repetida a la mateixa comarca',
-      { resultats: { C20231: [fila('1', 'A', '1', '1', '01'), fila('1', 'A', '1', '1', '01')] } },
-    ],
-    [
       'una candidatura repetida al Parlament',
       { resultats: { A20231: [fila('1', 'A', '1', '1'), fila('1', 'A', '1', '1')] } },
     ],
@@ -185,8 +175,23 @@ test('atura el grup quan la font no quadra', async () => {
     ],
     ['uns vots que no són un nombre', { resultats: { A20231: [fila('1', 'A', '', '1')] } }],
     [
+      'un color que no és un color',
+      { resultats: { A20231: [{ ...fila('1', 'A', '1', '1'), candidatura_color: 'vermell' }] } },
+    ],
+    [
+      'dos colors per a la mateixa candidatura al Senat',
+      {
+        resultats: {
+          S20231: [
+            fila('1', 'A', '1', '1'),
+            { ...fila('1', 'A', '1', '1'), candidatura_color: '#000000' },
+          ],
+        },
+      },
+    ],
+    [
       'un tipus sense cap elecció',
-      { convocades: CONVOCADES.filter((c) => c.codi_tipus_eleccio !== 'D') },
+      { convocades: CONVOCADES.filter((c) => c.codi_tipus_eleccio !== 'E') },
     ],
     [
       'dues eleccions del mateix tipus el mateix dia',

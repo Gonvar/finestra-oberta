@@ -58,7 +58,7 @@ Qualsevol altra font que s'hagi de copiar a mà necessita una excepció com aque
 Això val per al codi, la web, la documentació i les respostes dels servidors MCP.
 
 - **Ordre:** el de la font oficial o un criteri objectiu i explicat (escons, ordre alfabètic, data). Mai un ordre triat per destacar o amagar un grup.
-- **Colors:** els dels grups parlamentaris surten de la font, com el mapa d'escons del Parlament, i no s'escriuen al codi. Els colors de la web són els de [DESIGN.md](DESIGN.md) i no representen cap partit.
+- **Colors:** els dels grups parlamentaris i de les candidatures surten de la font, com el mapa d'escons del Parlament o el color de cada candidatura a les dades electorals de la Generalitat, i no s'escriuen al codi. Els colors de la web són els de [DESIGN.md](DESIGN.md) i no representen cap partit.
 - **Textos i resums:** descriuen, no valoren. Res d'adjectius que jutgin («polèmic», «històric», «fracàs»), ni d'atribuir intencions, ni de triar quines dades es mostren d'un grup i quines d'un altre. Totes les persones i tots els grups es mostren amb els mateixos camps i el mateix format.
 - **Omissions:** si una dada no hi és per a algú, es diu que no hi és, igual per a tothom.
 
