@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Command } from 'cmdk';
 import { Dialog } from '@base-ui/react/dialog';
 import './cercador.css';
@@ -68,14 +68,7 @@ export default function Cercador({ exemple, respostes, llocs, municipis, persone
   // Obrir i tancar amb ⌘K és una drecera: no s'anima, perquè es fa moltes vegades. Amb un clic, sí.
   const [teclat, setTeclat] = useState(false);
   const [consulta, setConsulta] = useState('');
-  const [camp, setCamp] = useState('');
   const desti = useRef<HTMLElement | null>(null);
-
-  function obre(text: string) {
-    setConsulta(text);
-    setTeclat(false);
-    setObert(true);
-  }
 
   useEffect(() => {
     function tecla(e: KeyboardEvent) {
@@ -107,11 +100,6 @@ export default function Cercador({ exemple, respostes, llocs, municipis, persone
       document.removeEventListener('obre-cercador', boto);
     };
   }, []);
-
-  function envia(e: FormEvent) {
-    e.preventDefault();
-    obre(camp);
-  }
 
   function ves(href: string) {
     if (!href.startsWith('#')) {
@@ -173,22 +161,6 @@ export default function Cercador({ exemple, respostes, llocs, municipis, persone
 
   return (
     <>
-      {/* Sense JavaScript, o abans que s'hidrati, enviar porta al bloc on es pot preguntar a una IA. */}
-      <form className="cercador" role="search" action="#ia" onSubmit={envia}>
-        <Lupa />
-        <input
-          type="search"
-          aria-label="Cerca"
-          placeholder={exemple}
-          value={camp}
-          onChange={(e) => setCamp(e.target.value)}
-          enterKeyHint="search"
-        />
-        <button type="submit" className="pregunta">
-          Cerca
-        </button>
-      </form>
-
       <Dialog.Root open={obert} onOpenChange={setObert} onOpenChangeComplete={enTancarse}>
         <Dialog.Portal>
           <Dialog.Backdrop className="paleta-fons" data-teclat={teclat ? '' : undefined} />

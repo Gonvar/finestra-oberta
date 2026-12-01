@@ -1,69 +1,8 @@
-.cercador {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-height: 3.75rem;
-  padding: 0.375rem 0.375rem 0.375rem 1.125rem;
-  background: var(--surface);
-  border-radius: var(--r-m);
-  box-shadow: var(--ombra-1);
-  transition: box-shadow var(--t-bloc) var(--ease-out);
-}
-
-.cercador:focus-within {
-  box-shadow: var(--ombra-2);
-}
-
 .lupa {
   flex: none;
   width: 1.125rem;
   height: 1.125rem;
   color: var(--ink-3);
-}
-
-.cercador input {
-  flex: 1;
-  min-width: 0;
-  height: 2.75rem;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 1.0625rem;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  text-overflow: ellipsis;
-}
-
-.cercador input:focus {
-  outline: none;
-}
-
-.cercador input::placeholder {
-  color: var(--ink-3);
-}
-
-.cercador input::-webkit-search-cancel-button {
-  display: none;
-}
-
-.pregunta {
-  flex: none;
-  min-height: 2.75rem;
-  padding: 0 1.25rem;
-  border: 0;
-  border-radius: calc(var(--r-m) - 0.375rem);
-  background: var(--ink);
-  color: #fff;
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  cursor: pointer;
-  transition: transform var(--t-boto) var(--ease-out);
-}
-
-.pregunta:active {
-  transform: scale(0.97);
 }
 
 .paleta-fons {
@@ -178,11 +117,6 @@
 .paleta [cmdk-list] > [cmdk-list-sizer] > [cmdk-item] {
   margin-top: 0.25rem;
   font-weight: 600;
-}
-
-.cercador:has(input:focus-visible) {
-  outline: 2px solid var(--gov);
-  outline-offset: 3px;
 }
 
 .paleta-detall {

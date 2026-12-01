@@ -3,6 +3,7 @@ import Pagina from '../layouts/Pagina.astro';
 import Cercador from '../components/Cercador.tsx';
 import BlocInstitucio from '../components/BlocInstitucio.astro';
 import Cronologia from '../components/Cronologia.astro';
+import GraellaDades from '../components/GraellaDades.astro';
 import BlocIA from '../components/BlocIA.astro';
 import { cercables, cronologia, peces, preguntes, respostes } from '../dades/portada.ts';
 
@@ -14,46 +15,34 @@ const llocs = [
   ...cercables.seccions,
   ...(ambCronologia ? [{ nom: 'Què ha passat', href: '#cronologia' }] : []),
 ];
-
-// Les preguntes entren una rere l'altra amb un pas que s'escurça: es llegeix com una onada i no com
-// una cua, i l'última arriba en uns 220 ms. L'ordre multiplica els 40 ms de `.entra`.
-const ordreVull = (i: number) => (2 + 1.1 * i - 0.08 * i * i).toFixed(2);
 ---
 
 <Pagina cerca>
   <main class="contingut" id="principal">
+    {/* Només el diàleg de cerca, que obre el botó de la barra. */}
+    <Cercador
+      client:load
+      exemple="Un municipi, una persona o una secció"
+      respostes={respostes}
+      llocs={llocs}
+      municipis={cercables.municipis}
+      persones={cercables.persones}
+    />
+    {/* Primer, què és la web i què s'hi troba: qui hi arriba per primer cop no ho sap. */}
     <section class="portada" aria-labelledby="portada-titol">
-      {/* El títol, l'entradeta i el cercador no es mouen: s'han de poder llegir i fer servir de seguida. */}
+      <h1 id="portada-titol" class="titol-portada">Com es governa Catalunya, i qui decideix què</h1>
       <div class="presenta">
-        <h1 id="portada-titol" class="titol-portada">Com es governa Catalunya, i qui decideix què</h1>
         <p class="entradeta">
-          El Parlament, el Govern, els ajuntaments i els diners públics, explicats amb dades oficials.
-          Cada xifra porta la font i la data.
+          Finestra Oberta reuneix en un sol lloc les dades públiques del Parlament, del Govern, dels
+          ajuntaments i dels diners públics, i les explica perquè les entengui tothom.
         </p>
-        <div class="cerca">
-          <Cercador
-            client:load
-            exemple="Municipi o persona"
-            respostes={respostes}
-            llocs={llocs}
-            municipis={cercables.municipis}
-            persones={cercables.persones}
-          />
-        </div>
+        <p class="entradeta">Totes surten de fonts oficials i porten la font i la data.</p>
       </div>
+    </section>
 
-      <nav class="vull targeta" aria-labelledby="vull-titol">
-        <h2 id="vull-titol" class="titol-bloc">Vull saber…</h2>
-        <ul>
-          {
-            preguntes.map((p, i) => (
-              <li class={`c-${p.color} entra`} style={`--ordre: ${ordreVull(i)}`}>
-                <a href={p.href}>{p.text}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
+    <section class="seccio consulta" aria-labelledby="consulta-titol">
+      <h2 class="titol-seccio" id="consulta-titol">Què hi pots consultar</h2>
+      <GraellaDades primerOrdre={1} />
     </section>
 
     <section class="seccio sistema" aria-labelledby="sistema-titol">
@@ -91,13 +80,14 @@ const ordreVull = (i: number) => (2 + 1.1 * i - 0.08 * i * i).toFixed(2);
   .portada {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: 1.25rem;
     padding-top: clamp(2.5rem, 7vw, 5rem);
   }
 
+  /* A l'escriptori, el títol i l'explicació van de costat perquè les targetes surtin sense baixar. */
   @media (min-width: 60em) {
     .portada {
-      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       align-items: end;
       gap: 3.5rem;
     }
@@ -107,66 +97,14 @@ const ordreVull = (i: number) => (2 + 1.1 * i - 0.08 * i * i).toFixed(2);
     max-width: 14ch;
   }
 
-  .presenta .entradeta {
-    margin-top: 1.25rem;
+  .presenta {
+    display: grid;
+    gap: 0.75rem;
     max-width: 36rem;
   }
 
-  .cerca {
-    margin-top: 2rem;
-    max-width: 40rem;
-  }
-
-  /* Vull saber… -------------------------------------------------------------------------- */
-
-  .vull {
-    padding: 1.25rem 0.5rem 0.5rem;
-  }
-
-  .vull h2 {
-    padding: 0 1rem 0.5rem;
-  }
-
-  .vull ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .vull li + li {
-    box-shadow: inset 0 1px 0 var(--hair);
-  }
-
-  .vull a {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    min-height: 3.25rem;
-    padding: 0.5rem 1rem;
-    border-radius: var(--r-s);
-    color: var(--ink);
-    font-weight: 500;
-    text-decoration: none;
-    transition: background-color var(--t-boto) ease;
-  }
-
-  .vull a::before {
-    content: '';
-    flex: none;
-    width: 0.625rem;
-    height: 0.625rem;
-    border-radius: 3px;
-    background: var(--color);
-  }
-
-  @media (hover: hover) {
-    .vull a:hover {
-      background: var(--tint);
-    }
-  }
-
-  .vull a:active {
-    background: var(--tint);
+  .consulta .titol-seccio {
+    margin-bottom: 1.5rem;
   }
 
   /* Qui decideix què ------------------------------------------------------------------------ */
