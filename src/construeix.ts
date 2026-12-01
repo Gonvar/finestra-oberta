@@ -32,6 +32,7 @@ import { construirMunicipis } from './municipis.ts';
 import { construirOposicions } from './oposicions.ts';
 import { construirPartits } from './partits.ts';
 import { construirPressupost } from './pressupost.ts';
+import { construirVotacions } from './votacions.ts';
 
 export const FONTS = {
   govern: async (fetchImpl: Fetch) => {
@@ -69,6 +70,9 @@ export const FONTS = {
   },
   activitat: async (fetchImpl: Fetch, avui: string, pausaMs: number) => ({
     'activitat.json': await construirActivitat(fetchImpl, avui, pausaMs),
+  }),
+  votacions: async (fetchImpl: Fetch, avui: string, pausaMs: number) => ({
+    'votacions.json': await construirVotacions(fetchImpl, avui, pausaMs),
   }),
   ajuts: async (fetchImpl: Fetch, avui: string) => ({
     'ajuts.json': await construirAjuts(fetchImpl, avui),

@@ -29,15 +29,19 @@ export const esTall = (error: unknown) =>
   (error instanceof DOMException && (error.name === 'AbortError' || error.name === 'TimeoutError'));
 
 /** GET amb temps límit: la resposta si és 2xx; si no, un SourceError amb el codi. */
-async function get(fetchImpl: Fetch, url: string, accept: string) {
+const get = (fetchImpl: Fetch, url: string, accept: string) =>
+  consulta(fetchImpl, url, { headers: { Accept: accept } });
+
+/**
+ * Una petició amb temps límit, per a les fonts que demanen alguna cosa més que un GET, com un POST o la
+ * galeta d'una resposta: la resposta si és 2xx; si no, un SourceError amb el codi.
+ */
+export async function consulta(fetchImpl: Fetch, url: string, init: RequestInit) {
   // fetch també dona TypeError per una URL mal formada, que és un error del codi i no de la font.
   new URL(url);
   let response: Response;
   try {
-    response = await fetchImpl(url, {
-      headers: { Accept: accept },
-      signal: AbortSignal.timeout(TEMPS_LIMIT_MS),
-    });
+    response = await fetchImpl(url, { ...init, signal: AbortSignal.timeout(TEMPS_LIMIT_MS) });
   } catch (error) {
     if (!esTall(error)) throw error;
     throw new FontNoRespon('La font no respon. Torna-ho a provar més tard.');

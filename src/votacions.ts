@@ -1,0 +1,335 @@
+// El recompte de cada votació del Ple, tal com el llegeix la presidència i el recull el Diari de
+// Sessions (DSPC-P). No és un servidor MCP: src/dades.ts ho desa a votacions.json perquè la web ho
+// pugui mostrar.
+//
+// El Parlament no publica el recompte en cap altre lloc: només és dins el PDF de cada Diari. La llista
+// de Diaris amb el PDF de cada un només surt del cercador de publicacions del Parlament, una aplicació
+// Oracle APEX que carrega els resultats amb un POST. Per això aquesta font és l'única que fa POST, i
+// les còpies en desen el cos (src/procedencia.ts).
+//
+// Tampoc no publica qui ha votat què. El Diari només diu el nom de les persones que voten a distància
+// quan la presidència els demana el vot en veu alta, i aquí no es desa: no és el vot de tothom.
+import { consulta, getBytes, pausa, SourceError, text, type Fetch } from './comun.ts';
+import { liniesDelPdf } from './pdf.ts';
+
+const PARLAMENT = 'https://www.parlament.cat';
+export const CERCADOR = `${PARLAMENT}/ext/r/pcat_portal/siap-cerca/cerca-de-documents?clear=100&p100_tipus_document=PUB_DSPCP&p100_ordenacio=LEG_DESC_TITOL_DESC&p100_cerca_executada=S`;
+/** Les files de cada pàgina de resultats: el cercador no en dona més de 100. */
+export const PER_PAGINA = 100;
+
+/** El primer grup de `re` dins `html`, sense entitats, o un SourceError si el cercador ha canviat. */
+function camp(html: string, re: RegExp, que: string) {
+  const m = html.match(re);
+  if (m === null) throw new SourceError(`El cercador del Parlament no té ${que}.`);
+  return text(m[1]!);
+}
+
+/**
+ * Tot el que el formulari del cercador envia per demanar una pàgina de resultats, tal com el construeix
+ * el JavaScript d'APEX a partir de la pàgina: els camps de la regió de resultats amb el seu valor i, si
+ * en tenen, la suma de control que en protegeix el valor.
+ */
+export function formulari(html: string) {
+  const regio = html.match(
+    /apex\.widget\.report\.init\("resultats_cerca","([^"]+)",\{"pageItems":"([^"]+)"/,
+  );
+  if (regio === null)
+    throw new SourceError('El cercador del Parlament no té la regió de resultats.');
+  const legislatures = html.match(/<select[^>]*id="P100_LEGISLATURA"[\s\S]*?<\/select>/);
+  if (legislatures === null)
+    throw new SourceError('El cercador del Parlament no té la llista de legislatures.');
+  // La primera legislatura de la llista, després de «Totes les legislatures», és la més nova.
+  const legislatura = legislatures[0].match(/<option value="(\d+)"/);
+  if (legislatura === null)
+    throw new SourceError('El cercador del Parlament no té cap legislatura a la llista.');
+  const valor = (nom: string) => {
+    const formes = [
+      new RegExp(`<input type="hidden" name="${nom}" id="${nom}(?:_HIDDENVALUE)?" value="([^"]*)"`),
+      new RegExp(`<input[^>]*id="${nom}"[^>]*value="([^"]*)"`),
+      new RegExp(`<a-date-picker id="${nom}"[^>]*?(?: value="([^"]*)")?[^>]*>`),
+    ];
+    const select = html.match(new RegExp(`<select[^>]*id="${nom}"[\\s\\S]*?</select>`));
+    if (select !== null) {
+      const triat = select[0].match(/<option value="([^"]*)" selected="selected"/);
+      return triat === null ? '' : text(triat[1]!);
+    }
+    for (const forma of formes) {
+      const m = html.match(forma);
+      if (m !== null) return m[1] === undefined ? '' : text(m[1]);
+    }
+    throw new SourceError(`El cercador del Parlament no té el camp ${nom}.`);
+  };
+  const instancia = camp(html, /name="p_instance" value="(\d+)"/, 'la sessió');
+  return {
+    legislatura: Number(legislatura[1]),
+    instancia,
+    // El JavaScript de la pàgina escriu «/» com a / dins les cadenes.
+    regio: regio[1]!.replaceAll('\\u002F', '/'),
+    idRegio: camp(html, /id="report_(\d+)_catch"/, 'el número de la regió de resultats'),
+    camps: regio[2]!.split(',').map((selector) => {
+      const nom = selector.replace(/^#/, '');
+      const control = html.match(new RegExp(`data-for="${nom}" value="([^"]+)"`));
+      return { nom, valor: valor(nom), ...(control === null ? {} : { ck: text(control[1]!) }) };
+    }),
+    protegits: camp(html, /id="pPageItemsProtected" value="([^"]+)"/, 'els camps protegits'),
+    sal: camp(html, /name="p_page_submission_id" value="(\d+)"/, "l'identificador del formulari"),
+  };
+}
+
+/** El cos del POST que demana una pàgina de resultats del cercador. */
+export function peticioDeResultats(f: ReturnType<typeof formulari>, desplacament: number) {
+  const fixos: Record<string, string> = {
+    P100_LEGISLATURA: String(f.legislatura),
+    P100_PAGE_OFFSET: String(desplacament),
+    P100_PAGE_LIMIT: String(PER_PAGINA),
+  };
+  const itemsToSubmit = f.camps.map(({ nom, valor, ck }) => {
+    const v = Object.hasOwn(fixos, nom) ? fixos[nom]! : valor;
+    // El tipus de document és una llista de valors: APEX l'envia com una matriu.
+    const item =
+      nom === 'P100_TIPUS_DOCUMENT' ? { n: nom, v: v.split('|'), s: '|' } : { n: nom, v };
+    return ck === undefined ? item : { ...item, ck };
+  });
+  return new URLSearchParams({
+    p_flow_id: '300',
+    p_flow_step_id: '100',
+    p_instance: f.instancia,
+    p_debug: '',
+    p_request: `PLUGIN=${f.regio}`,
+    p_widget_action: 'reset',
+    x01: f.idRegio,
+    p_json: JSON.stringify({
+      pageItems: { itemsToSubmit, protected: f.protegits, rowVersion: '', formRegionChecksums: [] },
+      salt: f.sal,
+    }),
+  });
+}
+
+/** Les files d'una pàgina de resultats: cada Diari, el dia, les sessions que recull i el PDF. */
+export function llegirResultats(html: string) {
+  if (!html.includes('id="report_resultats_cerca"'))
+    throw new SourceError(
+      `El cercador del Parlament no ha tornat resultats: ${html.slice(0, 200)}`,
+    );
+  const files = html.split('<tr>').filter((fila) => fila.includes('headers="TITOL_DOCUMENT"'));
+  return files.map((fila) => {
+    const cela = (nom: string) =>
+      camp(fila, new RegExp(`headers="${nom}"[^>]*>([\\s\\S]*?)</td>`), `la columna ${nom}`);
+    const titol = cela('TITOL_DOCUMENT');
+    const data = cela('DATA_DOCUMENT').match(/^(\d\d)\/(\d\d)\/(\d{4})$/);
+    if (data === null) throw new SourceError(`${titol} no té una data del cercador.`);
+    const sessions = camp(fila, /headers="SESSIONS">([\s\S]*?)<\/td>/, 'les sessions');
+    const pdf = fila.match(
+      /href="(https:\/\/www\.parlament\.cat\/api\/siapcerca\/v1\/document\?id_document=\d+)"/,
+    );
+    if (pdf === null) throw new SourceError(`${titol} no té l'enllaç al PDF.`);
+    if (!/^DSPC-P \d+$/.test(titol))
+      throw new SourceError(`Un resultat no és un Diari del Ple: ${titol}.`);
+    return {
+      titol,
+      legislatura: Number(cela('LEGISLATURA')),
+      data: `${data[3]}-${data[2]}-${data[1]}`,
+      // «56.2, ordinària» o, si un Diari en recull més d'una, «50.3, ordinària 51.1, específica».
+      sessions: [...sessions.matchAll(/(\d+\.\d+), ([^\d]+?)(?=\s+\d+\.\d+,|$)/g)].map(
+        ([, numero, caracter]) => ({ numero: numero!, caracter: caracter! }),
+      ),
+      url: pdf[1]!,
+    };
+  });
+}
+
+/**
+ * Una línia d'encapçalament de pàgina del Diari, «DSPC-P 122», seguida del dia, la sessió i el número
+ * de pàgina. Les quatre línies es treuen perquè tallen les frases del text.
+ */
+const CAPCALERA = /^DSPC-P \d+$/;
+
+/**
+ * El text del Diari en un sol paràgraf, amb un marcador «⟦302-00310/15⟧» on hi ha un encapçalament
+ * amb el número d'expedient de l'assumpte que es debat. Torna també els números de pàgina, per
+ * comprovar que el text surt en ordre.
+ */
+export function textDelDiari(linies: string[]) {
+  const pagines: number[] = [];
+  const net: string[] = [];
+  for (let i = 0; i < linies.length; i++) {
+    const linia = linies[i]!;
+    if (
+      CAPCALERA.test(linia) &&
+      /^Sessió /.test(linies[i + 2] ?? '') &&
+      /^\d+$/.test(linies[i + 3] ?? '')
+    ) {
+      pagines.push(Number(linies[i + 3]));
+      i += 3;
+    } else if (linia === '-' && net.length > 0 && i + 1 < linies.length) {
+      // El guionet de partició de mots va sol en una línia: «competènci» «-» «es».
+      net[net.length - 1] += linies[++i]!;
+    } else if (/^\d{3}-\d{5}\/\d{2}$/.test(linia)) net.push(`⟦${linia}⟧`);
+    else net.push(linia);
+  }
+  return { text: net.join(' ').replace(/\s+/g, ' '), pagines };
+}
+
+/** Una frase sense el marcador d'expedient ni el nom de la presidència que la diu. */
+const senseQuiParla = (frase: string) =>
+  frase
+    .slice(frase.lastIndexOf('⟧') + 1)
+    .replace(
+      /^\s*(?:El president|La presidenta|El vicepresident \p{L}+|La vicepresidenta \p{L}+)\s/u,
+      '',
+    )
+    .trim();
+
+/** «105» o «cap» com a nombre. */
+const nombre = (paraula: string) => (paraula === 'cap' ? 0 : Number(paraula));
+
+/**
+ * Cada votació d'un Diari: el número d'expedient de l'encapçalament sota el qual es vota, la frase de
+ * la presidència que anuncia què es vota, la frase que en diu el resultat, i el recompte. Només compta
+ * com a votació una frase «… ha estat aprovat per 70 vots a favor …» o «… per unanimitat»: «ha
+ * estat aprovat per aquest Parlament», dins d'un discurs, no és un resultat.
+ */
+export function llegirVotacions(text: string, nom: string) {
+  const votacions = [];
+  const resultat =
+    /(?:\b(?:ha|han) estat (\p{L}+) per ((?:\d+|cap) vots? [^.]*|unanimitat[^.]*)|El resultat de la votació ha estat el següent: ((?:\d+|cap) vots? [^.]*))\./gu;
+  let anterior = 0;
+  for (const m of text.matchAll(resultat)) {
+    const abans = text.slice(0, m.index);
+    const expedients = [...abans.matchAll(/⟦(\d{3}-\d{5}\/\d{2})⟧/g)];
+    const expedient = expedients.at(-1);
+    if (expedient === undefined)
+      throw new SourceError(`${nom} té una votació abans de cap encapçalament: ${m[0]}`);
+    // La frase sencera: des del punt anterior, sense l'encapçalament ni el nom de qui presideix.
+    const frase = senseQuiParla(text.slice(abans.lastIndexOf('. ') + 2, m.index + m[0].length));
+    const recompte = m[2] ?? m[3]!;
+    const tram = text.slice(Math.max(anterior, expedient.index), m.index);
+    // La frase de la presidència que diu què es vota és just abans de «Comença la votació.», si n'hi ha.
+    const trossos = tram.split('Comença la votació.');
+    const anuncis =
+      trossos.length < 2
+        ? []
+        : trossos
+            .at(-2)!
+            .split(/(?<=[.?!])\s/)
+            .filter((f) => /\bvot/i.test(f));
+    const anunci = anuncis.length === 0 ? null : senseQuiParla(anuncis.at(-1)!);
+    anterior = m.index + m[0].length;
+    const verb = m[1] ?? null;
+    const sentit =
+      verb === null
+        ? null
+        : /^aprova|^adopta/.test(verb)
+          ? 'aprovat'
+          : /^rebutja/.test(verb)
+            ? 'rebutjat'
+            : /^convalida|^valida/.test(verb)
+              ? 'convalidat'
+              : null;
+    if (/^unanimitat/.test(recompte)) {
+      votacions.push({
+        expedient: expedient[1]!,
+        anunci,
+        text: frase,
+        resultat: sentit,
+        unanimitat: true,
+        a_favor: null,
+        en_contra: null,
+        abstencions: null,
+      });
+      continue;
+    }
+    const compta = (re: RegExp, que: string) => {
+      const n = recompte.match(re);
+      if (n === null)
+        throw new SourceError(`${nom}: no es poden llegir els vots ${que} de «${frase}».`);
+      return nombre(n[1]!);
+    };
+    const a_favor = compta(/(\d+|cap) vots? a favor/, 'a favor');
+    const en_contra = compta(/(\d+|cap)(?: vots?)? en contra/, 'en contra');
+    const abstencions = compta(/(\d+|cap) abstenci/, "d'abstenció");
+    // El Parlament té 135 escons: un recompte més gran és una frase mal llegida.
+    if (a_favor + en_contra + abstencions > 135)
+      throw new SourceError(`${nom}: el recompte de «${frase}» passa de 135 vots.`);
+    votacions.push({
+      expedient: expedient[1]!,
+      anunci,
+      text: frase,
+      resultat: sentit,
+      unanimitat: false,
+      a_favor,
+      en_contra,
+      abstencions,
+    });
+  }
+  return votacions;
+}
+
+/** Les votacions d'un Diari a partir dels bytes del PDF. */
+export function llegirDiari(bytes: Uint8Array, nom: string) {
+  const { text, pagines } = textDelDiari(liniesDelPdf(bytes, nom));
+  if (pagines.length === 0) throw new SourceError(`${nom} no té cap encapçalament de pàgina.`);
+  if (pagines.some((p, i) => i > 0 && p <= pagines[i - 1]!))
+    throw new SourceError(
+      `Les pàgines de ${nom} no surten en ordre: el text es llegiria barrejat.`,
+    );
+  return llegirVotacions(text, nom);
+}
+
+/** Tots els Diaris del Ple de la legislatura en curs, amb les votacions de cadascun. */
+export async function construirVotacions(fetchImpl: Fetch, avui: string, pausaMs = 300) {
+  const pagina = await consulta(fetchImpl, CERCADOR, { headers: { Accept: 'text/html' } });
+  const f = formulari(await pagina.text());
+  // APEX guarda l'estat del formulari a la sessió: els POST han d'anar amb la galeta de la pàgina.
+  const galeta = pagina.headers
+    .getSetCookie()
+    .map((c) => c.split(';')[0])
+    .join('; ');
+  const diaris = [];
+  for (let desplacament = 0; ; desplacament += PER_PAGINA) {
+    await pausa(pausaMs);
+    const resposta = await consulta(
+      fetchImpl,
+      `${PARLAMENT}/ext/wwv_flow.ajax?p_context=siap-cerca/cerca-de-documents/${f.instancia}`,
+      {
+        method: 'POST',
+        body: peticioDeResultats(f, desplacament),
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+          // A la reproducció des de les còpies no hi ha capçaleres: la galeta no hi fa falta.
+          ...(galeta === '' ? {} : { Cookie: galeta }),
+        },
+      },
+    );
+    const files = llegirResultats(await resposta.text());
+    const altres = files.filter((d) => d.legislatura !== f.legislatura);
+    if (altres.length > 0)
+      throw new SourceError(
+        `El cercador ha tornat ${altres[0]!.titol} de la legislatura ${altres[0]!.legislatura}.`,
+      );
+    diaris.push(...files);
+    if (files.length < PER_PAGINA) break;
+  }
+  const titols = new Set(diaris.map((d) => d.titol));
+  if (diaris.length === 0 || titols.size !== diaris.length)
+    throw new SourceError(
+      `El cercador ha tornat ${diaris.length} Diaris i ${titols.size} de diferents.`,
+    );
+
+  const ambVotacions = [];
+  for (const diari of diaris) {
+    await pausa(pausaMs);
+    ambVotacions.push({
+      ...diari,
+      votacions: llegirDiari(await getBytes(fetchImpl, diari.url), diari.titol),
+    });
+  }
+  return {
+    font: 'Parlament de Catalunya: Diari de Sessions del Ple',
+    url: CERCADOR,
+    data_consulta: avui,
+    legislatura: f.legislatura,
+    nota: 'El recompte de cada votació és el que llegeix la presidència i recull el Diari de Sessions del Ple, en PDF. `text` és la frase literal del Diari; `anunci`, la frase de la presidència que diu què es vota, si n’hi ha. `expedient` és el de l’encapçalament sota el qual es vota. El Parlament no publica qui ha votat què: el Diari només diu el vot de les persones que voten a distància, i aquí no es desa. Quan es vota per unanimitat, el Diari no diu quants vots hi ha hagut.',
+    diaris: ambVotacions,
+  };
+}

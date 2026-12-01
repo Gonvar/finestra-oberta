@@ -12,6 +12,11 @@ import { esTall, FontNoRespon, SourceError, TEMPS_LIMIT_MS, type Fetch } from '.
  */
 export type Captura = {
   url: string;
+  /**
+   * Només a les peticions que no són un GET sense cos, com els POST dels cercadors fets amb Oracle
+   * APEX: el mètode i el cos exactes, perquè la reproducció demani el mateix.
+   */
+  peticio?: { metode: string; cos: string };
   url_resposta: string;
   consultat: string;
   estat: number;
@@ -52,7 +57,11 @@ const esCaptura = (c: Record<string, unknown>) =>
   (c.estat as number) >= 200 &&
   (c.estat as number) < 300 &&
   (typeof c.tipus === 'string' || c.tipus === null) &&
-  esEmpremta(c.sha256);
+  esEmpremta(c.sha256) &&
+  (c.peticio === undefined ||
+    (esObjecte(c.peticio) &&
+      typeof c.peticio.metode === 'string' &&
+      typeof c.peticio.cos === 'string'));
 
 const esObjecte = (x: unknown): x is Record<string, unknown> =>
   typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -131,6 +140,23 @@ type UnioAInterseccio<U> = (U extends unknown ? (x: U) => void : never) extends 
 /** Tots els JSON de totes les fonts, pel seu nom. */
 export type Fitxers<F extends Fonts> = UnioAInterseccio<Awaited<ReturnType<F[keyof F]>>>;
 
+/**
+ * El mètode i el cos d'una petició que no és un GET sense cos, o null si ho és. Els cossos només poden
+ * ser text (els formularis d'APEX es fan amb URLSearchParams): un altre tipus no es podria desar.
+ */
+function peticio(init: RequestInit | undefined) {
+  if (init === undefined) return null;
+  const metode = init.method ?? 'GET';
+  if (init.body === undefined || init.body === null)
+    return metode === 'GET' ? null : { metode, cos: '' };
+  if (typeof init.body !== 'string' && !(init.body instanceof URLSearchParams))
+    throw new Error(`Les còpies no poden desar un cos de petició ${typeof init.body}.`);
+  return { metode, cos: String(init.body) };
+}
+
+const mateixaPeticio = (captura: Captura, init: RequestInit | undefined) =>
+  JSON.stringify(captura.peticio ?? null) === JSON.stringify(peticio(init));
+
 /** Una carpeta de dades que no es correspon amb les seves còpies de les fonts. */
 export class DesquadreError extends Error {}
 
@@ -180,13 +206,12 @@ async function reprodueixGrup(
 
   let seguent = 0;
   let desquadre: DesquadreError | undefined;
-  // Les còpies només guarden l'URL de cada petició, no el mètode ni el cos: una petició que no sigui
-  // un GET sense cos no es pot servir des d'una còpia.
+  // Cada petició ha de ser la mateixa que la de la còpia: l'URL, i el mètode i el cos si no és un GET.
   const reproduit: Fetch = async (input, init) => {
     const captura = grup.captures[seguent];
-    if (init !== undefined && ((init.method !== undefined && init.method !== 'GET') || init.body)) {
+    if (captura !== undefined && !mateixaPeticio(captura, init)) {
       desquadre = new DesquadreError(
-        `Les dades fan una petició ${init.method === undefined ? 'GET amb cos' : init.method} a ${String(input)}, i les còpies només són de GET sense cos.`,
+        `Les dades fan una petició ${JSON.stringify(peticio(init))} a ${String(input)}, i la còpia és de ${JSON.stringify(captura.peticio ?? null)}.`,
       );
       throw desquadre;
     }
@@ -269,10 +294,9 @@ async function divideix(procedencia: Procedencia, llegeix: Llegeix, fonts: Fonts
     const reproduit: Fetch = async (input, init) => {
       const captura = antic.captures[seguent];
       if (
-        (init !== undefined &&
-          ((init.method !== undefined && init.method !== 'GET') || init.body)) ||
         captura === undefined ||
-        captura.url !== String(input)
+        captura.url !== String(input) ||
+        !mateixaPeticio(captura, init)
       ) {
         desquadre = new DesquadreError(
           `No es pot repartir ${nomAntic}: ${nom} demana ${String(input)}, i la còpia següent és ${captura === undefined ? 'cap' : `de ${captura.url}`}.`,
@@ -358,8 +382,10 @@ export async function genera<F extends Fonts>(
     const enregistrat: Fetch = async (input, init) => {
       const { resposta, cos } = await consultaAmbReintents(fetchImpl, input, init, pausaMs);
       const sha256 = empremta(cos);
+      const demanat = peticio(init);
       captures.push({
         url: String(input),
+        ...(demanat === null ? {} : { peticio: demanat }),
         url_resposta: resposta.url,
         consultat: new Date().toISOString(),
         estat: resposta.status,

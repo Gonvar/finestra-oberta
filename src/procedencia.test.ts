@@ -299,10 +299,41 @@ test('reprodueix no serveix una còpia a una petició que no és un GET', async 
   };
   await assert.rejects(
     reprodueix(publicada, desti, { font: nou }),
-    (error) => error instanceof DesquadreError && /només són de GET/.test(error.message),
+    (error) => error instanceof DesquadreError && /la còpia és de null/.test(error.message),
   );
   await rm(publicada, { recursive: true });
   await rm(desti, { recursive: true });
+});
+
+// Un cercador que només respon a un POST, com el de publicacions del Parlament.
+const P = 'https://font.example/cerca';
+const ambPost: Fetch = async (input, init) =>
+  String(input) === P
+    ? Response.json({ cos: String(init!.body), metode: init!.method })
+    : font(input, init);
+const cerca =
+  (cos: string): Construeix =>
+  async (fetchImpl) => ({
+    'resultat.json': await getJson<object>(fetchImpl, A).then(async (a) => ({
+      a,
+      cerca: await (
+        await fetchImpl(P, { method: 'POST', body: new URLSearchParams({ q: cos }) })
+      ).json(),
+    })),
+  });
+
+test('genera desa el mètode i el cos dels POST, i la reproducció demana el mateix', async () => {
+  const carpeta = await mkdtemp(join(tmpdir(), 'procedencia-'));
+  await genera(carpeta, ambPost, '2026-11-22', { font: cerca('vots') }, 0);
+  const procedencia = await llegeixProcedencia(carpeta);
+  assert.equal(procedencia.grups.font!.captures[0]!.peticio, undefined);
+  assert.deepEqual(procedencia.grups.font!.captures[1]!.peticio, { metode: 'POST', cos: 'q=vots' });
+  await verifica(carpeta, { font: cerca('vots') });
+  await assert.rejects(
+    verifica(carpeta, { font: cerca('altres') }),
+    (error) => error instanceof DesquadreError && /q=altres/.test(error.message),
+  );
+  await rm(carpeta, { recursive: true });
 });
 
 // Dues fonts: la segona es pot fer caure.
