@@ -1,4 +1,4 @@
-// Regenera govern.json, parlament.json, diputats.json, ajuntaments.json, municipis.json, eleccions-municipals.json, mapa-municipis.json, agenda.json, activitat.json, ajuts.json, pressupost.json, contractes.json, adjudicataris.json i oposicions.json des de les fonts oficials, amb la còpia de cada resposta:
+// Regenera govern.json, parlament.json, diputats.json, ajuntaments.json, municipis.json, eleccions-municipals.json, mapa-municipis.json, agenda.json, activitat.json, ajuts.json, pressupost.json, contractes.json, adjudicataris.json, oposicions.json i acords-govern.json des de les fonts oficials, amb la còpia de cada resposta:
 //   node src/dades.ts [carpeta]
 // La carpeta és dades/ si no se'n diu cap altra. Primer ho llegeix i ho comprova tot, i després ho
 // escriu. Si una font no respon, se'n manté el que s'hi va publicar l'última vegada i se'n deixa un
@@ -31,6 +31,7 @@ try {
       'contractes.json': contractes,
       'adjudicataris.json': adjudicataris,
       'oposicions.json': oposicions,
+      'acords-govern.json': acords,
     },
     fallades,
     incoherencies,
@@ -57,7 +58,8 @@ try {
       `Pressupost: ${pressupost.despeses.seccions.length} files d’entitat i secció (${pressupost.despeses.mes} ${pressupost.despeses.exercici}) i ` +
       `${pressupost.ingressos.capitols.length} d’entitat i capítol d’ingressos (${pressupost.ingressos.mes} ${pressupost.ingressos.exercici}). ` +
       `Contractes: ${contractes.files.reduce((n, f) => n + f.inscripcions, 0)} adjudicacions del ${contractes.any} en ${contractes.files.length} files d’organisme i procediment (dades del ${contractes.data_dades}), en ${adjudicataris.files.length} files d’organisme i adjudicatari. ` +
-      `Oposicions: ${oposicions.processos.length} processos de selecció amb el termini obert al CIDO.`,
+      `Oposicions: ${oposicions.processos.length} processos de selecció amb el termini obert al CIDO. ` +
+      `Acords del Govern: ${acords.sessions.reduce((n, s) => n + s.acords.length, 0)} en ${acords.sessions.length} sessions des del ${acords.inici} (dades del ${acords.data_dades}).`,
   );
   if (Object.keys(incoherencies).length > 0) process.exitCode = 4;
 } catch (error) {

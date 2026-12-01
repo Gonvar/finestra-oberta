@@ -5,6 +5,7 @@
 import { dia, nombre } from '../../dades/institucions.ts';
 import { eleccions, indicador, indicadors, municipis } from '../../dades/municipis.ts';
 import { escala } from '../../dades/municipis-vista.ts';
+import { terme } from '../com-funciona/termes.ts';
 
 const MUNICIPALS =
   'https://eleccions.gencat.cat/ca/informacio-electoral/preguntes-frequents/tipologia-deleccions/eleccions-municipals';
@@ -51,10 +52,7 @@ const senseHabitants = esglaons.reduce((n, e) => n + e.senseHabitants, 0);
 
 <details class="explica c-mun mig">
   <summary>Què vol dir «municipi del mig»?</summary>
-  <p>
-    Si ordenes els municipis d'un grup de menys a més habitants, és el que queda al mig. La meitat en tenen menys, i
-    l'altra meitat, més.
-  </p>
+  <p>{terme('municipi-del-mig').definicio}</p>
 </details>
 
 <p class="font-dada">

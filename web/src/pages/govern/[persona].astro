@@ -474,12 +474,15 @@ const desDe = `des del ${dia(t.nomenament)}`;
     border-radius: 0 4px 4px 0;
     background: var(--dad);
     transform-origin: left;
+  }
+
+  :global(.moviment) .diners[data-vist] .pista > span {
     transition: transform 700ms var(--ease-out) 200ms;
   }
 
   /* El que ja ha gastat surt quan la primera barra gairebé ha acabat: primer la part del total, després
      la part gastada, en l'ordre en què es llegeixen. */
-  .gastat .pista > span {
+  :global(.moviment) .diners[data-vist] .gastat .pista > span {
     transition-delay: 420ms;
   }
 

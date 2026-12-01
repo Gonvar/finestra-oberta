@@ -249,8 +249,8 @@ const esDiputat = (carrec: string) => carrec === 'Diputat' || carrec === 'Diputa
     box-shadow: inset 0 0 0 1px var(--hair);
     font-size: 0.9375rem;
     transition:
-      background-color var(--t-boto) var(--ease-out),
-      color var(--t-boto) var(--ease-out);
+      background-color var(--t-boto) ease,
+      color var(--t-boto) ease;
   }
 
   .opcio input:checked + span {
@@ -381,17 +381,6 @@ const esDiputat = (carrec: string) => carrec === 'Diputat' || carrec === 'Diputa
     gap: 0.25rem 0.75rem;
   }
 
-  .grup[open] .persones {
-    animation: obre var(--t-bloc) var(--ease-out);
-  }
-
-  @keyframes obre {
-    from {
-      opacity: 0;
-      transform: translateY(-4px);
-    }
-  }
-
   .persones li[hidden] {
     display: none;
   }
@@ -405,7 +394,7 @@ const esDiputat = (carrec: string) => carrec === 'Diputat' || carrec === 'Diputa
     border-radius: var(--r-m);
     color: inherit;
     text-decoration: none;
-    transition: background-color var(--t-boto) var(--ease-out);
+    transition: background-color var(--t-boto) ease;
   }
 
   @media (hover: hover) {
@@ -457,11 +446,5 @@ const esDiputat = (carrec: string) => carrec === 'Diputat' || carrec === 'Diputa
 
   .peu {
     margin-top: 1rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .grup[open] .persones {
-      animation: none;
-    }
   }
 </style>

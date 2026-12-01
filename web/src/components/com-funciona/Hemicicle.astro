@@ -136,7 +136,7 @@ const perGrup = parlamentAra.grups.map((_, g) => parlamentAra.seients.filter((s)
 
   /* L'entrada: els escons s'encenen en l'ordre del mapa de la font, amb intervals que s'escurcen, i
      l'hemicicle és ple en uns 800 ms. Sense moviment, hi són des del principi. */
-  circle {
+  :global(.moviment) .hemicicle[data-vist] circle {
     transition:
       opacity 260ms var(--ease-out),
       transform 260ms var(--ease-out);
@@ -175,14 +175,14 @@ const perGrup = parlamentAra.grups.map((_, g) => parlamentAra.seients.filter((s)
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transition: background-color 160ms var(--ease-out);
+    transition: background-color 160ms ease;
   }
 
   .grup.actiu {
     background: var(--bg-2);
   }
 
-  /* --ink-3 no arriba a l'AA sobre --bg-2 en text petit. */
+  /* El grup triat també es distingeix pel nom, més fosc. No és pel contrast: --ink-3 fa 5,12:1 sobre --bg-2. */
   .grup.actiu .nom {
     color: var(--ink-2);
   }

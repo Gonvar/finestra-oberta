@@ -2,6 +2,7 @@
 import Pagina from '../layouts/Pagina.astro';
 import '../styles/subpagines.css';
 import '../styles/pagines-text.css';
+import { terme } from '../components/com-funciona/termes.ts';
 ---
 
 <Pagina>
@@ -15,8 +16,7 @@ import '../styles/pagines-text.css';
       <details class="explica c-ciu entra" style="--ordre: 3">
         <summary>Què són les galetes?</summary>
         <p>
-          Petits fitxers que un web desa al teu navegador, per exemple per reconèixer-te quan hi tornes. En anglès,
-          <i lang="en">cookies</i>.
+          {terme('galetes').definicio} En anglès, <i lang="en">cookies</i>.
         </p>
       </details>
     </section>

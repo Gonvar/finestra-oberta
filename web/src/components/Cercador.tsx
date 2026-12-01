@@ -65,12 +65,15 @@ function Lupa() {
 
 export default function Cercador({ exemple, respostes, llocs, municipis, persones }: Props) {
   const [obert, setObert] = useState(false);
+  // Obrir i tancar amb ⌘K és una drecera: no s'anima, perquè es fa moltes vegades. Amb un clic, sí.
+  const [teclat, setTeclat] = useState(false);
   const [consulta, setConsulta] = useState('');
   const [camp, setCamp] = useState('');
   const desti = useRef<HTMLElement | null>(null);
 
   function obre(text: string) {
     setConsulta(text);
+    setTeclat(false);
     setObert(true);
   }
 
@@ -80,11 +83,13 @@ export default function Cercador({ exemple, respostes, llocs, municipis, persone
       if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         setConsulta('');
+        setTeclat(true);
         setObert((ara) => !ara);
       }
     }
     function boto() {
       setConsulta('');
+      setTeclat(false);
       setObert(true);
     }
     document.addEventListener('keydown', tecla);
@@ -186,8 +191,12 @@ export default function Cercador({ exemple, respostes, llocs, municipis, persone
 
       <Dialog.Root open={obert} onOpenChange={setObert} onOpenChangeComplete={enTancarse}>
         <Dialog.Portal>
-          <Dialog.Backdrop className="paleta-fons" />
-          <Dialog.Popup className="paleta" finalFocus={() => desti.current === null}>
+          <Dialog.Backdrop className="paleta-fons" data-teclat={teclat ? '' : undefined} />
+          <Dialog.Popup
+            className="paleta"
+            data-teclat={teclat ? '' : undefined}
+            finalFocus={() => desti.current === null}
+          >
             <Dialog.Title className="visualment-amagat">Cerca</Dialog.Title>
             <Command label="Cerca" shouldFilter={false}>
               <div className="paleta-camp">

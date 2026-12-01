@@ -15,7 +15,7 @@ const amplada = (p: number) => (maxim === 0 ? 0 : (p / maxim) * 100);
 
 // Les barres creixen una rere l'altra, de dalt a baix, en menys de mig segon encara que n'hi hagi 25. Els
 // intervals s'escurcen cap al final perquè les primeres, les que es miren, no facin esperar les altres.
-const ESTESA_MS = Math.min(480, 60 * (candidatures.length - 1));
+const ESTESA_MS = Math.min(480, 40 * (candidatures.length - 1));
 const retard = (i: number) =>
   candidatures.length === 1 ? 0 : Math.round(ESTESA_MS * (1 - (1 - i / (candidatures.length - 1)) ** 2));
 ---

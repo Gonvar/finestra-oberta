@@ -111,7 +111,7 @@ Segueix les skills de moviment de `.claude/skills/` (`review-animations`, `anima
 | `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Reservat; avui no el fa servir cap peça                  |
 | `--t-boto`      | 140ms                            | Estat de botons, xips i files                            |
 | `--t-bloc`      | 200ms                            | Targetes, menú, ressaltats                               |
-| `--t-entra`     | 420ms                            | Entrada de la pàgina (`.entra`), amb 40ms entre elements |
+| `--t-entra`     | 300ms                            | Entrada de la pàgina (`.entra`), amb 40ms entre elements |
 
 **Què es mou i per què:**
 
@@ -125,19 +125,21 @@ Segueix les skills de moviment de `.claude/skills/` (`review-animations`, `anima
 - Entrades de 300 a 700ms, amb `--ease-out`. Mai `ease-in` en una entrada.
 - Res no apareix des de `scale(0)`: una capa entra des de 0,96–0,98, i un punt o un seient, des de 0,4–0,6. Només les barres i les línies creixen des de zero.
 - Els retards escalonats d'un grup acaben d'arrencar en uns 600ms com a molt. En un grup llarg (escons, barres, quadrets), els intervals s'escurcen cap al final. Un compte de `data-compta` dura 900ms.
-- Canvis d'estat de 140 a 200ms (`--t-boto`, `--t-bloc`).
-- El moviment en passar per sobre només va dins de `@media (hover: hover)`: en una pantalla tàctil, el toc ja és un clic.
+- Canvis d'estat de 140 a 200ms (`--t-boto`, `--t-bloc`). Un canvi de color (en passar per sobre, en triar) va amb `ease`, i no amb `--ease-out`, que és per al que entra o es mou.
+- El moviment en passar per sobre només va dins de `@media (hover: hover) and (pointer: fine)`: en una pantalla tàctil, el toc ja és un clic.
 - Les entrades i els gràfics només animen `transform` i `opacity`. Un canvi d'estat pot fer la transició de `color`, `background-color`, `box-shadow` o `fill`. Mai `transition: all`.
 - Res no fa esperar ni amaga text: el text i els números finals són a l'HTML des del principi.
 
 **Les peces compartides ([Moviment.astro](web/src/components/Moviment.astro)):**
 
-- Si el moviment no és reduït, l'script posa `.moviment` a `<html>`. Sense aquesta classe, tot es veu sencer i quiet.
-- **`data-apareix`:** quan l'element entra a la vista (amb un marge del 12 % per baix) o quan el focus del teclat hi entra, rep `data-vist`, que no es treu mai. L'estat d'abans s'escriu amb `.moviment … [data-apareix]:not([data-vist])`, i la transició només al selector amb `[data-vist]`. Així res no s'esvaeix quan l'script arriba després del primer pintat. Si a dins hi ha enllaços, l'estat d'abans també exclou `:focus-within`: un element amb el focus no pot ser invisible.
+- Si el moviment no és reduït, un script del `<head>` ([Pagina.astro](web/src/layouts/Pagina.astro)) posa `.moviment` a `<html>` abans del primer pintat. Sense aquesta classe, tot es veu sencer i quiet.
+- **`data-apareix`:** quan l'element entra a la vista (amb un marge del 12 % per baix), rep `data-vist`, que no es treu mai. Quan hi entra el focus del teclat, rep `data-vist="teclat"`, i una regla de `global.css` hi anul·la les animacions i les transicions: surt sencer de cop. L'estat d'abans s'escriu amb `.moviment … [data-apareix]:not([data-vist])`, i la transició només al selector amb `[data-vist]`. Així, quan arriba `.moviment`, res no s'esvaeix. Si a dins hi ha enllaços, l'estat d'abans també exclou `:focus-within`: un element amb el focus no pot ser invisible.
 - **Barres (`.barra`):** les que no són dins d'un `[data-apareix]` creixen una vegada en 700ms quan hi arribes. Les que ja es veuen en carregar la pàgina es queden plenes. Canviar un filtre no les torna a fer créixer.
+- **`.revela`:** una entrada curta (de `translateY(8px)` i opacitat 0, en 300ms), una sola vegada, quan hi arribes. Tornar enrere no la desfà, i el que ja es veu en carregar no es mou.
 - **`data-compta`:** el número compta des de zero fins al valor que ja hi ha escrit, amb el mateix format català. Només compten els números de 10 o més que encara no es veuen. El lector de pantalla llegeix el valor final, i la xifra reserva l'amplada final perquè el text del costat no es mogui.
-- **Lligat al desplaçament** només hi ha `.revela` (una entrada curta, del 0 al 35 % de l'entrada a la vista) i els fils que marquen fins on has arribat (`PasAPas`, «Què ha decidit el Parlament»), tots dins de `@supports (animation-timeline: view())`.
-- **Moviment reduït:** desapareixen `.entra`, `.revela` i el fos entre pàgines, i cap transició no s'executa. **Sense JavaScript:** la pàgina és completa i quieta.
+- **Lligat al desplaçament** només hi ha els fils que marquen fins on has arribat (`PasAPas`, «Què ha decidit el Parlament»), dins de `@supports (animation-timeline: view())`.
+- **En imprimir**, l'script treu `.moviment` i els números que encara no han comptat tornen al valor final: el paper surt sencer.
+- **Moviment reduït:** desapareixen `.entra` i el fos entre pàgines, `.revela` no s'amaga, i cap transició no s'executa. **Sense JavaScript:** la pàgina és completa i quieta.
 
 ## 3. Components
 
@@ -270,16 +272,4 @@ Una regla nova surt d'una correcció o d'una decisió de la persona que porta el
 
 ### Pendent
 
-El codi encara no compleix aquestes regles. Es corregeixen al codi, no al document:
-
-- La transició és al selector de base, i no al de `[data-vist]`, a `Cadena`, `ComEsFaUnaLlei`, `BarresPressupost`, `QuiFaQue`, `Control`, els dos `Hemicicle`, l'organigrama del Govern i les barres de la fitxa d'una persona del Govern.
-- L'entrada dels passos de `ComEsFaUnaLlei` anima `background-color` i `color`.
-- A la navegació, el gir del logotip i la línia de la secció en passar per sobre no són dins de `@media (hover: hover)`.
-- `.revela` es desfà quan tornes enrere amb el desplaçament.
-- El cercador ([cercador.css](web/src/components/cercador.css)) fa servir valors fora dels tokens: radi de 22px i 12px, i ombres i fons amb la tinta antiga (`rgba(29, 29, 31, …)`). El mapa de municipis fa servir `#2a1500` per al to més fosc, i «Salta al contingut», un radi de 14px.
-- La navegació posa `.c-neutre` a l'agenda, una classe que no existeix (funciona perquè sense classe es fa servir la tinta).
-- Comentaris que no diuen el que diuen els tokens: a `global.css`, «text blanc a sobre: 5,9:1 o més» (`--dad` fa 5,32), i a l'hemicicle de «Com funciona», que `--ink-3` no arriba a l'AA sobre `--bg-2` (fa 5,12).
-- Dos pesos fora de l'escala: 550 a «Vull saber…» i 700 a la icona «?» de `.explica`.
-- El camp de cerca de municipis només té `--hair` com a límit, i el de l'agenda, `--hair` i `--ombra-1`, en lloc del contorn de `--ink-3`.
-- Dues explicacions no surten del glossari: «municipi del mig» (`Escala`) i «Què són les galetes?» (privadesa).
-- En imprimir, els gràfics que encara no s'han vist surten a mig dibuixar. Només `CentEuros` i els passos de «Diners» tenen `@media print`.
+Ara no hi ha cap desajust conegut entre aquest document i el codi. Quan se'n trobi un, s'apunta aquí i es corregeix al codi, no al document.

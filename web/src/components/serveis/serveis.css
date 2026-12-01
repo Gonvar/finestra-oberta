@@ -440,7 +440,7 @@
 
 /* Les files que entren en filtrar o en demanar-ne més: totes alhora i curt, perquè filtrar es fa moltes
    vegades i el resultat ha de ser-hi de seguida. Comencen ja mig visibles, per no deixar la llista en
-   blanc ni un instant. */
+   blanc ni un instant. Quan el canvi ve del teclat, llista.ts no les marca amb .nova i no es fonen. */
 @keyframes fila-nova {
   from {
     opacity: 0.3;

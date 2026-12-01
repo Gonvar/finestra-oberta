@@ -329,10 +329,13 @@ const retard = (i: number) => 240 + Math.round(320 * (1 - (1 - i / ultim) ** 2))
 
   .nomena::before {
     transform-origin: top;
+  }
+
+  :global(.moviment) .organigrama[data-vist] .nomena::before {
     transition: transform 360ms var(--ease-out) 140ms;
   }
 
-  .nomena span {
+  :global(.moviment) .organigrama[data-vist] .nomena span {
     transition: opacity 240ms var(--ease-out) 260ms;
   }
 

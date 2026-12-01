@@ -1,7 +1,7 @@
 /* La base visual de tota la web. Els colors tenen significat: cada institució en té un, i cap altre
    color no decora. Totes les parelles de text i fons d'aquest fitxer passen l'AA de WCAG 2.2. */
 :root {
-  /* Institucions. Text blanc a sobre: 5,9:1 o més. Sobre el seu tint: 4,6:1 o més. */
+  /* Institucions. Text blanc a sobre: 5,3:1 o més. Sobre el seu tint: 4,6:1 o més. */
   --gov: #1f5bd8;
   --gov-tint: #eaf0fc;
   --par: #a3192f;
@@ -43,7 +43,7 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --t-boto: 140ms;
   --t-bloc: 200ms;
-  --t-entra: 420ms;
+  --t-entra: 300ms;
 
   color-scheme: light;
   font-family: var(--font);
@@ -261,7 +261,7 @@ a.targeta,
   transition: transform var(--t-bloc) var(--ease-out);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   a.targeta:hover,
   .targeta.enllac:hover {
     transform: translateY(-2px);
@@ -273,9 +273,11 @@ a.targeta,
   }
 }
 
+/* En prémer, respon al ritme d'un botó; la tornada es queda amb el temps de la targeta. */
 a.targeta:active,
 .targeta.enllac:active {
   transform: scale(0.985);
+  transition-duration: var(--t-boto);
 }
 
 .boto {
@@ -356,7 +358,7 @@ a.targeta:active,
   background: var(--color, var(--ink));
   color: #fff;
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 650;
 }
 
 .explica[open] > summary::before {
@@ -462,7 +464,7 @@ a.targeta:active,
   left: var(--marge-e);
   z-index: 40;
   padding: 0.75rem 1rem;
-  border-radius: 14px;
+  border-radius: var(--r-m);
   background: var(--ink);
   color: #fff;
   font-weight: 600;
@@ -514,13 +516,17 @@ html {
   animation-delay: calc(var(--ordre, 0) * 40ms);
 }
 
-/* El que apareix en arribar-hi amb el desplaçament. Sense suport, es veu des del principi. */
-@supports (animation-timeline: view()) {
-  .revela {
-    animation: entra linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 35%;
-  }
+/* El que apareix en arribar-hi amb el desplaçament, una sola vegada (components/Moviment.astro): tornar enrere
+   no el desfà. */
+.moviment .revela[data-apareix]:not([data-vist]) {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.moviment .revela[data-apareix][data-vist] {
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
 }
 
 /* Per a les barres que creixen amb una entrada coreografiada del seu component (portada, pressupost). */
@@ -540,9 +546,20 @@ html {
   transition: transform 700ms var(--ease-out);
 }
 
+/* El que es mostra perquè hi ha arribat el focus del teclat surt sencer de cop: el focus no pot quedar sobre
+   una cosa que encara entra, i el teclat no espera cap moviment. */
+.moviment [data-vist='teclat'],
+.moviment [data-vist='teclat']::before,
+.moviment [data-vist='teclat']::after,
+.moviment [data-vist='teclat'] *,
+.moviment [data-vist='teclat'] *::before,
+.moviment [data-vist='teclat'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .entra,
-  .revela {
+  .entra {
     animation: none;
   }
 

@@ -135,6 +135,12 @@ export const termes: Terme[] = [
     definicio: 'Una persona nomenada per l’administració, amb una feina que es regula per llei.',
   },
   {
+    id: 'galetes',
+    nom: 'Galetes',
+    definicio:
+      'Petits fitxers que un web desa al teu navegador, per exemple per reconèixer-te quan hi tornes.',
+  },
+  {
     id: 'gastat',
     nom: 'Gastat (pressupost executat)',
     definicio:
@@ -237,6 +243,12 @@ export const termes: Terme[] = [
     nom: 'Moció de censura',
     definicio:
       'La votació amb què el Parlament pot fer cessar el president o la presidenta de la Generalitat.',
+  },
+  {
+    id: 'municipi-del-mig',
+    nom: 'Municipi del mig',
+    definicio:
+      'Si ordenes els municipis d’un grup de menys a més habitants, és el que queda al mig. La meitat en tenen menys, i l’altra meitat, més.',
   },
   {
     id: 'oposicio',
