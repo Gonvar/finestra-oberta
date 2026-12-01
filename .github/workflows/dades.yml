@@ -120,15 +120,13 @@ jobs:
     needs: genera
     if: needs.genera.outputs.hi-ha && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    # Inclou els resums de les sessions noves amb l'API d'Anthropic. La primera vegada en són unes 60,
-    # d'uns 20 s cadascun: amb un límit massa curt no es publicarien mai, perquè no es desen fins al final.
-    timeout-minutes: 60
+    timeout-minutes: 10
     environment: dades
     permissions:
       id-token: write
       attestations: write
     steps:
-      # El codi de main, per fer els resums. Sense credencials: aquest job ja té la clau de `dades`.
+      # El codi de main, per publicar els resums.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: codi
@@ -140,28 +138,12 @@ jobs:
         with:
           name: dades
           path: nou
-      # Abans d'escriure la clau de `dades`: aquest pas executa codi del repositori i només ha de veure
-      # la clau de l'API, que és un secret de l'entorn `dades`, com la de desplegament, i només s'obre
-      # per a main. Els resums publicats es llegeixen de la branca pública sense credencials (el
-      # repositori és públic, com suposa la compilació de la web), i es reaprofiten els que encara
-      # corresponen a la seva sessió (vegeu src/resums.ts). Una execució amb un codi de dades que ja no
-      # és el de main no gasta crides: no la deixaria publicar.
-      - name: Resumeix les sessions del Ple
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # Els resums els escriu un model a part i són a fonts/resums-ple.json. Aquest pas només comprova que
+      # corresponen als punts publicats (vegeu src/resums.ts) i no fa cap crida a la xarxa.
+      - name: Publica els resums de les sessions del Ple
         run: |
-          REPO="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
           codi/.github/codi-de-dades-de-main.sh codi
-          if git ls-remote --exit-code "$REPO" refs/heads/dades; then
-            git clone --depth=1 --branch dades "$REPO" publicades
-          elif [ $? -ne 2 ]; then
-            exit 1
-          fi
-          if [ -f publicades/resums.json ]; then
-            node codi/src/resumeix.ts nou publicades/resums.json
-          else
-            node codi/src/resumeix.ts nou
-          fi
+          node codi/src/resumeix.ts nou codi/fonts/resums-ple.json
       - name: Comprova que són les dades més noves
         env:
           CLAU: ${{ secrets.DADES_CLAU_DESPLEGAMENT }}

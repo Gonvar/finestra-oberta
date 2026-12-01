@@ -1,4 +1,4 @@
-// Els resums de les sessions del Ple que escriu un model d'IA (vegeu docs/resums.md i NEUTRALITAT.md §5).
+// Els resums de les sessions del Ple escrits per un model d'IA (vegeu docs/resums.md i NEUTRALITAT.md §5).
 import publicats from '../../../dades/resums.json' with { type: 'json' };
 import type { Resums } from '../../../src/resums.ts';
 import type { Sessio } from './activitat.ts';
@@ -10,7 +10,7 @@ export const resums = publicats as Resums;
  * nou atura el build, perquè no surti a la web amb l'identificador de l'API.
  */
 const NOMS: Record<string, string> = {
-  'claude-haiku-5-5': 'Claude Haiku 5.5',
+  'claude-sonnet-5-5': 'Claude Sonnet 5.5',
 };
 
 export function nomDelModel(model: string) {
