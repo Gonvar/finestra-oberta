@@ -1,7 +1,7 @@
 ---
 // Com es tria qui governa un ajuntament: de la papereta a l'alcaldia. Les xifres surten de les dades;
 // les regles, de la llei electoral i de la Generalitat, enllaçades al peu.
-import { dia, nombre } from '../../dades/institucions.ts';
+import { nombre } from '../../dades/institucions.ts';
 import { eleccions, llistesObertes, municipis } from '../../dades/municipis.ts';
 import { totalRegidors } from '../../dades/municipis-vista.ts';
 import Cadena from '../comu/Cadena.astro';
@@ -85,9 +85,7 @@ const obertes = municipis.filter((m) => llistesObertes(m.candidatures)).length;
 </div>
 
 <p class="font-dada">
-  Font dels regidors i els municipis: <a href={eleccions.url}>eleccions municipals, vots</a>, actualitzades el {
-    dia(eleccions.data_dades)
-  }. Com es tria l'alcalde: <a href={LOREG}>llei orgànica del règim electoral general</a>, article 196. Llistes obertes i
+  Font dels regidors i els municipis: <a href={eleccions.url}>eleccions municipals del {eleccions.any}, vots</a>. Com es tria l'alcalde: <a href={LOREG}>llei orgànica del règim electoral general</a>, article 196. Llistes obertes i
   consell obert: <a href={MUNICIPALS}>eleccions.gencat.cat</a>.
 </p>
 

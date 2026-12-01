@@ -1,6 +1,6 @@
-// Els processos de selecció de personal de les administracions catalanes que tenen el termini de
-// presentació obert, del CIDO (Cercador d'informació i documentació oficials) de la Diputació de
-// Barcelona. No és un servidor MCP: src/dades.ts ho desa a la branca `dades`. Tots els processos
+// Els processos de selecció de personal de les administracions a Catalunya, també les de l'Estat,
+// que tenen el termini de presentació obert, del CIDO (Cercador d'informació i documentació
+// oficials) de la Diputació de Barcelona. No és un servidor MCP: src/dades.ts ho desa a la branca `dades`. Tots els processos
 // tenen els mateixos camps: el que la font no dona és null.
 import { getJson, SourceError, type Fetch } from './comun.ts';
 
@@ -125,7 +125,7 @@ export async function construirOposicions(fetchImpl: Fetch, avui: string) {
     font: "CIDO, Cercador d'informació i documentació oficials (Diputació de Barcelona)",
     url: 'https://cido.diba.cat/oposicions',
     data_consulta: avui,
-    nota: 'Els processos de selecció de personal (oposicions, concursos i borses de treball) de les administracions catalanes que el CIDO marca amb el termini de presentació obert el dia de la consulta. L’estat el posa el CIDO, i no es compara amb les dates. Els camps són tal com els escriu la font; el que no dona és null. Si un procés no té data de finalització, observacions_termini sol dir per què (per exemple, que és obert permanentment). Van ordenats per la data de finalització, els que no en tenen al final, i després per l’identificador del CIDO.',
+    nota: 'Els processos de selecció de personal (oposicions, concursos i borses de treball) de les administracions a Catalunya que el CIDO marca amb el termini de presentació obert el dia de la consulta. No són només de les administracions catalanes: n’hi ha de l’Estat i d’altres entitats públiques, i `ambit` diu de quin tipus és cada una, tal com el classifica el CIDO. L’estat el posa el CIDO, i no es compara amb les dates. Els camps són tal com els escriu la font; el que no dona és null. Si un procés no té data de finalització, observacions_termini sol dir per què (per exemple, que és obert permanentment). Van ordenats per la data de finalització, els que no en tenen al final, i després per l’identificador del CIDO.',
     processos: llista.sort(
       (a, b) =>
         Number(a.fi === null) - Number(b.fi === null) ||

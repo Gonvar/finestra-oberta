@@ -2,7 +2,7 @@
 // Quants regidors té cada ajuntament: tants com diu l'escala de la llei segons els habitants. Aquí no es
 // copia l'escala, es compta: quants municipis van escollir cada nombre de regidors, i quants habitants té
 // el municipi del mig de cada grup.
-import { dia, nombre } from '../../dades/institucions.ts';
+import { nombre } from '../../dades/institucions.ts';
 import { eleccions, indicador, indicadors, municipis } from '../../dades/municipis.ts';
 import { escala } from '../../dades/municipis-vista.ts';
 import { terme } from '../com-funciona/termes.ts';
@@ -56,9 +56,7 @@ const senseHabitants = esglaons.reduce((n, e) => n + e.senseHabitants, 0);
 </details>
 
 <p class="font-dada">
-  Regidors: suma dels de cada candidatura, <a href={eleccions.url}>eleccions municipals</a>, {
-    dia(eleccions.data_dades)
-  }. Habitants: <a href={indicadors.url}>Idescat, El municipi en xifres</a>.{
+  Regidors: suma dels de cada candidatura, <a href={eleccions.url}>eleccions municipals del {eleccions.any}</a>. Habitants: <a href={indicadors.url}>Idescat, El municipi en xifres</a>.{
     senseHabitants > 0 && ` L'Idescat no dona els habitants de ${nombre(senseHabitants)} municipis.`
   }{' '}
   L'escala oficial: <a href={MUNICIPALS}>eleccions.gencat.cat</a>.

@@ -9,6 +9,7 @@ import {
   llegirLlista,
   NORMATIVA,
   SESSIONS_ORGANS,
+  unaConvalidacio,
 } from './activitat.ts';
 import type { Fetch } from './comun.ts';
 
@@ -242,4 +243,49 @@ test('les normes fallen si a una fila li falta un camp', async () => {
     ]);
   };
   await assert.rejects(construirNormes(fetchImpl, '2024-06-10'), /no té vig_ncia_de_la_norma/);
+});
+
+test('un decret llei convalidat i tramitat com a projecte de llei compta una sola convalidació', () => {
+  const { punts } = llegirAcords(
+    acords([
+      punt(
+        1,
+        'Decret llei 6/2026, d’exemple',
+        '200-00028/15',
+        "Es convalida el Decret llei i se n'acorda la tramitació com a projecte de llei pel procediment d'urgència.",
+      ),
+      punt(
+        2,
+        'Decret llei 6/2026, d’exemple',
+        '203-00035/15',
+        "Es valida el Decret llei i se n'acorda la tramitació com a projecte de llei.",
+      ),
+      punt(
+        3,
+        'Decret llei 7/2026, d’un altre exemple',
+        '203-00036/15',
+        'Es convalida el Decret llei.',
+      ),
+      punt(
+        4,
+        'Decret llei 8/2026, sense el punt del decret',
+        '200-00029/15',
+        "Es convalida el Decret llei i se n'acorda la tramitació com a projecte de llei.",
+      ),
+      punt(5, 'Decret llei 9/2026, derogat', '203-00037/15', 'Es deroga el Decret llei.'),
+      punt(
+        6,
+        'Decret llei 9/2026, derogat',
+        '200-00030/15',
+        "Es convalida el Decret llei i se n'acorda la tramitació com a projecte de llei.",
+      ),
+    ]),
+    'u',
+  );
+  const resultat = unaConvalidacio(punts);
+  assert.deepEqual(
+    resultat.map((p) => p.resultat),
+    [null, 'convalidat', 'convalidat', 'convalidat', 'derogat', 'convalidat'],
+  );
+  assert.equal(resultat[0]!.acord, punts[0]!.acord);
 });
