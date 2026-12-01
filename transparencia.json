@@ -12,7 +12,7 @@
   "viatges": {
     "font": "Dades obertes de Catalunya: Viatges a l’estranger dels alts càrrecs i personal directiu de la Generalitat de Catalunya (Direcció General de Govern Obert)",
     "url": "https://analisi.transparenciacatalunya.cat/d/5kte-hque",
-    "data_dades": "2026-11-25"
+    "data_dades": "2026-12-01"
   },
   "nota": "L’agenda i els viatges compten des del nomenament de cada persona en el càrrec actual. Les despeses dels viatges es publiquen quan s’han validat, i sense_despeses diu quants viatges encara no en tenen. Segons la relació, l’import d’un viatge pot incloure el de la comitiva. Qui encara no surt a l’agenda, que es publica per trimestres, no té el camp agenda. darrera_entrada és el dia de la fila més recent de cada persona, també si és «-».",
   "persones": [
@@ -111,9 +111,9 @@
         ]
       },
       "viatges": {
-        "viatges": 14,
+        "viatges": 15,
         "sense_despeses": 0,
-        "despeses": 618334.11,
+        "despeses": 748065.94,
         "darrers": [
           {
             "inici": "2026-07-25",
@@ -121,6 +121,13 @@
             "destinacio": "Hanoi (Vietnam)/Da Nang (Vietnam)/Ho Chi Minh City (Vietnam)Hanoi (Singapur)/Da Nang (Singapur)/Ho Chi Minh City (Singapur)",
             "motiu": "Viatge oficial del President a Vietnam i Singapur del 25 al 30/07/2026",
             "despeses": 102240.98
+          },
+          {
+            "inici": "2026-05-12",
+            "fi": "2026-05-16",
+            "destinacio": "San Francisco (Estats Units, els)/Sacramento (Estats Units, els)/Los Angeles (Estats Units, els)",
+            "motiu": "Viatge oficial del President a Califòrnia del 12 al 16/05/2026",
+            "despeses": 129731.83
           },
           {
             "inici": "2025-11-29",
@@ -142,13 +149,6 @@
             "destinacio": "Roma (Itàlia)",
             "motiu": "Viatge institucional del President a Roma, amb motiu de l'audiència privada amb Sa Santedat el Papa Lleó XIV, de diverses reunions institucionals, de la conferència del President a la Facultat de Ciències Polítiques de la Università de la Sapienza i de la inauguració de l'exposició del mil·lenari de Montserrat.",
             "despeses": 33028.28
-          },
-          {
-            "inici": "2025-09-25",
-            "fi": "2025-09-25",
-            "destinacio": "Londres (Regne Unit)",
-            "motiu": "Viatge institucional del President a Londres, amb motiu de la participació en la conferència d'Apple sobre Salut Digital, entrevista amb el The Times i Trobada amb empresaris catalans",
-            "despeses": 18828.31
           }
         ]
       }
@@ -1907,13 +1907,7 @@
         "darrers": [
           {
             "data": "2026-03-04",
-            "grup": "Plataforma d'usuaris Avant Catalunya",
-            "activitat": "Reunió",
-            "tema": "Reunió, per Teams, informativa i de seguiment sobre la situació de Rodalies amb diferents plataformes d'usuaris de Rodalies i Renfe"
-          },
-          {
-            "data": "2026-03-04",
-            "grup": "Associació per a la Promoció del Transport Públic",
+            "grup": "Grup Perquè no ens fotin el tren",
             "activitat": "Reunió",
             "tema": "Reunió, per Teams, informativa i de seguiment sobre la situació de Rodalies amb diferents plataformes d'usuaris de Rodalies i Renfe"
           },
@@ -1925,7 +1919,13 @@
           },
           {
             "data": "2026-03-04",
-            "grup": "Grup Perquè no ens fotin el tren",
+            "grup": "Associació per a la Promoció del Transport Públic",
+            "activitat": "Reunió",
+            "tema": "Reunió, per Teams, informativa i de seguiment sobre la situació de Rodalies amb diferents plataformes d'usuaris de Rodalies i Renfe"
+          },
+          {
+            "data": "2026-03-04",
+            "grup": "Plataforma d'usuaris Avant Catalunya",
             "activitat": "Reunió",
             "tema": "Reunió, per Teams, informativa i de seguiment sobre la situació de Rodalies amb diferents plataformes d'usuaris de Rodalies i Renfe"
           },
