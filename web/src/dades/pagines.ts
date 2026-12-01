@@ -54,6 +54,17 @@ export const pagines: Pagina[] = [
     },
   },
   {
+    ruta: '/parlament/iniciatives/',
+    titol: 'Lleis proposades al Parlament · Finestra Oberta',
+    descripcio:
+      'Les lleis que proposen el Govern, els grups parlamentaris i la ciutadania en aquesta legislatura, i en quin punt són.',
+    previsualitzacio: {
+      titol: 'Quines lleis s’han proposat al Parlament',
+      frase: 'Qui les proposa i en quin punt són, amb dades del Parlament de Catalunya.',
+      institucio: 'par',
+    },
+  },
+  {
     ruta: '/govern/',
     titol: 'Govern · Finestra Oberta',
     descripcio: 'Qui forma el Govern de la Generalitat, què porta cadascú, quant pressupost té cada departament i què cobren.',
