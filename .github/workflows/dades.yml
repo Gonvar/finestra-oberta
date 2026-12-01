@@ -94,7 +94,6 @@ jobs:
           git add -A
           # data_consulta canvia cada dia. Si és l'únic que ha canviat a la composició, no hi ha res de
           # nou per desar. L'agenda sí que es desa cada dia: la web en treu quins actes ja han passat.
-          # Per això també es tornen a provar cada dia els resums que no s'han pogut fer.
           # Una font que deixa de respondre, o que hi torna, també és un canvi: procedencia.json ho diu,
           # encara que els JSON siguin els mateixos.
           FALLADES='[.grups | to_entries[] | [.key, .value.fallada]]'

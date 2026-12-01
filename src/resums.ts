@@ -149,13 +149,15 @@ export function construirResums(sessions: Sessio[], escrits: Escrits): Resums {
   for (const sessio of sessions) {
     const escrit = perSessio.get(sessio.numero);
     const actual = empremta(sessio);
+    if (escrit === undefined) {
+      sense_resum.push({ sessio: sessio.numero, empremta: actual, motiu: 'Encara no té resum.' });
+      continue;
+    }
     const motiu =
-      escrit === undefined
-        ? 'Encara no té resum.'
-        : escrit.empremta !== actual || escrit.data !== sessio.data
-          ? 'El resum és d’uns punts, unes instruccions o un model que ja no són els d’ara.'
-          : motiuPerNoPublicar(escrit.text, sessio);
-    if (motiu === null) resums.push({ ...escrit!, font: sessio.url, model: MODEL });
+      escrit.empremta !== actual || escrit.data !== sessio.data
+        ? 'El resum és d’uns punts, unes instruccions o un model que ja no són els d’ara.'
+        : motiuPerNoPublicar(escrit.text, sessio);
+    if (motiu === null) resums.push({ ...escrit, font: sessio.url, model: MODEL });
     else sense_resum.push({ sessio: sessio.numero, empremta: actual, motiu });
   }
   return { avis: AVIS, model: MODEL, instruccions: INSTRUCCIONS, resums, sense_resum };

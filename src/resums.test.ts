@@ -120,3 +120,13 @@ test('les instruccions demanen com a màxim 299 paraules i un sol paràgraf', ()
   assert.match(INSTRUCCIONS, /com a màxim 299 paraules/);
   assert.match(INSTRUCCIONS, /un sol paràgraf/);
 });
+
+test("un resum d'una sessió que ja no és a l'activitat no es publica", () => {
+  const [a, b] = [sessio(1), sessio(2)];
+  const { resums, sense_resum } = construirResums([a!], { resums: [escrit(a!), escrit(b!)] });
+  assert.deepEqual(
+    resums.map((r) => r.sessio),
+    [1],
+  );
+  assert.deepEqual(sense_resum, []);
+});
