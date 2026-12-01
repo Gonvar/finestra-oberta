@@ -66,6 +66,9 @@ const retard = (i: number) => 240 + Math.round(320 * (1 - (1 - i / ultim) ** 2))
       <p class="font-dada entra" style="--ordre: 4">
         Font: <a href={govern.url}>Relació d'alts càrrecs</a>, actualitzades el {dia(govern.data_dades)}.
       </p>
+      <p class="mes-carrecs entra" style="--ordre: 5">
+        <a class="boto" href="/govern/carrecs/">Tots els alts càrrecs i els seus sous</a>
+      </p>
     </section>
 
     <section class="seccio" aria-labelledby="cami-titol">
@@ -188,6 +191,10 @@ const retard = (i: number) => 240 + Math.round(320 * (1 - (1 - i / ultim) ** 2))
 </Pagina>
 
 <style>
+  .mes-carrecs {
+    margin-top: 1.25rem;
+  }
+
   .xifres {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   }

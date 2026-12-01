@@ -12,6 +12,7 @@ export const grups: Grup[] = [
     enllacos: [
       { nom: 'Com funciona', href: '/com-funciona/', color: 'ciu' },
       { nom: 'Govern', href: '/govern/', color: 'gov' },
+      { nom: 'Alts càrrecs i sous', href: '/govern/carrecs/', color: 'gov' },
       { nom: 'Parlament', href: '/parlament/', color: 'par' },
       { nom: 'Municipis', href: '/municipis/', color: 'mun' },
       { nom: 'Eleccions', href: '/eleccions/' },
