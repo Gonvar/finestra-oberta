@@ -1,7 +1,7 @@
 // Els fitxers de la branca `dades` tal com hi són, byte a byte, i comprovats: cadascun ha de tenir
 // l'empremta que en diu procedencia.json, o el build falla.
-import { createHash } from 'node:crypto';
 import { signats, type Procedencia } from '../mcp/dades.ts';
+import { comprovaEmpremtes } from '../mcp/versio.ts';
 
 const fitxers = import.meta.glob<string>('../../../dades/*.json', {
   query: '?raw',
@@ -17,11 +17,7 @@ export function contingut(fitxer: string) {
 
 export const procedencia = JSON.parse(contingut('procedencia.json')) as Procedencia;
 
-for (const { fitxer, sha256 } of signats(procedencia)) {
-  const empremta = createHash('sha256').update(contingut(fitxer)).digest('hex');
-  if (empremta !== sha256)
-    throw new Error(`${fitxer} té l'empremta ${empremta}, i procedencia.json diu ${sha256}.`);
-}
+comprovaEmpremtes(procedencia, contingut);
 
 /** Cloudflare no serveix fitxers de més de 25 MiB; la CI falla si a dist n'hi ha cap de més de 20. */
 const MIDA_MAXIMA = 20 * 1024 * 1024;

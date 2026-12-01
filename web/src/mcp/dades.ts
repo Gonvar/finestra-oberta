@@ -9,7 +9,8 @@ type Objecte = { [camp: string]: Valor };
 export type Llegeix = (cami: string) => Promise<string>;
 
 export const WEB = 'https://finestraoberta.cat';
-const BRANCA = 'https://raw.githubusercontent.com/Gonvar/finestra-oberta/dades';
+/** La branca signada: on enllaça la verificació dels fitxers que la web compila. */
+export const BRANCA = 'https://raw.githubusercontent.com/Gonvar/finestra-oberta/dades';
 const COM_VERIFICAR =
   'https://github.com/Gonvar/finestra-oberta/blob/main/docs/institucions.md#com-comprovar-que-les-dades-s%C3%B3n-de-la-font';
 
@@ -213,16 +214,19 @@ function limita<T>(resposta: T): T {
   return resposta;
 }
 
-/** D'on surt un conjunt i com verificar-lo: el que acompanya cada resposta. */
-export function context(nom: string, sha256: string, dades: Valor) {
+/**
+ * D'on surt un conjunt i com verificar-lo: el que acompanya cada resposta. `base` és on hi ha el
+ * fitxer signat i el seu procedencia.json: la branca, o la versió publicada a R2, i no /dades/, perquè
+ * Cloudflare no serveix fitxers de més de 25 MiB.
+ */
+export function context(nom: string, sha256: string, dades: Valor, base: string) {
   return {
     conjunt: nom,
     fonts: fonts(dades),
     verificacio: {
-      // La branca signada, i no /dades/: Cloudflare no serveix fitxers de més de 25 MiB.
-      fitxer: `${BRANCA}/${nom}.json`,
+      fitxer: `${base}/${nom}.json`,
       sha256,
-      procedencia: `${BRANCA}/procedencia.json`,
+      procedencia: `${base}/procedencia.json`,
       com_verificar: COM_VERIFICAR,
     },
   };
@@ -232,11 +236,15 @@ export function context(nom: string, sha256: string, dades: Valor) {
  * La llista de conjunts, que la web genera en compilar-se a /conjunts.json. Així llistar_conjunts no
  * ha d'analitzar tots els fitxers, que són molts megabytes, a cada Worker nou.
  */
-export function cataleg(procedencia: Procedencia, llegeix: (fitxer: string) => Valor) {
+export function cataleg(
+  procedencia: Procedencia,
+  llegeix: (fitxer: string) => Valor,
+  base: string,
+) {
   return {
     // Cada font es llegeix el seu dia: si una no respon, se'n mantenen les dades d'un dia anterior.
     conjunts: signats(procedencia).map(({ fitxer, sha256, data_consulta }) => ({
-      ...context(fitxer.replace(/\.json$/, ''), sha256, llegeix(fitxer)),
+      ...context(fitxer.replace(/\.json$/, ''), sha256, llegeix(fitxer), base),
       data_consulta,
     })),
   };
@@ -271,7 +279,13 @@ type Arrel = ReturnType<typeof context> & {
 const CLAU = /^[a-z0-9_-]+$/i;
 
 /** Els trossos d'un conjunt, pel camí que tenen a /conjunts/. */
-export function trossos(nom: string, sha256: string, dades: Valor, data_consulta: string) {
+export function trossos(
+  nom: string,
+  sha256: string,
+  dades: Valor,
+  data_consulta: string,
+  base: string,
+) {
   if (!esObjecte(dades)) throw new SourceError(`${nom}.json no és un objecte.`);
   const fitxers: Record<string, Valor> = {};
   const claus: Arrel['claus'] = {};
@@ -317,7 +331,7 @@ export function trossos(nom: string, sha256: string, dades: Valor, data_consulta
     };
   }
   const arrel: Arrel = {
-    ...context(nom, sha256, dades),
+    ...context(nom, sha256, dades, base),
     data_consulta,
     estructura: estructura(dades),
     claus,
