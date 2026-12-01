@@ -1,17 +1,14 @@
-// Sessions i respostes sintètiques, amb la forma d'activitat.json i de l'API de Messages. Els títols
-// són inventats.
+// Sessions sintètiques, amb la forma d'activitat.json. Els títols són inventats.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { Fetch } from './comun.ts';
 import {
-  BUITS,
   construirResums,
   empremta,
   entrada,
   INSTRUCCIONS,
   MODEL,
-  ResumError,
-  resumeix,
+  motiuPerNoPublicar,
+  type Escrit,
   type Sessio,
 } from './resums.ts';
 
@@ -26,29 +23,13 @@ const sessio = (numero: number, acord = "S'aprova la Moció."): Sessio => ({
   ],
 });
 
-const resposta = (text: string, stop_reason = 'end_turn') =>
-  new Response(
-    JSON.stringify({
-      model: MODEL,
-      stop_reason,
-      content: [
-        { type: 'thinking', thinking: '', signature: 'x' },
-        { type: 'text', text },
-      ],
-    }),
-    { status: 200, headers: { 'content-type': 'application/json' } },
-  );
-
-/** Un fetch fals que desa cada petició i respon amb `respon`. */
-function api(respon: (cos: { messages: { content: string }[] }) => Response) {
-  const peticions: { url: string; init: RequestInit; cos: Record<string, unknown> }[] = [];
-  const fetchImpl: Fetch = async (input, init) => {
-    const cos = JSON.parse(String(init!.body));
-    peticions.push({ url: String(input), init: init!, cos });
-    return respon(cos);
-  };
-  return { fetchImpl, peticions };
-}
+const escrit = (s: Sessio, text = 'El Ple va aprovar una moció sobre els trens.'): Escrit => ({
+  sessio: s.numero,
+  data: s.data,
+  generat: '2026-12-01',
+  empremta: empremta(s),
+  text,
+});
 
 test("l'entrada només porta la sessió i els punts, amb l'acord tal com és", () => {
   assert.equal(
@@ -59,185 +40,93 @@ test("l'entrada només porta la sessió i els punts, amb l'acord tal com és", (
   );
 });
 
-test('demana el resum amb el model, les instruccions publicades i sense temperatura', async () => {
-  const { fetchImpl, peticions } = api(() => resposta('El Ple va parlar dels trens.'));
-  assert.deepEqual(await resumeix(fetchImpl, 'clau', sessio(7)), {
-    model: MODEL,
-    text: 'El Ple va parlar dels trens.',
+test("l'empremta canvia si canvien els punts de la sessió", () => {
+  assert.notEqual(empremta(sessio(7)), empremta(sessio(7, 'Es rebutja la Moció.')));
+  assert.equal(empremta(sessio(7)), empremta(sessio(7)));
+});
+
+test('el resum escrit per a una sessió es publica amb el model, la font i les instruccions', () => {
+  const s = sessio(7);
+  const { resums, sense_resum, model, instruccions } = construirResums([s], {
+    resums: [escrit(s)],
   });
-  const [p] = peticions;
-  assert.equal(p!.url, 'https://api.anthropic.com/v1/messages');
-  assert.equal((p!.init.headers as Record<string, string>)['x-api-key'], 'clau');
-  assert.equal(p!.cos.model, MODEL);
-  assert.equal(p!.cos.system, INSTRUCCIONS);
-  assert.equal('temperature' in p!.cos, false);
-  assert.deepEqual(p!.cos.messages, [{ role: 'user', content: entrada(sessio(7)) }]);
+  assert.deepEqual(sense_resum, []);
+  assert.deepEqual(resums, [{ ...escrit(s), font: s.url, model: MODEL }]);
+  assert.equal(model, MODEL);
+  assert.equal(instruccions, INSTRUCCIONS);
 });
 
-test('no accepta un resum que valora, que queda tallat o que no arriba', async () => {
-  const casos: [Response, RegExp][] = [
-    [resposta('Va ser una sessió històrica.'), /històric/],
-    [resposta('Polèmica al Ple.'), /polèmica/],
-    [resposta('El Ple va', 'max_tokens'), /max_tokens/],
-    [resposta('   '), /cap text/],
-    [resposta('a'.repeat(2501)), /2501/],
-    [new Response('{"error":{"type":"overloaded_error"}}', { status: 529 }), /529/],
-    [new Response('{"res":1}', { status: 200 }), /forma esperada/],
-    [new Response('<html>', { status: 200 }), /no ha tornat JSON/],
-  ];
-  for (const [r, missatge] of casos)
-    await assert.rejects(
-      resumeix(async () => r, 'clau', sessio(7)),
-      (e: unknown) => e instanceof ResumError && missatge.test(e.message),
-    );
-});
-
-test('no confon una paraula que conté una valoració amb la valoració', async () => {
-  const text = 'Es va parlar de la prehistòria i de les històries dels museus.';
-  assert.equal((await resumeix(async () => resposta(text), 'clau', sessio(7))).text, text);
-});
-
-test('reaprofita els resums vigents i només demana els de les sessions noves o canviades', async () => {
-  const { fetchImpl, peticions } = api((cos) =>
-    resposta(`Resum de: ${cos.messages[0]!.content.split(' del Ple')[0]}`),
-  );
-  const primera = await construirResums(
-    fetchImpl,
-    'clau',
-    [sessio(2), sessio(1)],
-    BUITS,
-    '2026-11-04',
-  );
-  assert.equal(peticions.length, 2);
-  assert.deepEqual(primera.errors, []);
-  assert.deepEqual(primera.fitxer.resums[0], {
-    sessio: 2,
-    data: '2026-11-04',
-    font: 'https://www.parlament.cat/acords?p_sessio=2',
-    model: MODEL,
-    generat: '2026-11-04',
-    empremta: empremta(sessio(2)),
-    text: 'Resum de: Sessió 2',
-  });
-
-  // La sessió 1 canvia d'acord i n'arriba una de nova: es tornen a demanar aquestes dues.
-  const sessions = [sessio(3), sessio(2), sessio(1, 'Es rebutja.')];
-  const segona = await construirResums(fetchImpl, 'clau', sessions, primera.fitxer, '2026-11-05');
-  assert.equal(peticions.length, 4);
+test('una sessió sense resum escrit surt a sense_resum i no atura les altres', () => {
+  const [a, b] = [sessio(2), sessio(1)];
+  const { resums, sense_resum } = construirResums([a!, b!], { resums: [escrit(b!)] });
   assert.deepEqual(
-    segona.fitxer.resums.map((r) => [r.sessio, r.generat]),
-    [
-      [3, '2026-11-05'],
-      [2, '2026-11-04'],
-      [1, '2026-11-05'],
-    ],
+    resums.map((r) => r.sessio),
+    [1],
   );
-  await construirResums(fetchImpl, 'clau', sessions, segona.fitxer, '2026-11-06');
-  assert.equal(peticions.length, 4);
+  assert.deepEqual(sense_resum, [
+    { sessio: 2, empremta: empremta(a!), motiu: 'Encara no té resum.' },
+  ]);
 });
 
-test('accepta una paraula de la llista si surt als punts oficials', async () => {
+test("un resum d'uns punts que han canviat no es publica", () => {
+  const vella = sessio(7);
+  const nova = sessio(7, 'Es rebutja la Moció.');
+  const { resums, sense_resum } = construirResums([nova], { resums: [escrit(vella)] });
+  assert.deepEqual(resums, []);
+  assert.match(sense_resum[0]!.motiu, /ja no són els d’ara/);
+});
+
+test('no es publica un resum que no passa les normes', () => {
+  const s = sessio(7);
+  const casos: [string, RegExp][] = [
+    ['', /buit/],
+    ['Un paràgraf.\nUn altre.', /més d’un paràgraf/],
+    ['paraula '.repeat(300).trim(), /300 paraules/],
+    ['El Ple va aprovar una moción.', /castellà: «moción»|castellà/],
+    ['Va ser una sessió històrica.', /històric/],
+    ['Polèmica al Ple.', /polèmica/],
+    ['També va aprovar-se després la comisión.', /castellà/],
+  ];
+  for (const [text, motiu] of casos) {
+    const resultat = motiuPerNoPublicar(text, s);
+    assert.ok(resultat !== null && motiu.test(resultat), `${text}: ${resultat}`);
+    const { resums, sense_resum } = construirResums([s], { resums: [escrit(s, text)] });
+    assert.deepEqual(resums, []);
+    assert.equal(sense_resum.length, 1);
+  }
+});
+
+test('299 paraules passen i 300 no', () => {
+  const s = sessio(7);
+  assert.equal(motiuPerNoPublicar('paraula '.repeat(299).trim(), s), null);
+  assert.notEqual(motiuPerNoPublicar('paraula '.repeat(300).trim(), s), null);
+});
+
+test('no confon una paraula que conté una valoració amb la valoració', () => {
+  assert.equal(
+    motiuPerNoPublicar('Es va parlar de la prehistòria i de les històries dels museus.', sessio(7)),
+    null,
+  );
+});
+
+test('accepta una paraula de la llista si surt als punts oficials', () => {
   const s = sessio(7);
   s.punts[0]!.titol = 'Proposició de llei de memòria històrica';
-  const text = 'El Ple va aprovar la proposició de llei de memòria històrica.';
-  assert.equal((await resumeix(async () => resposta(text), 'clau', s)).text, text);
-  // La paraula surt al títol, però no amb «sessió» al davant.
-  await assert.rejects(
-    resumeix(async () => resposta('Va ser una sessió històrica.'), 'clau', s),
-    /sessió històrica/,
-  );
-  // Descomposta (NFD) també es reconeix.
-  await assert.rejects(
-    resumeix(async () => resposta('Una decisió històrica.'.normalize('NFD')), 'clau', sessio(7)),
-    /històrica/,
-  );
+  assert.equal(motiuPerNoPublicar('Es va parlar de la memòria històrica.', s), null);
+  assert.match(motiuPerNoPublicar('Va ser una sessió històrica.', s)!, /històric/);
 });
 
-test('un resum descartat no es torna a demanar fins que canvia la sessió; un error de l’API, sí', async () => {
-  const { fetchImpl, peticions } = api((cos) => {
-    const text = cos.messages[0]!.content;
-    if (text.startsWith('Sessió 2 ')) return resposta('Un fracàs.');
-    if (text.startsWith('Sessió 1 ')) return new Response('{}', { status: 529 });
-    if (text.startsWith('Sessió 4 ')) return new Response('{"error":{}}', { status: 401 });
-    return resposta('El Ple va parlar dels trens.');
-  });
-  const sessions = [sessio(4), sessio(3), sessio(2), sessio(1)];
-  const { fitxer, errors } = await construirResums(
-    fetchImpl,
-    'clau',
-    sessions,
-    BUITS,
-    '2026-11-04',
-  );
-  assert.deepEqual(
-    fitxer.resums.map((r) => r.sessio),
-    [3],
-  );
-  assert.deepEqual(fitxer.sense_resum, [
-    {
-      sessio: 2,
-      empremta: empremta(sessio(2)),
-      motiu: 'El resum fa servir una paraula que jutja: «un fracàs».',
-    },
-  ]);
-  assert.deepEqual(
-    errors.map((e) => [e.sessio, e.tipus]),
-    [
-      [4, 'configuracio'],
-      [2, 'descartat'],
-      [1, 'api'],
-    ],
-  );
-  assert.equal(fitxer.instruccions, INSTRUCCIONS);
-  assert.equal(fitxer.model, MODEL);
-
-  // L'endemà es tornen a demanar la 4 i la 1, però no la 2. Si la 2 canvia, també.
-  peticions.length = 0;
-  await construirResums(fetchImpl, 'clau', sessions, fitxer, '2026-11-05');
-  assert.deepEqual(
-    peticions.map((p) => (p.cos.messages as { content: string }[])[0]!.content.slice(0, 9)),
-    ['Sessió 4 ', 'Sessió 1 '],
-  );
-  peticions.length = 0;
-  await construirResums(fetchImpl, 'clau', [sessio(2, 'Es rebutja.')], fitxer, '2026-11-05');
-  assert.equal(peticions.length, 1);
+test('les instruccions demanen com a màxim 299 paraules i un sol paràgraf', () => {
+  assert.match(INSTRUCCIONS, /com a màxim 299 paraules/);
+  assert.match(INSTRUCCIONS, /un sol paràgraf/);
 });
 
-test('sense clau, publica els resums vigents i no crida l’API', async () => {
-  const { fetchImpl, peticions } = api(() => resposta('El Ple va parlar dels trens.'));
-  const ahir = await construirResums(fetchImpl, 'clau', [sessio(1)], BUITS, '2026-11-04');
-  peticions.length = 0;
-  const { fitxer, errors } = await construirResums(
-    fetchImpl,
-    undefined,
-    [sessio(2), sessio(1)],
-    ahir.fitxer,
-    '2026-11-05',
+test("un resum d'una sessió que ja no és a l'activitat no es publica", () => {
+  const [a, b] = [sessio(1), sessio(2)];
+  const { resums, sense_resum } = construirResums([a!], { resums: [escrit(a!), escrit(b!)] });
+  assert.deepEqual(
+    resums.map((r) => r.sessio),
+    [1],
   );
-  assert.equal(peticions.length, 0);
-  assert.deepEqual(fitxer.resums, ahir.fitxer.resums);
-  assert.deepEqual(errors, [{ sessio: 2, missatge: 'Falta la clau de l’API.', tipus: 'clau' }]);
-  assert.deepEqual(fitxer.sense_resum, []);
-});
-
-test('un resum publicat que ja no passa les comprovacions es torna a demanar', async () => {
-  const publicat = {
-    sessio: 1,
-    data: '2026-11-04',
-    font: sessio(1).url,
-    model: MODEL,
-    generat: '2026-11-04',
-    empremta: empremta(sessio(1)),
-    text: 'Una sessió polèmica.',
-  };
-  const { fetchImpl, peticions } = api(() => resposta('El Ple va parlar dels trens.'));
-  const { fitxer } = await construirResums(
-    fetchImpl,
-    'clau',
-    [sessio(1)],
-    { ...BUITS, resums: [publicat] },
-    '2026-11-05',
-  );
-  assert.equal(peticions.length, 1);
-  assert.equal(fitxer.resums[0]!.text, 'El Ple va parlar dels trens.');
+  assert.deepEqual(sense_resum, []);
 });

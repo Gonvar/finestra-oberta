@@ -8,35 +8,34 @@ Només els punts de la sessió tal com són a `activitat.json`: el número, el c
 
 ## Com es fa
 
-- **Model:** Claude Haiku 5.5 (`claude-haiku-5-5`), d'Anthropic, amb l'esforç baix (`effort: low`). És el model petit i barat: per resumir una llista de punts n'hi ha prou.
-- **Instruccions i paràmetres:** `INSTRUCCIONS` i `PARAMETRES` a [src/resums.ts](../src/resums.ts). Es publiquen tal com són a `resums.json`, i la web els ha d'enllaçar quan mostri els resums.
-- **Quan:** el [workflow de dades](../.github/workflows/dades.yml), al job que publica, després de llegir les fonts i abans d'escriure la clau de la branca `dades`. La clau de l'API és el secret `ANTHROPIC_API_KEY` de l'entorn `dades`, que només s'obre per a `main`. Sense la clau es tornen a publicar els resums vigents i les sessions noves es queden sense resum.
-- **Quan es torna a fer:** un resum es reaprofita mentre no canviïn els punts de la sessió, les instruccions, els paràmetres ni el model. Si canvia qualsevol d'aquestes coses, es torna a fer. Així el text d'una sessió no canvia cada dia i només es paga el que és nou.
+- **Model:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), d'Anthropic.
+- **Instruccions:** `INSTRUCCIONS` a [src/resums.ts](../src/resums.ts). Es publiquen tal com són a `resums.json` i a la [metodologia](https://finestraoberta.cat/metodologia/#resums).
+- **Qui els escriu i quan:** el workflow de dades no crida cap API. El model escriu els resums fora del workflow, en lots petits, i es desen a [fonts/resums-ple.json](../fonts/resums-ple.json) en una pull request. Un segon model, sense el context del primer, compara cada resum amb els punts oficials: res que no hi sigui, cap xifra mal comptada, cap valoració i cap punt posat com a decidit si només és d'un tipus. Els resums que no passen es tornen a escriure sencers.
+- **Sessions noves:** una sessió nova no té resum fins que se n'escriu un i s'afegeix a `fonts/resums-ple.json` en una pull request. Mentrestant, surt a `sense_resum`.
 
-## Què es comprova
+## Què es comprova en publicar
 
-Si l'API no respon bé (no hi ha connexió, torna un error o una resposta sense la forma esperada), la sessió es queda sense resum i es torna a provar a l'execució següent, que és l'endemà: l'agenda canvia cada dia i les dades es publiquen cada dia. Si l'API rebutja la petició o la clau (400, 401, 403 o 404), el registre de la tasca ho marca com a error, perquè no s'arregla sol. Si falta la clau, el pas no fa cap crida, ho anota i continua.
+El [workflow de dades](../.github/workflows/dades.yml) publica un resum de `fonts/resums-ple.json` només si:
 
-Si el model respon però el resum no es pot publicar, la sessió surt a `sense_resum` amb el motiu, i no es torna a demanar fins que canviïn els punts, les instruccions o el model, perquè amb la mateixa entrada el resultat seria el mateix. Passa quan:
+- l'empremta és la de la sessió d'ara: els mateixos punts, les mateixes instruccions i el mateix model;
+- té un sol paràgraf i 299 paraules com a màxim;
+- no té cap paraula en castellà;
+- no fa servir una de les paraules que jutgen de `VALORACIONS` («polèmic», «històric», «fracàs»…) que no surti als punts oficials amb la mateixa paraula al davant. «Memòria històrica» en el títol d'una llei no és una valoració; «una sessió històrica», sí.
 
-- el model s'atura abans d'acabar;
-- el text és buit o té més de 2.500 caràcters;
-- el text fa servir una de les paraules que jutgen de `VALORACIONS` («polèmic», «històric», «fracàs»…) i no surt als punts oficials amb la mateixa paraula al davant. «Memòria històrica» en el títol d'una llei no és una valoració; «una sessió històrica», sí.
-
-Els resums que es reaprofiten també passen aquestes comprovacions cada dia: si se n'afegeix una de nova, un resum publicat que no la passa es torna a fer. Cap sessió sense resum no atura la publicació de les dades oficials. El registre de la tasca ho avisa amb un `warning`.
+Si una sessió canvia (uns punts nous o uns acords que s'actualitzen), el seu resum ja no correspon i surt a `sense_resum` amb el motiu fins que se'n tingui un de nou. Cap sessió sense resum no atura la publicació de les dades oficials: el registre de la tasca ho avisa amb un `warning`.
 
 ## Camps
 
 - `avis`: que el text és d'una IA i com es calcula l'empremta.
-- `model`, `parametres` i `instruccions`: el model demanat, la resta de la petició i les instruccions exactes.
+- `model` i `instruccions`: el model que els ha escrit i les instruccions exactes.
 - `resums`: un per sessió, de la més nova a la més antiga.
   - `sessio` i `data`: el número i el dia de la sessió, com a `activitat.json`.
   - `font`: els acords de la sessió al web del Parlament.
-  - `model`: el model que ha respost, tal com el diu l'API.
-  - `generat`: el dia que es va fer el resum.
-  - `empremta`: el SHA-256 de `JSON.stringify([model, parametres, instruccions, entrada])`.
+  - `model`: el model que l'ha escrit.
+  - `generat`: el dia que es va escriure el resum.
+  - `empremta`: el SHA-256 de `JSON.stringify([model, instruccions, entrada])`.
   - `text`: el resum.
-- `sense_resum`: les sessions que el model ha resumit però el resum no s'ha publicat, amb `sessio`, `empremta` i `motiu`.
+- `sense_resum`: les sessions sense resum publicat, amb `sessio`, `empremta` i `motiu`.
 
 ## Com comprovar un resum
 

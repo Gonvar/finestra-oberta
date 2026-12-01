@@ -118,9 +118,8 @@ jobs:
             rm -rf ../dades && cp -R ../publicades ../dades
             node ../src/dades.ts ../dades || [ $? -eq 4 ]
           }
-          # Els resums no surten de les fonts sinó del job que publica (vegeu docs/resums.md): la web
-          # mostra els publicats.
-          cp ../publicades/resums.json ../dades/
+          # Els resums no surten de les fonts sinó de fonts/resums-ple.json (vegeu docs/resums.md).
+          node ../src/resumeix.ts ../dades ../fonts/resums-ple.json
       - if: steps.toca.outputs.web == 'true'
         run: npm test
       - if: steps.toca.outputs.web == 'true'
