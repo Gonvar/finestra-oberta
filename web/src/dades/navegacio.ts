@@ -1,40 +1,42 @@
 // Totes les seccions del web, agrupades per a què serveixen. La barra lateral de l'escriptori, el
 // menú del mòbil i el peu surten d'aquesta llista, i una prova falla si una pàgina no hi és: cap
 // secció no pot quedar amagada al peu.
-export type Enllac = { nom: string; href: string };
+// El color és el de la institució de la secció (DESIGN.md §2.1); sense color, la secció no és de cap.
+export type Color = 'gov' | 'par' | 'mun' | 'dad' | 'ciu';
+export type Enllac = { nom: string; href: string; color?: Color };
 export type Grup = { titol: string; enllacos: Enllac[] };
 
 export const grups: Grup[] = [
   {
     titol: 'Entén',
     enllacos: [
-      { nom: 'Com funciona', href: '/com-funciona/' },
-      { nom: 'Govern', href: '/govern/' },
-      { nom: 'Parlament', href: '/parlament/' },
-      { nom: 'Municipis', href: '/municipis/' },
+      { nom: 'Com funciona', href: '/com-funciona/', color: 'ciu' },
+      { nom: 'Govern', href: '/govern/', color: 'gov' },
+      { nom: 'Parlament', href: '/parlament/', color: 'par' },
+      { nom: 'Municipis', href: '/municipis/', color: 'mun' },
     ],
   },
   {
     titol: 'Segueix',
     enllacos: [
       { nom: 'Agenda', href: '/agenda/' },
-      { nom: 'Què ha decidit el Parlament', href: '/parlament/decisions/' },
-      { nom: 'Transport', href: '/transport/' },
+      { nom: 'Què ha decidit el Parlament', href: '/parlament/decisions/', color: 'par' },
+      { nom: 'Transport', href: '/transport/', color: 'ciu' },
     ],
   },
   {
     titol: 'Serveis',
     enllacos: [
-      { nom: 'Ajuts oberts', href: '/ajuts/' },
-      { nom: 'Feina pública', href: '/feina-publica/' },
+      { nom: 'Ajuts oberts', href: '/ajuts/', color: 'ciu' },
+      { nom: 'Feina pública', href: '/feina-publica/', color: 'ciu' },
     ],
   },
   {
     titol: 'Diners',
     enllacos: [
-      { nom: 'Pressupost', href: '/pressupost/' },
-      { nom: 'Contractes', href: '/contractes/' },
-      { nom: 'Totes les dades', href: '/dades/' },
+      { nom: 'Pressupost', href: '/pressupost/', color: 'dad' },
+      { nom: 'Contractes', href: '/contractes/', color: 'dad' },
+      { nom: 'Totes les dades', href: '/dades/', color: 'dad' },
     ],
   },
   {
