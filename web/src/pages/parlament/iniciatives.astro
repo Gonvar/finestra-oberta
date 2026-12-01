@@ -88,6 +88,7 @@ const senseCap = parlament.grups.filter((g) => !perGrup(llista).some((p) => p.gr
                 <li>
                   <a href={i.url}>{i.titol}</a>
                   <span class="detall">
+                    {i.temes.length > 0 && `Temes: ${i.temes.join(', ')}. `}
                     Presentada el {dia(i.presentada)}.{' '}
                     {i.estat === 'en tràmit'
                       ? 'En tràmit.'

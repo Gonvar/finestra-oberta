@@ -106,6 +106,7 @@ function legislatura() {
       num_expedient: '202-00002/15',
       codi_procediment: 'I',
       proponents_breu: 'Persona Inventada (CP ILP Exemple)',
+      descriptors: 'tema u|tema dos',
     }),
     // El 202-00003 no existeix: la numeració pot tenir forats.
     expedient({
@@ -148,6 +149,8 @@ test('llegeix totes les iniciatives de la legislatura, amb qui les presenta i co
   assert.equal(rebutjada!.data_cloenda, '2026-10-27');
   // Les ILP no porten els noms de la comissió promotora.
   assert.deepEqual(ilp!.proponents, []);
+  assert.deepEqual(ilp!.temes, ['tema u', 'tema dos']);
+  assert.deepEqual(ambGrups!.temes, []);
   assert.deepEqual(llei!.llei, {
     titol: 'Llei 8/2025, de 30 de juliol, d’exemple',
     data: '2025-07-30',

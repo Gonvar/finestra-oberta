@@ -111,6 +111,7 @@ type Expedient = {
   proponents_breu: string;
   codi_situacio_expedient: string;
   entitat_com_tramitadora?: string;
+  descriptors?: string;
   data_cloenda?: string;
   codi_tipologia_finalitzacio?: string;
   titol_definitiu?: string;
@@ -194,6 +195,8 @@ export function iniciativa(
     proponents: qui,
     grups: qui.filter((p) => p.startsWith(GRUP)),
     comissio: e.entitat_com_tramitadora ?? null,
+    // Els descriptors són els temes que el Parlament assigna a l'expedient. Molts encara no en tenen.
+    temes: e.descriptors === undefined ? [] : e.descriptors.split('|'),
     estat: !tancada ? ('en tràmit' as const) : llei ? ('llei' as const) : ('tancada' as const),
     data_cloenda: tancada ? dia(e.data_cloenda, 'data_cloenda', exp) : null,
     cloenda: llei ? null : cloenda,
@@ -274,7 +277,7 @@ export async function construirIniciatives(fetchImpl: Fetch, avui: string, pausa
     font: 'Parlament de Catalunya: iniciatives legislatives i cercador d’expedients (SIAP)',
     url: `${INICIATIVES}/index.html`,
     data_consulta: avui,
-    nota: 'Les iniciatives legislatives de la legislatura en curs: els projectes de llei (els presenta el Govern), les proposicions de llei (els grups parlamentaris, els diputats i diputades o òrgans del Parlament) i les iniciatives legislatives populars (ILP, una comissió promotora de ciutadans). `proponents` és el camp `proponents_breu` del SIAP partit per les comes (els diputats i diputades de vegades hi porten la sigla del seu grup), i `grups`, els que comencen per «Grup Parlamentari». Les ILP no porten proponents: són persones sense càrrec públic. `estat` és «llei» quan el SIAP diu que la iniciativa ha acabat en llei, «tancada» quan s’ha tancat d’una altra manera, i «en tràmit» quan no té dia de cloenda. `cloenda` és el motiu que escriu la llista del Parlament. Una iniciativa presentada per diversos grups surt a cadascun.',
+    nota: 'Les iniciatives legislatives de la legislatura en curs: els projectes de llei (els presenta el Govern), les proposicions de llei (els grups parlamentaris, els diputats i diputades o òrgans del Parlament) i les iniciatives legislatives populars (ILP, una comissió promotora de ciutadans). `proponents` és el camp `proponents_breu` del SIAP partit per les comes (els diputats i diputades de vegades hi porten la sigla del seu grup), i `grups`, els que comencen per «Grup Parlamentari». Les ILP no porten proponents: són persones sense càrrec públic. `estat` és «llei» quan el SIAP diu que la iniciativa ha acabat en llei, «tancada» quan s’ha tancat d’una altra manera, i «en tràmit» quan no té dia de cloenda. `temes` són els descriptors que el Parlament assigna a l’expedient, si n’hi ha. `cloenda` és el motiu que escriu la llista del Parlament. Una iniciativa presentada per diversos grups surt a cadascun.',
     legislatura,
     iniciatives: iniciatives.sort(
       (a, b) => b.presentada.localeCompare(a.presentada) || b.expedient.localeCompare(a.expedient),
