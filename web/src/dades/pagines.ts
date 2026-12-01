@@ -182,12 +182,10 @@ export const pagines: Pagina[] = [
   {
     ruta: '/eleccions/',
     titol: 'Eleccions · Finestra Oberta',
-    descripcio:
-      'Quants escons té cada candidatura després de les últimes eleccions de cada institució, i què paga la Generalitat als partits.',
+    descripcio: 'Els resultats a Catalunya de les últimes eleccions al Parlament, al Congrés, al Senat i al Parlament Europeu, i què paga la Generalitat als partits.',
     previsualitzacio: {
-      titol: 'Quants escons té cada candidatura',
-      frase:
-        'Parlament, Congrés, Senat, ajuntaments, consells comarcals i diputacions, amb dades oficials.',
+      titol: 'Resultats de les últimes eleccions',
+      frase: 'Parlament, Congrés, Senat i Parlament Europeu, amb dades oficials.',
     },
   },
   {

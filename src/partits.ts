@@ -1,4 +1,4 @@
-// Els escons de cada candidatura a les últimes eleccions de cada institució i les subvencions que la
+// Els resultats a Catalunya de les últimes eleccions de cada institució i les subvencions que la
 // Generalitat ha donat a les formacions polítiques, de Dades obertes de Catalunya. No és un servidor
 // MCP: src/dades.ts ho desa a la branca `dades`.
 //
@@ -7,7 +7,6 @@
 // voldria una taula escrita a mà, que NEUTRALITAT.md §2 no permet. Cada institució surt amb les
 // candidatures tal com les dona la font.
 import {
-  camp,
   dia,
   filesSocrata,
   metadades,
@@ -23,18 +22,17 @@ export const VOTS = 'ntc4-rnwr';
 export const SUBVENCIONS = 'hqna-p2bx';
 
 /**
- * Les institucions, amb el codi del tipus d'elecció de la font i el nivell territorial de les files
- * que es llegeixen. `vots` és fals quan les files no donen els vots de la candidatura: al Senat es
- * vota cada persona, i els escons dels consells comarcals i de les diputacions es reparteixen amb els
- * vots de les municipals.
+ * Les institucions, amb el codi del tipus d'elecció de la font. Tot es llegeix al nivell Catalunya.
+ * `vots` és fals al Senat, on es vota cada persona i les files no donen els vots de la candidatura.
+ * `escons` és fals al Parlament Europeu, que es tria en una sola circumscripció per a tot l'Estat:
+ * la font no dona escons a Catalunya. Les eleccions municipals, comarcals i provincials no hi són:
+ * sumades per a tot Catalunya, les seves candidatures locals no es poden comparar.
  */
 export const INSTITUCIONS = [
-  { tipus: 'A', institucio: 'Parlament de Catalunya', nivell: 'CA', vots: true },
-  { tipus: 'G', institucio: 'Congrés dels Diputats', nivell: 'CA', vots: true },
-  { tipus: 'S', institucio: 'Senat', nivell: 'CA', vots: false },
-  { tipus: 'M', institucio: 'Ajuntaments', nivell: 'CA', vots: true },
-  { tipus: 'C', institucio: 'Consells comarcals', nivell: 'CO', vots: false },
-  { tipus: 'D', institucio: 'Diputacions', nivell: 'PR', vots: false },
+  { tipus: 'A', institucio: 'Parlament de Catalunya', vots: true, escons: true },
+  { tipus: 'G', institucio: 'Congrés dels Diputats', vots: true, escons: true },
+  { tipus: 'S', institucio: 'Senat', vots: false, escons: true },
+  { tipus: 'E', institucio: 'Parlament Europeu', vots: true, escons: false },
 ] as const;
 
 /** Socrata dona el dia de l'elecció com «2024-05-12T00:00:00.000». */
@@ -42,6 +40,13 @@ function diaEleccio(text: string, id: string) {
   const m = /^(\d{4}-\d{2}-\d{2})T00:00:00\.000$/.exec(text);
   if (m === null) throw new SourceError(`La data de l'elecció ${id} no és un dia: ${text}.`);
   return m[1]!;
+}
+
+/** La font dona el color de cada candidatura com «#E20A16». */
+function color(text: string) {
+  if (!/^#[0-9a-fA-F]{6}$/.test(text))
+    throw new SourceError(`Color amb una forma inesperada: ${text}.`);
+  return text.toUpperCase();
 }
 
 /** «514934.68» en euros, com dona els imports el conjunt de les subvencions. */
@@ -91,72 +96,69 @@ export async function construirPartits(fetchImpl: Fetch) {
   const metaVots = await metadades(fetchImpl, VOTS);
   const metaSubvencions = await metadades(fetchImpl, SUBVENCIONS);
   const institucions = [];
-  for (const { tipus, institucio, nivell, vots, eleccio } of await eleccions(fetchImpl)) {
+  for (const { tipus, institucio, vots, escons: ambEscons, eleccio } of await eleccions(
+    fetchImpl,
+  )) {
     const files = await filesSocrata(fetchImpl, VOTS, {
-      $select:
-        'territori_codi, candidatura_codi, candidatura_sigles, candidatura_denominacio, vots, escons',
+      $select: `territori_codi, candidatura_codi, candidatura_sigles, candidatura_denominacio, candidatura_color${vots ? ', vots' : ''}${ambEscons ? ', escons' : ''}`,
       // Els valors són constants del codi o identificadors de la font, sense cap cometa.
-      $where: `id_eleccio = '${eleccio.id}' and id_nivell_territorial = '${nivell}'`,
+      $where: `id_eleccio = '${eleccio.id}' and id_nivell_territorial = 'CA'`,
     });
     const candidatures = new Map<
       string,
-      { sigles: string; denominacio: string; vots: number | null; escons: number }
+      {
+        sigles: string;
+        denominacio: string;
+        color: string;
+        vots: number | null;
+        escons: number | null;
+      }
     >();
-    const vistes = new Set<string>();
     for (const fila of files) {
       const codi = obligatori(fila, 'candidatura_codi', VOTS);
-      const territori = obligatori(fila, 'territori_codi', VOTS);
       const sigles = obligatori(fila, 'candidatura_sigles', VOTS);
       const denominacio = obligatori(fila, 'candidatura_denominacio', VOTS);
-      const escons = numero(obligatori(fila, 'escons', VOTS), 'Els escons');
-      // Al Senat hi ha una fila per persona, i una candidatura hi pot sortir més d'un cop al territori.
-      // Als consells comarcals i a les diputacions, la font pot donar dues files diferents d'un mateix
-      // codi en un territori (VIVA! al partit judicial de Sant Feliu de Llobregat el 2023, amb 229 i 212
-      // vots), i se'n sumen els escons. Una fila idèntica repetida, però, es comptaria dues vegades.
-      if (tipus !== 'S') {
-        const clau = vots
-          ? `${territori} ${codi}`
-          : `${territori} ${codi} ${camp(fila, 'vots')} ${escons}`;
-        if (vistes.has(clau))
-          throw new SourceError(
-            `La candidatura ${sigles} surt dues vegades al territori ${territori} de ${eleccio.nom}.`,
-          );
-        vistes.add(clau);
-      }
+      const colorFila = color(obligatori(fila, 'candidatura_color', VOTS));
+      const escons = ambEscons ? numero(obligatori(fila, 'escons', VOTS), 'Els escons') : null;
       const c = candidatures.get(codi);
       if (c === undefined) {
         candidatures.set(codi, {
           sigles,
           denominacio,
+          color: colorFila,
           vots: vots ? numero(obligatori(fila, 'vots', VOTS), 'Els vots') : null,
           escons,
         });
         continue;
       }
-      if (c.sigles !== sigles || c.denominacio !== denominacio)
+      // Al Senat hi ha una fila per persona, i una candidatura hi surt tantes vegades com persones
+      // presenta. A les altres institucions, cada candidatura hi surt un cop.
+      if (tipus !== 'S')
+        throw new SourceError(`La candidatura ${sigles} surt dues vegades a ${eleccio.nom}.`);
+      if (c.sigles !== sigles || c.denominacio !== denominacio || c.color !== colorFila)
         throw new SourceError(
-          `La candidatura ${codi} de ${eleccio.nom} es diu ${c.sigles} i ${sigles}.`,
+          `La candidatura ${codi} de ${eleccio.nom} té dues sigles, dos noms o dos colors.`,
         );
-      c.escons += escons;
+      c.escons = c.escons! + escons!;
     }
     if (candidatures.size === 0)
-      throw new SourceError(`${eleccio.nom} no té resultats a nivell ${nivell}.`);
+      throw new SourceError(`${eleccio.nom} no té resultats a nivell Catalunya.`);
     const territoris = new Set(files.map((f) => obligatori(f, 'territori_codi', VOTS)));
-    if (nivell === 'CA' && territoris.size !== 1)
+    if (territoris.size !== 1)
       throw new SourceError(`${eleccio.nom} té ${territoris.size} territoris de nivell Catalunya.`);
+    const llista = [...candidatures].map(([codi, c]) => ({ codi, ...c }));
     institucions.push({
       institucio,
       tipus,
       eleccio: eleccio.id,
       nom: eleccio.nom,
       data: eleccio.data,
-      escons: [...candidatures.values()].reduce((n, c) => n + c.escons, 0),
-      candidatures: [...candidatures]
-        .map(([codi, c]) => ({ codi, ...c }))
+      escons: ambEscons ? llista.reduce((n, c) => n + c.escons!, 0) : null,
+      candidatures: llista
         // De més a menys escons, després de més a menys vots i, si empaten, per les sigles.
         .sort(
           (a, b) =>
-            b.escons - a.escons ||
+            (a.escons === null || b.escons === null ? 0 : b.escons - a.escons) ||
             (a.vots === null || b.vots === null ? 0 : b.vots - a.vots) ||
             a.sigles.localeCompare(b.sigles, 'ca'),
         ),
@@ -181,7 +183,7 @@ export async function construirPartits(fetchImpl: Fetch) {
       font: `Dades obertes de Catalunya: ${metaVots.name} (${metaVots.attribution})`,
       url: `${SOCRATA}/d/${VOTS}`,
       data_dades: dia(metaVots),
-      nota: 'Els escons de cada candidatura a les últimes eleccions de cada institució, a Catalunya, tal com els dona la font. Cada elecció té les seves candidatures, amb el codi, les sigles i el nom de la font: el mateix partit pot tenir noms diferents a cada elecció, i aquí no es lliguen. Al Congrés i al Senat només hi ha els escons de Catalunya. Al Senat es vota cada persona, i els consells comarcals i les diputacions es reparteixen amb els vots de les municipals: per això no hi ha vots de la candidatura. De més a menys escons, després de més a menys vots i, si empaten, per les sigles.',
+      nota: 'Els resultats a Catalunya de les últimes eleccions al Parlament, al Congrés, al Senat i al Parlament Europeu, tal com els dona la font. Cada elecció té les seves candidatures, amb el codi, les sigles, el nom i el color de la font: el mateix partit pot tenir noms diferents a cada elecció, i aquí no es lliguen. Al Congrés i al Senat només hi ha els escons de Catalunya. Al Senat es vota cada persona, i per això no hi ha vots de la candidatura. El Parlament Europeu es tria en una sola circumscripció per a tot l’Estat, i per això no hi ha escons de Catalunya. De més a menys escons, després de més a menys vots i, si empaten, per les sigles.',
       institucions,
     },
     subvencions: {

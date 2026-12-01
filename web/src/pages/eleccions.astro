@@ -15,10 +15,10 @@ const recents = subvencions.filter((f) => f.any === ultimAny);
   <main class="contingut" id="principal">
     <section class="capcalera" aria-labelledby="titol">
       <p class="avantitol entra">Eleccions</p>
-      <h1 id="titol" class="entra" style="--ordre: 1">Quants escons té cada candidatura</h1>
+      <h1 id="titol" class="entra" style="--ordre: 1">Resultats de les últimes eleccions</h1>
       <p class="entradeta entra" style="--ordre: 2">
-        Els resultats de les últimes eleccions al Parlament, al Congrés, al Senat, als ajuntaments, als consells
-        comarcals i a les diputacions, i el que la Generalitat paga als partits.
+        Els resultats a Catalunya de les últimes eleccions al Parlament, al Congrés, al Senat i al Parlament Europeu,
+        i el que la Generalitat paga als partits.
       </p>
     </section>
 
@@ -32,74 +32,84 @@ const recents = subvencions.filter((f) => f.any === ultimAny);
           <section class="seccio diners-notes" aria-labelledby="com-llegir">
             <h2 class="titol-seccio" id="com-llegir">Com es llegeix</h2>
             <p>
-              Un escó és un lloc a la institució: un diputat o diputada, un senador o senadora, un regidor o regidora,
-              un conseller o consellera comarcal. Cada elecció té les seves candidatures, amb el nom que els dona la
-              font oficial. Un mateix partit pot tenir un altre nom a cada elecció, o anar amb altres partits, i aquí no
-              s’ajunten.
+              Un escó és un lloc a la institució: un diputat o diputada, un senador o senadora. Cada elecció té les seves
+              candidatures, amb el nom i el color que els dona la font oficial. Un mateix partit pot tenir un altre nom a
+              cada elecció, o anar amb altres partits, i aquí no s’ajunten.
             </p>
             <p>
               L’ordre és de més a menys escons i, si empaten, de més a menys vots. Només surten les candidatures que han
-              tret algun escó.
+              tret algun escó. Al Parlament Europeu, que no té escons per a Catalunya, surten totes, de més a menys vots.
+            </p>
+            <p>
+              Les eleccions municipals no hi són: cada municipi té les seves candidatures, i sumades no es poden comparar.
+              Els resultats de cada municipi són a la seva fitxa, a <a href="/municipis/">Municipis</a>.
             </p>
           </section>
 
           {institucions.map((i) => {
-            const amb = i.candidatures.filter((c) => c.escons > 0);
-            const maxim = Math.max(...amb.map((c) => c.escons));
+            const perVots = i.escons === null;
+            const valor = (c: (typeof i.candidatures)[number]) => (perVots ? c.vots! : c.escons!);
+            const amb = i.candidatures.filter((c) => perVots || valor(c) > 0);
+            const maxim = Math.max(...amb.map(valor));
             const ambVots = amb.some((c) => c.vots !== null);
+            const resta = i.candidatures.length - amb.length;
             return (
               <section class="seccio" aria-labelledby={`inst-${i.tipus}`}>
                 <h2 class="titol-seccio" id={`inst-${i.tipus}`}>
                   {i.institucio}
                 </h2>
                 <p class="entradeta mitjana">
-                  {i.nom}, el {dia(i.data)}. {nombre(i.escons)} escons
-                  {i.tipus === 'G' || i.tipus === 'S' ? ' de Catalunya' : ''}.
+                  {i.nom}, el {dia(i.data)}.
+                  {i.escons !== null && ` ${nombre(i.escons)} escons${i.tipus === 'A' ? '' : ' de Catalunya'}.`}
                   {i.tipus === 'S' && ' Al Senat es vota cada persona, i per això no hi ha vots de la candidatura.'}
-                  {(i.tipus === 'C' || i.tipus === 'D') &&
-                    ' Aquests escons es reparteixen amb els vots de les eleccions municipals.'}
+                  {perVots && ' Tot l’Estat vota junt, i per això aquí hi ha els vots de Catalunya, no els escons.'}
                 </p>
                 <div class="diners-taula targeta" tabindex="0" role="region" aria-labelledby={`taula-${i.tipus}`}>
                   <table aria-labelledby={`taula-${i.tipus}`}>
                     <caption class="visualment-amagat" id={`taula-${i.tipus}`}>
-                      Escons de cada candidatura: {i.institucio}
+                      {perVots ? 'Vots' : 'Escons'} de cada candidatura: {i.institucio}
                     </caption>
                     <thead>
                       <tr>
                         <th scope="col">Candidatura</th>
-                        <th scope="col">Escons</th>
+                        {!perVots && <th scope="col">Escons</th>}
                         {ambVots && <th scope="col">Vots</th>}
+                        <th class="col-barra" aria-hidden="true" />
                       </tr>
                     </thead>
                     <tbody>
                       {amb.map((c) => (
                         <tr>
                           <th scope="row">
-                            <span class="sigles">{c.sigles}</span>
+                            <span class="sigles">
+                              <span class="mostra" style={`background: ${c.color}`} aria-hidden="true" />
+                              {c.sigles}
+                            </span>
                             {c.denominacio !== c.sigles && <span class="nom">{c.denominacio}</span>}
                           </th>
-                          <td>
-                            <span class="barra" style={`--part: ${c.escons / maxim}`} aria-hidden="true" />
-                            {nombre(c.escons)}
-                          </td>
+                          {!perVots && <td>{nombre(c.escons!)}</td>}
                           {ambVots && <td>{c.vots === null ? '' : nombre(c.vots)}</td>}
+                          <td class="col-barra" aria-hidden="true">
+                            <span class="barra" style={`--part: ${valor(c) / maxim}; background: ${c.color}`} />
+                          </td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-                {i.candidatures.length - amb.length > 0 && (
+                {resta > 0 && (
                   <p class="font-dada">
-                    {i.candidatures.length - amb.length === 1
+                    {resta === 1
                       ? 'Una candidatura més no va treure cap escó.'
-                      : `${nombre(i.candidatures.length - amb.length)} candidatures més no van treure cap escó.`}
+                      : `${nombre(resta)} candidatures més no van treure cap escó.`}
                   </p>
                 )}
               </section>
             );
           })}
           <p class="font-dada">
-            Font: <a href={partits.eleccions.url}>{partits.eleccions.font}</a>, actualitzada el{' '}
+            Font:{' '}
+            <a href={partits.eleccions.url}>{partits.eleccions.font}</a>, actualitzada el{' '}
             {dia(partits.eleccions.data_dades)}.
           </p>
 
@@ -196,15 +206,30 @@ const recents = subvencions.filter((f) => f.any === ultimAny);
     font-weight: 400;
   }
 
-  .barra {
+  .mostra {
     display: inline-block;
-    width: calc(var(--part) * 6rem);
-    min-width: 2px;
-    height: 0.625rem;
+    width: 0.75rem;
+    height: 0.75rem;
     margin-right: 0.5rem;
     border-radius: 2px;
-    background: var(--ink-3);
-    vertical-align: middle;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+    vertical-align: -0.0625rem;
+  }
+
+  .diners-taula .col-barra {
+    width: 40%;
+    min-width: 6rem;
+    text-align: left;
+  }
+
+  .barra {
+    display: block;
+    width: calc(var(--part) * 100%);
+    min-width: 2px;
+    height: 0.75rem;
+    margin-top: 0.3rem;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
   }
 
   .totes {
