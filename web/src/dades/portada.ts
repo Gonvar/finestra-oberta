@@ -154,7 +154,7 @@ export const preguntes: { text: string; href: string; color: Color }[] = [
   { text: 'Qui governa el meu municipi?', href: '/municipis/', color: 'mun' },
   { text: 'Qui són els diputats?', href: '/parlament/', color: 'par' },
   { text: 'Què ha aprovat el Parlament?', href: '/parlament/decisions/', color: 'par' },
-  { text: 'Quants escons té cada candidatura?', href: '/eleccions/', color: 'par' },
+  { text: 'Com van anar les últimes eleccions?', href: '/eleccions/', color: 'par' },
   { text: 'On van els diners?', href: '/pressupost/', color: 'dad' },
   { text: 'Quins ajuts hi ha oberts?', href: '/ajuts/', color: 'ciu' },
   { text: 'Hi ha oposicions obertes?', href: '/feina-publica/', color: 'ciu' },

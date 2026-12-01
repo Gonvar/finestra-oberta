@@ -21,8 +21,11 @@ Aquests són els dominis que el codi de `src/` pot consultar. [src/fonts.test.ts
 | `fgc.cat`                    | Ferrocarrils de la Generalitat de Catalunya  |
 | `renfe.com`                  | Renfe (Rodalies de Catalunya)                |
 | `tmb.cat`                    | Transports Metropolitans de Barcelona        |
+| `29neleccionesgenerales.es`  | Ministeri de l'Interior (generals del 29N)   |
 
 Un domini inclou els seus subdominis: `api.idescat.cat` entra amb `idescat.cat`.
+
+`29neleccionesgenerales.es` és el web de resultats provisionals de les eleccions generals del 29 de novembre del 2026, del Ministeri de l'Interior (l'avís legal és el d'`interior.gob.es`). Es consulta només mentre Dades obertes de Catalunya no té aquestes eleccions. Vegeu [docs/institucions.md](docs/institucions.md).
 
 `fgc.cat`, `renfe.com` i `tmb.cat` són els operadors públics de transport: FGC és de la Generalitat, Renfe de l'Estat i TMB de l'Àrea Metropolitana de Barcelona. Només ells publiquen l'estat del servei en temps real (retards, avisos i propers trens), que no és a cap de les altres fonts. Vegeu [docs/transport.md](docs/transport.md).
 
