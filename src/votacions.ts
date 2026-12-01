@@ -377,9 +377,12 @@ export function llegirDiari(bytes: Uint8Array, nom: string) {
   if (pagines.length === 0) throw new SourceError(`${nom} no té cap encapçalament de pàgina.`);
   // Les pàgines han de ser totes i en ordre: una que falta, o un flux tallat que se'n menja la
   // capçalera, deixaria votacions fora sense cap avís.
-  if (pagines.some((p, i) => i > 0 && p !== pagines[i - 1]! + 1))
+  const salts = pagines.flatMap((p, i) =>
+    i > 0 && p !== pagines[i - 1]! + 1 ? [`${pagines[i - 1]} → ${p}`] : [],
+  );
+  if (salts.length > 0)
     throw new SourceError(
-      `Les pàgines de ${nom} no surten totes i en ordre: el text es llegiria barrejat o incomplet.`,
+      `Les pàgines de ${nom} no surten totes i en ordre (${salts.join(', ')}): el text es llegiria barrejat o incomplet.`,
     );
   return llegirVotacions(text, nom);
 }
