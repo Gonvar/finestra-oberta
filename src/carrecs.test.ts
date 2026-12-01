@@ -2,7 +2,15 @@
 // Catalunya de l'1/12/2026. Les persones i els imports són inventats.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { construirCarrecs, DIRECTIUS, EVENTUALS, TRANSPARENCIA } from './carrecs.ts';
+import {
+  construirAltsCarrecs,
+  construirCarrecsTransparencia,
+  construirDirectius,
+  construirEventuals,
+  DIRECTIUS,
+  EVENTUALS,
+  TRANSPARENCIA,
+} from './carrecs.ts';
 import { SourceError, type Fetch } from './comun.ts';
 import { ALTS_CARRECS } from './institucions.ts';
 
@@ -116,7 +124,12 @@ function font(files: Partial<Record<string, readonly unknown[]>> = {}) {
 
 test('publica les quatre relacions en l’ordre de la font, amb els imports en euros', async () => {
   const { fetchImpl, urls } = font();
-  const carrecs = await construirCarrecs(fetchImpl);
+  const carrecs = {
+    alts_carrecs: await construirAltsCarrecs(fetchImpl),
+    directius: await construirDirectius(fetchImpl),
+    personal_eventual: await construirEventuals(fetchImpl),
+    carrecs_transparencia: await construirCarrecsTransparencia(fetchImpl),
+  };
   for (const url of urls.filter((u) => u.includes('/resource/')))
     assert.equal(new URL(url).searchParams.get('$order'), ':id');
 
@@ -192,12 +205,49 @@ test('para si una relació canvia de forma', async () => {
     [{ [DIRECTIUS]: [{ ...DIR[0], retribuci_fixa_anual_prevista: '-5' }] }, /no és un import/],
     [{ [DIRECTIUS]: [{ ...DIR[0], data_d_actualitzaci_: '13/03/2026' }] }, /no és un dia/],
     [{ [EVENTUALS]: [EV[0], EV[0]] }, /surt dues vegades/],
+    [{ [EVENTUALS]: [EV[0], { ...EV[0], any: '' }] }, /no té any/],
     [{ [EVENTUALS]: [{ ...EV[0], complement_espec_fic: 'NA' }] }, /no és un import/],
     [{ [TRANSPARENCIA]: [sense(TR[0]!, 'tipologia')] }, /no té tipologia/],
   ] as const)
     await assert.rejects(
-      construirCarrecs(font(files).fetchImpl),
+      Promise.all(
+        [
+          construirAltsCarrecs,
+          construirDirectius,
+          construirEventuals,
+          construirCarrecsTransparencia,
+        ].map((construeix) => construeix(font(files).fetchImpl)),
+      ),
       (error) => error instanceof SourceError && missatge.test(error.message),
       String(missatge),
     );
+});
+
+test('un mateix codi de lloc pot sortir en relacions d’anys diferents', async () => {
+  const eventuals = await construirEventuals(
+    font({ [EVENTUALS]: [EV[0], { ...EV[0], any: '2026' }] }).fetchImpl,
+  );
+  assert.deepEqual(
+    eventuals.llocs.map((l) => [l.any, l.codi]),
+    [
+      ['2025', '279'],
+      ['2026', '279'],
+    ],
+  );
+});
+
+test('publica les dues files d’un codi repetit als càrrecs amb obligacions de transparència', async () => {
+  // El 1/12/2026 la font tenia el codi 2011447 dues vegades, una amb cada tipologia.
+  const transparencia = await construirCarrecsTransparencia(
+    font({
+      [TRANSPARENCIA]: [TR[0], { ...TR[0], tipologia: 'SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA' }],
+    }).fetchImpl,
+  );
+  assert.deepEqual(
+    transparencia.carrecs.map((c) => [c.codi, c.tipologia]),
+    [
+      ['6', 'ALT CARREC'],
+      ['6', 'SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA'],
+    ],
+  );
 });
