@@ -1,4 +1,4 @@
-# Temporal: treu al registre els Diaris que no es llegeixen. S'esborra abans de fusionar.
+# Temporal: treu al registre els Diaris que no es llegeixen (segona volta). S’esborra abans de fusionar.
 name: Prova de les votacions
 on:
   push:

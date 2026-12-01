@@ -133,11 +133,13 @@ test('el text del Diari treu les capçaleres de pàgina, ajunta els mots partits
   assert.deepEqual(textDelDiari(['impor', '-', ...capcalera(5), 'tància']), {
     text: 'importància',
     pagines: [5],
+    primeraDeSessio: 0,
   });
   // Els Diaris de les primeres sessions no tenen la línia de la sessió a la capçalera.
   assert.deepEqual(textDelDiari(['DSPC-P 4', '25 de juliol de 2024', '8', 'Sessió 4']), {
     text: 'Sessió 4',
     pagines: [8],
+    primeraDeSessio: null,
   });
 });
 
@@ -268,6 +270,11 @@ test('les pàgines desordenades o que falten són un error: el text es llegiria 
   assert.throws(
     () => llegirDiari(pdf(DIARI, [0, 2, 1]), 'DSPC-P 122'),
     /no surten totes i en ordre/,
+  );
+  // La pàgina de crèdits, entre la taula de contingut i la sessió, no té capçalera.
+  const taula = ['DSPC-P 122', '5 de novembre de 2026', '2', 'Taula de contingut'];
+  assert.doesNotThrow(() =>
+    llegirDiari(pdf([taula, ['DL: B-27.966-1980'], ...DIARI.slice(1)]), 'DSPC-P 122'),
   );
   // Una pàgina que falta també: se'n perdrien les votacions.
   assert.throws(

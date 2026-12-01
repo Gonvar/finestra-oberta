@@ -155,6 +155,8 @@ const DIA = /^\d{1,2} (?:d(?:e |’))?\p{L}+ de \d{4}$/u;
  */
 export function textDelDiari(linies: string[]) {
   const pagines: number[] = [];
+  // La primera capçalera amb la línia de la sessió: les d'abans són de la taula de contingut.
+  let primeraDeSessio: number | null = null;
   const net: string[] = [];
   // Les línies que fa la capçalera que comença a la línia i, o 0 si no n'hi comença cap. Els Diaris de
   // les primeres sessions de la legislatura no hi tenen la línia de la sessió.
@@ -165,6 +167,7 @@ export function textDelDiari(linies: string[]) {
     const pagina = linies[i + 2 + ambSessio];
     if (pagina === undefined || !/^\d+$/.test(pagina)) return 0;
     pagines.push(Number(pagina));
+    if (ambSessio === 1 && primeraDeSessio === null) primeraDeSessio = pagines.length - 1;
     return 3 + ambSessio;
   };
   for (let i = 0; i < linies.length; i++) {
@@ -179,7 +182,7 @@ export function textDelDiari(linies: string[]) {
     } else if (/^\d{3}-\d{5}\/\d{2}$/.test(linia)) net.push(`⟦${linia}⟧`);
     else net.push(linia);
   }
-  return { text: net.join(' ').replace(/\s+/g, ' '), pagines };
+  return { text: net.join(' ').replace(/\s+/g, ' '), pagines, primeraDeSessio };
 }
 
 /**
@@ -373,12 +376,18 @@ export function llegirVotacions(text: string, nom: string) {
 
 /** Les votacions d'un Diari a partir dels bytes del PDF. */
 export function llegirDiari(bytes: Uint8Array, nom: string) {
-  const { text, pagines } = textDelDiari(liniesDelPdf(bytes, nom));
+  const { text, pagines, primeraDeSessio } = textDelDiari(liniesDelPdf(bytes, nom));
   if (pagines.length === 0) throw new SourceError(`${nom} no té cap encapçalament de pàgina.`);
   // Les pàgines han de ser totes i en ordre: una que falta, o un flux tallat que se'n menja la
   // capçalera, deixaria votacions fora sense cap avís.
+  // Entre la taula de contingut i el text de la sessió hi ha la pàgina de crèdits, sense capçalera.
+  // Des de la primera pàgina de la sessió (o des del principi, als Diaris que no diuen la sessió a la
+  // capçalera), hi han de ser totes.
+  const inici = primeraDeSessio === null ? 0 : primeraDeSessio;
   const salts = pagines.flatMap((p, i) =>
-    i > 0 && p !== pagines[i - 1]! + 1 ? [`${pagines[i - 1]} → ${p}`] : [],
+    i > 0 && (p <= pagines[i - 1]! || (i > inici && p !== pagines[i - 1]! + 1))
+      ? [`${pagines[i - 1]} → ${p}`]
+      : [],
   );
   if (salts.length > 0)
     throw new SourceError(
