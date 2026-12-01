@@ -69,6 +69,16 @@ Cada foto ([src/foto-transport.ts](../src/foto-transport.ts)) llegeix les mateix
 - **El token del Worker** és el secret `GITHUB_TOKEN` del Worker (`wrangler secret put GITHUB_TOKEN`): un token _fine-grained_ limitat a aquest repositori amb el permís _Actions: Read and write_ i res més.
 - **Les claus** de TMB (`TMB_APP_ID`, `TMB_APP_KEY`) i d'R2 (`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ENDPOINT`) són secrets de l'entorn `dades` de GitHub, que només s'obre per a `main`. L'adreça de TMB es desa sense la clau.
 
+### Els colors de les línies
+
+Els distintius de les línies de la pàgina (R1, S1…) van amb el color oficial de cada línia, el `route_color` del GTFS que publica cada operador: el [GTFS de rodalies de Renfe](https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip) (les rutes del nucli 51) i el conjunt `gtfs_routes` d'FGC. El workflow de dades els publica a `colors-linies.json` ([src/colors-linies.ts](../src/colors-linies.ts)), i la web els llegeix en compilar-se.
+
+- **No es reprodueixen els logotips** de Rodalies ni d'FGC, que són marques dels operadors. El distintiu és el codi de la línia sobre el seu color.
+- **El text del distintiu és blanc o negre, el que contrasti més** amb el color. Els operadors publiquen el text sempre en blanc, que sobre colors clars com el de la R1 (`#7DBCEC`) no arriba al contrast mínim de WCAG.
+- **Una línia sense color a la font va en tinta**, com abans. També totes, fins que la versió publicada de les dades té `colors-linies.json`.
+- **Dues rutes de la mateixa línia amb colors diferents són un error** de la font, i no se'n tria cap.
+- Els avisos del metro de TMB no porten color: l'API de TMB demana una clau que el workflow de dades no té.
+
 ### Com comprovar una foto
 
 Cada execució signa la foto, el dia i el resum amb una atestació de GitHub. Per comprovar una foto dels últims 30 dies, baixa-la amb les seves còpies, amb la mateixa estructura de carpetes, i executa:

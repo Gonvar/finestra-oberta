@@ -44,7 +44,14 @@ const nomTrens = (n: number) => (n === 1 ? 'tren' : 'trens');
 const deTrens = (n: number) => `${de(n)} ${nomTrens(n)}`;
 const cancellats = (n: number) => `${xifra(n)} ${n === 1 ? 'cancel·lat' : 'cancel·lats'}`;
 
-export default function Transport() {
+/** El color oficial d'una línia i el text que s'hi llegeix, per codi de línia. */
+type Distintius = Record<string, { fons: string; text: string }>;
+
+export default function Transport({
+  colors,
+}: {
+  colors: { rodalies: Distintius; fgc: Distintius };
+}) {
   const [estat, setEstat] = useState<Estat>({ tipus: 'carregant' });
   const [dies, setDies] = useState<Dies>(7);
 
@@ -170,6 +177,7 @@ export default function Transport() {
         <h3 className="titol-bloc">Trens amb 5 minuts o més de retard, per línia</h3>
         <Periode {...selector} />
         <Linies
+          distintius={colors.rodalies}
           linies={sumaLinies<LiniaRodalies>(periode, 'rodalies').map(([linia, l]) => ({
             linia,
             part: l.amb_retard_de_5_min_o_mes,
@@ -211,6 +219,7 @@ export default function Transport() {
         <h3 className="titol-bloc">Trens que no han anat en hora, per línia</h3>
         <Periode {...selector} />
         <Linies
+          distintius={colors.fgc}
           linies={sumaLinies<LiniaFgc>(periode, 'fgc').map(([linia, l]) => ({
             linia,
             part: l.fora_d_hora,
@@ -308,14 +317,18 @@ function Periode(props: { dies: Dies; setDies: (d: Dies) => void; periode: Dia[]
 type Fila = { linia: string; part: number; total: number; nota: string };
 
 /** Una fila per línia: el codi, la barra i la xifra. Amb pocs trens, només la xifra. */
-function Linies({ linies }: { linies: Fila[] }) {
+function Linies({ linies, distintius }: { linies: Fila[]; distintius: Distintius }) {
   return (
     <ol className="linies" ref={apareix} data-apareix>
       {linies.map(({ linia, part, total, nota }, i) => {
         const pocs = total < POCS_TRENS;
+        const color = distintius[linia];
         return (
           <li key={linia} style={{ '--i': i } as CSSProperties}>
-            <span className="codi-linia">
+            <span
+              className={color ? 'codi-linia amb-color' : 'codi-linia'}
+              style={color && { background: color.fons, color: color.text }}
+            >
               <span className="visualment-amagat">Línia </span>
               {linia}
             </span>
