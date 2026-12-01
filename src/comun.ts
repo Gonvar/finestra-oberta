@@ -13,8 +13,9 @@ export const READ_ONLY_EXTERNAL = {
 export class SourceError extends Error {}
 
 /**
- * La font no ha respost, o ha respost que ara no pot (429 o 5xx). És l'única fallada per la qual
- * src/dades.ts manté les dades anteriors d'una font: un canvi de forma o de contingut l'ha d'aturar.
+ * La font no ha respost, o ha respost que ara no pot (429 o 5xx). És una fallada que es resol sola:
+ * src/dades.ts en manté les dades anteriors amb un avís. Un canvi de forma o de contingut també en
+ * manté les anteriors, però obre una issue, perquè algú l'ha de mirar.
  */
 export class FontNoRespon extends SourceError {}
 

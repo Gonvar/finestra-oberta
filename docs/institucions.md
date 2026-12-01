@@ -16,8 +16,9 @@ La tasca [`dades.yml`](../.github/workflows/dades.yml) s'executa cada dia a les 
 - Si la composició ha canviat, o si el que hi ha publicat ja no es pot reproduir, signa `procedencia.json` amb una atestació i en fa un commit a `dades`. El missatge del commit enllaça l'execució de la tasca.
 - Després de desar les dades, crida el deploy hook de Workers Builds perquè Cloudflare torni a compilar la web amb les dades noves. Sense aquest pas, la web només es tornaria a compilar quan canviés `main`. L'URL del hook és el secret `CLOUDFLARE_DEPLOY_HOOK` de l'entorn `dades`. Si Cloudflare falla, es pot tornar a llançar només el job «Torna a compilar la web».
 - Si l'únic canvi és `data_consulta`, no fa cap commit: la composició és la mateixa.
-- Si una font no respon (la connexió no arriba, o respon 429 o 5xx després de tres intents), se'n mantenen les dades de l'última vegada que va respondre, i les altres fonts s'actualitzen igual. Si respon però amb una forma o un contingut que no quadra, la tasca s'atura: aquest cas no s'amaga. Un JSON mantingut conserva les dates que porta (`data_dades`, `data_consulta` o les pròpies del fitxer), i la web mostra aquestes dates i no la de l'execució: les dades d'una font caiguda no semblen d'avui. `procedencia.json` diu de quin dia són les dades de cada font i, si no ha respost, des de quin dia i amb quin error; l'execució ho mostra com un avís. Només es manté el que encara es pot reproduir a partir de les seves còpies amb el codi i la versió de Node d'ara: si s'ha canviat la versió de Node i l'ordre dels noms en surt diferent, una font caiguda atura la tasca.
-- Si una font no respon i no se'n pot mantenir res, si no respon cap font o si una comprovació no quadra, la tasca falla, s'obre la issue «La lectura de les dades falla» i `dades` es queda com estava. La issue es tanca sola quan una execució torna a anar bé. Aleshores cal mirar-ne el registre i corregir la causa.
+- Les dades es llegeixen en grups, un per font, que s'actualitzen per separat: `govern` (`govern.json` i `transparencia.json`), `parlament` (`parlament.json` i `diputats.json`), `agenda`, `municipis` (`ajuntaments.json`, `municipis.json`, `eleccions-municipals.json` i `mapa-municipis.json`, que es lliguen pels codis dels ajuntaments), `activitat`, `ajuts`, `pressupost`, `contractes` (`contractes.json` i `adjudicataris.json`) i `oposicions`. Fins al desembre del 2026 els quatre primers eren un sol grup, `institucions`. Unes dades publicades amb el grup antic es reparteixen soles entre els nous: les seves còpies són, en ordre, les del Govern, el Parlament, l'agenda i els municipis, i cada fitxer ha de sortir amb l'empremta publicada.
+- Si una font no respon (la connexió no arriba, o respon 429 o 5xx després de tres intents), se'n mantenen les dades de l'última vegada que va respondre, i les altres fonts s'actualitzen igual. Si respon però amb una forma o un contingut que no quadra (un municipi sense ple, un mapa que no coincideix amb Municat), també se'n mantenen les dades anteriors i les altres s'actualitzen, però l'execució ho marca com a error i s'obre la issue «La lectura de les dades falla»: aquest cas no es resol sol i no s'amaga. Mai no es publica la versió que no quadra. Un JSON mantingut conserva les dates que porta (`data_dades`, `data_consulta` o les pròpies del fitxer), i la web mostra aquestes dates i no la de l'execució: les dades d'una font caiguda no semblen d'avui. `procedencia.json` diu de quin dia són les dades de cada font i, si no s'ha pogut actualitzar, des de quin dia i amb quin error; l'execució ho mostra com un avís si la font no respon, i com un error si no quadra. Només es manté el que encara es pot reproduir a partir de les seves còpies amb el codi i la versió de Node d'ara: si s'ha canviat la versió de Node i l'ordre dels noms en surt diferent, una font caiguda atura la tasca.
+- Si una font falla i no se'n pot mantenir res, o no se'n pot actualitzar cap, la tasca falla, s'obre la issue «La lectura de les dades falla» i `dades` es queda com estava. La issue es tanca sola quan una execució torna a anar bé. Aleshores cal mirar-ne el registre i corregir la causa.
 - Llançada des d'una branca que no és `main`, la tasca llegeix les fonts i ho comprova tot, però no signa ni publica res. Serveix per provar un canvi abans de fusionar-lo.
 
 Les dades no passen per pull request perquè no les escriu cap persona. El codi que les genera sí: un ruleset de `main` hi impedeix el push directe, el force push i l'esborrat, i tot canvi hi entra per una pull request pública, també els de qui administra el repositori.
@@ -38,7 +39,7 @@ Per tant, a `dades` només hi pot escriure el workflow de `main`, i el codi de `
 Al costat de cada JSON hi ha:
 
 - `captures/`: la resposta de cada font oficial tal com va arribar, sense cap canvi. Cada fitxer es diu com la seva empremta SHA-256.
-- `procedencia.json`: un grup per font (les institucions, l'activitat del Parlament, els ajuts, el pressupost, els contractes i les oposicions). Cada grup diu el dia de la consulta, la versió de Node, l'empremta de cada JSON que en surt i, de cada resposta, l'URL demanat, l'URL que la va servir després de les redireccions, l'hora de la consulta, el codi HTTP, el tipus de contingut i l'empremta, en l'ordre en què es van demanar. Si el dia de l'última execució la font no va respondre, `fallada` en diu des de quin dia i amb quin error, i el grup és el de l'última vegada que sí que va respondre.
+- `procedencia.json`: un grup per font (el Govern, el Parlament, l'agenda, els municipis, l'activitat del Parlament, els ajuts, el pressupost, els contractes i les oposicions). Cada grup diu el dia de la consulta, la versió de Node, l'empremta de cada JSON que en surt i, de cada resposta, l'URL demanat, l'URL que la va servir després de les redireccions, l'hora de la consulta, el codi HTTP, el tipus de contingut i l'empremta, en l'ordre en què es van demanar. Si l'última execució no en va poder publicar dades noves, perquè la font no va respondre o va respondre amb dades que no quadraven, `fallada` en diu des de quin dia i amb quin error, i el grup és el de l'última vegada que sí que es va poder publicar.
 
 L'atestació signa `procedencia.json`. Com que aquest fitxer porta l'empremta dels JSON i de cada còpia, els signa tots alhora: no es poden barrejar fitxers i còpies de dues execucions dins d'una mateixa font.
 
@@ -196,7 +197,7 @@ El que el Parlament publica de cada persona diputada a la seva fitxa, a més de 
   - Un municipi només pot sortir una vegada al registre, i un codi no pot correspondre a dos ajuntaments.
   - Cada codi ha de tenir deu xifres, i els habitants, l'any i l'ordre han de ser nombres. Un municipi no pot tenir els habitants sense l'any del padró, ni al revés.
   - Cada municipi ha de tenir nom, comarca i província, i dues persones del mateix ple no poden tenir el mateix ordre.
-- **Si falla:** com que els ajuntaments es generen amb el Govern i el Parlament, una comprovació que falla també atura l'actualització del Govern i el Parlament fins que es corregeix. És el mateix que passa avui entre el Govern i el Parlament.
+- **Si falla:** es mantenen les dades anteriors del grup `municipis` i s'obre una issue. El Govern, el Parlament i les altres fonts s'actualitzen igual.
 
 ## `municipis.json`
 
@@ -210,7 +211,7 @@ El que el Parlament publica de cada persona diputada a la seva fitxa, a més de 
   - Totes les crides han de tornar els mateixos municipis, en el mateix ordre, només municipis i cap de repetit.
   - Han de ser els mateixos municipis que els de Municat (`ajuntaments.json`), pel mateix codi.
   - Cada indicador ha de tenir un valor per municipi, i cada valor ha de ser un nombre o «_» (no hi és).
-- **Si falla:** com la resta de fitxers, atura l'actualització de tots fins que es corregeix.
+- **Si falla:** es mantenen les dades anteriors del seu grup i s'obre una issue. Les altres fonts s'actualitzen igual.
 
 ## `eleccions-municipals.json`
 
@@ -225,7 +226,7 @@ El que el Parlament publica de cada persona diputada a la seva fitxa, a més de 
   - Cada fila ha de tenir el codi, el municipi, les sigles, els vots, el percentatge i els regidors, i els tres últims han de ser nombres.
   - Un codi només pot correspondre a un municipi, i una candidatura només pot sortir una vegada a cada municipi.
   - Les files de l'elecció han de cabre en una sola consulta.
-- **Si falla:** com la resta de fitxers, atura l'actualització de tots fins que es corregeix.
+- **Si falla:** es mantenen les dades anteriors del seu grup i s'obre una issue. Les altres fonts s'actualitzen igual.
 
 ## `mapa-municipis.json`
 
@@ -237,7 +238,7 @@ El que el Parlament publica de cada persona diputada a la seva fitxa, a més de 
 - **Comprovacions:**
   - Han de ser els mateixos municipis que els de Municat (`ajuntaments.json`), pel mateix codi, i cap no pot sortir dues vegades.
   - Cada municipi ha de tenir codi de sis xifres, nom i un polígon o multipolígon d'anells tancats, amb coordenades dins de Catalunya. Si arriben en metres en lloc de graus, la consulta ha canviat i s'atura.
-- **Si falla:** com la resta de fitxers, atura l'actualització de tots fins que es corregeix.
+- **Si falla:** es mantenen les dades anteriors del seu grup i s'obre una issue. Les altres fonts s'actualitzen igual.
 
 ## `agenda.json`
 
@@ -295,7 +296,7 @@ Què ha decidit el Parlament: el resultat de cada punt de les sessions del Ple d
   - Cada pàgina d'acords ha de tenir almenys un punt, i se n'han de llegir tots els que numera.
   - Cada norma ha de tenir el títol, el rang, les dates, el número del DOGC, la vigència i l'enllaç.
   - Les normes han de cabre en una sola consulta.
-- **Si falla:** com que l'activitat es genera amb el Govern, el Parlament i els ajuntaments, una comprovació que falla atura l'actualització de tots els fitxers fins que es corregeix.
+- **Si falla:** es mantenen les dades anteriors d'`activitat.json` i s'obre una issue. Les altres fonts s'actualitzen igual.
 
 ## `ajuts.json`
 
@@ -310,7 +311,7 @@ Què ha decidit el Parlament: el resultat de cada punt de les sessions del Ple d
   - Hi ha d'haver almenys un final de termini d'avui o més endavant. El RAISC sempre té convocatòries obertes: si no en surt cap, la font ha canviat la forma de les dates, i una llista buida diria que no se'n pot demanar cap.
   - Cada convocatòria ha de tenir codi RAISC, i un codi només pot sortir una vegada. L'import ha de ser un nombre.
 - **Cada dia canvia:** com que les convocatòries tanquen i n'obren de noves, `ajuts.json` canvia gairebé cada dia, i la branca `dades` té una actualització signada gairebé cada dia.
-- **Si falla:** com les altres fonts, si no respon se'n mantenen les dades anteriors, i si en canvia la forma la tasca s'atura.
+- **Si falla:** com les altres fonts, se'n mantenen les dades anteriors. Si en canvia la forma, a més, s'obre una issue.
 
 ## `pressupost.json`
 
@@ -328,7 +329,7 @@ Què ha decidit el Parlament: el resultat de cada punt de les sessions del Ple d
   - Cada import, cada ordre de protocol i cada codi de capítol ha de ser un nombre, i cada fila ha de tenir el codi i el nom de l'entitat, i el codi i el nom de la secció o el codi del capítol. L'ordre de protocol i el nom del capítol poden faltar, i llavors són `null`: a l'octubre del 2026, 49 entitats no donaven l'ordre de cap secció.
   - Una entitat i una secció, o una entitat i un capítol, només poden sortir una vegada.
   - Cada consulta ha de tornar alguna fila i cabre en una pàgina.
-- **Si falla:** com la resta de fitxers, atura l'actualització de tots fins que es corregeix.
+- **Si falla:** es mantenen les dades anteriors del seu grup i s'obre una issue. Les altres fonts s'actualitzen igual.
 
 ## `contractes.json`
 
@@ -347,7 +348,7 @@ Què ha decidit el Parlament: el resultat de cada punt de les sessions del Ple d
   - Cada fila ha de tenir l'àmbit, el codi i el nom de l'organisme, un recompte que sigui un nombre i un import, i totes les inscripcions del grup han de tenir import: `sum()` se salta les que no en tenen.
   - A partir del 15 de gener, hi ha d'haver inscripcions d'adjudicació i de menors de l'any. Si la font canviés com escriu una situació, la consulta no en trobaria cap i el fitxer en donaria només una part.
   - Cada inscripció de l'any, també les liquidacions, ha de tenir la situació.
-- **Si falla:** com la resta de fitxers, atura l'actualització de tots fins que es corregeix.
+- **Si falla:** es mantenen les dades anteriors del seu grup i s'obre una issue. Les altres fonts s'actualitzen igual.
 
 ## `adjudicataris.json`
 
@@ -357,7 +358,7 @@ Què ha decidit el Parlament: el resultat de cada punt de les sessions del Ple d
 - **Persones físiques:** en els contractes menors hi pot haver persones físiques. El nom es publica tal com el publica la font, sense creuar-lo amb cap altra dada.
 - **Ordre:** per àmbit, codi de l'organisme (com a text), nom de l'organisme i adjudicatari.
 - **Comprovacions:** cap grup no pot sortir dues vegades: voldria dir que les pàgines es trepitgen. Les de `contractes.json` per a cada fila (àmbit, codi i nom de l'organisme, recomptes, imports i que totes les inscripcions del grup tinguin import). A més, la suma de les inscripcions per adjudicatari ha de ser la mateixa que per procediment: són dues agrupacions de les mateixes inscripcions, i si no lliguen, la font ha canviat entre consultes o una agrupació en perd.
-- **Si falla:** com la resta de fitxers, atura l'actualització de tots fins que es corregeix.
+- **Si falla:** es mantenen les dades anteriors del seu grup i s'obre una issue. Les altres fonts s'actualitzen igual.
 
 ## `oposicions.json`
 
@@ -375,7 +376,7 @@ Què ha decidit el Parlament: el resultat de cada punt de les sessions del Ple d
   - Cada procés ha de tenir el codi de l'anunci, el títol, la institució, l'àmbit i l'enllaç, i ha de portar tots els camps que es publiquen, encara que siguin `null`. Les dates han de ser dies que existeixin, en la forma `AAAA-MM-DD`; les places, un enter de 0 o més o `null`, i `borsa_treball`, sí o no.
   - El total no pot canviar entre pàgines. No ho detecta tot: un procés que tanca i un altre que obre entre dues pàgines deixen el total igual. Mentre els processos oberts càpiguen en una pàgina, com el novembre del 2026, no pot passar.
 - **Cada dia canvia:** com els ajuts, `oposicions.json` canvia gairebé cada dia.
-- **Si falla:** com la resta de fitxers, atura l'actualització de tots fins que es corregeix.
+- **Si falla:** es mantenen les dades anteriors del seu grup i s'obre una issue. Les altres fonts s'actualitzen igual.
 
 ## Pendent
 
