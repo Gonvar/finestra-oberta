@@ -3,9 +3,8 @@
 // transport. Els logotips de Rodalies i d'FGC són marques dels operadors i no es reprodueixen: el
 // distintiu és el codi de la línia sobre el seu color oficial.
 import { inflateRawSync } from 'node:zlib';
-import { getBytes, SourceError, type Fetch } from './comun.ts';
+import { getBytes, getJson, SourceError, type Fetch } from './comun.ts';
 import { FGC, NUCLI_RODALIES } from './operadors.ts';
-import { exportFgc } from './transport.ts';
 
 /** El GTFS de rodalies de tot l'Estat que publica Renfe a data.renfe.com. */
 export const GTFS_RENFE = 'https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip';
@@ -89,7 +88,12 @@ type RutaFgc = { route_short_name: string; route_color: string | null };
 export async function construirColorsLinies(fetchImpl: Fetch) {
   const [zip, rutesFgc] = await Promise.all([
     getBytes(fetchImpl, GTFS_RENFE),
-    exportFgc<RutaFgc>(fetchImpl, 'gtfs_routes', { select: 'route_short_name,route_color' }),
+    // No es fa servir exportFgc de transport.ts, que porta el servidor MCP i les seves dependències:
+    // la CI de la web genera les dades sense instal·lar les dependències de l'arrel.
+    getJson<RutaFgc[]>(
+      fetchImpl,
+      `${FGC}/gtfs_routes/exports/json?${new URLSearchParams({ select: 'route_short_name,route_color' })}`,
+    ),
   ]);
   const routes = new TextDecoder('utf-8', { fatal: true }).decode(fitxerZip(zip, 'routes.txt'));
   const fgc: Record<string, string> = {};
