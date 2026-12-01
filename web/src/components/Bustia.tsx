@@ -3,7 +3,7 @@ import { MAX, MIN } from '../suggeriments-mida.ts';
 import './bustia.css';
 
 // La clau pública del giny de Turnstile. La secreta és el secret TURNSTILE_SECRET del Worker.
-const CLAU_TURNSTILE = '1x00000000000000000000AA';
+const CLAU_TURNSTILE = '0x4AAAAAAGbbldOLvcsIOMot';
 // Si Turnstile no respon en aquest temps, l'enviament s'atura i es proposa GitHub.
 const ESPERA = 30_000;
 
