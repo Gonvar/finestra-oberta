@@ -101,7 +101,12 @@ const natural = (n: unknown, nom: string) => {
   return n as number;
 };
 
-async function provisional(fetchImpl: Fetch, tipus: 'G' | 'S', vots: boolean) {
+async function provisional(
+  fetchImpl: Fetch,
+  cataleg: () => Promise<Cataleg>,
+  tipus: 'G' | 'S',
+  vots: boolean,
+) {
   const eleccio = INTERIOR.eleccio[tipus];
   const ambit = await getJson<Ambit>(
     fetchImpl,
@@ -109,11 +114,7 @@ async function provisional(fetchImpl: Fetch, tipus: 'G' | 'S', vots: boolean) {
   );
   if (ambit.scope.codigo !== '09' || ambit.scope.nombre !== 'CATALUNYA')
     throw new SourceError(`L'àmbit de l'escrutini provisional és ${ambit.scope.nombre}.`);
-  const cataleg = await getJson<Cataleg>(
-    fetchImpl,
-    `${INTERIOR.url}/backend-difu/nomenclator/getPartidosColorAgrup`,
-  );
-  const deEleccio = cataleg.elecciones.find((e) => e.eleccion === eleccio);
+  const deEleccio = (await cataleg()).elecciones.find((e) => e.eleccion === eleccio);
   const convocatoria =
     deEleccio === undefined ? undefined : deEleccio.convocatoria[INTERIOR.convocatoria];
   if (convocatoria === undefined)
@@ -146,11 +147,17 @@ async function provisional(fetchImpl: Fetch, tipus: 'G' | 'S', vots: boolean) {
     });
   }
   if (candidatures.length === 0) throw new SourceError(`L'escrutini provisional és buit.`);
+  const { fecha, porcMesasEscrutadas } = ambit.scope.escrutinio;
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?\+00:00$/.test(String(fecha.pro)))
+    throw new SourceError(`L'hora de l'escrutini provisional no és una hora: ${fecha.pro}.`);
+  const escrutat = porcMesasEscrutadas.pro;
+  if (typeof escrutat !== 'number' || escrutat < 0 || escrutat > 100)
+    throw new SourceError(`El percentatge escrutat no és un percentatge: ${escrutat}.`);
   return {
     nom: INTERIOR.nom[tipus],
     candidatures,
-    hora: ambit.scope.escrutinio.fecha.pro,
-    escrutat: ambit.scope.escrutinio.porcMesasEscrutadas.pro,
+    hora: fecha.pro,
+    escrutat,
   };
 }
 
@@ -251,11 +258,23 @@ export async function construirPartits(fetchImpl: Fetch) {
   const metaVots = await metadades(fetchImpl, VOTS);
   const metaSubvencions = await metadades(fetchImpl, SUBVENCIONS);
   const institucions = [];
+  // El Congrés i el Senat llegeixen el mateix catàleg, un sol cop, perquè no puguin veure'n dues versions.
+  let cataleg: Promise<Cataleg> | undefined;
+  const catalegInterior = () => {
+    if (cataleg === undefined)
+      cataleg = getJson<Cataleg>(
+        fetchImpl,
+        `${INTERIOR.url}/backend-difu/nomenclator/getPartidosColorAgrup`,
+      );
+    return cataleg;
+  };
   for (const inst of await eleccions(fetchImpl)) {
     const { tipus, institucio, escons: ambEscons, eleccio } = inst;
     // Les generals del 29N surten de l'escrutini provisional fins que la Generalitat les publiqui.
     const ambInterior = (tipus === 'G' || tipus === 'S') && eleccio.data < INTERIOR.data;
-    const escrutini = ambInterior ? await provisional(fetchImpl, tipus, inst.vots) : null;
+    const escrutini = ambInterior
+      ? await provisional(fetchImpl, catalegInterior, tipus, inst.vots)
+      : null;
     const llista =
       escrutini === null
         ? await resultatsGeneralitat(fetchImpl, inst, eleccio)

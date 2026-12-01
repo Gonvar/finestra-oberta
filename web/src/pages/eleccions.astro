@@ -67,7 +67,7 @@ const recents = subvencions.filter((f) => f.any === ultimAny);
                 {i.provisional !== null && (
                   <p class="avis-provisional">
                     Resultats provisionals del Ministeri de l’Interior, amb el {i.provisional.escrutat.toLocaleString('ca')}%
-                    de les meses escrutades. Els definitius els proclama la Junta Electoral.
+                    de les meses escrutades.
                   </p>
                 )}
                 <div class="diners-taula targeta" tabindex="0" role="region" aria-labelledby={`taula-${i.tipus}`}>
@@ -80,7 +80,7 @@ const recents = subvencions.filter((f) => f.any === ultimAny);
                         <th scope="col">Candidatura</th>
                         {!perVots && <th scope="col">Escons</th>}
                         {ambVots && <th scope="col">Vots</th>}
-                        <td class="col-barra" aria-hidden="true" />
+                        <th class="col-barra" aria-hidden="true" />
                       </tr>
                     </thead>
                     <tbody>
@@ -234,7 +234,7 @@ const recents = subvencions.filter((f) => f.any === ultimAny);
     font-size: 0.9375rem;
   }
 
-  .diners-taula td.col-barra {
+  .diners-taula .col-barra {
     width: 40%;
     min-width: 6rem;
     text-align: left;
