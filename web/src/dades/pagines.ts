@@ -35,7 +35,8 @@ export const pagines: Pagina[] = [
   {
     ruta: '/parlament/',
     titol: 'Parlament · Finestra Oberta',
-    descripcio: 'Qui seu al Parlament de Catalunya, què fa i com es tria el president o la presidenta de la Generalitat.',
+    descripcio:
+      'Qui seu al Parlament de Catalunya, què fa i com es tria el president o la presidenta de la Generalitat.',
     previsualitzacio: {
       titol: 'Qui seu al Parlament',
       frase: `${parlament.escons} escons en ${parlament.grups.length} grups.`,
@@ -55,7 +56,8 @@ export const pagines: Pagina[] = [
   {
     ruta: '/govern/',
     titol: 'Govern · Finestra Oberta',
-    descripcio: 'Qui forma el Govern de la Generalitat, què porta cadascú, quant pressupost té cada departament i què cobren.',
+    descripcio:
+      'Qui forma el Govern de la Generalitat, què porta cadascú, quant pressupost té cada departament i què cobren.',
     previsualitzacio: {
       titol: 'Qui forma el Govern i què porta cadascú',
       frase: `El president i ${govern.consellers.length} consellers i conselleres, un per departament.`,
@@ -86,7 +88,8 @@ export const pagines: Pagina[] = [
   {
     ruta: '/feina-publica/',
     titol: 'Feina pública · Finestra Oberta',
-    descripcio: 'Les oposicions, els concursos i les borses de treball de les administracions, a Catalunya, amb el termini obert.',
+    descripcio:
+      'Les oposicions, els concursos i les borses de treball de les administracions, a Catalunya, amb el termini obert.',
     previsualitzacio: {
       titol: 'Oposicions i borses obertes',
       frase: 'Els processos per treballar a l’administració, primer els que tanquen abans.',
@@ -154,6 +157,17 @@ export const pagines: Pagina[] = [
     },
   },
   {
+    ruta: '/eleccions/',
+    titol: 'Eleccions · Finestra Oberta',
+    descripcio:
+      'Quants escons va treure cada candidatura a les últimes eleccions de cada institució, i què paga la Generalitat als partits.',
+    previsualitzacio: {
+      titol: 'Qui va guanyar escons a cada institució',
+      frase:
+        'Parlament, Congrés, Senat, ajuntaments, consells comarcals i diputacions, amb dades oficials.',
+    },
+  },
+  {
     ruta: '/correccions/',
     titol: 'Avisa d’un error · Finestra Oberta',
     descripcio: 'Com avisar d’una dada equivocada i què en fem.',
@@ -174,7 +188,8 @@ export const pagines: Pagina[] = [
   {
     ruta: '/avis-legal/',
     titol: 'Avís legal · Finestra Oberta',
-    descripcio: 'Qui és responsable del web, d’on surten les dades i amb quina llicència es publica el codi.',
+    descripcio:
+      'Qui és responsable del web, d’on surten les dades i amb quina llicència es publica el codi.',
     previsualitzacio: {
       titol: 'Avís legal',
       frase: 'Un projecte independent, amb dades públiques i codi obert.',
