@@ -9,7 +9,6 @@
 import {
   dia,
   filesSocrata,
-  getJson,
   metadades,
   numero,
   obligatori,
@@ -57,110 +56,6 @@ function import_(text: string) {
   return Number(text);
 }
 
-/**
- * Les generals del 29 de novembre del 2026, de l'escrutini provisional del Ministeri de l'Interior,
- * mentre Dades obertes de Catalunya no les publiqui. El web de resultats no té una API documentada:
- * són les mateixes consultes que fa la seva pàgina. Quan la Generalitat publiqui unes generals
- * d'aquest dia o posteriors, aquest web ja no es consulta.
- */
-export const INTERIOR = {
-  url: 'https://resultados.29neleccionesgenerales.es',
-  data: '2026-11-29',
-  convocatoria: '11-26',
-  // L'àmbit de Catalunya, el mateix al Congrés i al Senat. Es comprova pel nom i el codi que torna.
-  catalunya: '000000000000000000000398',
-  eleccio: { G: 2, S: 3 },
-  nom: { G: 'Eleccions al Congrés 2026', S: 'Eleccions al Senat 2026' },
-} as const;
-
-type Partit = { codigo: string; cargos: { pro: number }; votos: { pro: number } };
-type Ambit = {
-  scope: {
-    codigo: string;
-    nombre: string;
-    escrutinio: {
-      fecha: { pro: string };
-      porcMesasEscrutadas: { pro: number };
-      partidos: Partit[];
-    };
-  };
-};
-type Cataleg = {
-  elecciones: {
-    eleccion: number;
-    convocatoria: Record<
-      string,
-      { partidos: Record<string, { nombre: string; siglas: string; color: string }> }
-    >;
-  }[];
-};
-
-const natural = (n: unknown, nom: string) => {
-  if (!Number.isSafeInteger(n) || (n as number) < 0)
-    throw new SourceError(`${nom} de l'escrutini provisional no és un nombre: ${n}.`);
-  return n as number;
-};
-
-async function provisional(
-  fetchImpl: Fetch,
-  cataleg: () => Promise<Cataleg>,
-  tipus: 'G' | 'S',
-  vots: boolean,
-) {
-  const eleccio = INTERIOR.eleccio[tipus];
-  const ambit = await getJson<Ambit>(
-    fetchImpl,
-    `${INTERIOR.url}/backend-difu/scope/data/getScopeData/${INTERIOR.catalunya}/1/${eleccio}/1/0`,
-  );
-  if (ambit.scope.codigo !== '09' || ambit.scope.nombre !== 'CATALUNYA')
-    throw new SourceError(`L'àmbit de l'escrutini provisional és ${ambit.scope.nombre}.`);
-  const deEleccio = (await cataleg()).elecciones.find((e) => e.eleccion === eleccio);
-  const convocatoria =
-    deEleccio === undefined ? undefined : deEleccio.convocatoria[INTERIOR.convocatoria];
-  if (convocatoria === undefined)
-    throw new SourceError(`El catàleg de l'escrutini provisional no té l'elecció ${eleccio}.`);
-  const partits = convocatoria.partidos;
-  const vistes = new Set<string>();
-  const candidatures = [];
-  for (const p of ambit.scope.escrutinio.partidos) {
-    const escons = natural(p.cargos.pro, 'Els escons');
-    const votsPartit = natural(p.votos.pro, 'Els vots');
-    // La font omple la llista amb files buides de codi «00».
-    if (p.codigo === '00') {
-      if (escons !== 0 || votsPartit !== 0)
-        throw new SourceError(`Una fila sense candidatura té escons o vots.`);
-      continue;
-    }
-    if (vistes.has(p.codigo))
-      throw new SourceError(`La candidatura ${p.codigo} surt dues vegades a l'escrutini.`);
-    vistes.add(p.codigo);
-    const fitxa = partits[p.codigo];
-    if (fitxa === undefined)
-      throw new SourceError(`La candidatura ${p.codigo} no és al catàleg de l'escrutini.`);
-    candidatures.push({
-      codi: p.codigo,
-      sigles: fitxa.siglas,
-      denominacio: fitxa.nombre,
-      color: color(fitxa.color),
-      vots: vots ? votsPartit : null,
-      escons,
-    });
-  }
-  if (candidatures.length === 0) throw new SourceError(`L'escrutini provisional és buit.`);
-  const { fecha, porcMesasEscrutadas } = ambit.scope.escrutinio;
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?\+00:00$/.test(String(fecha.pro)))
-    throw new SourceError(`L'hora de l'escrutini provisional no és una hora: ${fecha.pro}.`);
-  const escrutat = porcMesasEscrutadas.pro;
-  if (typeof escrutat !== 'number' || escrutat < 0 || escrutat > 100)
-    throw new SourceError(`El percentatge escrutat no és un percentatge: ${escrutat}.`);
-  return {
-    nom: INTERIOR.nom[tipus],
-    candidatures,
-    hora: fecha.pro,
-    escrutat,
-  };
-}
-
 /** Les últimes eleccions de cada institució que ja tenen resultats. */
 async function eleccions(fetchImpl: Fetch) {
   const convocatories = await filesSocrata(fetchImpl, CONVOCATORIES, {
@@ -197,113 +92,76 @@ async function eleccions(fetchImpl: Fetch) {
   });
 }
 
-/** Els resultats d'una elecció a Catalunya a Dades obertes de Catalunya. */
-async function resultatsGeneralitat(
-  fetchImpl: Fetch,
-  { tipus, vots, escons: ambEscons }: (typeof INSTITUCIONS)[number],
-  eleccio: { id: string; nom: string },
-) {
-  const files = await filesSocrata(fetchImpl, VOTS, {
-    $select: `territori_codi, candidatura_codi, candidatura_sigles, candidatura_denominacio, candidatura_color${vots ? ', vots' : ''}${ambEscons ? ', escons' : ''}`,
-    // Els valors són constants del codi o identificadors de la font, sense cap cometa.
-    $where: `id_eleccio = '${eleccio.id}' and id_nivell_territorial = 'CA'`,
-  });
-  const candidatures = new Map<
-    string,
-    {
-      sigles: string;
-      denominacio: string;
-      color: string;
-      vots: number | null;
-      escons: number;
-    }
-  >();
-  for (const fila of files) {
-    const codi = obligatori(fila, 'candidatura_codi', VOTS);
-    const sigles = obligatori(fila, 'candidatura_sigles', VOTS);
-    const denominacio = obligatori(fila, 'candidatura_denominacio', VOTS);
-    const colorFila = color(obligatori(fila, 'candidatura_color', VOTS));
-    // Sense escons a la font, es compten com a zero i al fitxer surten com a null.
-    const escons = ambEscons ? numero(obligatori(fila, 'escons', VOTS), 'Els escons') : 0;
-    const c = candidatures.get(codi);
-    if (c === undefined) {
-      candidatures.set(codi, {
-        sigles,
-        denominacio,
-        color: colorFila,
-        vots: vots ? numero(obligatori(fila, 'vots', VOTS), 'Els vots') : null,
-        escons,
-      });
-      continue;
-    }
-    // Al Senat hi ha una fila per persona, i una candidatura hi surt tantes vegades com persones
-    // presenta. A les altres institucions, cada candidatura hi surt un cop.
-    if (tipus !== 'S')
-      throw new SourceError(`La candidatura ${sigles} surt dues vegades a ${eleccio.nom}.`);
-    if (c.sigles !== sigles || c.denominacio !== denominacio || c.color !== colorFila)
-      throw new SourceError(
-        `La candidatura ${codi} de ${eleccio.nom} té dues sigles, dos noms o dos colors.`,
-      );
-    c.escons += escons;
-  }
-  if (candidatures.size === 0)
-    throw new SourceError(`${eleccio.nom} no té resultats a nivell Catalunya.`);
-  const territoris = new Set(files.map((f) => obligatori(f, 'territori_codi', VOTS)));
-  if (territoris.size !== 1)
-    throw new SourceError(`${eleccio.nom} té ${territoris.size} territoris de nivell Catalunya.`);
-  return [...candidatures].map(([codi, c]) => ({ codi, ...c }));
-}
-
 export async function construirPartits(fetchImpl: Fetch) {
   const metaVots = await metadades(fetchImpl, VOTS);
   const metaSubvencions = await metadades(fetchImpl, SUBVENCIONS);
   const institucions = [];
-  // El Congrés i el Senat llegeixen el mateix catàleg, un sol cop, perquè no puguin veure'n dues versions.
-  let cataleg: Promise<Cataleg> | undefined;
-  const catalegInterior = () => {
-    if (cataleg === undefined)
-      cataleg = getJson<Cataleg>(
-        fetchImpl,
-        `${INTERIOR.url}/backend-difu/nomenclator/getPartidosColorAgrup`,
-      );
-    return cataleg;
-  };
-  for (const inst of await eleccions(fetchImpl)) {
-    const { tipus, institucio, escons: ambEscons, eleccio } = inst;
-    // Les generals del 29N surten de l'escrutini provisional fins que la Generalitat les publiqui.
-    const ambInterior = (tipus === 'G' || tipus === 'S') && eleccio.data < INTERIOR.data;
-    const escrutini = ambInterior
-      ? await provisional(fetchImpl, catalegInterior, tipus, inst.vots)
-      : null;
-    const llista =
-      escrutini === null
-        ? await resultatsGeneralitat(fetchImpl, inst, eleccio)
-        : escrutini.candidatures;
+  for (const { tipus, institucio, vots, escons: ambEscons, eleccio } of await eleccions(
+    fetchImpl,
+  )) {
+    const files = await filesSocrata(fetchImpl, VOTS, {
+      $select: `territori_codi, candidatura_codi, candidatura_sigles, candidatura_denominacio, candidatura_color${vots ? ', vots' : ''}${ambEscons ? ', escons' : ''}`,
+      // Els valors són constants del codi o identificadors de la font, sense cap cometa.
+      $where: `id_eleccio = '${eleccio.id}' and id_nivell_territorial = 'CA'`,
+    });
+    const candidatures = new Map<
+      string,
+      {
+        sigles: string;
+        denominacio: string;
+        color: string;
+        vots: number | null;
+        escons: number | null;
+      }
+    >();
+    for (const fila of files) {
+      const codi = obligatori(fila, 'candidatura_codi', VOTS);
+      const sigles = obligatori(fila, 'candidatura_sigles', VOTS);
+      const denominacio = obligatori(fila, 'candidatura_denominacio', VOTS);
+      const colorFila = color(obligatori(fila, 'candidatura_color', VOTS));
+      const escons = ambEscons ? numero(obligatori(fila, 'escons', VOTS), 'Els escons') : null;
+      const c = candidatures.get(codi);
+      if (c === undefined) {
+        candidatures.set(codi, {
+          sigles,
+          denominacio,
+          color: colorFila,
+          vots: vots ? numero(obligatori(fila, 'vots', VOTS), 'Els vots') : null,
+          escons,
+        });
+        continue;
+      }
+      // Al Senat hi ha una fila per persona, i una candidatura hi surt tantes vegades com persones
+      // presenta. A les altres institucions, cada candidatura hi surt un cop.
+      if (tipus !== 'S')
+        throw new SourceError(`La candidatura ${sigles} surt dues vegades a ${eleccio.nom}.`);
+      if (c.sigles !== sigles || c.denominacio !== denominacio || c.color !== colorFila)
+        throw new SourceError(
+          `La candidatura ${codi} de ${eleccio.nom} té dues sigles, dos noms o dos colors.`,
+        );
+      c.escons = c.escons! + escons!;
+    }
+    if (candidatures.size === 0)
+      throw new SourceError(`${eleccio.nom} no té resultats a nivell Catalunya.`);
+    const territoris = new Set(files.map((f) => obligatori(f, 'territori_codi', VOTS)));
+    if (territoris.size !== 1)
+      throw new SourceError(`${eleccio.nom} té ${territoris.size} territoris de nivell Catalunya.`);
+    const llista = [...candidatures].map(([codi, c]) => ({ codi, ...c }));
     institucions.push({
       institucio,
       tipus,
-      eleccio: escrutini === null ? eleccio.id : `interior-${INTERIOR.convocatoria}`,
-      nom: escrutini === null ? eleccio.nom : escrutini.nom,
-      data: escrutini === null ? eleccio.data : INTERIOR.data,
-      provisional:
-        escrutini === null
-          ? null
-          : {
-              font: 'Ministeri de l’Interior: resultats provisionals de les eleccions generals del 29 de novembre del 2026',
-              url: INTERIOR.url,
-              hora: escrutini.hora,
-              escrutat: escrutini.escrutat,
-            },
-      escons: ambEscons ? llista.reduce((n, c) => n + c.escons, 0) : null,
+      eleccio: eleccio.id,
+      nom: eleccio.nom,
+      data: eleccio.data,
+      escons: ambEscons ? llista.reduce((n, c) => n + c.escons!, 0) : null,
       candidatures: llista
         // De més a menys escons, després de més a menys vots i, si empaten, per les sigles.
         .sort(
           (a, b) =>
-            b.escons - a.escons ||
+            (a.escons === null || b.escons === null ? 0 : b.escons - a.escons) ||
             (a.vots === null || b.vots === null ? 0 : b.vots - a.vots) ||
             a.sigles.localeCompare(b.sigles, 'ca'),
-        )
-        .map((c) => ({ ...c, escons: ambEscons ? c.escons : null })),
+        ),
     });
   }
 

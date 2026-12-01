@@ -64,12 +64,6 @@ const recents = subvencions.filter((f) => f.any === ultimAny);
                   {i.tipus === 'S' && ' Al Senat es vota cada persona, i per això no hi ha vots de la candidatura.'}
                   {perVots && ' Tot l’Estat vota junt, i per això aquí hi ha els vots de Catalunya, no els escons.'}
                 </p>
-                {i.provisional !== null && (
-                  <p class="avis-provisional">
-                    Resultats provisionals del Ministeri de l’Interior, amb el {i.provisional.escrutat.toLocaleString('ca')}%
-                    de les meses escrutades.
-                  </p>
-                )}
                 <div class="diners-taula targeta" tabindex="0" role="region" aria-labelledby={`taula-${i.tipus}`}>
                   <table aria-labelledby={`taula-${i.tipus}`}>
                     <caption class="visualment-amagat" id={`taula-${i.tipus}`}>
@@ -110,17 +104,11 @@ const recents = subvencions.filter((f) => f.any === ultimAny);
                       : `${nombre(resta)} candidatures més no van treure cap escó.`}
                   </p>
                 )}
-                {i.provisional !== null && (
-                  <p class="font-dada">
-                    Font: <a href={i.provisional.url}>{i.provisional.font}</a>, amb l’escrutini del{' '}
-                    {dia(i.provisional.hora.slice(0, 10))}.
-                  </p>
-                )}
               </section>
             );
           })}
           <p class="font-dada">
-            Font{institucions.some((i) => i.provisional !== null) && ' de la resta de resultats'}:{' '}
+            Font:{' '}
             <a href={partits.eleccions.url}>{partits.eleccions.font}</a>, actualitzada el{' '}
             {dia(partits.eleccions.data_dades)}.
           </p>
@@ -226,12 +214,6 @@ const recents = subvencions.filter((f) => f.any === ultimAny);
     border-radius: 2px;
     box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
     vertical-align: -0.0625rem;
-  }
-
-  .avis-provisional {
-    margin-top: 0.75rem;
-    color: var(--ink-2);
-    font-size: 0.9375rem;
   }
 
   .diners-taula .col-barra {
