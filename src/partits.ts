@@ -101,24 +101,36 @@ export async function construirPartits(fetchImpl: Fetch) {
       string,
       { sigles: string; denominacio: string; vots: number | null; escons: number }
     >();
+    const vistes = new Set<string>();
     for (const fila of files) {
       const codi = obligatori(fila, 'candidatura_codi', VOTS);
+      const territori = obligatori(fila, 'territori_codi', VOTS);
       const sigles = obligatori(fila, 'candidatura_sigles', VOTS);
       const denominacio = obligatori(fila, 'candidatura_denominacio', VOTS);
       const escons = numero(obligatori(fila, 'escons', VOTS), 'Els escons');
-      const votsFila = numero(obligatori(fila, 'vots', VOTS), 'Els vots');
+      // Al Senat hi ha una fila per persona, i una candidatura hi pot sortir més d'un cop al territori.
+      if (tipus !== 'S') {
+        const clau = `${territori} ${codi}`;
+        if (vistes.has(clau))
+          throw new SourceError(
+            `La candidatura ${sigles} surt dues vegades al territori ${territori} de ${eleccio.nom}.`,
+          );
+        vistes.add(clau);
+      }
       const c = candidatures.get(codi);
       if (c === undefined) {
-        candidatures.set(codi, { sigles, denominacio, vots: vots ? votsFila : null, escons });
+        candidatures.set(codi, {
+          sigles,
+          denominacio,
+          vots: vots ? numero(obligatori(fila, 'vots', VOTS), 'Els vots') : null,
+          escons,
+        });
         continue;
       }
       if (c.sigles !== sigles || c.denominacio !== denominacio)
         throw new SourceError(
           `La candidatura ${codi} de ${eleccio.nom} es diu ${c.sigles} i ${sigles}.`,
         );
-      // A Catalunya hi ha una fila per candidatura, llevat del Senat, que en té una per persona.
-      if (vots)
-        throw new SourceError(`La candidatura ${sigles} surt dues vegades a ${eleccio.nom}.`);
       c.escons += escons;
     }
     if (candidatures.size === 0)
@@ -139,7 +151,7 @@ export async function construirPartits(fetchImpl: Fetch) {
         .sort(
           (a, b) =>
             b.escons - a.escons ||
-            (b.vots ?? 0) - (a.vots ?? 0) ||
+            (a.vots === null || b.vots === null ? 0 : b.vots - a.vots) ||
             a.sigles.localeCompare(b.sigles, 'ca'),
         ),
     });
@@ -170,7 +182,7 @@ export async function construirPartits(fetchImpl: Fetch) {
       font: `Dades obertes de Catalunya: ${metaSubvencions.name} (${metaSubvencions.attribution})`,
       url: `${SOCRATA}/d/${SUBVENCIONS}`,
       data_dades: dia(metaSubvencions),
-      nota: 'Les subvencions de la Generalitat a les formacions polítiques per les eleccions al Parlament i al Consell General d’Aran, i per al funcionament de les que tenen representació al Parlament, tal com les dona la font, amb el nom de cada formació com l’escriu la font. De la més recent a la més antiga i, cada any, de més a menys import.',
+      nota: 'Les subvencions de la Generalitat a les formacions polítiques per les eleccions al Parlament i al Consell General d’Aran, i per al funcionament de les que tenen representació al Parlament, tal com les dona la font, amb el nom de cada formació com l’escriu la font. De la més recent a la més antiga i, cada any, per tipus i procés i de més a menys import.',
       files: subvencions.sort(
         (a, b) =>
           b.any - a.any ||

@@ -223,7 +223,7 @@ El que el Parlament publica de cada persona diputada a la seva fitxa, a més de 
 - **Comprovacions:**
   - Totes les crides han de tornar els mateixos municipis, en el mateix ordre, només municipis i cap de repetit.
   - Han de ser els mateixos municipis que els de Municat (`ajuntaments.json`), pel mateix codi.
-  - Cada indicador ha de tenir un valor per municipi, i cada valor ha de ser un nombre o «\_» (no hi és).
+  - Cada indicador ha de tenir un valor per municipi, i cada valor ha de ser un nombre o «_» (no hi és).
 - **Si falla:** es mantenen les dades anteriors del seu grup i s'obre una issue. Les altres fonts s'actualitzen igual.
 
 ## `eleccions-municipals.json`
@@ -424,13 +424,13 @@ Què ha decidit el Parlament: el resultat de cada punt de les sessions del Ple d
   - A les municipals, als consells comarcals i a les diputacions, la font ja agrupa les candidatures locals (per exemple `AM`, Acord Municipal, o `ALTRES`), i se'n mostren els grups tal com són.
   - `vots` és `null` al Senat, perquè la font dona els vots de cada persona candidata, i als consells comarcals i a les diputacions, perquè els escons es reparteixen amb els vots de les municipals.
   - L'ordre és de més a menys escons, després de més a menys vots i, si empaten, per les sigles. No hi ha colors: la font en dona un per candidatura, però la web no en fa servir de partit.
-- **`subvencions.files`:** totes les files de `hqna-p2bx`: l'any, el tipus (`Electoral` o `Funcionament`), el procés o la legislatura, la formació tal com l'escriu la font i l'import total en euros. De la més recent a la més antiga.
-- **Data:** `data_dades` és l'última actualització de cada conjunt de vots i de subvencions. El fitxer no porta el dia de la consulta: només canvia quan canvia la font.
+- **`subvencions.files`:** totes les files de `hqna-p2bx`: l'any, el tipus (`Electoral` o `Funcionament`), el procés o la legislatura, la formació tal com l'escriu la font i l'import total en euros. De la més recent a la més antiga i, cada any, per tipus, procés i de més a menys import.
+- **Data:** `data_dades` és l'última actualització de cada conjunt de vots i de subvencions. El fitxer no porta el dia de la consulta: només canvia quan canvia la font. Les convocatòries (`tgns-3xuy`) no tenen data pròpia al fitxer: si la font en corregeix el nom o el dia, el fitxer canvia i `data_dades` pot quedar igual.
 - **Com es llegeix:** les metadades dels vots i de les subvencions, totes les convocatòries, les eleccions que tenen resultats (`distinct id_eleccio`), les files de cada institució en una consulta per institució i totes les subvencions.
 - **Comprovacions:**
   - Cada institució ha de tenir una elecció amb resultats, i no n'hi pot haver dues del mateix tipus el mateix dia.
-  - Cada fila ha de tenir el codi, les sigles, el nom, els vots i els escons, com a nombres naturals. Un codi no pot tenir dues sigles o dos noms dins de la mateixa elecció.
-  - Al nivell Catalunya hi ha d'haver un sol territori, i cada candidatura hi ha de sortir un cop, llevat del Senat.
+  - Cada fila ha de tenir el codi, les sigles, el nom i els escons, i els vots quan es publiquen, com a nombres naturals. Un codi no pot tenir dues sigles o dos noms dins de la mateixa elecció.
+  - Al nivell Catalunya hi ha d'haver un sol territori, i cada candidatura ha de sortir un cop a cada territori, llevat del Senat.
   - Cada subvenció ha de tenir l'any, el tipus, el procés, la formació i un import amb punt decimal, i n'hi ha d'haver almenys una.
   - Totes les files de cada consulta han de cabre en una pàgina de 50.000.
 - **Quan canvia:** quan hi ha unes eleccions noves amb resultats o la font corregeix una fila, i quan s'hi afegeixen subvencions.

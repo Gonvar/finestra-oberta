@@ -113,6 +113,20 @@ test('al Senat i als consells comarcals suma els escons i no dona vots', async (
   assert.equal(consells.candidatures[0]!.vots, null);
 });
 
+test('al Senat i als consells comarcals no cal que hi hagi vots', async () => {
+  const sensevots = (f: Fila) => ({ ...f, vots: '' });
+  const { eleccions } = await construirPartits(
+    fake({
+      resultats: {
+        ...RESULTATS,
+        S20231: RESULTATS.S20231!.map(sensevots),
+        C20231: RESULTATS.C20231!.map(sensevots),
+      },
+    }),
+  );
+  assert.equal(eleccions.institucions.find((i) => i.tipus === 'S')!.escons, 2);
+});
+
 test('una elecció convocada sense resultats no compta', async () => {
   const convocades = [...CONVOCADES, convocatoria('A20271', '2027-01-01')];
   const fetchImpl = fake({ convocades });
@@ -140,6 +154,10 @@ test('les subvencions van de la més recent a la més antiga i de més a menys i
 
 test('atura el grup quan la font no quadra', async () => {
   const casos: [string, Parameters<typeof fake>[0]][] = [
+    [
+      'una candidatura repetida a la mateixa comarca',
+      { resultats: { C20231: [fila('1', 'A', '1', '1', '01'), fila('1', 'A', '1', '1', '01')] } },
+    ],
     [
       'una candidatura repetida al Parlament',
       { resultats: { A20231: [fila('1', 'A', '1', '1'), fila('1', 'A', '1', '1')] } },
