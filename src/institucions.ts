@@ -268,7 +268,7 @@ type Meta = Awaited<ReturnType<typeof metadades>>;
 type MetaAmbColumnes = Meta & {
   columns: { fieldName: string; name: string; description: string }[];
 };
-const metadadesAmbColumnes = (fetchImpl: Fetch, id: string) =>
+export const metadadesAmbColumnes = (fetchImpl: Fetch, id: string) =>
   getJson<MetaAmbColumnes>(fetchImpl, `${SOCRATA}/api/views/${id}.json`);
 
 /**
@@ -504,7 +504,7 @@ function llista(text: string, camp: string) {
 }
 
 /** «12/8/2024» en ISO. */
-function diaIso(text: string) {
+export function diaIso(text: string) {
   const m = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   if (m === null) throw new SourceError(`Data amb una forma inesperada: ${text}.`);
   return `${m[3]}-${m[2]!.padStart(2, '0')}-${m[1]!.padStart(2, '0')}`;
