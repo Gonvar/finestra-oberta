@@ -157,6 +157,10 @@ Cada pàgina fa servir [Pagina.astro](web/src/layouts/Pagina.astro): l'enllaç �
 - Des de 62em, una barra lateral fixa a l'esquerra (`<nav aria-label="Seccions">`) amb totes les seccions, en els mateixos cinc grups que el peu, separats per una línia `--hair`. Cada enllaç porta un quadret del color de la seva institució (§2.1); l'agenda i «Sobre el web», que no són de cap, el porten `--ink-3`. El menú del mòbil porta la mateixa llista. Totes surten de [navegacio.ts](web/src/dades/navegacio.ts), i una prova falla si una pàgina no hi és: cap secció no pot quedar només al peu.
 - La pàgina on ets porta `aria-current="page"`, fons del tint de la institució (o `--bg-2`), pes 650 i, al costat, una barra de 4px amb la senyera (`--senyera-groc`, `--senyera-vermell`). La fitxa d'una persona o d'un municipi marca la seva secció. Els enllaços fan 44px d'alt.
 
+### Seccions de les pàgines
+
+Una `.seccio` de cada dues dins de `<main>` va sobre una franja `--surface` d'amplada completa (dins la columna del contingut, sense passar per sota de la barra lateral). Les targetes i les altres peces blanques d'aquestes seccions tenen el fons `--bg`. Com que `--surface` i `--bg` són molt semblants, la franja porta una línia `--hair` a dalt i a baix: és l'única excepció a «sense vores» de §2.3. Així es veu on comença i on acaba cada secció.
+
 ### Ruta
 
 Les fitxes (una persona del Govern o del Parlament, un municipi) comencen amb `<nav aria-label="Ruta">` i una llista ordenada «Secció / Nom». La secció és un enllaç de 44px d'alt; el nom porta `aria-current="page"`.

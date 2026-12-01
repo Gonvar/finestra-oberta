@@ -135,6 +135,30 @@ section[tabindex='-1']:focus {
   margin-top: var(--entre-seccions);
 }
 
+/* Una secció de cada dues va sobre una franja blanca d'amplada completa: es veu on acaba una i
+   comença l'altra. La franja surt de la columna amb clip-path, i .marc-contingut la talla perquè no
+   passi per sota de la barra lateral. */
+main > .seccio:not(.targeta):nth-child(even of .seccio) {
+  padding-block: 3rem;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 100vmax var(--surface),
+    0 -1px 0 100vmax var(--hair),
+    0 1px 0 100vmax var(--hair);
+  clip-path: inset(-1px -100vmax);
+}
+
+.marc-contingut {
+  overflow-x: clip;
+}
+
+/* Sobre la franja blanca, les peces blanques s'inverteixen per no fondre-s'hi. */
+main
+  > .seccio:not(.targeta):nth-child(even of .seccio)
+  :is(.targeta, .grup, .institucio, .xifres > *) {
+  background: var(--bg);
+}
+
 /* Tipografia ------------------------------------------------------------------------------ */
 
 .titol-portada {
