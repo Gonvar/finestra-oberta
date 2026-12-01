@@ -1334,10 +1334,17 @@
         ]
       },
       "viatges": {
-        "viatges": 10,
+        "viatges": 11,
         "sense_despeses": 0,
         "despeses": 16402.93,
         "darrers": [
+          {
+            "inici": "2026-11-14",
+            "fi": "2026-11-14",
+            "destinacio": "Ceret (França)",
+            "motiu": "Visita institucional a Ceret amb motiu del commemoració de l'Any Josep Irla, que recorda el 150è aniversari del naixement de qui va ser president de Generalitat de Catalunya a l'exili entre 1940 i 1954.",
+            "despeses": 0
+          },
           {
             "inici": "2026-09-04",
             "fi": "2026-09-05",
@@ -1365,13 +1372,6 @@
             "destinacio": "Roma (Itàlia)",
             "motiu": "Viatge oficial",
             "despeses": 3432.78
-          },
-          {
-            "inici": "2025-05-04",
-            "fi": "2025-05-05",
-            "destinacio": "Paris (França)",
-            "motiu": "Viatge institucional a París amb motiu del 80è Aniversari de l’Alliberament del Camp de Mauthausen",
-            "despeses": 2722.84
           }
         ]
       }
@@ -1907,13 +1907,7 @@
         "darrers": [
           {
             "data": "2026-03-04",
-            "grup": "Plataforma d'usuaris Avant Catalunya",
-            "activitat": "Reunió",
-            "tema": "Reunió, per Teams, informativa i de seguiment sobre la situació de Rodalies amb diferents plataformes d'usuaris de Rodalies i Renfe"
-          },
-          {
-            "data": "2026-03-04",
-            "grup": "Associació per a la Promoció del Transport Públic",
+            "grup": "Grup Perquè no ens fotin el tren",
             "activitat": "Reunió",
             "tema": "Reunió, per Teams, informativa i de seguiment sobre la situació de Rodalies amb diferents plataformes d'usuaris de Rodalies i Renfe"
           },
@@ -1925,7 +1919,13 @@
           },
           {
             "data": "2026-03-04",
-            "grup": "Grup Perquè no ens fotin el tren",
+            "grup": "Associació per a la Promoció del Transport Públic",
+            "activitat": "Reunió",
+            "tema": "Reunió, per Teams, informativa i de seguiment sobre la situació de Rodalies amb diferents plataformes d'usuaris de Rodalies i Renfe"
+          },
+          {
+            "data": "2026-03-04",
+            "grup": "Plataforma d'usuaris Avant Catalunya",
             "activitat": "Reunió",
             "tema": "Reunió, per Teams, informativa i de seguiment sobre la situació de Rodalies amb diferents plataformes d'usuaris de Rodalies i Renfe"
           },
