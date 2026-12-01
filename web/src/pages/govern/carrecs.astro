@@ -1,0 +1,242 @@
+---
+// Els alts càrrecs i el personal directiu de la Generalitat, amb el que cobren, i els llocs de personal
+// eventual. Una taula per departament, plegada, perquè la pàgina no faci centenars de files de llarg.
+import Pagina from '../../layouts/Pagina.astro';
+import Barres from '../../components/serveis/Barres.astro';
+import '../../styles/subpagines.css';
+import '../../components/serveis/serveis.css';
+import '../../components/diners/diners.css';
+import { dia, euros, nombre } from '../../dades/institucions.ts';
+import {
+  alts,
+  directius,
+  eventuals,
+  nomDeLaFont,
+  perDepartament,
+  quantsPerDepartament,
+} from '../../dades/carrecs.ts';
+
+const perAlts = quantsPerDepartament(alts.persones).map((d) => ({
+  nom: d.departament,
+  n: d.n,
+  valor: nombre(d.n),
+}));
+const SENSE_NOM = 'Sense nom a la font';
+---
+
+<Pagina>
+  <main class="contingut" id="principal">
+    <section class="capcalera c-gov" aria-labelledby="titol">
+      <p class="avantitol entra"><a href="/govern/">Govern de la Generalitat</a></p>
+      <h1 id="titol" class="entra" style="--ordre: 1">Qui dirigeix la Generalitat i quant cobra</h1>
+      <p class="entradeta entra" style="--ordre: 2">
+        Els alts càrrecs dels departaments i qui dirigeix les empreses, els consorcis i les fundacions de la
+        Generalitat, amb el sou anual previst.
+      </p>
+    </section>
+
+    <div class="xifres c-gov">
+      <div class="entra" style="--ordre: 3">
+        <p class="valor" data-compta>{nombre(alts.persones.length)}</p>
+        <p class="que">alts càrrecs als departaments</p>
+      </div>
+      <div class="entra" style="--ordre: 4">
+        <p class="valor" data-compta>{nombre(directius.persones.length)}</p>
+        <p class="que">directius al sector públic</p>
+      </div>
+      <div class="entra" style="--ordre: 5">
+        <p class="valor" data-compta>{nombre(eventuals.llocs.length)}</p>
+        <p class="que">llocs de personal de confiança</p>
+      </div>
+    </div>
+
+    <div class="grafics-serveis c-gov">
+      <Barres
+        id="per-departament"
+        unitat="alts càrrecs"
+        titol="Quants alts càrrecs té cada departament"
+        descripcio="De més a menys."
+        files={perAlts}
+      />
+    </div>
+
+    <section class="seccio c-gov" aria-labelledby="alts-titol">
+      <h2 class="titol-seccio" id="alts-titol">Alts càrrecs dels departaments</h2>
+      <p class="entradeta">De la presidència a les direccions generals, departament a departament.</p>
+      <div class="departaments">
+        {
+          perDepartament(alts.persones).map((d) => (
+            <details class="explica departament">
+              <summary>
+                {d.departament} <span class="quants">{nombre(d.files.length)}</span>
+              </summary>
+              <div class="diners-taula">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Persona i lloc</th>
+                      <th scope="col">Sou anual</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {d.files.map((p) => (
+                      <tr>
+                        <th scope="row">
+                          {nomDeLaFont(p.nom) ?? SENSE_NOM}
+                          <span class="lloc">{p.lloc}</span>
+                        </th>
+                        <td>{euros(p.retribucio_anual)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+      <p class="font-dada">
+        Font: <a href={alts.url}>Relació d'alts càrrecs i les seves retribucions</a>, actualitzada el {
+          dia(alts.data_dades)
+        }. Els noms i els llocs són tal com els escriu la font.
+      </p>
+    </section>
+
+    <section class="seccio c-gov" aria-labelledby="directius-titol">
+      <h2 class="titol-seccio" id="directius-titol">Qui dirigeix les empreses i els organismes públics</h2>
+      <p class="entradeta">
+        Les empreses, els consorcis, les fundacions i les autoritats que depenen de cada departament.
+      </p>
+      <div class="departaments">
+        {
+          perDepartament(directius.persones).map((d) => (
+            <details class="explica departament">
+              <summary>
+                {d.departament} <span class="quants">{nombre(d.files.length)}</span>
+              </summary>
+              <div class="diners-taula">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Persona, lloc i entitat</th>
+                      <th scope="col">Sou fix anual</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {d.files.map((p) => (
+                      <tr>
+                        <th scope="row">
+                          {nomDeLaFont(p.nom) ?? SENSE_NOM}
+                          <span class="lloc">
+                            {p.lloc}, {p.entitat}
+                          </span>
+                          {p.carrec_acumulat !== 'N/A' && <span class="lloc">{p.carrec_acumulat}</span>}
+                        </th>
+                        <td>{euros(p.retribucio_fixa_anual)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+      <p class="font-dada">
+        Font: <a href={directius.url}>Relació del personal directiu de les entitats del sector públic</a>,
+        actualitzada el {dia(directius.data_dades)}. Els sous són els que dona la font, també quan diu 0 €.
+      </p>
+    </section>
+
+    <section class="seccio c-gov" aria-labelledby="eventuals-titol">
+      <h2 class="titol-seccio" id="eventuals-titol">Personal de confiança</h2>
+      <p class="entradeta">
+        Els llocs de confiança política dels gabinets i les oficines del Govern. La Generalitat no publica qui els
+        ocupa.
+      </p>
+      <div class="departaments">
+        {
+          perDepartament(eventuals.llocs).map((d) => (
+            <details class="explica departament">
+              <summary>
+                {d.departament} <span class="quants">{nombre(d.files.length)}</span>
+              </summary>
+              <div class="diners-taula">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Lloc i unitat</th>
+                      <th scope="col">Complement específic</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {d.files.map((l) => (
+                      <tr>
+                        <th scope="row">
+                          {l.lloc}
+                          <span class="lloc">{l.unitat}</span>
+                        </th>
+                        <td>{euros(l.complement_especific)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+      <p class="font-dada">
+        Font: <a href={eventuals.url}>Relació de llocs de treball del personal eventual</a>, actualitzada el {
+          dia(eventuals.data_dades)
+        }. El complement específic és una part del sou: la resta depèn del grup i del nivell del lloc.
+      </p>
+    </section>
+  </main>
+</Pagina>
+
+<style>
+  .departaments {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .departament > summary {
+    justify-content: space-between;
+  }
+
+  .departament > summary::before {
+    content: '+';
+  }
+
+  .departament[open] > summary::before {
+    content: '–';
+  }
+
+  .quants {
+    margin-left: auto;
+    color: var(--ink-3);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .departament > .diners-taula {
+    padding: 0 1rem 1rem;
+  }
+
+  .lloc {
+    display: block;
+    margin-top: 0.125rem;
+    color: var(--ink-3);
+    font-size: 0.875rem;
+  }
+
+  .seccio > .font-dada {
+    margin-top: 1.25rem;
+  }
+
+  .seccio > .entradeta {
+    margin-top: 0.875rem;
+  }
+</style>

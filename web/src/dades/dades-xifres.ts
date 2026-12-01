@@ -6,6 +6,7 @@ import ajuts from '../../../dades/ajuts.json' with { type: 'json' };
 import oposicions from '../../../dades/oposicions.json' with { type: 'json' };
 import { activitat, lleis } from './activitat.ts';
 import { dilluns, interval, ordena, recompteSetmana, setmanaDe } from './agenda.ts';
+import { alts } from './carrecs.ts';
 import { alDia, contractes, resum } from './contractes.ts';
 import { dia, govern, nombre, parlament } from './institucions.ts';
 import { ajuntaments, municipis } from './municipis.ts';
@@ -26,6 +27,7 @@ export type Xifra = {
 /** L'ordre del menú: les institucions, els municipis, els diners, els serveis i l'agenda. */
 export const ordre = [
   '/govern/',
+  '/govern/carrecs/',
   '/parlament/',
   '/parlament/decisions/',
   '/municipis/',
@@ -123,6 +125,12 @@ export const xifres: Record<string, Xifra> = {
     fonts: [
       { nom: contractes.font, url: contractes.url, tipus: 'dades', dia: contractes.data_dades },
     ],
+  },
+  '/govern/carrecs/': {
+    valor: nombre(alts.persones.length),
+    que: 'alts càrrecs als departaments, amb el sou anual previst',
+    color: 'gov',
+    fonts: [{ nom: alts.font, url: alts.url, tipus: 'dades', dia: alts.data_dades }],
   },
   '/ajuts/': {
     valor: nombre(ajuts.convocatories.length),

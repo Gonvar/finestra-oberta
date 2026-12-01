@@ -3,6 +3,7 @@
 // pàgina que no hi és no es pot construir.
 import type { Previsualitzacio } from '../previsualitzacio/pinta.ts';
 import { decretsLlei, lleis } from './activitat.ts';
+import { alts, directius } from './carrecs.ts';
 import { perfils, presentacio } from './diputats.ts';
 import { govern, membres, nombre, parlament, slug } from './institucions.ts';
 import { contractes, resum } from './contractes.ts';
@@ -59,6 +60,17 @@ export const pagines: Pagina[] = [
     previsualitzacio: {
       titol: 'Qui forma el Govern i què porta cadascú',
       frase: `El president i ${govern.consellers.length} consellers i conselleres, un per departament.`,
+      institucio: 'gov',
+    },
+  },
+  {
+    ruta: '/govern/carrecs/',
+    titol: 'Qui dirigeix la Generalitat i quant cobra · Finestra Oberta',
+    descripcio:
+      'Els alts càrrecs dels departaments, qui dirigeix les empreses i els organismes de la Generalitat i el seu sou, i els llocs de personal de confiança.',
+    previsualitzacio: {
+      titol: 'Qui dirigeix la Generalitat i quant cobra',
+      frase: `${nombre(alts.persones.length)} alts càrrecs i ${nombre(directius.persones.length)} directius del sector públic, amb el sou.`,
       institucio: 'gov',
     },
   },

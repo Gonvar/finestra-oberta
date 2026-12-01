@@ -166,6 +166,7 @@ export const cercables = {
   seccions: [
     { nom: 'Com funciona', href: '/com-funciona/' },
     { nom: 'Govern', href: '/govern/' },
+    { nom: 'Alts càrrecs i sous', href: '/govern/carrecs/' },
     { nom: 'Parlament', href: '/parlament/' },
     { nom: 'Què ha decidit el Parlament', href: '/parlament/decisions/' },
     { nom: 'Municipis', href: '/municipis/' },
