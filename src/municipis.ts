@@ -143,7 +143,7 @@ export async function construirMunicipis(fetchImpl: Fetch, codis: Set<string>) {
   return {
     font: 'Idescat: El municipi en xifres (API EMEX)',
     url: FITXA_EMEX,
-    nota: 'Cada indicador és de l’any que diu «any», el mateix per a tots els municipis. Un valor null és una dada que l’Idescat no dona per a aquell municipi, no un zero. Els totals de cada taula hi són perquè se’n pugui calcular el percentatge.',
+    nota: 'Cada indicador és de l’any que diu «any», el mateix per a tots els municipis. Un valor null és una dada que l’Idescat no dona per a aquell municipi, no un zero. Els totals de cada taula hi són perquè se’n pugui calcular el percentatge. La població (`f171`) pot no coincidir amb els habitants del registre d’ens locals (`habitants` d’ajuntaments.json) encara que sigui del mateix any: són dues fonts i cada una publica la seva xifra.',
     indicadors: indicadors.map((x) => ({
       id: x.id,
       nom: x.c,

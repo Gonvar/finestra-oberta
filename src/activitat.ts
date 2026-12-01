@@ -93,6 +93,26 @@ export function llegirLlista(html: string, url: string) {
   return { pagines: Number(pagines[1]), sessions };
 }
 
+type Punt = ReturnType<typeof llegirAcords>['punts'][number];
+
+/**
+ * Quan el Ple convalida un decret llei i acorda tramitar-lo com a projecte de llei, el Parlament posa el
+ * mateix acord a dos punts amb el mateix títol: el del decret llei (expedient 203) i el del projecte de
+ * llei que en neix (200). És una sola convalidació, i compta al punt del decret llei.
+ */
+export function unaConvalidacio(punts: Punt[]): Punt[] {
+  const delDecret = new Set(
+    punts
+      .filter((p) => p.resultat === 'convalidat' && p.expedient.startsWith('203-'))
+      .map((p) => p.titol),
+  );
+  return punts.map((p) =>
+    p.resultat === 'convalidat' && !p.expedient.startsWith('203-') && delDecret.has(p.titol)
+      ? { ...p, resultat: null }
+      : p,
+  );
+}
+
 /** Una pàgina dels punts de l'ordre del dia d'una sessió, amb l'acord tal com l'escriu el Parlament. */
 export function llegirAcords(html: string, url: string) {
   comprovaCodificacio(html, url);
@@ -202,7 +222,7 @@ export async function construirActivitat(fetchImpl: Fetch, avui: string, pausaMs
     const ordres = punts.map((p) => p.ordre);
     if (ordres.some((ordre, i) => ordre !== i + 1))
       throw new SourceError(`Els punts de ${sessio.url} no van d'1 a ${punts.length} seguits.`);
-    sessions.push({ ...sessio, punts });
+    sessions.push({ ...sessio, punts: unaConvalidacio(punts) });
   }
   const constitutiva = sessions.at(-1)!;
 

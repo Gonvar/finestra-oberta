@@ -104,7 +104,9 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
             registre !== null ? (
               <>
                 <p class="avantitol c-mun">{registre.carrec ?? 'Alcaldia'}</p>
-                <p class="persona-nom">{registre.nom ?? 'Sense nom al registre'}</p>
+                <p class="persona-nom">
+                  {registre.sense_persona ? `El registre hi diu «${registre.nom}»` : (registre.nom ?? 'Sense nom al registre')}
+                </p>
                 <p class="secundari">{registre.partit ?? 'Sense partit al registre'}</p>
                 <p class="font-dada">
                   Font: <a href={ajuntaments.url_municipis}>registre d'ens locals</a>
@@ -160,7 +162,13 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
           {
             ple.map((p) => (
               <li>
-                <span class="persona">{p.nom ?? 'Sense nom al registre'}</span>
+                {p.sense_persona ? (
+                  <span class="persona">
+                    Seient sense persona <span class="secundari">(el registre hi diu «{p.nom}»)</span>
+                  </span>
+                ) : (
+                  <span class="persona">{p.nom ?? 'Sense nom al registre'}</span>
+                )}
                 <span class="secundari">{[p.carrec, p.partit].filter((x) => x !== null).join(' · ')}</span>
               </li>
             ))
@@ -202,9 +210,7 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
       <p class="secundari ordre">Les candidatures, de més a menys vots, en l'ordre de la font.</p>
       <Resultats candidatures={m.candidatures} />
       <p class="font-dada">
-        Font: <a href={eleccions.url}>vots de les eleccions municipals</a>, Generalitat de Catalunya, actualitzades el {
-          dia(eleccions.data_dades)
-        }.
+        Font: <a href={eleccions.url}>vots de les eleccions municipals del {eleccions.any}</a>, Generalitat de Catalunya.
         {!obertes && ` En total, ${nombre(vots)} vots a candidatures.`} La participació és de l'Idescat, <a
           href={fontIdescat}>El municipi en xifres</a
         >.

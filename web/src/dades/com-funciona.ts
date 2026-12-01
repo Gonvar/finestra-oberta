@@ -154,7 +154,7 @@ export const municipal = {
   municipis: ajuntaments.municipis.length,
   regidors: distribucio.reduce((n, d) => n + d.regidors * d.municipis, 0),
   any: eleccions.any,
-  font: { url: eleccions.url, dia: eleccions.data_dades },
+  font: { url: eleccions.url },
 };
 
 export const serveis = {

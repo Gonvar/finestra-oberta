@@ -73,7 +73,7 @@ export async function construirEleccionsMunicipals(fetchImpl: Fetch, codis: Set<
     url: `${SOCRATA}/d/${VOTS_MUNICIPALS}`,
     data_dades: dia(meta),
     any,
-    nota: 'Els vots i els regidors de cada candidatura a les últimes eleccions municipals, tal com els dona la font, de més a menys vots. El percentatge és el que calcula la font. Les sigles són les de la font, que pot escriure el mateix partit de maneres diferents en municipis diferents.',
+    nota: 'Els vots i els regidors de cada candidatura a les últimes eleccions municipals, tal com els dona la font, de més a menys vots. El percentatge és el que calcula la font. Les sigles són les de la font, que pot escriure el mateix partit de maneres diferents en municipis diferents. Les eleccions són de l’any que diu `any`; `data_dades` és el dia que la font va actualitzar el conjunt de dades, no el dia de les eleccions.',
     municipis: [...municipis]
       .map(([codi, { nom, candidatures }]) => ({
         codi,
