@@ -23,6 +23,7 @@ export const grups: Grup[] = [
     enllacos: [
       { nom: 'Agenda', href: '/agenda/' },
       { nom: 'Què ha decidit el Parlament', href: '/parlament/decisions/', color: 'par' },
+      { nom: 'Lleis proposades', href: '/parlament/iniciatives/', color: 'par' },
       { nom: 'Transport', href: '/transport/', color: 'ciu' },
     ],
   },
