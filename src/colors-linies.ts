@@ -86,15 +86,15 @@ export function colorsRodalies(routes: string) {
 type RutaFgc = { route_short_name: string; route_color: string | null };
 
 export async function construirColorsLinies(fetchImpl: Fetch) {
-  const [zip, rutesFgc] = await Promise.all([
-    getBytes(fetchImpl, GTFS_RENFE),
-    // No es fa servir exportFgc de transport.ts, que porta el servidor MCP i les seves dependències:
-    // la CI de la web genera les dades sense instal·lar les dependències de l'arrel.
-    getJson<RutaFgc[]>(
-      fetchImpl,
-      `${FGC}/gtfs_routes/exports/json?${new URLSearchParams({ select: 'route_short_name,route_color' })}`,
-    ),
-  ]);
+  // Una consulta darrere l'altra: les còpies es desen en l'ordre de les respostes, i verifica-dades les
+  // torna a llegir en l'ordre de les consultes.
+  const zip = await getBytes(fetchImpl, GTFS_RENFE);
+  // No es fa servir exportFgc de transport.ts, que porta el servidor MCP i les seves dependències:
+  // la CI de la web genera les dades sense instal·lar les dependències de l'arrel.
+  const rutesFgc = await getJson<RutaFgc[]>(
+    fetchImpl,
+    `${FGC}/gtfs_routes/exports/json?${new URLSearchParams({ select: 'route_short_name,route_color' })}`,
+  );
   const routes = new TextDecoder('utf-8', { fatal: true }).decode(fitxerZip(zip, 'routes.txt'));
   const fgc: Record<string, string> = {};
   for (const r of rutesFgc)
