@@ -17,21 +17,56 @@ import {
   textDelDiari,
 } from './votacions.ts';
 
-/** Un PDF amb un flux de contingut per pàgina: cada línia és un Tm i una cadena. */
-function pdf(pagines: string[][], extra = '') {
-  const fluxos = pagines.map((linies, i) => {
-    const contingut = `BT\n${linies.map((l, j) => `1 0 0 1 72 ${700 - j * 12} Tm\n(${l.replaceAll('(', '\\(').replaceAll(')', '\\)')})Tj`).join('\n')}\nET`;
-    const comprimit = deflateSync(Buffer.from(contingut, 'latin1'));
+/**
+ * Un PDF amb un flux de contingut per pàgina: cada línia és un Tm i una cadena, amb una marca de
+ * contingut que porta una cadena que no és text. El tipus de lletra, dins d'un flux d'objectes, diu que
+ * el codi 30 és la lligadura «fi» i el 31 un espai no separable. Els fluxos són al fitxer en l'ordre
+ * contrari de les pàgines, que és el de l'arbre.
+ */
+function pdf(pagines: string[][], ordre = pagines.map((_, i) => i)) {
+  const objecte = (num: number, cos: string) =>
+    Buffer.from(`${num} 0 obj\n${cos}\nendobj\n`, 'latin1');
+  const flux = (num: number, dic: string, dades: Buffer) => {
+    const comprimit = deflateSync(dades);
     return Buffer.concat([
       Buffer.from(
-        `${i + 1} 0 obj\n<</Length ${comprimit.length}/Filter/FlateDecode>>stream\r\n`,
+        `${num} 0 obj\n<<${dic}/Length ${comprimit.length}/Filter/FlateDecode>>stream\r\n`,
         'latin1',
       ),
       comprimit,
       Buffer.from('\r\nendstream\nendobj\n', 'latin1'),
     ]);
-  });
-  return new Uint8Array(Buffer.concat([Buffer.from(`%PDF-1.6\n${extra}`, 'latin1'), ...fluxos]));
+  };
+  const font = '<</Type/Font/Subtype/Type1/BaseFont/Exemple/Encoding 4 0 R>>';
+  const codificacio = '<</Type/Encoding/Differences[30/f_i/uni00A0]>>';
+  const capcaleraObjectes = `3 0 4 ${font.length + 1} `;
+  const objectes = flux(
+    5,
+    `/Type/ObjStm/N 2/First ${capcaleraObjectes.length}`,
+    Buffer.from(`${capcaleraObjectes}${font}\n${codificacio}`, 'latin1'),
+  );
+  const fills = ordre.map((i) => `${10 + 2 * i} 0 R`).join(' ');
+  const fluxos = pagines
+    .map((linies, i) => {
+      const contingut = `/P <</Lang (ca)/MCID 0>> BDC BT\n/F1 1 Tf\n${linies.map((l, j) => `1 0 0 1 72 ${700 - j * 12} Tm\n(${l.replaceAll('(', '\\(').replaceAll(')', '\\)')})Tj`).join('\n')}\nET EMC`;
+      return Buffer.concat([
+        objecte(10 + 2 * i, `<</Type/Page/Parent 2 0 R/Contents ${11 + 2 * i} 0 R>>`),
+        flux(11 + 2 * i, '', Buffer.from(contingut, 'latin1')),
+      ]);
+    })
+    .reverse();
+  return new Uint8Array(
+    Buffer.concat([
+      Buffer.from('%PDF-1.6\n', 'latin1'),
+      objecte(1, '<</Type/Catalog/Pages 2 0 R>>'),
+      objecte(
+        2,
+        `<</Type/Pages/Kids[${fills}]/Count ${pagines.length}/Resources<</Font<</F1 3 0 R>>>>>>`,
+      ),
+      objectes,
+      ...fluxos,
+    ]),
+  );
 }
 
 const capcalera = (pagina: number) => [
@@ -71,12 +106,19 @@ const DIARI = [
   ],
 ];
 
-test('el lector de PDF treu el text de cada flux en ordre, amb els accents de WinAnsi', () => {
+test('el lector de PDF treu el text de cada pàgina en ordre, amb els accents de WinAnsi i les lligadures del tipus de lletra', () => {
   const linies = liniesDelPdf(
-    pdf([['Moci\\363 sobre l\\222habitatge', 'Comen\\347a la votaci\\363.']]),
+    pdf([
+      ['Moci\\363 sobre l\\222habitatge', 'Comen\\347a la votaci\\363.'],
+      ['Modi\\036caci\\363 de\\037la llei'],
+    ]),
     'prova',
   );
-  assert.deepEqual(linies, ['Moció sobre l’habitatge', 'Comença la votació.']);
+  assert.deepEqual(linies, [
+    'Moció sobre l’habitatge',
+    'Comença la votació.',
+    'Modificació de la llei',
+  ]);
   assert.throws(() => liniesDelPdf(new Uint8Array([1, 2, 3]), 'prova'), SourceError);
 });
 
@@ -147,8 +189,45 @@ test('un recompte que no es pot llegir o que passa de 135 vots és un error, no 
   );
 });
 
+test('el recompte amb nombres en lletres, la frase «El resultat…», la correcció i el resultat de la frase següent', () => {
+  const votacions = llegirVotacions(
+    [
+      'Decret llei 4/2026 ⟦203-00033/15⟧ Passem a la votació sobre la validació del Decret llei 4/2026.',
+      'Comença la votació. El resultat de la votació ha estat el següent: 110 vots a favor, un vot en contra i dues abstencions.',
+      'Senyor Exemple? Sí. Per tant, el resultat, computant aquest vot, seria 111 vots a favor, un vot en contra i dues abstencions.',
+      'Vist el resultat de la votació, el Decret llei 4/2026 ha estat validat.',
+      'Moció sobre els trens ⟦302-00001/15⟧ Votem els punts 2. b , 2. c i 3. Comença la votació.',
+      'Molt bé. Per tant, el resultat de la votació ha estat el següent: 70 vots en contra, 60 vots a favor i cap abstenció.',
+      'Vist el resultat de la votació, aquesta moció ha estat rebutjada.',
+    ].join(' '),
+    'prova',
+  );
+  assert.deepEqual(
+    votacions.map((v) => [
+      v.expedient,
+      v.anunci,
+      v.resultat,
+      v.a_favor,
+      v.en_contra,
+      v.abstencions,
+    ]),
+    [
+      [
+        '203-00033/15',
+        'Passem a la votació sobre la validació del Decret llei 4/2026.',
+        'convalidat',
+        111,
+        1,
+        2,
+      ],
+      ['302-00001/15', 'Votem els punts 2. b , 2. c i 3.', 'rebutjat', 60, 70, 0],
+    ],
+  );
+  assert.match(votacions[0]!.text, /110 vots a favor.*computant aquest vot, seria 111/);
+});
+
 test('les pàgines desordenades són un error: el text es llegiria barrejat', () => {
-  assert.throws(() => llegirDiari(pdf([DIARI[2]!, DIARI[1]!]), 'DSPC-P 122'), /no surten en ordre/);
+  assert.throws(() => llegirDiari(pdf(DIARI, [0, 2, 1]), 'DSPC-P 122'), /no surten en ordre/);
 });
 
 // El cercador d'APEX: la pàgina amb el formulari i la resposta del POST amb la taula.

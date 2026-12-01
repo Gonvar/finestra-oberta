@@ -9,7 +9,7 @@ permissions:
 jobs:
   prova:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -18,7 +18,39 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: |
-          mkdir pdf
-          for id in 3914485 3469717 3291362; do curl -sSf -o pdf/$id.pdf "https://www.parlament.cat/api/siapcerca/v1/document?id_document=$id"; done
-          ls -l pdf
-      - run: for f in pdf/*.pdf; do echo "INICI $f"; gzip -c $f | base64 -w 0; echo; echo "FI $f"; done
+          cat > /tmp/prova.ts <<'JS'
+          import { construirVotacions, llegirDiari, textDelDiari } from '${{ github.workspace }}/src/votacions.ts';
+          import { liniesDelPdf } from '${{ github.workspace }}/src/pdf.ts';
+          const t0 = Date.now();
+          let bo: ArrayBuffer | null = null;
+          let total = 0;
+          const f: typeof fetch = async (input, init) => {
+            const r = await fetch(input, init);
+            const cos = await r.arrayBuffer();
+            const url = String(input);
+            if (!url.includes('id_document=')) return new Response(cos, { status: r.status, headers: r.headers });
+            const bytes = new Uint8Array(cos);
+            const t = Date.now();
+            try {
+              const v = llegirDiari(bytes, url);
+              const { text } = textDelDiari(liniesDelPdf(bytes, url));
+              const comencen = text.split('Comença la votació.').length - 1;
+              total += v.length;
+              console.log(`${((Date.now() - t0) / 1000).toFixed(0)}s ${url.slice(-7)} ${v.length} vots, ${comencen} «Comença», ${v.filter((x) => x.resultat === null).length} sense resultat, ${v.filter((x) => x.anunci === null).length} sense anunci, ${Date.now() - t}ms`);
+              const parts = text.split('Comença la votació.');
+              for (let k = 1; k < parts.length; k++) {
+                const despres = parts[k]!.slice(0, 700);
+                if (!/(?:ha|han) estat \p{L}+ per|resultat de la votació ha estat/u.test(despres)) console.log('   SENSE RESULTAT:', despres.slice(0, 400));
+              }
+              for (const x of v.filter((x) => x.resultat === null)) console.log('   NULL:', x.text.slice(0, 200));
+              bo ??= cos;
+            } catch (e) {
+              console.log(`${url.slice(-7)} ERROR ${(e as Error).message.slice(0, 400)}`);
+              if (bo !== null) return new Response(bo, { status: 200 });
+            }
+            return new Response(cos, { status: r.status, headers: r.headers });
+          };
+          const v = await construirVotacions(f, '2026-12-01', 100);
+          console.log(`Total: ${(Date.now() - t0) / 1000}s, ${v.diaris.length} diaris, ${total} votacions`);
+          JS
+          node /tmp/prova.ts

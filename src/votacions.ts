@@ -191,8 +191,39 @@ const senseQuiParla = (frase: string) =>
     )
     .trim();
 
-/** «105» o «cap» com a nombre. */
-const nombre = (paraula: string) => (paraula === 'cap' ? 0 : Number(paraula));
+/** Els nombres petits, que el Diari escriu amb lletres: «dues abstencions», «un vot en contra». */
+const PARAULES: Record<string, number> = {
+  cap: 0,
+  un: 1,
+  una: 1,
+  dos: 2,
+  dues: 2,
+  tres: 3,
+  quatre: 4,
+  cinc: 5,
+  sis: 6,
+  set: 7,
+  vuit: 8,
+  nou: 9,
+  deu: 10,
+};
+const NOMBRE = `(?:\\d+|${Object.keys(PARAULES).join('|')})`;
+
+/** «105», «cap» o «dues» com a nombre. */
+const nombre = (paraula: string) =>
+  Object.hasOwn(PARAULES, paraula) ? PARAULES[paraula]! : Number(paraula);
+
+// El punt d'una frase va seguit d'una majúscula: «punts 2. b , 2. c» (subapartats) no en són el final.
+const FI_DE_FRASE = /(?<=[.?!])\s+(?=[\p{Lu}«¿¡])/gu;
+
+const sentitDelVerb = (verb: string) =>
+  /^aprova|^adopta/.test(verb)
+    ? 'aprovat'
+    : /^rebutja/.test(verb)
+      ? 'rebutjat'
+      : /^convalida|^valida/.test(verb)
+        ? 'convalidat'
+        : null;
 
 /**
  * Cada votació d'un Diari: el número d'expedient de l'encapçalament sota el qual es vota, la frase de
@@ -202,8 +233,12 @@ const nombre = (paraula: string) => (paraula === 'cap' ? 0 : Number(paraula));
  */
 export function llegirVotacions(text: string, nom: string) {
   const votacions: Votacio[] = [];
-  const resultat =
-    /(?:\b(?:ha|han) estat (\p{L}+) per ((?:\d+|cap) vots? [^.]*|unanimitat[^.]*)|El resultat de la votació ha estat el següent: ((?:\d+|cap) vots? [^.]*))\./gu;
+  // Tres frases: «… ha estat aprovat per 70 vots …», «El resultat de la votació ha estat el següent:
+  // 70 vots …», i la correcció d'un recompte quan s'hi afegeix un vot que no s'havia comptat.
+  const resultat = new RegExp(
+    `(?:\\b(?:ha|han) estat (\\p{L}+) per (${NOMBRE} vots? [^.]*|unanimitat[^.]*)|\\b[Ee]l resultat de la votació ha estat el següent: (${NOMBRE} vots? [^.]*)|\\b[Ee]l resultat, computant [^,.]*, seria (${NOMBRE} vots? [^.]*))\\.`,
+    'gu',
+  );
   let anterior = 0;
   for (const m of text.matchAll(resultat)) {
     const abans = text.slice(0, m.index);
@@ -212,8 +247,11 @@ export function llegirVotacions(text: string, nom: string) {
     if (expedient === undefined)
       throw new SourceError(`${nom} té una votació abans de cap encapçalament: ${m[0]}`);
     // La frase sencera: des del punt anterior, sense l'encapçalament ni el nom de qui presideix.
-    const frase = senseQuiParla(text.slice(abans.lastIndexOf('. ') + 2, m.index + m[0].length));
-    const recompte = m[2] ?? m[3]!;
+    const inicis = [...abans.matchAll(FI_DE_FRASE)];
+    const inici = inicis.length === 0 ? 0 : inicis.at(-1)!.index + inicis.at(-1)![0].length;
+    const frase = senseQuiParla(text.slice(inici, m.index + m[0].length));
+    const correccio = m[4];
+    const recompte = m[2] ?? m[3] ?? correccio!;
     const tram = text.slice(Math.max(anterior, expedient.index), m.index);
     // La frase de la presidència que diu què es vota és just abans de «Comença la votació.», si n'hi ha.
     const trossos = tram.split('Comença la votació.');
@@ -222,21 +260,18 @@ export function llegirVotacions(text: string, nom: string) {
         ? []
         : trossos
             .at(-2)!
-            .split(/(?<=[.?!])\s/)
+            .split(FI_DE_FRASE)
             .filter((f) => /\bvot/i.test(f));
     const anunci = anuncis.length === 0 ? null : senseQuiParla(anuncis.at(-1)!);
     anterior = m.index + m[0].length;
-    const verb = m[1] ?? null;
-    const sentit =
-      verb === null
-        ? null
-        : /^aprova|^adopta/.test(verb)
-          ? 'aprovat'
-          : /^rebutja/.test(verb)
-            ? 'rebutjat'
-            : /^convalida|^valida/.test(verb)
-              ? 'convalidat'
-              : null;
+    // Si la frase del recompte no diu el resultat, el diu la següent: «Vist el resultat de la votació,
+    // el Decret llei 4/2026 ha estat validat.» Si n'hi ha més d'una cosa («… i d'acord amb l'article
+    // 158.4 …»), no es dedueix res.
+    const seguent = text
+      .slice(m.index + m[0].length)
+      .match(/^\s*Vist el resultat de la votació, [^.]*?\b(?:ha|han) (?:estat|quedat) (\p{L}+)\./u);
+    const verb = m[1] ?? (seguent === null ? null : seguent[1]!);
+    const sentit = verb === null ? null : sentitDelVerb(verb);
     if (/^unanimitat/.test(recompte)) {
       votacions.push({
         expedient: expedient[1]!,
@@ -256,12 +291,28 @@ export function llegirVotacions(text: string, nom: string) {
         throw new SourceError(`${nom}: no es poden llegir els vots ${que} de «${frase}».`);
       return nombre(n[1]!);
     };
-    const a_favor = compta(/(\d+|cap) vots? a favor/, 'a favor');
-    const en_contra = compta(/(\d+|cap)(?: vots?)? en contra/, 'en contra');
-    const abstencions = compta(/(\d+|cap) abstenci/, "d'abstenció");
+    const a_favor = compta(new RegExp(`\\b(${NOMBRE}) vots? a favor`), 'a favor');
+    const en_contra = compta(new RegExp(`\\b(${NOMBRE})(?: vots?)? en contra`), 'en contra');
+    const abstencions = compta(new RegExp(`\\b(${NOMBRE}) abstenci`), "d'abstenció");
     // El Parlament té 135 escons: un recompte més gran és una frase mal llegida.
     if (a_favor + en_contra + abstencions > 135)
       throw new SourceError(`${nom}: el recompte de «${frase}» passa de 135 vots.`);
+    if (correccio !== undefined) {
+      // La correcció és de l'última votació, i només en canvia el recompte.
+      const corregida = votacions.at(-1);
+      if (corregida === undefined || corregida.expedient !== expedient[1])
+        throw new SourceError(`${nom} corregeix un recompte que no té: ${frase}`);
+      votacions[votacions.length - 1] = {
+        ...corregida,
+        text: `${corregida.text} ${frase}`,
+        resultat: corregida.resultat === null ? sentit : corregida.resultat,
+        unanimitat: false,
+        a_favor,
+        en_contra,
+        abstencions,
+      };
+      continue;
+    }
     votacions.push({
       expedient: expedient[1]!,
       anunci,
