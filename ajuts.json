@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Convocatòries del RAISC (Registre de subvencions i ajuts de Catalunya) (Departament d'Economia i Finances)",
   "url": "https://analisi.transparenciacatalunya.cat/d/khxn-nv6a",
-  "data_dades": "2026-11-30",
+  "data_dades": "2026-12-01",
   "data_consulta": "2026-12-01",
   "nota": "Les convocatòries del RAISC que el dia de la consulta encara no han acabat el termini de presentació de sol·licituds, de totes les administracions. Les que la font no dona amb un final de termini que sigui una data no hi són: finals_no_llegibles en diu els valors i quantes convocatòries en tenen cadascun. Les dates es passen a la forma AAAA-MM-DD; les originals són a inici_font i fi_font, i si la font n’escriu una que no és una data, inici és null. Van ordenades per final de termini i, després, pel codi RAISC. Un camp que la font no dona és null, igual per a totes.",
   "finals_no_llegibles": [
@@ -47,10 +47,6 @@
     },
     {
       "valor": "02.07.2019",
-      "convocatories": 1
-    },
-    {
-      "valor": "02 de marzo de 2020",
       "convocatories": 1
     },
     {
@@ -111,7 +107,7 @@
     },
     {
       "valor": "05 Dies Hàbils",
-      "convocatories": 22
+      "convocatories": 23
     },
     {
       "valor": "05 Dies Naturals",
@@ -1158,10 +1154,6 @@
       "convocatories": 1
     },
     {
-      "valor": "15 de octubre de 2020",
-      "convocatories": 1
-    },
-    {
       "valor": "15 de octubre de 2022",
       "convocatories": 1
     },
@@ -1492,10 +1484,6 @@
     {
       "valor": "15 DIAS HABILES A PARTIR DEL DIA SIGUIENTE DE LA PUBLICACION",
       "convocatories": 3
-    },
-    {
-      "valor": "15 dias hábiles a partir del día siguiente de la publicación",
-      "convocatories": 1
     },
     {
       "valor": "15 dias habiles a partir del dia siguiente de la publicacion de la convocatoria en el BOP",
@@ -3406,10 +3394,6 @@
       "convocatories": 8
     },
     {
-      "valor": "20 días naturales a contar desde la publicación de esta Resolución en el DOGC",
-      "convocatories": 1
-    },
-    {
       "valor": "20 dias naturales a contar des de la publicacion del anuncio",
       "convocatories": 2
     },
@@ -4071,7 +4055,7 @@
     },
     {
       "valor": "20 dies naturals",
-      "convocatories": 23
+      "convocatories": 22
     },
     {
       "valor": "20 Dies Naturals",
@@ -11691,11 +11675,11 @@
     },
     {
       "valor": "Sin plazo de solicitud",
-      "convocatories": 423
+      "convocatories": 433
     },
     {
       "valor": "Sin plazo de solicitud.",
-      "convocatories": 13
+      "convocatories": 14
     },
     {
       "valor": "SIN PLAZO DE SOLICITUD",
@@ -15856,24 +15840,6 @@
       "bases_reguladores": "https://bop.diba.cat/scripts/ftpisa.aspx?fnew?bop2014&01/022014001104.pdf&1"
     },
     {
-      "codi_raisc": "7215-24-017",
-      "codi_bdns": "751481",
-      "titol": "RESOLUCIO TER//2024, de de , per la qual s'obre la convocatoria per a l'acces, en regim de concurrencia publica no competitiva, a ajuts en forma de prestecs a comunitats de propietaris dels barris gestionats per l'Agencia de l'Habitatge de Catalunya",
-      "organisme": "AGÈNCIA DE L'HABITATGE DE CATALUNYA",
-      "administracio": "Autonòmica",
-      "tipus": "Subvenció amb concurrència",
-      "instrument": "Préstecs",
-      "finalitat": "Accés a l'habitatge i foment de l'edificació",
-      "beneficiaris": "Persones jurídiques que no desenvolupen activitat econòmica",
-      "import_total": 4458252.12,
-      "inici": null,
-      "fi": "2026-12-30",
-      "inici_font": "Des de l’endemà de la publicació en el diari oficial de la convocatòria inicial",
-      "fi_font": "30/12/2026",
-      "seu_electronica": null,
-      "bases_reguladores": "https://dogc.gencat.cat/ca/document-del-dogc/index.html?documentId=912054"
-    },
-    {
       "codi_raisc": "7215-26-015",
       "codi_bdns": "903505",
       "titol": "Resolucio TER//2026, de 28 d'abril, per la qual s'obre la convocatoria per a la concessio d'ajuts, en regim de concurrencia publica no competitiva, per a la promocio d'habitatges amb proteccio oficial en sols inscrits a la reserva publica de solars per a l'any 2026",
@@ -16142,24 +16108,6 @@
       "fi_font": "31/12/2026",
       "seu_electronica": "https://tramits.gencat.cat/ca/tramits/tramits-temes/Ajuts-de-recerca-per-a-la-millora-de-la-formacio-inicial-de-mestres-i-professorat-de-secundaria-ARMIF-2025?category=661092e1-9296-11e5-a40e-005056924a59",
       "bases_reguladores": "https://dogc.gencat.cat/ca/document-del-dogc/index.html?documentId=1033061"
-    },
-    {
-      "codi_raisc": "7215-25-086",
-      "codi_bdns": "841440",
-      "titol": "Resolucio TER/ /2025, de 19 de juny, per la qual s'obre la convocatoria per a la concessio d'ajuts en forma de prestecs, del Fons Public d'Emancipacio, per facilitar l'acces al primer habitatge en propietat a persones joves",
-      "organisme": "AGÈNCIA DE L'HABITATGE DE CATALUNYA",
-      "administracio": "Autonòmica",
-      "tipus": "Subvenció amb concurrència",
-      "instrument": "Préstecs",
-      "finalitat": "Accés a l'habitatge i foment de l'edificació",
-      "beneficiaris": "Persones físiques que no desenvolupen activitat econòmica",
-      "import_total": 150000000,
-      "inici": "2025-06-30",
-      "fi": "2026-12-31",
-      "inici_font": "30/06/2025",
-      "fi_font": "31/12/2026",
-      "seu_electronica": null,
-      "bases_reguladores": "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1017169"
     },
     {
       "codi_raisc": "8510-26-006",
@@ -28258,6 +28206,24 @@
       "bases_reguladores": "http://bop.diba.cat/eli/es-ct-01081252/pre/2026/01/19/"
     },
     {
+      "codi_raisc": "AJ452-26-028",
+      "codi_bdns": "945266",
+      "titol": "Conveni Col.laboracio entre la Fundacio Autonoma Solidaria (FAS) i l'Ajuntament de Montcada i Reixac. Projecte Campus Itaca 2025-26",
+      "organisme": "Ajuntament de Montcada i Reixac",
+      "administracio": "Local / Municipi",
+      "tipus": "Subvenció sense concurrència (directa, nominativa)",
+      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
+      "finalitat": "Educació",
+      "beneficiaris": "Persones jurídiques que no desenvolupen activitat econòmica",
+      "import_total": 4000,
+      "inici": "2026-04-30",
+      "fi": "2026-12-31",
+      "inici_font": "30/04/2026",
+      "fi_font": "31/12/2026",
+      "seu_electronica": null,
+      "bases_reguladores": "http://bop.diba.cat/eli/es-ct-01081252/pre/2026/01/19/"
+    },
+    {
       "codi_raisc": "AJ463-26-004",
       "codi_bdns": "896584",
       "titol": "APROVAR CONTINGUT I SIGNATURA DEL CONVENI DE COL.LABORACIO AMB UNIO DE BOTIGUERS I COMERCIANTS DE MONTMELO",
@@ -34892,6 +34858,24 @@
       "finalitat": "Serveis Socials i Promoció Social",
       "beneficiaris": "Persones físiques que no desenvolupen activitat econòmica",
       "import_total": 15522,
+      "inici": "2026-01-01",
+      "fi": "2026-12-31",
+      "inici_font": "01/01/2026",
+      "fi_font": "31/12/2026",
+      "seu_electronica": null,
+      "bases_reguladores": "https://seu.reus.cat/seu/documentPublic/download/3723"
+    },
+    {
+      "codi_raisc": "AJ610-26-125",
+      "codi_bdns": "945051",
+      "titol": "Conveni Creu Roja 2026",
+      "organisme": "Ajuntament de Reus",
+      "administracio": "Local / Municipi",
+      "tipus": "Subvenció sense concurrència (directa, nominativa)",
+      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
+      "finalitat": "Serveis Socials i Promoció Social",
+      "beneficiaris": "Persones jurídiques que no desenvolupen activitat econòmica",
+      "import_total": 15895.11,
       "inici": "2026-01-01",
       "fi": "2026-12-31",
       "inici_font": "01/01/2026",
@@ -60946,6 +60930,42 @@
       "bases_reguladores": "https://ebop.diputaciolleida.cat/aplicacions/bop/bopV1/fitxers/pdf/2025/58/20255802322.pdf"
     },
     {
+      "codi_raisc": "DPLLD-26-347",
+      "codi_bdns": "945344",
+      "titol": "Bisbat de Lleida. Actuacio a esglesia parroquial de Sant Antoli (Aitona)",
+      "organisme": "Diputació de Lleida",
+      "administracio": "Local / Província",
+      "tipus": "Subvenció sense concurrència (directa, nominativa)",
+      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
+      "finalitat": "Cultura",
+      "beneficiaris": "Persones físiques que no desenvolupen activitat econòmica; Gran empresa; Persones jurídiques que no desenvolupen activitat econòmica; PYME i Pers. físiques que desenvolupen activitat econòmica",
+      "import_total": 18000,
+      "inici": "2026-01-01",
+      "fi": "2026-12-31",
+      "inici_font": "01/01/2026",
+      "fi_font": "31/12/2026",
+      "seu_electronica": null,
+      "bases_reguladores": "https://ebop.diputaciolleida.cat/aplicacions/bop/bopV1/fitxers/pdf/2025/58/20255802322.pdf"
+    },
+    {
+      "codi_raisc": "DPLLD-26-348",
+      "codi_bdns": "945355",
+      "titol": "Mamapop, concert solidari 2026",
+      "organisme": "Diputació de Lleida",
+      "administracio": "Local / Província",
+      "tipus": "Subvenció sense concurrència (directa, nominativa)",
+      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
+      "finalitat": "Cultura",
+      "beneficiaris": "Persones físiques que no desenvolupen activitat econòmica; Gran empresa; Persones jurídiques que no desenvolupen activitat econòmica; PYME i Pers. físiques que desenvolupen activitat econòmica",
+      "import_total": 12500,
+      "inici": "2026-01-01",
+      "fi": "2026-12-31",
+      "inici_font": "01/01/2026",
+      "fi_font": "31/12/2026",
+      "seu_electronica": null,
+      "bases_reguladores": "https://ebop.diputaciolleida.cat/aplicacions/bop/bopV1/fitxers/pdf/2025/58/20255802322.pdf"
+    },
+    {
       "codi_raisc": "IF-25-009",
       "codi_bdns": "839122",
       "titol": "DECRET 80/2015, de 26 de maig, de les indemnitzacions i ajuts per a dones victimes de violencia masclista que estableixen l'arti i l'article 27 de la Llei organica 1/2004, de 28 de desembre, de mesures de proteccio integral contra la violencia de genere.",
@@ -64186,6 +64206,42 @@
       "bases_reguladores": "http://www.ddgi.cat/basescast/2026/Bases_PPE_2027.pdf"
     },
     {
+      "codi_raisc": "DPBCN-26-041",
+      "codi_bdns": "945201",
+      "titol": "Subvencions en regim de concurrencia competitiva a favor d'entitats sense finalitat de lucre que gestionen habitatges d'insercio social, any 2027.",
+      "organisme": "Diputació de Barcelona",
+      "administracio": "Local / Província",
+      "tipus": "Subvenció amb concurrència",
+      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
+      "finalitat": "Serveis Socials i Promoció Social",
+      "beneficiaris": "Persones jurídiques que no desenvolupen activitat econòmica",
+      "import_total": 1000000,
+      "inici": "2026-12-04",
+      "fi": "2027-01-18",
+      "inici_font": "04/12/2026",
+      "fi_font": "18/01/2027",
+      "seu_electronica": null,
+      "bases_reguladores": "https://www.diba.cat/documents/446885/0/Ordenan%C3%A7a+General+Subvencions+17.pdf/01e71b5c-561b-4c94-a7a9-584247c623e5"
+    },
+    {
+      "codi_raisc": "DPBCN-26-040",
+      "codi_bdns": "945161",
+      "titol": "Concessio de subvencions, destinades a financar projectes i activitats de les orquestres simfoniques o de cambra professionals i estables que tinguin la seva seu social a la demarcacio de Barcelona (excloent Barcelona ciutat) durant la temporada 2026-2027",
+      "organisme": "Diputació de Barcelona",
+      "administracio": "Local / Província",
+      "tipus": "Subvenció amb concurrència",
+      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
+      "finalitat": "Cultura",
+      "beneficiaris": "Persones jurídiques que no desenvolupen activitat econòmica",
+      "import_total": 140000,
+      "inici": null,
+      "fi": "2027-01-20",
+      "inici_font": "Al dia siguiente de la fecha de publicacion del extracto de la presente convocatoria en BOPB",
+      "fi_font": "20/01/2027",
+      "seu_electronica": null,
+      "bases_reguladores": "https://www.diba.cat/documents/446885/0/Ordenan%C3%A7a+General+Subvencions+17.pdf/01e71b5c-561b-4c94-a7a9-584247c623e5"
+    },
+    {
       "codi_raisc": "AJ743-26-019",
       "codi_bdns": "903249",
       "titol": "AJUTS ECONOMICS INDIVIDUALS PEL SERVEI DE MENJADOR 0-4 ANYS I ESCOLARITZACIO INFANTIL CURS 2026-2027 GENER A JULIOL 2027",
@@ -64222,6 +64278,24 @@
       "bases_reguladores": "https://ssl4.ddgi.cat/bopV1/pdf/2024/116/202411605087.pdf"
     },
     {
+      "codi_raisc": "6800-26-006",
+      "codi_bdns": "944127",
+      "titol": "RESOLUCIO REU/ /2026, per la qual s'aprova la convocatoria derivada de les bases reguladores dels ajuts a doctorats industrials (DI)",
+      "organisme": "AGÈNCIA DE GESTIÓ D'AJUTS UNIVERSITARIS I DE RECERCA (AGAUR)",
+      "administracio": "Autonòmica",
+      "tipus": "Subvenció amb concurrència",
+      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
+      "finalitat": "Investigació, desenvolupament i innovació",
+      "beneficiaris": "Gran empresa; Persones jurídiques que no desenvolupen activitat econòmica; PYME i Pers. físiques que desenvolupen activitat econòmica",
+      "import_total": 5878800,
+      "inici": null,
+      "fi": "2027-01-26",
+      "inici_font": "Des de l’endemà de la publicació en el diari oficial de la convocatòria inicial",
+      "fi_font": "26/01/2027",
+      "seu_electronica": null,
+      "bases_reguladores": "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1058919"
+    },
+    {
       "codi_raisc": "DPBCN-26-039",
       "codi_bdns": "941902",
       "titol": "CONVOCATORIA I BASES ESPECIFIQUES PER A LA CONCESSIO DE SUBVENCIONS EN REGIM DE CONCURRENCIA COMPETITIVA DE L'AREA DE SOSTENIBILITAT SOCIAL, CICLE DE VIDA I COMUNITAT DE LA DIPUTACIO DE BARCELONA A FAVOR D'ENTITATS SENSE FINALITAT DE LUCRE, ANY 2027",
@@ -64256,6 +64330,24 @@
       "fi_font": "29/01/2027",
       "seu_electronica": "https://seu.lloret.cat/ajutsPublic/listPublicacions",
       "bases_reguladores": "https://seu.lloret.cat/taulerAnuncisPublic/listPublicacions"
+    },
+    {
+      "codi_raisc": "DPBCN-26-042",
+      "codi_bdns": "945238",
+      "titol": "Subvencions Cocrea Bibliolab per financar projectes de creacio comunitaria que es desenvolupin en una o mes biblioteques o bibliobusos del Sistema de Lectura Publica de Catalunya a la Provincia de Barcelona, 2027-2028",
+      "organisme": "Diputació de Barcelona",
+      "administracio": "Local / Província",
+      "tipus": "Subvenció amb concurrència",
+      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
+      "finalitat": "Cultura",
+      "beneficiaris": "Persones jurídiques que no desenvolupen activitat econòmica",
+      "import_total": 200000,
+      "inici": null,
+      "fi": "2027-01-29",
+      "inici_font": "Al dia siguiente de la fecha de publicacion del extracto de la presente convocatoria en BOPB",
+      "fi_font": "29/01/2027",
+      "seu_electronica": null,
+      "bases_reguladores": "https://www.diba.cat/documents/446885/0/Ordenan%C3%A7a+General+Subvencions+17.pdf/01e71b5c-561b-4c94-a7a9-584247c623e5"
     },
     {
       "codi_raisc": "DPGIR-26-453",
@@ -66022,6 +66114,24 @@
       "bases_reguladores": "https://www.ccmoianes.cat/el-consell/actes-i-anuncis/anuncis-/convocatoria-per-alatorgament- dajuts-de-menjador-escolar-adrecats-a-alumnat-densenyaments-obligatoris-ideducacio- infantil-curs-2026-2027"
     },
     {
+      "codi_raisc": "DPGIR-26-569",
+      "codi_bdns": "945328",
+      "titol": "Ajuntament de Llers 2026/11982",
+      "organisme": "Diputació de Girona",
+      "administracio": "Local / Província",
+      "tipus": "Subvenció sense concurrència (directa, nominativa)",
+      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
+      "finalitat": "Altres actuacions de caràcter econòmic",
+      "beneficiaris": "Persones jurídiques que no desenvolupen activitat econòmica",
+      "import_total": 100000,
+      "inici": "2026-01-01",
+      "fi": "2027-06-30",
+      "inici_font": "01/01/2026",
+      "fi_font": "30/06/2027",
+      "seu_electronica": null,
+      "bases_reguladores": "https://www.ddgi.cat/basescast/2023/ordenanza_general_subvenciones_SL_16_1scc.pdf"
+    },
+    {
       "codi_raisc": "OA104-24-007",
       "codi_bdns": "803193",
       "titol": "CONVENI PLURIANUAL ENTRE P.TURISME I MANCOMUNITAT ESQUI NORDIC 2024-2027",
@@ -66290,6 +66400,24 @@
       "fi_font": "01/09/2027",
       "seu_electronica": null,
       "bases_reguladores": "https://seu-e.cat/documents/2475467/20514489/2026-4504--Certif.+JGL+concesi%C3%B3n.pdf/88e6be8f-7837-48b6-b103-80eae155fadb"
+    },
+    {
+      "codi_raisc": "7215-24-017",
+      "codi_bdns": "751481",
+      "titol": "RESOLUCIO TER//2024, de de , per la qual s'obre la convocatoria per a l'acces, en regim de concurrencia publica no competitiva, a ajuts en forma de prestecs a comunitats de propietaris dels barris gestionats per l'Agencia de l'Habitatge de Catalunya",
+      "organisme": "AGÈNCIA DE L'HABITATGE DE CATALUNYA",
+      "administracio": "Autonòmica",
+      "tipus": "Subvenció amb concurrència",
+      "instrument": "Préstecs",
+      "finalitat": "Accés a l'habitatge i foment de l'edificació",
+      "beneficiaris": "Persones jurídiques que no desenvolupen activitat econòmica",
+      "import_total": 4458252.12,
+      "inici": null,
+      "fi": "2027-09-03",
+      "inici_font": "Des de l’endemà de la publicació en el diari oficial de la convocatòria inicial",
+      "fi_font": "03/09/2027",
+      "seu_electronica": null,
+      "bases_reguladores": "https://dogc.gencat.cat/ca/document-del-dogc/index.html?documentId=912054"
     },
     {
       "codi_raisc": "6760-25-072",
@@ -66794,6 +66922,24 @@
       "fi_font": "30/12/2027",
       "seu_electronica": null,
       "bases_reguladores": "https://dogc.gencat.cat/ca/document-del-dogc/index.html?documentId=986149"
+    },
+    {
+      "codi_raisc": "7215-25-086",
+      "codi_bdns": "841440",
+      "titol": "Resolucio TER/ /2025, de 19 de juny, per la qual s'obre la convocatoria per a la concessio d'ajuts en forma de prestecs, del Fons Public d'Emancipacio, per facilitar l'acces al primer habitatge en propietat a persones joves",
+      "organisme": "AGÈNCIA DE L'HABITATGE DE CATALUNYA",
+      "administracio": "Autonòmica",
+      "tipus": "Subvenció amb concurrència",
+      "instrument": "Préstecs",
+      "finalitat": "Accés a l'habitatge i foment de l'edificació",
+      "beneficiaris": "Persones físiques que no desenvolupen activitat econòmica",
+      "import_total": 209975000,
+      "inici": "2025-06-30",
+      "fi": "2027-12-31",
+      "inici_font": "30/06/2025",
+      "fi_font": "31/12/2027",
+      "seu_electronica": null,
+      "bases_reguladores": "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1017169"
     },
     {
       "codi_raisc": "AJ108-24-003",
