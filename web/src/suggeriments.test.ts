@@ -29,7 +29,7 @@ function prepara({ huma = true, dinsDelLimit = true } = {}) {
   const fetchImpl = (async (url: string | URL | Request, init?: RequestInit) => {
     crides.push({ url: String(url), init: init as RequestInit });
     if (String(url).startsWith('https://challenges.cloudflare.com/'))
-      return Response.json({ success: huma });
+      return Response.json({ success: huma, action: 'bustia', hostname: 'finestraoberta.cat' });
     return Response.json(
       { html_url: 'https://github.com/Gonvar/finestra-oberta/issues/1' },
       { status: 201 },
@@ -69,6 +69,23 @@ test('sense passar Turnstile no s’obre cap issue', async () => {
   assert.equal(crides.length, 1);
 });
 
+test('un token d’una altra acció o d’un altre lloc no val', async () => {
+  for (const resposta of [
+    { success: true, action: 'altra', hostname: 'finestraoberta.cat' },
+    { success: true, action: 'bustia', hostname: 'exemple.com' },
+    { success: true, action: 'bustia', hostname: 'finestraoberta.cat.exemple.com' },
+  ]) {
+    const { env, crides } = prepara();
+    const fetchImpl = (async (url: string | URL | Request, init?: RequestInit) => {
+      crides.push({ url: String(url), init: init as RequestInit });
+      return Response.json(resposta);
+    }) as typeof fetch;
+    const r = await rebSuggeriment(peticio({ text: TEXT, token: 't' }), env, fetchImpl);
+    assert.equal(r.status, 403);
+    assert.equal(crides.length, 1);
+  }
+});
+
 test('per sobre del límit no es consulta ni Turnstile ni GitHub', async () => {
   const { env, fetchImpl, crides } = prepara({ dinsDelLimit: false });
   const resposta = await rebSuggeriment(peticio({ text: TEXT, token: 't' }), env, fetchImpl);
@@ -103,7 +120,7 @@ test('si GitHub no crea la issue, és un error', async () => {
   const { env } = prepara();
   const falla = (async (url: string | URL | Request) =>
     String(url).startsWith('https://challenges.cloudflare.com/')
-      ? Response.json({ success: true })
+      ? Response.json({ success: true, action: 'bustia', hostname: 'finestraoberta.cat' })
       : new Response('Bad credentials', { status: 401 })) as typeof fetch;
   await assert.rejects(rebSuggeriment(peticio({ text: TEXT, token: 't' }), env, falla), /401/);
 });

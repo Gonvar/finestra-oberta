@@ -11,6 +11,20 @@ const Entrada = z.object({
   token: z.string().min(1).max(2048),
 });
 
+/** L'acció del giny de la bústia, la mateixa a Bustia.tsx. */
+export const ACCIO = 'bustia';
+
+const Verificacio = z.object({
+  success: z.boolean(),
+  action: z.string().optional(),
+  hostname: z.string().optional(),
+});
+
+/** El web i les seves previsualitzacions de Workers. */
+export function hostAcceptat(host: string | undefined) {
+  return host === 'finestraoberta.cat' || (host?.endsWith('.arnau-gv10.workers.dev') ?? false);
+}
+
 export type EnvSuggeriments = {
   /** Un token fine-grained d'aquest repositori amb el permís Issues: Read and write i res més. */
   GITHUB_TOKEN_SUGGERIMENTS: string;
@@ -65,7 +79,9 @@ export async function rebSuggeriment(
     body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: entrada.data.token }),
   });
   if (!verificacio.ok) throw new Error(`Turnstile ha respost ${verificacio.status}.`);
-  if (!z.object({ success: z.boolean() }).parse(await verificacio.json()).success)
+  const resultat = Verificacio.parse(await verificacio.json());
+  // Un token d'un altre giny o d'un altre lloc no val, encara que Turnstile el doni per bo.
+  if (!resultat.success || resultat.action !== ACCIO || !hostAcceptat(resultat.hostname))
     return json(403, { error: 'robot' });
 
   const resposta = await fetchImpl('https://api.github.com/repos/Gonvar/finestra-oberta/issues', {
