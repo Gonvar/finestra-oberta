@@ -574,3 +574,11 @@ html {
     transition: none !important;
   }
 }
+
+/* A l'escriptori, la barra lateral amb totes les seccions i el contingut al costat. */
+@media (min-width: 62em) {
+  .marc {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+  }
+}
