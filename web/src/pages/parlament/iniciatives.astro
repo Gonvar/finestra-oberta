@@ -17,6 +17,7 @@ const grups = perGrup(llista).map((g) => ({
   n: g.presentades,
   valor: nombre(g.presentades),
 }));
+const ilps = llista.filter((i) => i.tipus === 'ilp');
 const senseGrup = llista.filter((i) => i.tipus === 'proposicio' && i.grups.length === 0).length;
 // Els grups amb escons que no n'han signat cap no surten al gràfic: es diu a sota, perquè no semblin oblidats.
 const senseCap = parlament.grups.filter((g) => !perGrup(llista).some((p) => p.grup === g.nom)).map((g) => g.sigla);
@@ -71,6 +72,35 @@ const senseCap = parlament.grups.filter((g) => !perGrup(llista).some((p) => p.gr
             {senseCap.length > 0 &&
               ` ${senseCap.join(', ')} no ${senseCap.length === 1 ? 'n’ha' : 'n’han'} signat cap.`}
           </p>
+
+          <section class="seccio c-par" aria-labelledby="ilp-titol">
+            <h2 class="titol-seccio" id="ilp-titol">
+              Les iniciatives legislatives populars
+            </h2>
+            <p class="entradeta">
+              La ciutadania també pot proposar una llei si recull prou signatures. En aquesta legislatura se n’han
+              presentat {nombre(ilps.length)}: {nombre(ilps.filter((i) => i.estat === 'en tràmit').length)} en tràmit,{' '}
+              {nombre(ilps.filter((i) => i.estat === 'llei').length)} ja són llei i{' '}
+              {nombre(ilps.filter((i) => i.estat === 'tancada').length)} s’han tancat sense llei.
+            </p>
+            <ol class="iniciatives ilps">
+              {ilps.map((i) => (
+                <li>
+                  <a href={i.url}>{i.titol}</a>
+                  <span class="detall">
+                    Presentada el {dia(i.presentada)}.{' '}
+                    {i.estat === 'en tràmit'
+                      ? 'En tràmit.'
+                      : i.estat === 'llei'
+                        ? `${i.llei!.titol}.`
+                        : i.cloenda === null
+                          ? `Tancada el ${dia(i.data_cloenda!)}.`
+                          : `${i.cloenda}, el ${dia(i.data_cloenda!)}.`}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </section>
 
           <section class="seccio c-par" aria-labelledby="totes-titol">
             <h2 class="titol-seccio" id="totes-titol">
@@ -182,6 +212,11 @@ const senseCap = parlament.grups.filter((g) => !perGrup(llista).some((p) => p.gr
   .iniciatives a {
     color: var(--ink);
     font-size: 0.9375rem;
+  }
+
+  .ilps {
+    margin-top: 1.25rem;
+    padding: 0;
   }
 
   .motius {
