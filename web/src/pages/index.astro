@@ -5,7 +5,8 @@ import BlocInstitucio from '../components/BlocInstitucio.astro';
 import Cronologia from '../components/Cronologia.astro';
 import GraellaDades from '../components/GraellaDades.astro';
 import BlocIA from '../components/BlocIA.astro';
-import { cercables, cronologia, peces, preguntes, respostes } from '../dades/portada.ts';
+import Bustia from '../components/Bustia.tsx';
+import { REPO, cercables, cronologia, peces, preguntes, respostes } from '../dades/portada.ts';
 
 // «Què ha passat» només surt quan hi ha fets: una secció buida no respon cap pregunta.
 const ambCronologia = cronologia.length > 0;
@@ -30,6 +31,8 @@ const llocs = [
         <p class="entradeta">Cada xifra surt d’una font oficial i diu quina és i de quan.</p>
       </div>
     </section>
+
+    <Bustia client:visible repo={REPO} />
 
     <section class="seccio consulta" id="consulta" aria-labelledby="consulta-titol">
       <h2 class="titol-seccio" id="consulta-titol">Què hi pots consultar</h2>
