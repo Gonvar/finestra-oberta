@@ -143,7 +143,7 @@ export function llegirResultats(html: string) {
  * el número de pàgina. Aquestes línies es treuen perquè tallen les frases del text.
  */
 const CAPCALERA = /^DSPC-P \d+$/;
-const DIA = /^\d{1,2} d(?:e |’)\p{L}+ de \d{4}$/u;
+const DIA = /^\d{1,2} (?:d(?:e |’))?\p{L}+ de \d{4}$/u;
 
 /**
  * El text del Diari en un sol paràgraf, amb un marcador «⟦302-00310/15⟧» on hi ha un encapçalament
@@ -274,7 +274,12 @@ function recomptes(tota: string) {
     return { n: trobats.length === 1 ? nombre(trobats[0]![1]!) : null, trobats: trobats.length };
   };
   const [a_favor, en_contra, abstencions] = [A_FAVOR, EN_CONTRA, ABSTENCIONS].map(compta);
-  const xifres = [...frase.matchAll(new RegExp(`\\b${NOMBRE}\\b`, 'g'))].length;
+  // Els nombres que van davant d'un vot: «cap equivocació» o «els punts 4, 10» no en són.
+  const xifres = [
+    ...frase.matchAll(
+      new RegExp(`\\b${NOMBRE}(?= (?:vots?\\b|abs|en contra|a favor|favor|contrari))`, 'g'),
+    ),
+  ].length;
   const llegits = a_favor!.trobats + en_contra!.trobats + abstencions!.trobats;
   const suma = [a_favor!.n, en_contra!.n, abstencions!.n].reduce((t: number, n) => t + (n ?? 0), 0);
   // Cada nombre de la frase ha de ser d'un recompte, una sola vegada, i no poden passar dels escons.
