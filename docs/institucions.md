@@ -430,7 +430,7 @@ Què ha decidit el Parlament: el resultat de cada punt de les sessions del Ple d
 - **Comprovacions:**
   - Cada institució ha de tenir una elecció amb resultats, i no n'hi pot haver dues del mateix tipus el mateix dia.
   - Cada fila ha de tenir el codi, les sigles, el nom i els escons, i els vots quan es publiquen, com a nombres naturals. Un codi no pot tenir dues sigles o dos noms dins de la mateixa elecció.
-  - Al nivell Catalunya hi ha d'haver un sol territori, i cada candidatura ha de sortir un cop a cada territori, llevat del Senat.
+  - Al nivell Catalunya hi ha d'haver un sol territori, i cada candidatura hi ha de sortir un cop, llevat del Senat. Als consells comarcals i a les diputacions, una fila idèntica no es pot repetir en un territori; dues files diferents del mateix codi sí, i se'n sumen els escons: la font en té una, VIVA! al partit judicial de Sant Feliu de Llobregat el 2023, amb 229 i 212 vots i cap escó.
   - Cada subvenció ha de tenir l'any, el tipus, el procés, la formació i un import amb punt decimal, i n'hi ha d'haver almenys una.
   - Totes les files de cada consulta han de cabre en una pàgina de 50.000.
 - **Quan canvia:** quan hi ha unes eleccions noves amb resultats o la font corregeix una fila, i quan s'hi afegeixen subvencions.

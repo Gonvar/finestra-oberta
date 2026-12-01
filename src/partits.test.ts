@@ -127,6 +127,18 @@ test('al Senat i als consells comarcals no cal que hi hagi vots', async () => {
   assert.equal(eleccions.institucions.find((i) => i.tipus === 'S')!.escons, 2);
 });
 
+test('a les diputacions suma dues files diferents del mateix codi en un territori', async () => {
+  const { eleccions } = await construirPartits(
+    fake({
+      resultats: {
+        ...RESULTATS,
+        D20231: [fila('1', 'A', '229', '1', '08'), fila('1', 'A', '212', '2', '08')],
+      },
+    }),
+  );
+  assert.equal(eleccions.institucions.find((i) => i.tipus === 'D')!.candidatures[0]!.escons, 3);
+});
+
 test('una elecció convocada sense resultats no compta', async () => {
   const convocades = [...CONVOCADES, convocatoria('A20271', '2027-01-01')];
   const fetchImpl = fake({ convocades });
@@ -155,7 +167,7 @@ test('les subvencions van de la més recent a la més antiga i de més a menys i
 test('atura el grup quan la font no quadra', async () => {
   const casos: [string, Parameters<typeof fake>[0]][] = [
     [
-      'una candidatura repetida a la mateixa comarca',
+      'una fila repetida a la mateixa comarca',
       { resultats: { C20231: [fila('1', 'A', '1', '1', '01'), fila('1', 'A', '1', '1', '01')] } },
     ],
     [

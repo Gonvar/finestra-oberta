@@ -7,6 +7,7 @@
 // voldria una taula escrita a mà, que NEUTRALITAT.md §2 no permet. Cada institució surt amb les
 // candidatures tal com les dona la font.
 import {
+  camp,
   dia,
   filesSocrata,
   metadades,
@@ -109,8 +110,13 @@ export async function construirPartits(fetchImpl: Fetch) {
       const denominacio = obligatori(fila, 'candidatura_denominacio', VOTS);
       const escons = numero(obligatori(fila, 'escons', VOTS), 'Els escons');
       // Al Senat hi ha una fila per persona, i una candidatura hi pot sortir més d'un cop al territori.
+      // Als consells comarcals i a les diputacions, la font pot donar dues files diferents d'un mateix
+      // codi en un territori (VIVA! al partit judicial de Sant Feliu de Llobregat el 2023, amb 229 i 212
+      // vots), i se'n sumen els escons. Una fila idèntica repetida, però, es comptaria dues vegades.
       if (tipus !== 'S') {
-        const clau = `${territori} ${codi}`;
+        const clau = vots
+          ? `${territori} ${codi}`
+          : `${territori} ${codi} ${camp(fila, 'vots')} ${escons}`;
         if (vistes.has(clau))
           throw new SourceError(
             `La candidatura ${sigles} surt dues vegades al territori ${territori} de ${eleccio.nom}.`,
