@@ -84,6 +84,10 @@ const retard = (i: number) => Math.round(360 * (1 - (1 - i / ultima) ** 2));
     border-radius: 0 4px 4px 0;
     background: var(--dad);
     transform-origin: left;
+    transition: opacity var(--t-bloc) var(--ease-out);
+  }
+
+  :global(.moviment) .barres[data-vist] .b {
     transition:
       transform 600ms var(--ease-out) var(--retard),
       opacity var(--t-bloc) var(--ease-out);

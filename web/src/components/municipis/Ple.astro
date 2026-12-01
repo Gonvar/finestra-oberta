@@ -35,9 +35,10 @@ const caixa =
       })();
 const percent = (v: number, origen: number, mida: number) => `${(((v - origen) / mida) * 100).toFixed(2)}%`;
 
-// S'omplen seient a seient, grup a grup, en poc més de mig segon, sigui quin sigui el ple.
+// S'omplen seient a seient, grup a grup, en poc més de mig segon com a molt. Entre seient i seient no passen
+// més de 80 ms, perquè un ple petit no faci esperar.
 const ESTESA_MS = 450;
-const retard = (ordre: number) => Math.round((ordre / ple.length) * ESTESA_MS);
+const retard = (ordre: number) => Math.round(ordre * Math.min(ESTESA_MS / ple.length, 80));
 const darrerDelGrup = (g: number) =>
   dibuix === null ? 0 : Math.max(...dibuix.seients.filter((s) => s.grup === g).map((s) => s.ordre));
 ---
@@ -360,7 +361,7 @@ const darrerDelGrup = (g: number) =>
     font: inherit;
     letter-spacing: inherit;
     text-align: left;
-    transition: background-color var(--t-boto) var(--ease-out);
+    transition: background-color var(--t-boto) ease;
   }
 
   button.fila {

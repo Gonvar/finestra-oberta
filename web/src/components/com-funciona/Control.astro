@@ -321,51 +321,56 @@ const normes = [
   /* La relació s'explica en dos temps: la fletxa del Parlament es dibuixa (260 ms) i el que fa s'encén
      línia a línia; la del Govern comença quan la primera gairebé ha acabat. Tot acaba en uns 660 ms. Els
      estats d'abans només existeixen amb .moviment: sense, tot hi és des del principi. */
-  .fletxa {
-    transition: transform 260ms var(--ease-out);
-  }
-
+  .fletxa,
   .sentit li,
   .qui-fa {
-    transition:
-      opacity 260ms var(--ease-out),
-      transform 260ms var(--ease-out);
+    --retard: 0ms;
   }
 
   .sentit.c-gov .fletxa {
-    transition-delay: 220ms;
+    --retard: 220ms;
   }
 
   .sentit.c-par .qui-fa {
-    transition-delay: 60ms;
+    --retard: 60ms;
   }
 
   .sentit.c-par li:nth-child(1) {
-    transition-delay: 100ms;
+    --retard: 100ms;
   }
 
   .sentit.c-par li:nth-child(2) {
-    transition-delay: 140ms;
+    --retard: 140ms;
   }
 
   .sentit.c-par li:nth-child(3) {
-    transition-delay: 170ms;
+    --retard: 170ms;
   }
 
   .sentit.c-gov .qui-fa {
-    transition-delay: 280ms;
+    --retard: 280ms;
   }
 
   .sentit.c-gov li:nth-child(1) {
-    transition-delay: 320ms;
+    --retard: 320ms;
   }
 
   .sentit.c-gov li:nth-child(2) {
-    transition-delay: 360ms;
+    --retard: 360ms;
   }
 
   .sentit.c-gov li:nth-child(3) {
-    transition-delay: 390ms;
+    --retard: 390ms;
+  }
+
+  :global(.moviment) .relacio[data-vist] .fletxa {
+    transition: transform 260ms var(--ease-out) var(--retard);
+  }
+
+  :global(.moviment) .relacio[data-vist] :is(.sentit li, .qui-fa) {
+    transition:
+      opacity 260ms var(--ease-out) var(--retard),
+      transform 260ms var(--ease-out) var(--retard);
   }
 
   :global(.moviment) .relacio:not([data-vist]) .fletxa {

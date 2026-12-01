@@ -95,17 +95,9 @@
 
 .moviment .diners-passos[data-apareix]:not([data-vist]) > li::before {
   opacity: 0;
-  transform: scale(0.6);
+  transform: scale(0.9);
 }
 
 .moviment .diners-passos[data-apareix]:not([data-vist]) > li::after {
   transform: scaleY(0);
-}
-
-@media print {
-  .moviment .diners-passos[data-apareix]:not([data-vist]) > li::before,
-  .moviment .diners-passos[data-apareix]:not([data-vist]) > li::after {
-    opacity: 1;
-    transform: none;
-  }
 }

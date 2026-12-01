@@ -48,6 +48,12 @@ const textImatge = [previsualitzacio.titol, previsualitzacio.destacat, previsual
     <meta property="og:image:height" content={String(ALT)} />
     <meta property="og:image:alt" content={textImatge} />
     <meta name="twitter:card" content="summary_large_image" />
+
+    {/* Abans del primer pintat: si arribés amb Moviment.astro, el que ja es veu es buidaria per tornar a entrar. */}
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window)
+        document.documentElement.classList.add('moviment');
+    </script>
   </head>
   <body>
     <a class="salta" href="#principal">Salta al contingut</a>

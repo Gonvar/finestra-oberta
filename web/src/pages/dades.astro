@@ -249,13 +249,11 @@ const visualitzacions = ordre.map((ruta) => {
     box-shadow: inset 0 0 0 1px var(--color);
   }
 
-  .part .barra > span {
-    animation: none;
-  }
-
-  /* La transició només hi és en entrar a la vista, perquè en carregar la barra s'amagui de cop. */
+  /* La transició només hi és en entrar a la vista, perquè en carregar la barra s'amagui de cop. Espera
+     l'entrada de la seva targeta (.entra, 40 ms per ordre), perquè no creixi abans que la targeta es vegi. */
   [data-vist] .part .barra > span {
     transition: transform 700ms var(--ease-out);
+    transition-delay: calc(var(--ordre) * 40ms);
   }
 
   :global(.moviment) [data-apareix]:not([data-vist]) .part .barra > span {

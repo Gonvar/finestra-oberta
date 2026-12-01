@@ -59,7 +59,7 @@ const ressalta = `${regles('focus-visible')}\n@media (hover: hover) {\n${regles(
       </svg>
       <figcaption>
         <span class="xifra-total">
-          <span class="total" data-compta>{nombre(parlament.escons)}</span>
+          <span class="total">{nombre(parlament.escons)}</span>
           <span class="que">escons</span>
         </span>
         {
@@ -278,7 +278,7 @@ const ressalta = `${regles('focus-visible')}\n@media (hover: hover) {\n${regles(
     border-radius: var(--r-s);
     color: inherit;
     text-decoration: none;
-    transition: background-color var(--t-boto) var(--ease-out);
+    transition: background-color var(--t-boto) ease;
   }
 
   .llegenda li + li a {
@@ -412,12 +412,11 @@ const ressalta = `${regles('focus-visible')}\n@media (hover: hover) {\n${regles(
     opacity: 0;
   }
 
-  .ple {
+  :global(.moviment) [data-apareix][data-vist] .ple {
     transition: transform 600ms var(--ease-out) 620ms;
   }
 
-  .meitat,
-  .etiqueta-meitat {
+  :global(.moviment) [data-apareix][data-vist] :is(.meitat, .etiqueta-meitat) {
     transition: opacity 300ms var(--ease-out) 560ms;
   }
 

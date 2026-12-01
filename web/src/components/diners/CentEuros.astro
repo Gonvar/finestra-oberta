@@ -192,20 +192,18 @@ const euros = (q: number) => (q === 0 ? 'Menys d’1 €' : `${q} €`);
   }
 
   .fila {
-    transition: background-color var(--t-bloc) var(--ease-out);
+    transition: background-color var(--t-bloc) ease;
   }
 
-  /* Només amb el moviment activat: sense JavaScript, amb el moviment reduït o en imprimir, els
-     quadres hi són des del principi. */
+  /* Amb el tabulador, el ressaltat va amb el focus, sense fondre's ni a la fila que entra ni a la que surt. */
+  .cent:has(.fila:focus-visible) :is(.fila, .quadres) {
+    transition: none;
+  }
+
+  /* Només amb el moviment activat: sense JavaScript, amb el moviment reduït o en imprimir (Moviment.astro
+     treu .moviment), els quadres hi són des del principi. */
   :global(.moviment) .cent:not([data-vist]) .q {
     opacity: 0;
     transform: scale(0.6);
-  }
-
-  @media print {
-    :global(.moviment) .cent:not([data-vist]) .q {
-      opacity: 1;
-      transform: none;
-    }
   }
 </style>
