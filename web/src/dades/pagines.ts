@@ -36,7 +36,8 @@ export const pagines: Pagina[] = [
   {
     ruta: '/parlament/',
     titol: 'Parlament · Finestra Oberta',
-    descripcio: 'Qui seu al Parlament de Catalunya, què fa i com es tria el president o la presidenta de la Generalitat.',
+    descripcio:
+      'Qui seu al Parlament de Catalunya, què fa i com es tria el president o la presidenta de la Generalitat.',
     previsualitzacio: {
       titol: 'Qui seu al Parlament',
       frase: `${parlament.escons} escons en ${parlament.grups.length} grups.`,
@@ -54,9 +55,21 @@ export const pagines: Pagina[] = [
     },
   },
   {
+    ruta: '/parlament/votacions/',
+    titol: 'Com s’ha votat al Ple · Finestra Oberta',
+    descripcio:
+      'Quants vots a favor, en contra i abstencions ha tingut cada votació del Ple del Parlament.',
+    previsualitzacio: {
+      titol: 'Com s’ha votat al Ple',
+      frase: 'El recompte de cada votació, tal com el recull el Diari de Sessions.',
+      institucio: 'par',
+    },
+  },
+  {
     ruta: '/govern/',
     titol: 'Govern · Finestra Oberta',
-    descripcio: 'Qui forma el Govern de la Generalitat, què porta cadascú, quant pressupost té cada departament i què cobren.',
+    descripcio:
+      'Qui forma el Govern de la Generalitat, què porta cadascú, quant pressupost té cada departament i què cobren.',
     previsualitzacio: {
       titol: 'Qui forma el Govern i què porta cadascú',
       frase: `El president i ${govern.consellers.length} consellers i conselleres, un per departament.`,
@@ -98,7 +111,8 @@ export const pagines: Pagina[] = [
   {
     ruta: '/feina-publica/',
     titol: 'Feina pública · Finestra Oberta',
-    descripcio: 'Les oposicions, els concursos i les borses de treball de les administracions, a Catalunya, amb el termini obert.',
+    descripcio:
+      'Les oposicions, els concursos i les borses de treball de les administracions, a Catalunya, amb el termini obert.',
     previsualitzacio: {
       titol: 'Oposicions i borses obertes',
       frase: 'Els processos per treballar a l’administració, primer els que tanquen abans.',
@@ -168,10 +182,12 @@ export const pagines: Pagina[] = [
   {
     ruta: '/eleccions/',
     titol: 'Eleccions · Finestra Oberta',
-    descripcio: 'Quants escons té cada candidatura després de les últimes eleccions de cada institució, i què paga la Generalitat als partits.',
+    descripcio:
+      'Quants escons té cada candidatura després de les últimes eleccions de cada institució, i què paga la Generalitat als partits.',
     previsualitzacio: {
       titol: 'Quants escons té cada candidatura',
-      frase: 'Parlament, Congrés, Senat, ajuntaments, consells comarcals i diputacions, amb dades oficials.',
+      frase:
+        'Parlament, Congrés, Senat, ajuntaments, consells comarcals i diputacions, amb dades oficials.',
     },
   },
   {
@@ -195,7 +211,8 @@ export const pagines: Pagina[] = [
   {
     ruta: '/avis-legal/',
     titol: 'Avís legal · Finestra Oberta',
-    descripcio: 'Qui és responsable del web, d’on surten les dades i amb quina llicència es publica el codi.',
+    descripcio:
+      'Qui és responsable del web, d’on surten les dades i amb quina llicència es publica el codi.',
     previsualitzacio: {
       titol: 'Avís legal',
       frase: 'Un projecte independent, amb dades públiques i codi obert.',

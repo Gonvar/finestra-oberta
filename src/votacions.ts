@@ -170,6 +170,17 @@ export function textDelDiari(linies: string[]) {
   return { text: net.join(' ').replace(/\s+/g, ' '), pagines };
 }
 
+/** Una votació del Diari. Quan és per unanimitat, el Diari no diu quants vots hi ha hagut. */
+export type Votacio = {
+  expedient: string;
+  anunci: string | null;
+  text: string;
+  resultat: 'aprovat' | 'rebutjat' | 'convalidat' | null;
+} & (
+  | { unanimitat: true; a_favor: null; en_contra: null; abstencions: null }
+  | { unanimitat: false; a_favor: number; en_contra: number; abstencions: number }
+);
+
 /** Una frase sense el marcador d'expedient ni el nom de la presidència que la diu. */
 const senseQuiParla = (frase: string) =>
   frase
@@ -190,7 +201,7 @@ const nombre = (paraula: string) => (paraula === 'cap' ? 0 : Number(paraula));
  * estat aprovat per aquest Parlament», dins d'un discurs, no és un resultat.
  */
 export function llegirVotacions(text: string, nom: string) {
-  const votacions = [];
+  const votacions: Votacio[] = [];
   const resultat =
     /(?:\b(?:ha|han) estat (\p{L}+) per ((?:\d+|cap) vots? [^.]*|unanimitat[^.]*)|El resultat de la votació ha estat el següent: ((?:\d+|cap) vots? [^.]*))\./gu;
   let anterior = 0;
