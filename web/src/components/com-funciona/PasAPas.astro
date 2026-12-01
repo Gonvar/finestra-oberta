@@ -1,0 +1,349 @@
+---
+// Del teu vot al Govern, pas a pas. Cada pas té el seu color d'institució i una peça amb les dades.
+// La via de l'esquerra s'omple amb el desplaçament i arriba al número de cada pas: és el camí del vot, i es
+// llegeix al ritme de qui baixa. Sense suport o amb el moviment reduït, ja és plena.
+import { dia, nombre, slug } from '../../dades/institucions.ts';
+import { diners, governAra, parlamentAra } from '../../dades/com-funciona.ts';
+import Explica from './Explica.astro';
+import Hemicicle from './Hemicicle.astro';
+import { ELECCIONS, ESTATUT } from './termes.ts';
+
+const president = governAra.president;
+---
+
+<ol class="cadena">
+  <li class="baula c-ciu" id="pas-tu">
+    <div class="text">
+      <h3 class="titol-bloc">Votes una llista al Parlament</h3>
+      <p>
+        A cada circumscripció, els partits i les coalicions presenten llistes de candidats. Tu votes una de les llistes
+        de la teva. Els escons es reparteixen segons els vots.
+      </p>
+      <Explica id="circumscripcio" paraula="circumscripció" color="ciu" />
+      <p class="mes">
+        <a href={`${ELECCIONS}/el-repartiment-descons-llindar-electoral-i-llei-dhondt`}
+          >Com es reparteixen els escons, a eleccions.gencat.cat</a
+        >
+      </p>
+    </div>
+    <div class="peca targeta revela">
+      <p class="peca-titol">Escons que tria cada circumscripció</p>
+      <ul class="circumscripcions">
+        {
+          parlamentAra.circumscripcions.map((c) => (
+            <li>
+              <span class="fila">
+                <span>{c.nom}</span>
+                <span class="n">{nombre(c.escons)}</span>
+              </span>
+              <span class="barra c-par" aria-hidden="true">
+                <span style={`width: ${((c.escons / parlamentAra.escons) * 100).toFixed(1)}%`} />
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="font-dada">
+        Comptats de les persones diputades, per ordre alfabètic. Font: <a href={parlamentAra.font.url}
+          >Parlament de Catalunya</a
+        >, consultades el {dia(parlamentAra.font.dia)}.
+      </p>
+    </div>
+  </li>
+
+  <li class="baula ampla c-par" id="pas-parlament">
+    <div class="text">
+      <h3 class="titol-bloc">
+        {nombre(parlamentAra.escons)} diputats i diputades formen el Parlament
+      </h3>
+      <p>
+        Els d’un mateix partit o coalició s’agrupen en un grup parlamentari. Ara n’hi ha {
+          nombre(parlamentAra.grups.length)
+        }.
+      </p>
+      <p>La majoria absoluta és més de la meitat dels escons: {nombre(parlamentAra.majoria)}.</p>
+      <Explica id="grup-parlamentari" paraula="grup parlamentari" color="par" />
+      <p class="mes"><a href="/parlament/">Qui seu a cada escó</a></p>
+    </div>
+    <div class="peca targeta revela">
+      <Hemicicle />
+      <p class="font-dada">
+        Els colors, els llocs i l’ordre dels grups són els de la font. Font: <a href={parlamentAra.font.url}
+          >mapa d’escons del Parlament</a
+        >, consultades el {dia(parlamentAra.font.dia)}.
+      </p>
+    </div>
+  </li>
+
+  <li class="baula c-par" id="pas-president">
+    <div class="text">
+      <h3 class="titol-bloc">El Parlament tria el president o la presidenta</h3>
+      <p>Ho fa en una votació d’investidura, d’entre els diputats i les diputades.</p>
+      <Explica id="investidura" paraula="investidura" color="par" />
+      <p class="mes"><a href={ESTATUT}>Estatut d’autonomia, article 67</a></p>
+    </div>
+    <div class="peca targeta revela">
+      <p class="peca-titol">{president.carrec}</p>
+      <p class="persona">{president.nom}</p>
+      <p class="mes"><a href={`/govern/${slug(president.nom)}/`}>La seva fitxa</a></p>
+      <p class="font-dada">
+        Font: <a href={governAra.font.url}>relació d’alts càrrecs de la Generalitat</a>, actualitzades el {
+          dia(governAra.font.dia)
+        }.
+      </p>
+    </div>
+  </li>
+
+  <li class="baula c-gov" id="pas-govern">
+    <div class="text">
+      <h3 class="titol-bloc">El president o la presidenta nomena el Govern</h3>
+      <p>
+        Tria {nombre(governAra.consellers)} consellers i conselleres. Cadascú dirigeix un departament.
+      </p>
+      <Explica id="conseller" paraula="conseller" color="gov" />
+      <p class="mes"><a href="/govern/">Qui forma el Govern</a></p>
+    </div>
+    <div class="peca targeta revela">
+      <p class="peca-titol">Els {nombre(governAra.departaments.length)} departaments</p>
+      <ul class="departaments">
+        {governAra.departaments.map((d) => <li>{d}</li>)}
+      </ul>
+      <p class="font-dada">
+        En l’ordre de la font. Font: <a href={governAra.font.url}>relació d’alts càrrecs de la Generalitat</a>,
+        actualitzades el {dia(governAra.font.dia)}.
+      </p>
+    </div>
+  </li>
+
+  <li class="baula c-dad" id="pas-serveis">
+    <div class="text">
+      <h3 class="titol-bloc">El Govern porta l’administració de la Generalitat</h3>
+      <p>
+        Els departaments organitzen serveis com l’educació, la salut o els serveis socials. El Govern també prepara
+        el pressupost, que ha d’aprovar el Parlament.
+      </p>
+      <Explica id="pressupost" paraula="pressupost" color="dad" />
+      <p class="mes"><a href="/pressupost/">On van els diners</a></p>
+    </div>
+    <div class="peca targeta revela">
+      <p class="peca-titol">El {diners.exercici}, la Generalitat pot gastar</p>
+      <p class="xifra" data-compta>{diners.despesa}</p>
+      <p class="font-dada">
+        Font: <a href={diners.font.url}>execució mensual del pressupost</a>, actualitzades el {dia(diners.font.dia)}.
+      </p>
+    </div>
+  </li>
+</ol>
+
+<style>
+  /* La via: una línia gris de punta a punta i, a sobre, el tros de cada pas amb el seu color. */
+  .cadena {
+    --via: 1.0625rem;
+    --sagnat: 2.875rem;
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    counter-reset: pas;
+  }
+
+  .baula {
+    position: relative;
+    counter-increment: pas;
+    display: grid;
+    gap: 1.25rem;
+    padding: 0 0 3rem var(--sagnat);
+  }
+
+  .baula:last-child {
+    padding-bottom: 0;
+  }
+
+  .baula::before {
+    content: counter(pas);
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: -0.25rem;
+    display: grid;
+    place-items: center;
+    width: 2.125rem;
+    height: 2.125rem;
+    border-radius: 999px;
+    background: var(--color);
+    color: #fff;
+    font-weight: 650;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 0 0 5px var(--bg);
+  }
+
+  .baula::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--via) - 1px);
+    top: 2rem;
+    bottom: 0;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--color);
+    transform-origin: top;
+  }
+
+  .baula:last-child::after {
+    display: none;
+  }
+
+  /* Cada tros de via creix mentre el seu pas puja de la part de baix de la pantalla fins al 60 %, i arriba
+     al número del pas següent. L'avanç va lligat al desplaçament: si tornes enrere, la via no es torna a
+     dibuixar, només marca fins on has arribat. El número no es mou: si anés lligat al desplaçament, en
+     aturar-se a mig camí quedaria mig transparent, i el blanc sobre el color no es llegiria. */
+  @supports (animation-timeline: view()) {
+    .baula {
+      view-timeline: --pas block;
+    }
+
+    .baula::after {
+      animation: via linear both;
+      animation-timeline: --pas;
+      animation-range: entry-crossing 40vh entry-crossing calc(100% + 40vh);
+    }
+  }
+
+  @keyframes via {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  .text {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    max-width: 34rem;
+  }
+
+  .text p {
+    color: var(--ink-2);
+  }
+
+  .text .titol-bloc {
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    letter-spacing: -0.025em;
+  }
+
+  .mes {
+    font-size: 0.9375rem;
+  }
+
+  .mes a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  .peca {
+    align-self: start;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  @container (max-width: 27.49em) {
+    .peca {
+      padding: 1.25rem 1.125rem;
+    }
+  }
+
+  .peca-titol {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .circumscripcions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .circumscripcions li {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .n {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .persona {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .departaments {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .departaments li {
+    padding: 0.375rem 0.75rem;
+    border-radius: 999px;
+    background: var(--gov-tint);
+    color: var(--ink);
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .xifra {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--dad);
+  }
+
+  @container (min-width: 54em) {
+    .cadena {
+      --sagnat: 4.5rem;
+    }
+
+    .baula {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 2.5rem;
+      padding-bottom: 4.5rem;
+    }
+
+    /* L'hemicicle i la llegenda necessiten tota l'amplada: el text va a sobre. */
+    .baula.ampla {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .baula.ampla .text {
+      max-width: 44rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .baula::after {
+      animation: none;
+    }
+  }
+</style>

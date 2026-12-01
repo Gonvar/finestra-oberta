@@ -1,0 +1,138 @@
+---
+// Un gràfic de barres horitzontals: cada fila diu el nom i el número en text, i la barra en mostra la
+// mida comparada amb la més gran. El text ja és el gràfic per al lector de pantalla; la barra és
+// només visual. Les barres creixen des de zero un sol cop, quan el gràfic arriba a la vista (Moviment).
+type Fila = { nom: string; secundari?: string; n: number; valor: string };
+type Props = {
+  id: string;
+  titol: string;
+  descripcio: string;
+  /** Què compten els números, per al lector de pantalla: «places», «processos»… */
+  unitat: string;
+  files: Fila[];
+};
+const { id, titol, descripcio, unitat, files } = Astro.props;
+const maxim = Math.max(...files.map((f) => f.n));
+if (maxim <= 0) throw new Error(`El gràfic «${titol}» no té cap valor.`);
+---
+
+<section class="grafic-serveis targeta" aria-labelledby={`${id}-titol`}>
+  <h2 class="titol-bloc" id={`${id}-titol`}>{titol}</h2>
+  <p class="secundari">{descripcio}</p>
+  <ol class="barres-serveis" data-apareix>
+    {
+      files.map((f, i) => (
+        <li>
+          <span class="nom">
+            {f.nom}{' '}
+            {f.secundari && <span class="secundari">{f.secundari}</span>}
+          </span>
+          <span class="valor">
+            {f.valor}
+            <span class="visualment-amagat"> {unitat}</span>
+          </span>
+          <span class="pista" aria-hidden="true">
+            {f.n > 0 && <span style={`width: ${((f.n / maxim) * 100).toFixed(2)}%; --ordre: ${i}`} />}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .grafic-serveis {
+    container-type: inline-size;
+    min-width: 0;
+  }
+
+  .grafic-serveis > .secundari {
+    margin-top: 0.25rem;
+  }
+
+  .barres-serveis {
+    display: grid;
+    gap: 0.875rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* En estret, el nom i el número en una línia i la barra a sota; en ample, tot en una fila. */
+  .barres-serveis > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.375rem 1rem;
+  }
+
+  .nom {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  /* El detall d'una fila, a sota del nom; en ample, al costat, si hi cap. */
+  .nom .secundari {
+    display: block;
+    font-size: 0.875rem;
+  }
+
+  @container (min-width: 30rem) {
+    .nom .secundari {
+      display: inline;
+    }
+
+    .nom .secundari::before {
+      content: ' · ';
+    }
+  }
+
+  .valor {
+    justify-self: end;
+    font-size: 0.9375rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .pista {
+    grid-column: 1 / -1;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--bg-2);
+  }
+
+  /* Després de la regla de .pista, perquè en ample la barra vagi a la columna del mig i no a sobre. */
+  @container (min-width: 36rem) {
+    .barres-serveis > li {
+      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 4.5rem;
+      align-items: center;
+    }
+
+    .pista {
+      grid-row: 1;
+      grid-column: 2;
+    }
+  }
+
+  .pista > span {
+    display: block;
+    min-width: 3px;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color, var(--ink));
+    transform-origin: left;
+  }
+
+  /* La transició només hi és en entrar a la vista: quan el script amaga les barres en carregar, ho fa
+     de cop, sense que es vegin encongir-se. */
+  [data-vist] .pista > span {
+    transition: transform 560ms var(--ease-out);
+    transition-delay: calc(var(--ordre) * 50ms);
+  }
+
+  :global(.moviment) [data-apareix]:not([data-vist]) .pista > span {
+    transform: scaleX(0);
+  }
+</style>

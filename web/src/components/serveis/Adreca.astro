@@ -1,0 +1,25 @@
+---
+// Una adreça de la font dins de les dades d'una fila, sempre amb el mateix format: el nom a l'esquerra i
+// l'enllaç, o el text tal com el dona la font, a la dreta. Si l'adreça s'ha tret d'un text més llarg, el
+// text original va a sota (format.ts, «enllac»). El navegador clona la fila, així que hi són les tres
+// peces sempre i les amaga o les mostra posaAdreca (llista.ts).
+import { adreca } from './format.ts';
+
+type Props = { clau: string; nom: string; valor: string | null; titolId: string };
+const { clau, nom, valor, titolId } = Astro.props;
+const e = adreca(valor);
+---
+
+<div class="adreca" data-adreca={clau}>
+  <dt>{nom}</dt>
+  <dd>
+    <a href={e.href ?? undefined} aria-describedby={titolId} hidden={e.href === null}
+      ><span class="visualment-amagat">{nom}: </span><span data-domini>{e.href === null ? '' : e.text}</span
+      ></a
+    >
+    <span data-text hidden={e.href !== null}>{e.href === null ? e.text : ''}</span>
+    <span class="original" hidden={e.original === null}
+      >A la font: «<span data-original>{e.original}</span>»</span
+    >
+  </dd>
+</div>

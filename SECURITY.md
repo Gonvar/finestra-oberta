@@ -7,6 +7,7 @@ Els servidors de [src/servidors.ts](src/servidors.ts) s'executen a l'ordinador d
 - Només llegeixen APIs públiques: `api.idescat.cat`, `analisi.transparenciacatalunya.cat`, `opendata-ajuntament.barcelona.cat`, `dadesobertes.fgc.cat`, `data.renfe.com` i `gtfsrt.renfe.com`, sense clau, i `api.tmb.cat`, amb la clau gratuïta de qui fa servir el servidor.
 - La clau de TMB es llegeix de les variables d'entorn `TMB_APP_ID` i `TMB_APP_KEY`. Viatja a TMB a l'adreça de cada crida, com demana la seva API, i no surt mai en cap resposta ni en cap error.
 - L'històric del transport es publica a `historic.finestraoberta.cat`, un bucket R2 de Cloudflare que es pot llegir però no escriure sense clau. Només el workflow `transport.yml` hi escriu, amb un token limitat a aquest bucket que és un secret de l'entorn `dades`, igual que la clau de TMB.
+- Les dades publicades també es copien a `dades.finestraoberta.cat`, un altre bucket R2 de lectura pública. Només hi escriu el job «Publica a R2» de `dades.yml`, amb un altre token limitat a aquest bucket. El token és un secret de l'entorn `dades` i només arriba als passos que pugen. Cap Worker no hi té accés amb un binding, perquè una previsualització d'una branca el podria fer servir per escriure-hi. Durant 120 dies, el bucket no deixa sobreescriure ni esborrar cap versió de `versions/` (vegeu [docs/institucions.md](docs/institucions.md#qui-pot-escriure-a-dades)).
 - Totes les eines són de només lectura (`readOnlyHint`). Cap eina escriu, envia formularis ni fa tràmits.
 - No guarden res: ni les preguntes, ni les respostes, ni cap dada de qui els fa servir.
 - No hi ha analítica ni telemetria.
@@ -25,7 +26,7 @@ El servidor de les dades publicades és a `https://finestraoberta.cat/mcp`, al m
 
 ## Com es publica la web
 
-La web de `web/` és estàtica: Cloudflare Workers serveix els fitxers que genera Astro. L'únic codi que s'executa a Cloudflare és el del Worker ([web/src/worker.ts](web/src/worker.ts)): el servidor MCP de `/mcp`, i el cron que cada dia llança la foto del transport amb una crida a l'API de GitHub. La resta de peticions no hi passen.
+La web de `web/` és estàtica: Cloudflare Workers serveix els fitxers que genera Astro. L'únic codi que s'executa a Cloudflare és el del Worker ([web/src/worker.ts](web/src/worker.ts)): el servidor MCP de `/mcp`, i el cron que cada mitja hora llança la foto del transport amb una crida a l'API de GitHub. La resta de peticions no hi passen.
 
 - Workers Builds, connectat a aquest repositori, publica [finestraoberta.cat](https://finestraoberta.cat) cada vegada que canvia la branca `main` i cada vegada que el workflow de dades publica dades noves. El workflow ho fa amb un deploy hook, que només pot llançar una compilació de `main`. El repositori no té cap ordre per publicar a mà, però la persona que administra el compte de Cloudflare encara ho podria fer amb `wrangler deploy`.
 - `main` està protegida i els canvis hi arriben per pull requests que han passat la CI. Els administradors del repositori es poden saltar aquesta protecció.

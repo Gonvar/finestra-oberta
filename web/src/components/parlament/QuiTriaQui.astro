@@ -1,0 +1,137 @@
+---
+// Del teu vot al Govern, vist des del Parlament. La cadena és la mateixa peça de tot el web; aquí
+// s'hi afegeix el que és propi del Parlament: quants vots calen a la investidura i quants escons tria
+// cada circumscripció.
+import Cadena from '../comu/Cadena.astro';
+import { dia, govern, nombre, parlament, slug } from '../../dades/institucions.ts';
+import { ESTATUT, LLEI_PRESIDENCIA, majoria, perCircumscripcio } from '../../dades/parlament-vista.ts';
+---
+
+<div class="cadena">
+  <Cadena
+    variant="autonomica"
+    mida="compacta"
+    titol="Del teu vot al Govern"
+    xifres={{
+      parlament: { valor: nombre(parlament.escons), que: 'diputats i diputades' },
+      president: { que: govern.president.nom },
+      govern: { valor: nombre(govern.consellers.length), que: 'consellers i conselleres' },
+    }}
+    enllacos={{
+      president: `/govern/${slug(govern.president.nom)}/`,
+      govern: '/govern/',
+    }}
+  />
+</div>
+
+<div class="detall">
+  <div class="text">
+    <p>
+      A la primera votació d’investidura cal la majoria absoluta, {nombre(majoria)} vots. Si no s’hi arriba, es torna a
+      votar i n’hi ha prou amb més vots a favor que en contra.
+    </p>
+    <p><a href="/com-funciona/#vot">Com funciona, pas a pas</a></p>
+  </div>
+
+  <div class="circ">
+    <h3 class="titol-bloc" id="circ-titol">Escons que tria cada circumscripció</h3>
+    <p class="secundari">Les circumscripcions són les zones on es compten els vots. Al Parlament, són les províncies.</p>
+    <ul class="circumscripcions" aria-labelledby="circ-titol">
+      {
+        perCircumscripcio.map((c) => (
+          <li>
+            <span class="nom">{c.nom}</span>
+            <span class="barra c-par" aria-hidden="true">
+              <span style={`width: ${((c.escons / parlament.escons) * 100).toFixed(1)}%`} />
+            </span>
+            <span class="n">
+              {nombre(c.escons)}
+              <span class="visualment-amagat"> escons</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+<p class="font-dada peu">
+  Fonts: <a href={ESTATUT}>Estatut d’autonomia de Catalunya</a>, article 67, i <a href={LLEI_PRESIDENCIA}
+    >Llei 13/2008, de la presidència de la Generalitat i del Govern</a
+  >. Escons per circumscripció comptats del <a href={parlament.url}>mapa d’escons del Parlament</a>, consultades el {
+    dia(parlament.data_consulta)
+  }.
+</p>
+
+<style>
+  .cadena {
+    margin-top: 1.75rem;
+  }
+
+  .detall {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    margin-top: 2rem;
+    align-items: flex-start;
+  }
+
+  .text {
+    flex: 1 1 18rem;
+    max-width: 34rem;
+    display: grid;
+    gap: 0.5rem;
+    color: var(--ink-2);
+  }
+
+  .text a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  .circ {
+    flex: 1 1 18rem;
+    max-width: 30rem;
+  }
+
+  .circ .secundari {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .circumscripcions {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .circumscripcions li {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr) 2.25rem;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.9375rem;
+  }
+
+  .circumscripcions .nom {
+    overflow-wrap: anywhere;
+  }
+
+  .circumscripcions .barra {
+    display: block;
+  }
+
+  .circumscripcions .n {
+    text-align: right;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .peu {
+    margin-top: 1.5rem;
+    max-width: 44rem;
+  }
+</style>

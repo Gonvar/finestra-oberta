@@ -1,9 +1,12 @@
 ---
 import Pagina from '../../layouts/Pagina.astro';
 import '../../styles/subpagines.css';
-import { dia, nombre } from '../../dades/institucions.ts';
-import { indicadors, mapa, municipis } from '../../dades/municipis.ts';
-import { cami, marc } from '../../dades/mapa.ts';
+import Cercador from '../../components/municipis/Cercador.astro';
+import ComEsTria from '../../components/municipis/ComEsTria.astro';
+import Escala from '../../components/municipis/Escala.astro';
+import Mapa from '../../components/municipis/Mapa.astro';
+import { nombre } from '../../dades/institucions.ts';
+import { indicadors, municipis } from '../../dades/municipis.ts';
 
 // Ordenats com a l'índex d'un llibre, amb el nom que dona l'Idescat: «Albagés, l'» va a la «A».
 const perNom = [...municipis].sort((a, b) => a.nomOrdenat.localeCompare(b.nomOrdenat, 'ca'));
@@ -14,120 +17,203 @@ const lletres = [...new Set(perNom.map((m) => inicial(m.nomOrdenat)))];
 <Pagina>
   <main class="contingut" id="principal">
     <section class="capcalera" aria-labelledby="titol">
-      <p class="etiqueta entra"><span class="punt dad" aria-hidden="true"></span>Municipis</p>
-      <h1 id="titol" class="entra" style="--ordre: 1">Com és el teu municipi</h1>
+      <p class="avantitol c-mun entra">Municipis</p>
+      <h1 id="titol" class="entra" style="--ordre: 1">Qui governa el teu municipi</h1>
       <p class="entradeta entra" style="--ordre: 2">
-        Qui hi viu, qui governa l'ajuntament i com s'hi va votar.
+        Qui té l'alcaldia, com es reparteix el ple, com s'hi va votar i qui hi viu.
       </p>
     </section>
 
-    <section class="seccio entra" style="--ordre: 3" aria-labelledby="mapa-titol">
-      <h2 class="visualment-amagat" id="mapa-titol">Mapa dels municipis</h2>
-      <figure class="mapa">
-        <!-- Amb el teclat i amb un lector de pantalla, la llista de sota fa el mateix que el mapa. -->
-        <svg viewBox={marc(municipis.map((m) => m.geometria))} aria-hidden="true">
-          {
-            municipis.map((m) => (
-              <a href={m.ruta} tabindex="-1">
-                <path d={cami(m.geometria)}>
-                  <title>{m.nom}</title>
-                </path>
-              </a>
-            ))
-          }
-        </svg>
-      </figure>
-      <p class="font-dada">
-        Límits: <a href={mapa.condicions}>Institut Cartogràfic i Geològic de Catalunya</a>, a escala 1:1.000.000,
-        {`consultats el ${dia(mapa.data_consulta)}.`}
-      </p>
+    <section class="inici entra" style="--ordre: 3" aria-labelledby="mapa-titol">
+      <div class="busca targeta">
+        <Cercador total={municipis.length} />
+        <nav class="dreceres" aria-label="En aquesta pàgina">
+          <a href="#com-es-tria">Com es tria qui governa un ajuntament</a>
+          <a href="#quants-regidors">Quants regidors té cada ajuntament</a>
+          <a href="#llista-titol">Tots els municipis per ordre alfabètic</a>
+        </nav>
+      </div>
+      <div class="mapa-bloc">
+        <h2 class="titol-bloc" id="mapa-titol">On són els ajuntaments amb més regidors</h2>
+        <Mapa />
+      </div>
+    </section>
+
+    <section class="seccio" id="com-es-tria" tabindex="-1" aria-labelledby="tria-titol">
+      <p class="avantitol c-mun">Eleccions municipals</p>
+      <h2 class="titol-seccio" id="tria-titol">Com es tria qui governa un ajuntament</h2>
+      <p class="entradeta">Votes una llista. Les persones escollides formen el ple, que tria l'alcalde o l'alcaldessa.</p>
+      <ComEsTria />
+    </section>
+
+    <section class="seccio" id="quants-regidors" tabindex="-1" aria-labelledby="regidors-titol">
+      <h2 class="titol-seccio" id="regidors-titol">Quants regidors té cada ajuntament</h2>
+      <p class="entradeta">Depèn dels habitants: com més n'hi ha, més regidors. Ho fixa la llei electoral.</p>
+      <Escala />
     </section>
 
     <section class="seccio" aria-labelledby="llista-titol">
-      <h2 class="titol-seccio" id="llista-titol">Tots els municipis</h2>
-      <p class="secundari">{nombre(municipis.length)} municipis.</p>
-      <nav class="lletres" aria-label="Lletres">
-        {lletres.map((l) => <a href={`#lletra-${l}`}>{l}</a>)}
-      </nav>
-      {
-        lletres.map((l) => (
-          <section class="lletra" aria-labelledby={`lletra-${l}`}>
-            <h3 class="titol-bloc" id={`lletra-${l}`}>{l}</h3>
-            <ul class="noms">
-              {perNom
-                .filter((m) => inicial(m.nomOrdenat) === l)
-                .map((m) => (
-                  <li>
-                    <a href={m.ruta}>{m.nomOrdenat}</a>
-                  </li>
-                ))}
-            </ul>
-          </section>
-        ))
-      }
+      <h2 class="titol-seccio" id="llista-titol" tabindex="-1">Tots els municipis</h2>
+      <p class="secundari">{nombre(municipis.length)} municipis, per ordre alfabètic.</p>
+      <div class="lletres">
+        {
+          lletres.map((l) => {
+            const daquesta = perNom.filter((m) => inicial(m.nomOrdenat) === l);
+            return (
+              <details class="lletra" id={`lletra-${l}`}>
+                <summary>
+                  <span class="lletra-nom">{l}</span>
+                  <span class="secundari quants">
+                    {nombre(daquesta.length)}
+                    <span class="visualment-amagat">{daquesta.length === 1 ? 'municipi' : 'municipis'}</span>
+                  </span>
+                </summary>
+                <ul class="noms">
+                  {daquesta.map((m) => (
+                    <li>
+                      <a href={m.ruta} data-municipi={m.nom} data-comarca={m.comarca}>
+                        {m.nomOrdenat}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            );
+          })
+        }
+      </div>
       <p class="font-dada">
-        Noms: <a href={indicadors.url}>Idescat, El municipi en xifres</a>.
+        Font dels noms: <a href={indicadors.url}>Idescat, El municipi en xifres</a>.
       </p>
     </section>
   </main>
 </Pagina>
 
 <style>
-  .punt.dad {
-    background: var(--dad);
-  }
-
-  .mapa {
-    margin: 0;
-  }
-
-  .mapa svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 80vh;
-  }
-
-  .mapa path {
-    fill: var(--dad-tint);
-    stroke: var(--dad);
-    stroke-opacity: 0.3;
-    stroke-width: 0.5;
-    stroke-linejoin: round;
-  }
-
-  .mapa a:hover path {
-    fill: var(--dad);
-  }
-
-  .lletres {
+  .inici {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    gap: 1.5rem 2.5rem;
+    margin-top: 2.5rem;
+    align-items: flex-start;
+  }
+
+  .busca {
+    flex: 1 1 18rem;
+    max-width: 30rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .mapa-bloc {
+    flex: 3 1 28rem;
+    min-width: 0;
+  }
+
+  .dreceres {
+    display: grid;
+  }
+
+  /* Sense JavaScript no hi ha cercador, i les dreceres no necessiten la línia de dalt. */
+  :global(form:not([hidden])) + .dreceres {
+    padding-top: 0.5rem;
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .dreceres a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.25rem 0;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  .seccio > .entradeta {
+    margin-top: 1rem;
+  }
+
+  .seccio > .avantitol {
+    margin-bottom: 0.75rem;
+  }
+
+  .mapa-bloc > h2 {
+    margin-bottom: 1rem;
+  }
+
+  #llista-titol + .secundari {
+    margin-top: 0.5rem;
+  }
+
+  /* Una fila per lletra, tancada: la llista sencera faria la pàgina 50 vegades més llarga, i el cercador
+     ja hi porta. Tancades, els noms continuen a la pàgina, i el cercador del navegador els troba. */
+  .lletres {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+    align-items: start;
+    gap: 0.5rem 1rem;
     margin-top: 1.5rem;
   }
 
-  .lletres a {
-    display: inline-flex;
+  .lletra {
+    border-radius: var(--r-m);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
+  }
+
+  /* Oberta, una lletra ocupa tota l'amplada, perquè els noms hi càpiguen en columnes. */
+  .lletra[open] {
+    grid-column: 1 / -1;
+  }
+
+  .lletra > summary {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    min-width: 44px;
+    gap: 0.75rem;
     min-height: 44px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .lletra > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lletra > summary::after {
+    content: '+';
+    display: grid;
+    place-items: center;
+    flex: none;
+    margin-left: auto;
+    width: 1.75rem;
+    height: 1.75rem;
     border-radius: 999px;
-    background: var(--bg-2);
-    color: var(--ink);
-    text-decoration: none;
+    background: var(--mun-tint);
+    color: var(--mun);
+    font-size: 1.25rem;
+    line-height: 1;
+    transition: transform var(--t-bloc) var(--ease-out);
+  }
+
+  .lletra[open] > summary::after {
+    transform: rotate(45deg);
+  }
+
+  .quants {
     font-variant-numeric: tabular-nums;
   }
 
-  .lletra {
-    margin-top: 2rem;
+  .lletra-nom {
+    min-width: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 650;
   }
 
   .noms {
     list-style: none;
-    margin: 0.75rem 0 0;
-    padding: 0;
+    margin: 0;
+    padding: 0 1rem 1rem;
     columns: 14rem auto;
     column-gap: 2rem;
   }

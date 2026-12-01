@@ -1,0 +1,266 @@
+---
+// L'arbre de la capçalera: tu votes en dues eleccions diferents, i cadascuna tria gent diferent.
+// És text i enllaços de veritat; les línies només les dibuixa el CSS.
+import { municipal, parlamentAra } from '../../dades/com-funciona.ts';
+import { nombre } from '../../dades/institucions.ts';
+---
+
+<div class="tria">
+  <div class="arbre">
+  <p class="tu c-ciu">
+    <span class="cap" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4.5 20.5c0-4.1 3.4-7 7.5-7s7.5 2.9 7.5 7"></path>
+      </svg>
+    </span>
+    Tu votes
+  </p>
+  <ul class="branques">
+    <li class="branca c-par">
+      <a class="targeta node" href="#vot">
+        <span class="via">A les eleccions al Parlament</span>
+        <span class="valor">{nombre(parlamentAra.escons)}</span>
+        <span class="que">diputats i diputades</span>
+        <span class="despres">que trien el president o la presidenta de la Generalitat</span>
+      </a>
+    </li>
+    <li class="branca c-mun">
+      <a class="targeta node" href="#ajuntament">
+        <span class="via">A les eleccions municipals</span>
+        <span class="valor">{nombre(municipal.regidors)}</span>
+        <span class="que">regidors i regidores</span>
+        <span class="despres">a {nombre(municipal.municipis)} municipis, que trien l’alcalde o l’alcaldessa</span>
+      </a>
+    </li>
+  </ul>
+  </div>
+</div>
+
+<style>
+  .tria {
+    container-type: inline-size;
+    position: relative;
+  }
+
+  .tu {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 1.125rem 0.5rem 0.5rem;
+    border-radius: 999px;
+    background: var(--ciu);
+    color: #fff;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    animation: apareix var(--t-entra) var(--ease-out) backwards;
+  }
+
+  .cap {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.18);
+  }
+
+  .cap svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  /* Mòbil: una via vertical baixa des de «Tu» i en surt una branca cap a cada targeta. La via queda
+     sota el centre del cercle de la icona: 0,5rem de marge més la meitat dels 2,25rem. */
+  .branques {
+    --via: 1.625rem;
+    --sagnat: 3rem;
+    --entre: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: var(--entre) 0 0 var(--sagnat);
+    display: grid;
+    gap: var(--entre);
+  }
+
+  .branca {
+    position: relative;
+  }
+
+  .branca::before,
+  .branca::after {
+    content: '';
+    position: absolute;
+    border-radius: 2px;
+  }
+
+  /* La branca horitzontal fins a la targeta. */
+  .branca::before {
+    left: calc(var(--via) - var(--sagnat));
+    width: calc(var(--sagnat) - var(--via));
+    top: 50%;
+    height: 2px;
+    background: var(--color);
+    transform-origin: left;
+    animation: creix-x 220ms var(--ease-out) backwards;
+    animation-delay: calc(160ms + var(--n) * 90ms);
+  }
+
+  /* El tros de via vertical: la primera baixa des de «Tu», l'última s'acaba al centre de la targeta. */
+  .branca::after {
+    left: calc(var(--via) - var(--sagnat) - 1px);
+    width: 2px;
+    top: calc(-1 * var(--entre));
+    bottom: calc(-1 * var(--entre));
+    background: var(--ciu);
+    transform-origin: top;
+    animation: creix-y 200ms var(--ease-out) backwards;
+    animation-delay: calc(80ms + var(--n) * 90ms);
+  }
+
+  .branca:last-child::after {
+    bottom: 50%;
+  }
+
+  .branca:nth-child(1) {
+    --n: 0;
+  }
+  .branca:nth-child(2) {
+    --n: 1;
+  }
+
+  .node {
+    display: grid;
+    gap: 0.125rem;
+    padding: 1.125rem 1.25rem 1.25rem;
+    animation: apareix var(--t-entra) var(--ease-out) backwards;
+    animation-delay: calc(260ms + var(--n) * 90ms);
+  }
+
+  .via {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color);
+    margin-bottom: 0.375rem;
+  }
+
+  .valor {
+    font-size: clamp(2.25rem, 4vw, 2.75rem);
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .que {
+    font-weight: 600;
+  }
+
+  .despres {
+    margin-top: 0.375rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+
+  /* Prou ample: «Tu» a dalt, al centre, i les dues targetes una al costat de l'altra. */
+  @container (min-width: 32em) {
+    .arbre {
+      display: grid;
+      justify-items: center;
+    }
+
+    .tu::after {
+      content: '';
+      position: absolute;
+      left: calc(50% - 1px);
+      top: 100%;
+      width: 2px;
+      height: 1.25rem;
+      border-radius: 2px;
+      background: var(--ciu);
+      transform-origin: top;
+      animation: creix-y 160ms var(--ease-out) backwards;
+      animation-delay: 80ms;
+    }
+
+    .branques {
+      --entre: 1.25rem;
+      position: relative;
+      width: 100%;
+      grid-template-columns: 1fr 1fr;
+      padding: 2.5rem 0 0;
+    }
+
+    /* La barra horitzontal que uneix el centre de les dues columnes. */
+    .branques::before {
+      content: '';
+      position: absolute;
+      top: 1.25rem;
+      left: calc((100% - var(--entre)) / 4);
+      right: calc((100% - var(--entre)) / 4);
+      height: 2px;
+      margin-top: -1px;
+      border-radius: 2px;
+      background: var(--ciu);
+      animation: creix-x 200ms var(--ease-out) backwards;
+      animation-delay: 160ms;
+    }
+
+    .branca::after {
+      display: none;
+    }
+
+    .branca::before {
+      left: calc(50% - 1px);
+      width: 2px;
+      top: -1.25rem;
+      height: 1.25rem;
+      transform-origin: top;
+      animation-name: creix-y;
+      animation-delay: 260ms;
+    }
+
+    .node {
+      height: 100%;
+      animation-delay: calc(300ms + var(--n) * 60ms);
+    }
+  }
+
+  @keyframes apareix {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @keyframes creix-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes creix-y {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tu,
+    .tu::after,
+    .node,
+    .branca::before,
+    .branca::after,
+    .branques::before {
+      animation: none;
+    }
+  }
+</style>

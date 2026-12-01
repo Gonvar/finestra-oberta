@@ -3,14 +3,56 @@ import { Command } from 'cmdk';
 import { Dialog } from '@base-ui/react/dialog';
 import './cercador.css';
 
-type Enllac = { nom: string; href: string };
+type Enllac = { nom: string; href: string; detall?: string };
 
 type Props = {
   exemple: string;
-  preguntes: string[];
   respostes: Enllac[];
   llocs: Enllac[];
+  municipis: Enllac[];
+  persones: Enllac[];
 };
+
+// Amb menys lletres, els municipis i les persones omplirien la llista amb un miler de files.
+const MINIM_LLARG = 2;
+// Amb més, la llista seria massa llarga per recórrer-la; una lletra més ja la redueix.
+const MAXIM_PER_GRUP = 40;
+
+/** «Vallès» → «valles»: qui escriu sense accents també ha de trobar el municipi. */
+const senseAccents = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '');
+
+// Els apòstrofs i els guions també separen paraules: «l'Hospitalet» ha de sortir en escriure «hosp».
+const pla = (text: string) =>
+  senseAccents(text)
+    .toLowerCase()
+    .replace(/['’(),·-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/**
+ * Només troba els noms que contenen el text escrit, sense accents ni majúscules: la cerca difusa de
+ * cmdk trobava «On van els diners» en escriure «valles». Primer surt el que comença pel text,
+ * després el que té una paraula que hi comença, i a l'últim la resta; si no, l'ordre de la font.
+ */
+function puntua(nom: string, consulta: string) {
+  const text = pla(nom);
+  const buscat = pla(consulta);
+  if (text.startsWith(buscat)) return 3;
+  if (text.includes(` ${buscat}`)) return 2;
+  return text.includes(buscat) ? 1 : 0;
+}
+
+function troba(titol: string, enllacos: Enllac[], consulta: string) {
+  const trobats = enllacos
+    .map((e) => ({ e, punts: puntua(e.nom, consulta) }))
+    .filter((x) => x.punts > 0)
+    .sort((a, b) => b.punts - a.punts);
+  return {
+    titol,
+    millor: trobats.length === 0 ? 0 : trobats[0]!.punts,
+    enllacos: trobats.slice(0, MAXIM_PER_GRUP).map((x) => x.e),
+  };
+}
 
 function Lupa() {
   return (
@@ -21,7 +63,7 @@ function Lupa() {
   );
 }
 
-export default function Cercador({ exemple, preguntes, respostes, llocs }: Props) {
+export default function Cercador({ exemple, respostes, llocs, municipis, persones }: Props) {
   const [obert, setObert] = useState(false);
   const [consulta, setConsulta] = useState('');
   const [camp, setCamp] = useState('');
@@ -50,6 +92,11 @@ export default function Cercador({ exemple, preguntes, respostes, llocs }: Props
     // Els botons de la barra surten desactivats de l'HTML perquè un clic abans que l'illa escolti es perdria.
     for (const b of document.querySelectorAll<HTMLButtonElement>('[data-obre-cercador]'))
       b.disabled = false;
+    // «Cerca» de les altres pàgines porta aquí amb #cerca; es treu perquè tornar enrere no el reobri.
+    if (location.hash === '#cerca') {
+      history.replaceState(null, '', location.pathname + location.search);
+      boto();
+    }
     return () => {
       document.removeEventListener('keydown', tecla);
       document.removeEventListener('obre-cercador', boto);
@@ -84,6 +131,41 @@ export default function Cercador({ exemple, preguntes, respostes, llocs }: Props
     seccio.scrollIntoView();
   }
 
+  const ambDetall = consulta.trim().length >= MINIM_LLARG;
+
+  // Els grups surten en aquest ordre, llevat que un altre tingui una coincidència millor.
+  const grups = [
+    troba('A la web', llocs, consulta),
+    ...(ambDetall
+      ? [
+          troba('Municipis', municipis, consulta),
+          troba('Persones del Govern i del Parlament', persones, consulta),
+        ]
+      : []),
+    troba("Respostes d'exemple", respostes, consulta),
+  ]
+    .filter((g) => g.enllacos.length > 0)
+    .sort((a, b) => b.millor - a.millor);
+
+  function grup({ titol, enllacos }: ReturnType<typeof troba>) {
+    return (
+      <Command.Group key={titol} heading={titol}>
+        {enllacos.map((e) => (
+          <Command.Item
+            // Una pregunta i una secció poden portar a la mateixa pàgina: la clau i el valor han de
+            // ser únics, o React reaprofita files d'abans i la llista no canvia en escriure.
+            key={`${e.nom} ${e.href}`}
+            value={`${e.nom} ${e.href}`}
+            onSelect={() => ves(e.href)}
+          >
+            <span className="paleta-nom">{e.nom}</span>
+            {e.detall !== undefined && <span className="paleta-detall">{e.detall}</span>}
+          </Command.Item>
+        ))}
+      </Command.Group>
+    );
+  }
+
   return (
     <>
       {/* Sense JavaScript, o abans que s'hidrati, enviar porta al bloc on es pot preguntar a una IA. */}
@@ -91,56 +173,40 @@ export default function Cercador({ exemple, preguntes, respostes, llocs }: Props
         <Lupa />
         <input
           type="search"
-          aria-label="Què vols saber?"
+          aria-label="Cerca"
           placeholder={exemple}
           value={camp}
           onChange={(e) => setCamp(e.target.value)}
           enterKeyHint="search"
         />
         <button type="submit" className="pregunta">
-          Pregunta
+          Cerca
         </button>
       </form>
-      <ul className="xips" aria-label="Preguntes freqüents">
-        {preguntes.map((p) => (
-          <li key={p}>
-            <button type="button" className="xip" onClick={() => obre(p)}>
-              {p}
-            </button>
-          </li>
-        ))}
-      </ul>
 
       <Dialog.Root open={obert} onOpenChange={setObert} onOpenChangeComplete={enTancarse}>
         <Dialog.Portal>
           <Dialog.Backdrop className="paleta-fons" />
           <Dialog.Popup className="paleta" finalFocus={() => desti.current === null}>
             <Dialog.Title className="visualment-amagat">Cerca</Dialog.Title>
-            <Command label="Cerca">
+            <Command label="Cerca" shouldFilter={false}>
               <div className="paleta-camp">
                 <Lupa />
                 <Command.Input
                   value={consulta}
                   onValueChange={setConsulta}
-                  aria-label="Què vols saber?"
-                  placeholder="Què vols saber?"
+                  aria-label="Cerca"
+                  placeholder={exemple}
                 />
               </div>
+              {/* Sempre hi és, perquè el lector de pantalla anunciï el canvi quan s'hi escriu el text. */}
+              <p className="paleta-cap" role="status">
+                {ambDetall && grups.length === 0
+                  ? `No hem trobat res amb «${consulta.trim()}».`
+                  : ''}
+              </p>
               <Command.List className="paleta-llista">
-                <Command.Group heading="Respostes d'exemple">
-                  {respostes.map((r) => (
-                    <Command.Item key={r.href} value={r.nom} onSelect={() => ves(r.href)}>
-                      {r.nom}
-                    </Command.Item>
-                  ))}
-                </Command.Group>
-                <Command.Group heading="A la pàgina">
-                  {llocs.map((l) => (
-                    <Command.Item key={l.href} value={l.nom} onSelect={() => ves(l.href)}>
-                      {l.nom}
-                    </Command.Item>
-                  ))}
-                </Command.Group>
+                {grups.map(grup)}
                 <Command.Item forceMount value="ia" onSelect={() => ves('#ia')}>
                   Pregunta-ho a la teva IA
                 </Command.Item>

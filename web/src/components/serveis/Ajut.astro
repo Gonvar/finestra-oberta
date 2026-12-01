@@ -1,0 +1,58 @@
+---
+// Una convocatòria d'ajut, en una fila curta: el títol, qui la convoca, el termini i l'import. La resta
+// de dades són a «Més dades». El navegador clona la primera fila per pintar les altres (llista.ts), així
+// que cada camp que canvia porta un data-camp i hi és sempre, encara que sigui buit.
+import { beneficiarisDe, type Convocatoria } from '../../dades/ajuts.ts';
+import Adreca from './Adreca.astro';
+import { DIES_PROPERS, diaCurt, diesFins, importEuros, quantFalta } from './format.ts';
+
+type Props = { c: Convocatoria; avui: string };
+const { c, avui } = Astro.props;
+const falta = quantFalta(c.fi, avui);
+const titolId = `aj-${c.codi_raisc}`;
+---
+
+<li class="servei" data-fila>
+  <h3 class="titol-servei" data-camp="titol" id={titolId}>{c.titol}</h3>
+  <p class="qui" data-camp="organisme">{c.organisme}</p>
+  <p class="termini">
+    <span
+      class="falta"
+      data-camp="falta"
+      data-aviat={String(diesFins(c.fi, avui) <= DIES_PROPERS)}
+      hidden={falta === null}>{falta}</span
+    >{' '}
+    <span><span class="fins">Fins al </span><time data-camp="fi" datetime={c.fi}>{diaCurt(c.fi, avui)}</time></span>
+  </p>
+  <p class="quantitat">
+    <span class="xifra" data-camp="import">{importEuros(c.import_total)}</span>
+    <span class="unitat">en total</span>
+  </p>
+  <details class="detall">
+    <summary aria-describedby={titolId}><span class="visualment-amagat">Més dades</span></summary>
+    <dl class="dades-servei">
+      <div>
+        <dt>Administració</dt>
+        <dd data-camp="administracio">{c.administracio}</dd>
+      </div>
+      <div>
+        <dt>Per a</dt>
+        <dd data-camp="finalitat">{c.finalitat}</dd>
+      </div>
+      <div>
+        <dt>Qui ho pot demanar</dt>
+        <dd data-camp="beneficiaris">{beneficiarisDe(c).join('; ')}</dd>
+      </div>
+      <div>
+        <dt>Com es reparteix</dt>
+        <dd data-camp="tipus">{c.tipus}</dd>
+      </div>
+      <Adreca clau="bases" nom="Bases reguladores" valor={c.bases_reguladores} titolId={titolId} />
+      <Adreca clau="seu" nom="Seu electrònica" valor={c.seu_electronica} titolId={titolId} />
+      <div>
+        <dt>Codi RAISC</dt>
+        <dd data-camp="codi">{c.codi_raisc}</dd>
+      </div>
+    </dl>
+  </details>
+</li>

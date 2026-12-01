@@ -43,20 +43,22 @@ Sense `TMB_APP_ID` i `TMB_APP_KEY`, les eines de Rodalies i d'FGC funcionen igua
 
 ## Històric i pàgina «Com van els trens»
 
-El workflow [`transport.yml`](../.github/workflows/transport.yml) fa una foto cada dia a les 5:01 UTC (les 6:01 a l'hivern i les 7:01 a l'estiu a Barcelona) i la publica a [historic.finestraoberta.cat](https://historic.finestraoberta.cat), un bucket R2 de Cloudflare de lectura pública. La pàgina [finestraoberta.cat/transport](https://finestraoberta.cat/transport/) en llegeix el resum des del navegador, perquè la web només es compila un cop al dia.
+El workflow [`transport.yml`](../.github/workflows/transport.yml) fa una foto cada mitja hora (als minuts 7 i 37) i la publica a [historic.finestraoberta.cat](https://historic.finestraoberta.cat), un bucket R2 de Cloudflare de lectura pública. La pàgina [finestraoberta.cat/transport](https://finestraoberta.cat/transport/) en llegeix el resum des del navegador, perquè la web només es compila un cop al dia.
 
-Cada foto ([src/foto-transport.ts](../src/foto-transport.ts)) llegeix les mateixes fonts que les eines `retards` i `avisos`: el GTFS-RT de Renfe, el Geotren d'FGC i els avisos de metro i de bus de TMB.
+Cada foto ([src/foto-transport.ts](../src/foto-transport.ts)) llegeix les mateixes fonts que les eines `retards` i `avisos`: el GTFS-RT de Renfe (els trens i els avisos), el Geotren d'FGC i els avisos de metro i de bus de TMB. Ni Renfe ni cap altre organisme no guarda l'històric dels avisos de Rodalies: només publica els vigents.
 
-| Fitxer                                      | Què hi ha                                                                                                                                  | Quant temps es guarda   |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- |
-| `captures/AAAA-MM-DD/HHMMSS-<font>.json.gz` | Els bytes de la resposta de cada font, comprimits i tal com van arribar                                                                    | 30 dies                 |
-| `fotos/AAAA-MM-DD/HHMMSS.json`              | Els trens de cada línia i el seu retard, amb l'empremta SHA-256 de cada còpia                                                              | 30 dies                 |
-| `dies/AAAA-MM-DD.json`                      | El dia acumulat, tren a tren: el retard més gran de cada tren de Rodalies, si algun cop un tren d'FGC no anava en hora i els avisos de TMB | Per sempre              |
-| `resum.json`                                | El que llegeix la web: l'última foto i el resum dels últims 30 dies                                                                        | Es reescriu a cada foto |
+| Fitxer                                      | Què hi ha                                                                                                                                                                                                 | Quant temps es guarda   |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| `captures/AAAA-MM-DD/HHMMSS-<font>.json.gz` | Els bytes de la resposta de cada font, comprimits i tal com van arribar                                                                                                                                   | 30 dies                 |
+| `fotos/AAAA-MM-DD/HHMMSS.json`              | Els trens de cada línia i el seu retard, i els avisos de Rodalies i de TMB, amb l'empremta SHA-256 de cada còpia                                                                                          | 30 dies                 |
+| `dies/AAAA-MM-DD.json`                      | El dia acumulat, tren a tren: el retard més gran de cada tren de Rodalies, si algun cop un tren d'FGC no anava en hora i els avisos de Rodalies i de TMB, cadascun amb la primera i l'última foto on surt | Per sempre              |
+| `resum.json`                                | El que llegeix la web: l'última foto i el resum dels últims 30 dies                                                                                                                                       | Es reescriu a cada foto |
 
 - **Un tren compta un cop per dia.** De Rodalies, «amb retard» vol dir que en alguna foto portava 5 minuts o més. D'FGC, que en alguna foto no anava en hora.
 - **Un tren de Rodalies que en alguna foto surt cancel·lat compta com a cancel·lat**, i no també com a tren en circulació.
 - **Un tren sense dada no compta al total.** Si Renfe no en publica el retard, o FGC no diu si va en hora, el tren no pot sumar a la part amb retard. Si comptés al total, faria semblar la línia més puntual. Es dona a part (`sense_retard_publicat`, `sense_dada`).
+- **Els avisos de Rodalies són els del feed `alerts` de Renfe que afecten una ruta del nucli 51**, amb les línies i els textos tal com arriben, i ajuntats per l'identificador, com a l'eina `avisos`. La foto no llegeix la llista d'estacions de data.renfe.com, perquè si aquest portal no respon no es perdi la foto dels trens. Per això un avís que només diu l'estació, sense la línia (per exemple, un ascensor fora de servei), no surt a la foto ni al dia: només és a la còpia de la resposta, que es guarda 30 dies. El 30/11/2026 n'hi havia 1 així, i 5 amb la línia.
+- **La web encara no mostra els avisos de Rodalies.** Es desen a les fotos i als dies, però no al resum que llegeix la pàgina.
 - **Si `resum.json` no hi és però sí que hi ha dies publicats, el workflow s'atura** en lloc de començar un resum nou només amb avui.
 - **Si FGC no respon, la foto es fa igual amb Rodalies i TMB.** L'API d'FGC no respon cada nit entre la 1:00 i les 3:00. «No respon» vol dir que la connexió falla, que s'esgota el temps o que respon 429 o 5xx. La foto ho diu a `fgc.no_ha_respost`, amb l'error, no en desa cap còpia, i el dia no hi afegeix cap tren d'FGC. El workflow ho marca com a avís. Com que no hi ha cap còpia, aquest error no es pot comprovar: és el que va veure el workflow, signat amb la foto. Si no respon Rodalies o TMB, o FGC respon un altre estat o una cosa que no s'entén, la foto falla.
 - **Les còpies es desen tal com van arribar, byte a byte.** Una resposta que no és UTF-8 és un error.
@@ -78,6 +80,8 @@ gh attestation verify <carpeta>/fotos/2026-11-23/093712.json --repo Gonvar/fines
 
 El primer torna a fer la foto a partir de les còpies i comprova que surt igual, i que cada còpia té la seva empremta. El segon comprova que la foto la va publicar el workflow de `main`.
 
+Les fotos sense la còpia `rodalies-avisos`, d'abans que la foto llegís els avisos de Renfe, es comproven amb el codi del commit `9558588` (`git switch --detach 9558588`).
+
 ## Reutilització
 
 - **Renfe**: la [informació legal de data.renfe.com](https://data.renfe.com/legal) permet reutilitzar les dades, també amb finalitats comercials, si se'n cita l'origen (Renfe Operadora) i la data de l'última actualització. Cada conjunt indica, a més, la seva llicència (CC BY 4.0 a [incidencias-avisos](https://data.renfe.com/dataset/incidencias-avisos)).
@@ -89,4 +93,5 @@ El primer torna a fer la foto a partir de les còpies i comprova que surt igual,
 - [src/transport.test.ts](../src/transport.test.ts): proves sense xarxa amb dades sintètiques amb la forma de cada API.
 - [src/historic.test.ts](../src/historic.test.ts) i [web/src/dades/transport.test.ts](../web/src/dades/transport.test.ts): l'històric i la pàgina, amb dades sintètiques.
 - L'històric s'ha comprovat contra les fonts reals el 23 de novembre de 2026: dues fotos seguides, la segona sobre el resum de la primera, i `verifica-foto.ts`. No s'ha provat la pujada a R2, que només fa el workflow de `main`.
+- Els avisos de Rodalies a la foto s'han comprovat contra les fonts reals el 30 de novembre de 2026: dues fotos seguides amb les respostes reals de Renfe i d'FGC, la primera sobre el dia i el resum publicats aquell dia (sense avisos de Rodalies), i `verifica-foto.ts` de totes dues. TMB hi era sintètic i buit, perquè no hi havia la clau, i per això no es va executar `foto-transport.ts` sencer. L'eina `avisos` de Rodalies, per stdio, va donar els mateixos 5 avisos amb línia i 1 només d'estació.
 - Comprovat contra les APIs reals per stdio el 23 de novembre de 2026: els retards de Rodalies i d'FGC, els avisos dels tres operadors, la cerca d'estacions dels tres operadors, les línies d'FGC, els horaris de Sarrià (i «Sarria» sense accent, que falla amb el motiu), els propers metros a Catalunya i busos a la parada 108, una crida amb estació i parada alhora, la demanda de Sant Cugat el 2024 i de Sants, una estació inexistent, TMB sense clau i TMB amb una clau falsa (401).

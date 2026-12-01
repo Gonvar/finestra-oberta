@@ -5,6 +5,7 @@ import '../styles/global.css';
 import Navegacio from '../components/Navegacio.astro';
 import Peu from '../components/Peu.astro';
 import Avisos from '../components/Avisos.tsx';
+import Moviment from '../components/Moviment.astro';
 import { AMPLE, ALT } from '../previsualitzacio/pinta.ts';
 import { nomImatge, pagina } from '../dades/pagines.ts';
 
@@ -25,7 +26,7 @@ const textImatge = [previsualitzacio.titol, previsualitzacio.destacat, previsual
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#fbfaf7" />
     <title>{titol}</title>
     <meta name="description" content={descripcio} />
     <link rel="canonical" href={canonica} />
@@ -54,5 +55,6 @@ const textImatge = [previsualitzacio.titol, previsualitzacio.destacat, previsual
     <slot />
     <Peu />
     <Avisos client:idle />
+    <Moviment />
   </body>
 </html>

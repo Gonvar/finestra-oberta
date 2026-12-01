@@ -233,9 +233,187 @@ jobs:
           HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
         run: curl -fsS --retry 3 -X POST "$HOOK" > /dev/null
 
+  # Publica a dades.finestraoberta.cat (el bucket R2 `finestra-oberta-dades`) la versió que hi ha a la
+  # branca `dades`, perquè la web i /mcp la puguin llegir sense la branca. Cada versió va a
+  # versions/<id>/, que el bucket no deixa sobreescriure ni esborrar en 120 dies, i actual.json, que
+  # s'escriu l'últim, diu quina és la vigent. Vegeu docs/dades-publicades.md.
+  # Llegeix la branca i no l'artefacte: així el mateix camí publica una versió nova, carrega la primera
+  # si encara no n'hi ha cap i, si R2 falla, es pot tornar a llançar sol. Per això també s'executa els
+  # dies sense dades noves, quan `publica` se salta: si ja està al dia, no escriu res.
+  r2:
+    name: Publica a R2
+    needs: [genera, publica]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.genera.result == 'success' && needs.publica.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Les claus d'R2 són secrets de l'entorn `dades`, que només s'obre per a main, i només arriben als
+    # passos amb aws i jq. El que executa codi del repositori no les veu.
+    environment: dades
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    env:
+      BUCKET: finestra-oberta-dades
+      ADRECA: https://dades.finestraoberta.cat
+      AWS_DEFAULT_REGION: auto
+      # R2 no accepta les sumes de comprovació que l'aws CLI afegeix per defecte des de la 2.23.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: codi
+          persist-credentials: false
+      # Sense npm ci: els trossos només fan servir web/src/mcp/ i src/comun.ts, que no tenen cap
+      # dependència.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: codi/.nvmrc
+      # versio.ts comprova cada fitxer amb l'empremta de procedencia.json abans de preparar res. Els
+      # trossos de /mcp que hi afegeix depenen del codi de la web: una execució antiga no els ha de fer.
+      - name: Prepara la versió de la branca
+        run: |
+          codi/.github/codi-de-dades-de-main.sh codi web/src/mcp/dades.ts web/src/mcp/versio.ts
+          git clone --quiet --depth=1 --branch dades "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" branca
+          # La consulta més recent, com a «Comprova que són les dades més noves». També és el camí de
+          # la versió: només s'accepta el format que escriu src/dades.ts.
+          VERSIO=$(jq -r '[.grups[].captures[].consultat] | max' branca/procedencia.json)
+          if [[ ! "$VERSIO" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?Z$ ]]; then
+            echo "::error::La consulta més recent de procedencia.json no és una data ISO: $VERSIO"
+            exit 1
+          fi
+          # L'execució que va generar les dades, i no aquesta: el punter ha de ser el mateix encara que
+          # es publiqui en una altra execució.
+          EXECUCIO=$(git -C branca log -1 --format=%B | sed -n 's/^Execució: //p')
+          if [[ ! "$EXECUCIO" =~ ^$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/[0-9]+$ ]]; then
+            echo "::error::El commit de la branca dades no diu quina execució l'ha fet."
+            exit 1
+          fi
+          node codi/web/src/mcp/versio.ts branca "$ADRECA/versions/$VERSIO" versio
+          jq -n --arg versio "$VERSIO" --arg execucio "$EXECUCIO" \
+            --arg procedencia "$(sha256sum < branca/procedencia.json | cut -d' ' -f1)" \
+            --arg resums "$(sha256sum < branca/resums.json | cut -d' ' -f1)" \
+            '{versio: $versio, consultat: $versio, procedencia_sha256: $procedencia, resums_sha256: $resums, execucio: $execucio}' \
+            > actual.json
+          echo "VERSIO=$VERSIO" >> "$GITHUB_ENV"
+      # Del bucket i no de l'adreça pública, que pot passar per la memòria cau de Cloudflare.
+      - name: Mira què hi ha publicat
+        id: publicat
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_DADES_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_DADES_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
+        run: |
+          if sortida=$(aws s3api get-object --bucket "$BUCKET" --key actual.json publicat.json 2>&1); then
+            echo "etag=$(jq -r .ETag <<< "$sortida")" >> "$GITHUB_OUTPUT"
+            PUBLICADA=$(jq -r .versio publicat.json)
+            if [[ "$PUBLICADA" > "$VERSIO" ]]; then
+              echo "::error::A R2 hi ha la versió $PUBLICADA, més nova que la de la branca, $VERSIO."
+              exit 1
+            elif [ "$PUBLICADA" = "$VERSIO" ] && aws s3api head-object --bucket "$BUCKET" --key "versions/$VERSIO/procedencia.json" > /dev/null; then
+              echo "La versió $VERSIO ja és la publicada."
+              exit 0
+            fi
+          elif grep -q 'NoSuchKey' <<< "$sortida"; then
+            echo "Encara no hi ha cap versió publicada."
+          else
+            echo "$sortida" >&2
+            exit 1
+          fi
+          echo "puja=true" >> "$GITHUB_OUTPUT"
+      # La documentació d'R2 diu que respecta If-None-Match i If-Match, però si un dia els ignorés en
+      # silenci, el punter es podria trepitjar sense que ningú ho veiés. Es prova abans de cada pujada.
+      - name: Comprova que R2 respecta les escriptures condicionals
+        if: steps.publicat.outputs.puja
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_DADES_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_DADES_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
+        run: |
+          PROVA="proves/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          rebutja() {
+            if sortida=$(aws s3api put-object --bucket "$BUCKET" --key "$PROVA" --body actual.json "$@" 2>&1); then
+              echo "::error::R2 ha acceptat una escriptura amb $*, que havia de rebutjar."
+              aws s3api delete-object --bucket "$BUCKET" --key "$PROVA"
+              exit 1
+            elif ! grep -q 'PreconditionFailed' <<< "$sortida"; then
+              echo "$sortida" >&2
+              aws s3api delete-object --bucket "$BUCKET" --key "$PROVA"
+              exit 1
+            fi
+          }
+          aws s3api put-object --bucket "$BUCKET" --key "$PROVA" --body actual.json --if-none-match '*' > /dev/null
+          rebutja --if-none-match '*'
+          rebutja --if-match '"00000000000000000000000000000000"'
+          aws s3api delete-object --bucket "$BUCKET" --key "$PROVA"
+      # procedencia.json i resums.json ja els signa `publica`. Aquesta signa el punter.
+      - if: steps.publicat.outputs.puja
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: actual.json
+      - name: Puja la versió i el punter
+        if: steps.publicat.outputs.puja
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_DADES_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_DADES_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
+          ETAG: ${{ steps.publicat.outputs.etag }}
+        run: |
+          # Es desa comprimit (Cloudflare el descomprimeix per a qui no accepta gzip) i amb l'empremta
+          # del contingut sense comprimir, que és la que es compara: un altre gzip donaria uns altres bytes.
+          puja() {
+            local cami=$1 sha publicat sortida
+            sha=$(sha256sum < "versio/$cami" | cut -d' ' -f1)
+            mkdir -p "$(dirname "comprimit/$cami")"
+            gzip -9nc "versio/$cami" > "comprimit/$cami"
+            if sortida=$(aws s3api put-object --bucket "$BUCKET" --key "versions/$VERSIO/$cami" \
+              --body "comprimit/$cami" --content-type 'application/json; charset=utf-8' \
+              --content-encoding gzip --cache-control 'public, max-age=31536000, immutable' \
+              --metadata "sha256=$sha" --if-none-match '*' 2>&1); then
+              return 0
+            fi
+            # Ja hi és, d'un intent anterior: 412, o 409 si el bloqueig de versions/ s'avalua abans.
+            if ! grep -q 'PreconditionFailed\|ObjectLockedByBucketPolicy' <<< "$sortida"; then
+              echo "$cami: $sortida" >&2
+              return 1
+            fi
+            publicat=$(aws s3api head-object --bucket "$BUCKET" --key "versions/$VERSIO/$cami" \
+              --query Metadata.sha256 --output text)
+            if [ "$publicat" != "$sha" ]; then
+              echo "::error::versions/$VERSIO/$cami ja hi és amb una altra empremta ($publicat, i ara $sha)."
+              return 1
+            fi
+          }
+          export -f puja
+          (cd versio && find . -type f | cut -c3-) | xargs -P 8 -I{} bash -c 'puja "$1"' _ {}
+          # L'últim, i només si ningú no l'ha canviat des que s'ha llegit.
+          if [ -n "$ETAG" ]; then CONDICIO=(--if-match "$ETAG"); else CONDICIO=(--if-none-match '*'); fi
+          aws s3api put-object --bucket "$BUCKET" --key actual.json --body actual.json \
+            --content-type 'application/json; charset=utf-8' --cache-control 'public, max-age=60' \
+            "${CONDICIO[@]}" > /dev/null
+      - name: Comprova el punter
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_DADES_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_DADES_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
+        run: |
+          aws s3api get-object --bucket "$BUCKET" --key actual.json publicat.json > /dev/null
+          ESPERAT=$(sha256sum < branca/procedencia.json | cut -d' ' -f1)
+          if [ "$(jq -r .procedencia_sha256 publicat.json)" != "$ESPERAT" ] || [ "$(jq -r .versio publicat.json)" != "$VERSIO" ]; then
+            echo "::error::actual.json no apunta al procedencia.json de la branca ($ESPERAT, versió $VERSIO): $(cat publicat.json)"
+            exit 1
+          fi
+          PUBLICAT=$(aws s3api head-object --bucket "$BUCKET" --key "versions/$VERSIO/procedencia.json" \
+            --query Metadata.sha256 --output text)
+          if [ "$PUBLICAT" != "$ESPERAT" ]; then
+            echo "::error::versions/$VERSIO/procedencia.json té l'empremta $PUBLICAT, i la branca $ESPERAT."
+            exit 1
+          fi
+
   avisa:
     name: Avís
-    needs: [genera, publica, web]
+    needs: [genera, publica, web, r2]
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     uses: ./.github/workflows/avisa.yml
     permissions:

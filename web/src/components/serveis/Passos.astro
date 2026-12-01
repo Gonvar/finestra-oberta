@@ -1,0 +1,122 @@
+---
+// Un procés explicat de principi a final. En una pantalla estreta, els passos van un sota l'altre; en
+// una d'ampla, en fila. Quan cada pas arriba a la vista, el número s'encén i la línia que l'uneix amb el
+// següent es dibuixa, un sol cop; en fila, per ordre. El text hi és sempre: només es mouen el número i
+// la línia.
+type Pas = { titol: string; text: string; enllac?: { href: string; text: string } };
+type Props = { passos: Pas[] };
+const { passos } = Astro.props;
+---
+
+<ol class="passos passos-fila c-ciu" style={`--passos: ${passos.length}`}>
+  {
+    passos.map((p, i) => (
+      <li style={`--ordre: ${i}`} data-apareix>
+        <h3 class="titol-pas">{p.titol}</h3>
+        <p>
+          {p.text}
+          {p.enllac && (
+            <>
+              {' '}
+              <a href={p.enllac.href}>{p.enllac.text}</a>.
+            </>
+          )}
+        </p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .passos-fila {
+    margin-top: 2rem;
+  }
+
+  .titol-pas {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .passos-fila p {
+    margin-top: 0.25rem;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 56em) {
+    .passos-fila {
+      grid-template-columns: repeat(var(--passos), minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .passos-fila > li {
+      padding: 3.25rem 0 0;
+    }
+
+    .passos-fila > li::before {
+      top: 0;
+    }
+
+    /* La línia surt del cercle i arriba fins al següent, passant per sota del buit entre columnes. */
+    .passos-fila > li::after {
+      left: 2.625rem;
+      right: -1.5rem;
+      top: calc(1.0625rem - 1px);
+      bottom: auto;
+      width: auto;
+      height: 2px;
+    }
+
+    .passos-fila > li:last-child::after {
+      display: none;
+    }
+  }
+
+  /* La línia surt del número quan ja hi és. En fila, tots els passos arriben alhora a la vista i
+     s'encenen 110 ms l'un després de l'altre; un sota l'altre, cadascun quan hi arriba. */
+  .passos-fila > li {
+    --retard: 0ms;
+  }
+
+  .passos-fila > li::after {
+    transform-origin: top;
+  }
+
+  /* La transició només hi és en entrar a la vista, perquè en carregar els passos s'amaguin de cop. */
+  .passos-fila > li[data-vist]::before {
+    transition:
+      opacity 300ms var(--ease-out),
+      transform 300ms var(--ease-out);
+    transition-delay: var(--retard);
+  }
+
+  .passos-fila > li[data-vist]::after {
+    transition: transform 380ms var(--ease-out);
+    transition-delay: calc(var(--retard) + 140ms);
+  }
+
+  :global(.moviment) .passos-fila > li[data-apareix]:not([data-vist])::before {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  :global(.moviment) .passos-fila > li[data-apareix]:not([data-vist])::after {
+    transform: scaleY(0);
+  }
+
+  @media (min-width: 56em) {
+    .passos-fila > li {
+      --retard: calc(var(--ordre) * 110ms);
+    }
+
+    .passos-fila > li::after {
+      transform-origin: left;
+    }
+
+    :global(.moviment) .passos-fila > li[data-apareix]:not([data-vist])::after {
+      transform: scaleX(0);
+    }
+  }
+</style>

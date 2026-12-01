@@ -1,0 +1,128 @@
+---
+// Quant pot gastar cada departament, de més a menys. Cada fila és un enllaç a qui el porta, amb el nom
+// complet del departament i l'import en text: la barra només ajuda a comparar-los i el lector de
+// pantalla no la llegeix.
+import { slug } from '../../dades/institucions.ts';
+import { nomDepartament } from '../../dades/com-funciona.ts';
+import { organigrama } from '../../dades/govern-organigrama.ts';
+import { milions } from '../../dades/pressupost.ts';
+
+type Props = { etiqueta: string };
+const { etiqueta } = Astro.props;
+const files = organigrama.perPressupost;
+const exercici = organigrama.pressupost.exercici;
+
+// Les primeres barres surten més separades i les últimes més juntes: es llegeix com una onada i no
+// com una cua, i tota l'entrada dura menys de mig segon més la durada d'una barra.
+const ultima = Math.max(files.length - 1, 1);
+const retard = (i: number) => Math.round(360 * (1 - (1 - i / ultima) ** 2));
+---
+
+<ol class="barres" aria-labelledby={etiqueta} data-apareix>
+  {
+    files.map((f, i) => (
+      <li style={`--part: ${f.partDelMaxim.toFixed(4)}; --retard: ${retard(i)}ms`}>
+        <a class="dep" href={`/govern/${slug(f.persona.nom)}/#departament-titol`}>
+          {nomDepartament(f.departament)}
+        </a>
+        {f.pressupost === undefined ? (
+          <p class="secundari">No té cap secció al pressupost del {exercici}.</p>
+        ) : (
+          <p class="pista">
+            <span class="b" aria-hidden="true" />
+            <span class="valor">{milions(f.pressupost.definitiu)}</span>
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .barres {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 0;
+    box-shadow: inset 0 -1px 0 var(--hair);
+  }
+
+  /* Tota la fila és la zona de toc de l'enllaç. Va subratllat com tots els enllaços del web: en una
+     pantalla tàctil no hi ha cap pas del ratolí que digui que és un enllaç. */
+  .dep {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .dep::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .pista {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 1.5rem;
+  }
+
+  /* L'espai que queda per a l'import és fix, perquè la barra més llarga no l'empenyi fora. */
+  .b {
+    flex: none;
+    width: calc(var(--part) * (100% - 8.5rem));
+    min-width: 2px;
+    height: 0.75rem;
+    border-radius: 0 4px 4px 0;
+    background: var(--dad);
+    transform-origin: left;
+    transition:
+      transform 600ms var(--ease-out) var(--retard),
+      opacity var(--t-bloc) var(--ease-out);
+  }
+
+  .valor {
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  :global(.moviment) .barres[data-apareix]:not([data-vist], :focus-within) .b {
+    transform: scaleX(0);
+  }
+
+  /* En passar per sobre d'un departament o arribar-hi amb el teclat, les altres barres s'apaguen i el
+     subratllat del nom es fa més gruixut: el color no és l'únic senyal. */
+  .barres:has(.dep:focus-visible) li:not(:has(.dep:focus-visible)) .b {
+    opacity: 0.3;
+  }
+
+  .dep:focus-visible {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+
+  @media (hover: hover) {
+    .barres:has(.dep:hover) li:not(:has(.dep:hover)) .b {
+      opacity: 0.3;
+    }
+  }
+
+  @media (min-width: 48em) {
+    li {
+      grid-template-columns: minmax(14rem, 20rem) 1fr;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0.5rem 0;
+    }
+  }
+</style>

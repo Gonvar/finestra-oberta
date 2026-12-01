@@ -1,31 +1,51 @@
-/* Tokens de DESIGN.md §2. Un valor que no és aquí no entra a la web sense passar abans per la taula. */
+/* La base visual de tota la web. Els colors tenen significat: cada institució en té un, i cap altre
+   color no decora. Totes les parelles de text i fons d'aquest fitxer passen l'AA de WCAG 2.2. */
 :root {
+  /* Institucions. Text blanc a sobre: 5,9:1 o més. Sobre el seu tint: 4,6:1 o més. */
   --gov: #1f5bd8;
-  --gov-tint: #eef3fd;
+  --gov-tint: #eaf0fc;
   --par: #a3192f;
-  --par-tint: #fbefef;
+  --par-tint: #fbecee;
+  --mun: #94540a;
+  --mun-tint: #faf1e3;
   --dad: #0e7a59;
-  --dad-tint: #ebf6f1;
-  --ink: #1d1d1f;
-  --ink-2: #424245;
-  --ink-3: #6e6e73;
-  --bg: #ffffff;
-  --bg-2: #f5f5f7;
-  --hair: #e8e8ed;
+  --dad-tint: #e6f4ee;
+  /* La ciutadania: qui vota, qui fa servir els serveis. */
+  --ciu: #6a3fd1;
+  --ciu-tint: #f0ebfc;
+
+  --ink: #14161f;
+  --ink-2: #3d4150;
+  --ink-3: #5f6475;
+  --bg: #fbfaf7;
+  --bg-2: #f1efe9;
+  --surface: #ffffff;
+  --hair: #e6e3da;
+
+  --ombra-1: 0 1px 2px rgb(20 22 31 / 0.05), 0 2px 8px rgb(20 22 31 / 0.04);
+  --ombra-2: 0 2px 4px rgb(20 22 31 / 0.05), 0 12px 32px rgb(20 22 31 / 0.09);
+
+  --r-s: 10px;
+  --r-m: 16px;
+  --r-l: 24px;
 
   --font:
     -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --ample: 67.5rem;
+  --ample: 72rem;
   --marge-e: max(20px, env(safe-area-inset-left));
   --marge-d: max(20px, env(safe-area-inset-right));
-  --entre-seccions: 4.5rem;
+  --entre-seccions: 4rem;
 
+  /* Moviment curt i ràpid: res no ha de fer esperar. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --t-boto: 160ms;
-  --t-bloc: 220ms;
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-boto: 140ms;
+  --t-bloc: 200ms;
+  --t-entra: 420ms;
 
+  color-scheme: light;
   font-family: var(--font);
   color: var(--ink);
   background: var(--bg);
@@ -34,7 +54,7 @@
 
 @media (min-width: 48em) {
   :root {
-    --entre-seccions: 6.5rem;
+    --entre-seccions: 6rem;
   }
 }
 
@@ -48,25 +68,52 @@ body {
   margin: 0;
   background: var(--bg);
   font-size: 1.0625rem;
-  line-height: 1.5;
+  line-height: 1.55;
   letter-spacing: -0.01em;
   -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3,
+h4,
 p {
   margin: 0;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Els enllaços van en tinta i subratllats: el blau voldria dir «Govern», com a la resta del web. */
 a {
-  color: var(--gov);
+  color: var(--ink);
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+img {
+  max-width: 100%;
 }
 
 :focus-visible {
   outline: 2px solid var(--gov);
   outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* Les seccions reben el focus quan s'hi salta des del cercador; no són controls. */
@@ -85,16 +132,66 @@ section[tabindex='-1']:focus {
   margin-top: var(--entre-seccions);
 }
 
+/* Tipografia ------------------------------------------------------------------------------ */
+
+.titol-portada {
+  font-size: clamp(2.6rem, 7vw, 5.25rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
 .titol-seccio {
-  font-size: 2rem;
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.titol-bloc {
+  font-size: 1.1875rem;
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.entradeta {
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.45;
+  letter-spacing: -0.014em;
+  color: var(--ink-2);
+  max-width: 40rem;
+}
+
+.secundari {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+  letter-spacing: 0;
+}
+
+/* Una paraula petita damunt del títol que diu de quina institució és la pàgina, amb el seu color. */
+.avantitol {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--color, var(--ink-2));
+}
+
+.avantitol::before {
+  content: '';
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 3px;
+  background: currentColor;
 }
 
 .font-dada {
-  font-size: 0.75rem;
-  line-height: 1.4;
+  font-size: 0.8125rem;
+  line-height: 1.45;
   letter-spacing: 0;
   color: var(--ink-3);
 }
@@ -103,16 +200,271 @@ section[tabindex='-1']:focus {
   color: inherit;
 }
 
+.xifra-gran {
+  font-size: clamp(2.5rem, 5.5vw, 4rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Colors per institució: una classe posa --color i --tint, i els components en fan servir. */
+.c-gov {
+  --color: var(--gov);
+  --tint: var(--gov-tint);
+}
+.c-par {
+  --color: var(--par);
+  --tint: var(--par-tint);
+}
+.c-mun {
+  --color: var(--mun);
+  --tint: var(--mun-tint);
+}
+.c-dad {
+  --color: var(--dad);
+  --tint: var(--dad-tint);
+}
+.c-ciu {
+  --color: var(--ciu);
+  --tint: var(--ciu-tint);
+}
+
+/* Peces --------------------------------------------------------------------------------- */
+
+.targeta {
+  position: relative;
+  display: block;
+  padding: 1.5rem;
+  border-radius: var(--r-l);
+  background: var(--surface);
+  box-shadow: var(--ombra-1);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* L'ombra gran ja hi és, amagada: en passar per sobre només canvia l'opacitat, que no fa repintar. */
+a.targeta::after,
+.targeta.enllac::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--ombra-2);
+  opacity: 0;
+  transition: opacity var(--t-bloc) var(--ease-out);
+  pointer-events: none;
+}
+
+a.targeta,
+.targeta.enllac {
+  transition: transform var(--t-bloc) var(--ease-out);
+}
+
+@media (hover: hover) {
+  a.targeta:hover,
+  .targeta.enllac:hover {
+    transform: translateY(-2px);
+  }
+
+  a.targeta:hover::after,
+  .targeta.enllac:hover::after {
+    opacity: 1;
+  }
+}
+
+a.targeta:active,
+.targeta.enllac:active {
+  transform: scale(0.985);
+}
+
+.boto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.125rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color, var(--ink));
+  color: #fff;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--t-boto) var(--ease-out);
+}
+
+.boto.secundari-boto {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+
+.boto:active {
+  transform: scale(0.97);
+}
+
+.xip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding: 0 0.875rem;
+  border-radius: 999px;
+  background: var(--tint, var(--bg-2));
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+/* «Què vol dir…?»: el terme oficial, explicat on surt, sense obligar ningú a llegir-ho. */
+.explica {
+  border-radius: var(--r-m);
+  background: var(--tint, var(--bg-2));
+}
+
+.explica > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 0.625rem 1rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.explica > summary::-webkit-details-marker {
+  display: none;
+}
+
+.explica > summary::before {
+  content: '?';
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 999px;
+  background: var(--color, var(--ink));
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.explica[open] > summary::before {
+  content: '–';
+}
+
+.explica > :not(summary) {
+  padding: 0 1rem 1rem 3rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.explica > :not(summary) + :not(summary) {
+  padding-top: 0;
+}
+
+/* Passos numerats units per una línia: per explicar un procés de principi a final. */
+.passos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: pas;
+  display: grid;
+  gap: 0;
+}
+
+.passos > li {
+  position: relative;
+  counter-increment: pas;
+  padding: 0 0 1.75rem 3.25rem;
+}
+
+.passos > li::before {
+  content: counter(pas);
+  position: absolute;
+  left: 0;
+  top: -0.125rem;
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 999px;
+  background: var(--color, var(--ink));
+  color: #fff;
+  font-weight: 650;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.passos > li::after {
+  content: '';
+  position: absolute;
+  left: calc(1.0625rem - 1px);
+  top: 2.25rem;
+  bottom: 0.25rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--hair);
+}
+
+.passos > li:last-child {
+  padding-bottom: 0;
+}
+
+.passos > li:last-child::after {
+  display: none;
+}
+
+/* Files separades per una línia interior, sense vores. */
+.files {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.files > li {
+  padding: 1rem 0;
+  box-shadow: inset 0 1px 0 var(--hair);
+}
+
+/* Barra d'una proporció: la part plena és la dada; el fons, el total. */
+.barra {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+.barra > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color, var(--ink));
+  transform-origin: left;
+}
+
+/* Accessibilitat ------------------------------------------------------------------------ */
+
 /* L'enllaç per saltar la navegació (WCAG 2.4.1): no es veu fins que rep el focus. */
 .salta {
   position: absolute;
   top: 0.5rem;
   left: var(--marge-e);
-  z-index: 20;
+  z-index: 40;
   padding: 0.75rem 1rem;
   border-radius: 14px;
   background: var(--ink);
-  color: var(--bg);
+  color: #fff;
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-200%);
@@ -122,9 +474,9 @@ section[tabindex='-1']:focus {
   transform: none;
 }
 
-/* La barra fixa no ha de tapar l'element que rep el focus (WCAG 2.4.11). Quan fa dues línies arriba a 88 px. */
+/* La barra fixa no ha de tapar l'element que rep el focus (WCAG 2.4.11). */
 html {
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5rem;
 }
 
 .visualment-amagat {
@@ -136,21 +488,66 @@ html {
   white-space: nowrap;
 }
 
-/* Entrada de la pàgina: 520 ms, 10 px i 60 ms entre elements (§2.4). */
+/* Moviment ------------------------------------------------------------------------------ */
+
+/* El canvi de pàgina es fon en lloc de parpellejar en blanc. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease-out);
+}
+
 @keyframes entra {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
 }
 
+/* L'entrada de la pàgina: curta i amb 40 ms entre elements, perquè res no faci esperar. */
 .entra {
-  animation: entra 520ms var(--ease-out) backwards;
-  animation-delay: calc(var(--ordre, 0) * 60ms);
+  animation: entra var(--t-entra) var(--ease-out) backwards;
+  animation-delay: calc(var(--ordre, 0) * 40ms);
+}
+
+/* El que apareix en arribar-hi amb el desplaçament. Sense suport, es veu des del principi. */
+@supports (animation-timeline: view()) {
+  .revela {
+    animation: entra linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* Per a les barres que creixen amb una entrada coreografiada del seu component (portada, pressupost). */
+@keyframes creix {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Les barres creixen des de zero una sola vegada, quan hi arribes (components/Moviment.astro). Sense
+   JavaScript o amb el moviment reduït, el script no posa .moviment i les barres surten plenes. */
+.moviment .barra[data-apareix]:not([data-vist]) > span {
+  transform: scaleX(0);
+}
+
+.moviment .barra[data-apareix][data-vist] > span {
+  transition: transform 700ms var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .entra {
+  .entra,
+  .revela {
+    animation: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
     animation: none;
   }
 

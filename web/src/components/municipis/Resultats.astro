@@ -1,0 +1,181 @@
+---
+// Els vots i els regidors de cada candidatura a les últimes municipals, en l'ordre de la font, que és
+// de més a menys vots. La barra és el percentatge que calcula la font, a escala de la candidatura amb més.
+import { nombre } from '../../dades/institucions.ts';
+import type { Municipi } from '../../dades/municipis.ts';
+
+type Props = { candidatures: Municipi['candidatures'] };
+const { candidatures } = Astro.props;
+
+// Sempre dos decimals, perquè les xifres de la columna quedin alineades.
+const decimal = (n: number) =>
+  new Intl.NumberFormat('ca', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+const maxim = Math.max(...candidatures.map((c) => c.percentatge));
+const amplada = (p: number) => (maxim === 0 ? 0 : (p / maxim) * 100);
+
+// Les barres creixen una rere l'altra, de dalt a baix, en menys de mig segon encara que n'hi hagi 25. Els
+// intervals s'escurcen cap al final perquè les primeres, les que es miren, no facin esperar les altres.
+const ESTESA_MS = Math.min(480, 60 * (candidatures.length - 1));
+const retard = (i: number) =>
+  candidatures.length === 1 ? 0 : Math.round(ESTESA_MS * (1 - (1 - i / (candidatures.length - 1)) ** 2));
+---
+
+<ol class="resultats" data-apareix>
+  {
+    candidatures.map((c, i) => (
+      <li class:list={['candidatura', { escollida: c.regidors > 0 }]} style={`--d: ${retard(i)}ms`}>
+        <span class="sigles">{c.sigles}</span>
+        <span class="pct">{decimal(c.percentatge)} %</span>
+        <div class="barra c-mun" aria-hidden="true">
+          <span style={`width: ${amplada(c.percentatge).toFixed(2)}%`} />
+        </div>
+        <span class="detall">
+          <span>{nombre(c.vots)} vots</span>
+          <span class="regidors">
+            {c.regidors > 0 && (
+              <span class="punts" aria-hidden="true">
+                {Array.from({ length: c.regidors }, () => (
+                  <i />
+                ))}
+              </span>
+            )}
+            {c.regidors === 0 ? 'Cap regidor' : `${nombre(c.regidors)} ${c.regidors === 1 ? 'regidor' : 'regidors'}`}
+          </span>
+        </span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  /* La llista decideix si cada fila va en una línia segons l'amplada que té, no la de la pantalla. */
+  .resultats {
+    container-type: inline-size;
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+
+  .candidatura {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.375rem 1rem;
+    align-items: baseline;
+    padding: 0.875rem 0;
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .sigles {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .pct {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .candidatura .barra {
+    grid-column: 1 / -1;
+  }
+
+  .detall {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    font-size: 0.9375rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .regidors {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .escollida .regidors {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .punts {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    max-width: 14rem;
+  }
+
+  .punts i {
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: 999px;
+    background: var(--mun);
+  }
+
+  /* Cada barra creix des de zero fins als seus vots quan la llista arriba a la vista, i els punts dels
+     regidors surten amb la barra. Sense JavaScript o amb el moviment reduït, la pàgina no té .moviment i
+     les barres hi són senceres des del principi. */
+  .resultats .barra > span {
+    animation: none;
+  }
+
+  /* La transició només hi és en entrar a la vista, perquè en carregar les barres s'amaguin de cop. */
+  .resultats[data-vist] .barra > span {
+    transition: transform 560ms var(--ease-out) var(--d);
+  }
+
+  .resultats[data-vist] .punts {
+    transition: opacity 320ms var(--ease-out) calc(var(--d) + 160ms);
+  }
+
+  :global(.moviment) [data-apareix]:not([data-vist]) .barra > span {
+    transform: scaleX(0);
+  }
+
+  :global(.moviment) [data-apareix]:not([data-vist]) .punts {
+    opacity: 0;
+  }
+
+  @container (min-width: 46rem) {
+    .candidatura {
+      /* Cap columna no depèn del que hi ha a la fila: així totes les barres comencen i acaben igual. */
+      grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr) 5rem 14rem;
+      align-items: center;
+      padding: 0.625rem 0;
+    }
+
+    .sigles {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .candidatura .barra {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .pct {
+      grid-column: 3;
+      grid-row: 1;
+      text-align: right;
+    }
+
+    .detall {
+      grid-column: 4;
+      grid-row: 1;
+      justify-content: flex-start;
+      flex-direction: column;
+      gap: 0;
+      font-size: 0.875rem;
+    }
+
+    .regidors {
+      justify-content: flex-start;
+    }
+  }
+</style>

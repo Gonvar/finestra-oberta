@@ -1,23 +1,27 @@
 // Pinta al build les imatges que es veuen quan algú enganxa un enllaç (WhatsApp, Telegram, X…)
 // i les icones del web. Els serveis que llegeixen l'Open Graph no accepten SVG, i per això surten en PNG.
 import sharp, { type OverlayOptions } from 'sharp';
-import type { Institucio } from '../dades/portada.ts';
+import type { Color } from '../dades/portada.ts';
 
-// Tokens de DESIGN.md §2.1. Les imatges no poden llegir les variables CSS.
+// Els mateixos colors que styles/global.css: les imatges no poden llegir les variables CSS.
 const COLOR = {
   gov: '#1F5BD8',
   par: '#A3192F',
+  mun: '#94540A',
   dad: '#0E7A59',
-  ink: '#1D1D1F',
-  ink2: '#424245',
-  ink3: '#6E6E73',
+  ciu: '#6A3FD1',
+  ink: '#14161F',
+  ink2: '#3D4150',
+  ink3: '#5F6475',
   bg: '#FFFFFF',
 } as const;
 
-const NOM_INSTITUCIO: Record<Institucio, string> = {
+const NOM_INSTITUCIO: Record<Color, string> = {
   gov: 'Govern',
   par: 'Parlament',
+  mun: 'Municipis',
   dad: 'Dades',
+  ciu: 'Serveis',
 };
 
 // La tipografia va dins del repo (tipus/) perquè la imatge surti igual a qualsevol màquina que faci el
@@ -39,7 +43,7 @@ export type Previsualitzacio = {
   /** Una segona línia del títol, en el color de la institució, com a la portada. */
   destacat?: string;
   frase: string;
-  institucio?: Institucio;
+  institucio?: Color;
 };
 
 function escapa(text: string): string {
@@ -131,13 +135,13 @@ async function pintaText({ trossos, tipus, mida, espaiat, interlineat, maxLinies
   );
 }
 
-/** Els quatre vidres de la finestra (DESIGN.md §3, Navegació), sobre un quadrat de `mida` px. */
-function logotip(mida: number, colorQuart: string = COLOR.ink) {
+/** Els quatre vidres de la finestra, com a la barra de navegació (DESIGN.md §3, Navegació), sobre un quadrat de `mida` px. */
+function logotip(mida: number) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${mida}" height="${mida}" viewBox="0 0 20 20">
     <rect x="0" y="0" width="9" height="9" rx="2" fill="${COLOR.gov}"/>
     <rect x="11" y="0" width="9" height="9" rx="2" fill="${COLOR.par}"/>
-    <rect x="0" y="11" width="9" height="9" rx="2" fill="${COLOR.dad}"/>
-    <rect x="11" y="11" width="9" height="9" rx="2" fill="${colorQuart}"/>
+    <rect x="0" y="11" width="9" height="9" rx="2" fill="${COLOR.mun}"/>
+    <rect x="11" y="11" width="9" height="9" rx="2" fill="${COLOR.dad}"/>
   </svg>`;
 }
 

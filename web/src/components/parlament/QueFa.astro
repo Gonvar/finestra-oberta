@@ -1,0 +1,133 @@
+---
+// Les feines del Parlament que diu l'Estatut (articles 55 i 67), cadascuna amb
+// l'enllaç a la pàgina d'aquesta web on es veu el resultat. Les xifres surten de les dades.
+import { lleis } from '../../dades/activitat.ts';
+import { dia, nombre } from '../../dades/institucions.ts';
+import { ESTATUT, inici } from '../../dades/parlament-vista.ts';
+
+const feines = [
+  {
+    titol: 'Tria qui presideix la Generalitat',
+    text: 'Vota el president o la presidenta d’entre els seus diputats i diputades. Aquesta votació es diu investidura.',
+    enllac: { href: '/govern/', text: 'Qui forma el Govern' },
+  },
+  {
+    titol: 'Fa les lleis',
+    text: `Debat, canvia i vota les lleis que tothom ha de complir. Des del ${dia(inici)}, se n’han publicat ${nombre(lleis.length)}.`,
+    enllac: { href: '/parlament/decisions/#llei-titol', text: 'Com es fa una llei' },
+  },
+  {
+    titol: 'Aprova el pressupost',
+    text: 'Decideix cada any quants diners pot gastar la Generalitat i en què.',
+    enllac: { href: '/pressupost/', text: 'El pressupost' },
+  },
+  {
+    titol: 'Controla el Govern',
+    text: 'Fa preguntes al president o la presidenta i als consellers i conselleres. També vota mocions, que són textos que demanen al Govern que faci alguna cosa.',
+    enllac: { href: '/parlament/decisions/#ple-titol', text: 'Què ha decidit el Ple' },
+  },
+];
+---
+
+<div class="feines-bloc">
+<ol class="feines">
+  {
+    feines.map((f, i) => (
+      <li class="targeta revela" style={`--ordre: ${i}`}>
+        <h3 class="titol-bloc">{f.titol}</h3>
+        <p>{f.text}</p>
+        <a class="mes" href={f.enllac.href}>
+          {f.enllac.text}
+        </a>
+      </li>
+    ))
+  }
+</ol>
+</div>
+<p class="font-dada peu">
+  Ho diu l’<a href={ESTATUT}>Estatut d’autonomia de Catalunya</a>, als articles 55 i 67.
+</p>
+
+<style>
+  .feines-bloc {
+    container-type: inline-size;
+  }
+
+  .feines {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    counter-reset: feina;
+  }
+
+  @container (min-width: 36rem) {
+    .feines {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 60rem) {
+    .feines {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    counter-increment: feina;
+    padding-left: 4rem;
+  }
+
+  /* El número fa de fita per a la vista; el color diu que són feines del Parlament. */
+  li::before {
+    content: counter(feina);
+    position: absolute;
+    left: 1.25rem;
+    top: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: var(--par-tint);
+    color: var(--par);
+    font-weight: 650;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Amb dues columnes o més, el número va a dalt i el text aprofita l'amplada. */
+  @container (min-width: 36rem) {
+    li {
+      padding-left: 1.5rem;
+      padding-top: 4.25rem;
+    }
+
+    li::before {
+      left: 1.5rem;
+      top: 1.5rem;
+    }
+  }
+
+  li p {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  .mes {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: auto;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .peu {
+    margin-top: 1rem;
+  }
+</style>
