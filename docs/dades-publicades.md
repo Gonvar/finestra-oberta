@@ -87,6 +87,27 @@ gh attestation verify actual.json --repo Gonvar/finestra-oberta \
 
 Les dues empremtes han de coincidir, i `procedencia.json` té la seva pròpia atestació, com a la branca.
 
+## Les versions a `dades.finestraoberta.cat`
+
+Cada versió de la branca `dades` també es publica a `https://dades.finestraoberta.cat`, un bucket R2 de Cloudflare que tothom pot llegir. Ara per ara, la web i el servidor encara llegeixen la branca.
+
+- **`actual.json`** diu quina versió és la vigent: `versio` (l'hora de la consulta més recent, que també és el nom de la carpeta), `consultat`, l'empremta de `procedencia.json` i de `resums.json`, i l'execució del workflow que va generar les dades. Es pot desar com a molt 60 segons en una memòria cau.
+- **`versions/<versio>/`** té `procedencia.json`, `resums.json` i cada JSON de la branca, byte a byte, i també `conjunts.json` i `conjunts/` amb els trossos que llegeix el servidor. La `verificacio` d'aquests trossos enllaça els fitxers de la mateixa versió, que no canvien. Durant 120 dies, el bucket no deixa sobreescriure ni esborrar res de `versions/`, tampoc amb la clau del workflow.
+- **`captures/` no hi és.** La branca continua sent l'arxiu complet i la base de les comprovacions de [institucions.md](institucions.md#com-comprovar-que-les-dades-són-de-la-font).
+
+Els fitxers es desen comprimits amb gzip, i Cloudflare els descomprimeix per a qui no ho demana. L'empremta és sempre la del fitxer sense comprimir:
+
+```sh
+curl -s https://dades.finestraoberta.cat/actual.json > actual.json
+V=$(jq -r .versio actual.json)
+curl -s "https://dades.finestraoberta.cat/versions/$V/procedencia.json" | sha256sum
+jq -r .procedencia_sha256 actual.json
+gh attestation verify actual.json --repo Gonvar/finestra-oberta \
+  --signer-workflow Gonvar/finestra-oberta/.github/workflows/dades.yml --source-ref refs/heads/main
+```
+
+Les dues empremtes han de coincidir, i `procedencia.json` té la seva pròpia atestació, com a la branca.
+
 ## Límits
 
 - **Una resposta té com a molt 60.000 caràcters**, perquè hi càpiga al context d'un assistent. Si n'hi ha més, el servidor torna un error que diu com demanar-ne menys: un camí més concret o menys elements.
