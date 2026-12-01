@@ -14,4 +14,8 @@
   "triggers": { "crons": ["7,37 * * * *", "0 5 * * *"] },
   // Workers Builds publica cada branca i cada pull request com a previsualització amb `wrangler preview`.
   "previews": {},
+  // Cada previsualització té una adreça de workers.dev per veure-la abans de fusionar. La web és pública
+  // igualment, i el domini de workers.dev de producció continua tancat.
+  "workers_dev": false,
+  "preview_urls": true,
 }
