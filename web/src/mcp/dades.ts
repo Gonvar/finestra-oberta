@@ -9,8 +9,49 @@ type Objecte = { [camp: string]: Valor };
 export type Llegeix = (cami: string) => Promise<string>;
 
 export const WEB = 'https://finestraoberta.cat';
-/** La branca signada: on enllaça la verificació dels fitxers que la web compila. */
+/** La branca signada, que continua sent l'arxiu complet de les dades amb les còpies de les fonts. */
 export const BRANCA = 'https://raw.githubusercontent.com/Gonvar/finestra-oberta/dades';
+/** On el workflow de dades publica cada versió i el punter a la vigent (docs/dades-publicades.md). */
+export const DADES = 'https://dades.finestraoberta.cat';
+
+/** actual.json: quina versió de les dades és la vigent. */
+export type Punter = {
+  versio: string;
+  consultat: string;
+  procedencia_sha256: string;
+  resums_sha256: string;
+  execucio: string;
+};
+
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
+const SHA256 = /^[0-9a-f]{64}$/;
+
+/** Llegeix actual.json, que fa de camí: una versió que no té la forma que escriu el workflow és un error. */
+export function llegeixPunter(text: string): Punter {
+  const punter = JSON.parse(text) as Punter;
+  if (
+    !ISO.test(punter.versio) ||
+    punter.consultat !== punter.versio ||
+    !SHA256.test(punter.procedencia_sha256) ||
+    !SHA256.test(punter.resums_sha256)
+  )
+    throw new Error(`actual.json no té la forma esperada: ${text.slice(0, 300)}`);
+  return punter;
+}
+
+/**
+ * La versió d'unes dades: l'hora de la consulta més recent de procedencia.json, la mateixa que fa
+ * servir el workflow de dades per anomenar-la.
+ */
+export function versioDe(procedencia: {
+  grups: Record<string, { captures: { consultat: string }[] }>;
+}) {
+  const consultes = Object.values(procedencia.grups).flatMap((g) =>
+    g.captures.map((c) => c.consultat),
+  );
+  if (consultes.length === 0) throw new Error('procedencia.json no té cap consulta.');
+  return consultes.sort().at(-1)!;
+}
 const COM_VERIFICAR =
   'https://github.com/Gonvar/finestra-oberta/blob/main/docs/institucions.md#com-comprovar-que-les-dades-s%C3%B3n-de-la-font';
 

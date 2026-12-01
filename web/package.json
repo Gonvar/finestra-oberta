@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "test -d ../dades || git clone --depth 1 --branch dades https://github.com/Gonvar/finestra-oberta.git ../dades",
+    "prebuild": "test -d ../dades || node src/dades/baixa.ts ../dades",
     "build": "astro build",
     "test": "node --test \"src/**/*.test.ts\"",
     "preview": "astro build && wrangler dev"

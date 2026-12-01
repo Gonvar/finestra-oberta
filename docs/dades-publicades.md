@@ -6,7 +6,7 @@ Servidor MCP remot de les dades que Finestra Oberta publica cada dia a la branca
 https://finestraoberta.cat/mcp
 ```
 
-No cal instal·lar res ni cap clau. Quan el workflow de dades publica dades noves, Cloudflare torna a compilar la web, i el servidor les serveix a la primera consulta següent.
+No cal instal·lar res ni cap clau. Quan el workflow de dades publica dades noves, el servidor les serveix en menys d'un minut, encara que la web no s'hagi tornat a compilar.
 
 ## Com connectar-lo
 
@@ -45,9 +45,9 @@ Cada resposta porta:
 
 - **`fonts`**: els camps del fitxer que diuen d'on surten les dades (`font`, `url`, `data_dades`, `data_consulta`, `nota`…), sense canviar-los.
 - **`data_consulta`**: el dia en què el workflow va llegir les fonts. Si `fonts` no diu la data de les dades, la data de cada valor és dins del conjunt, com l'any de cada indicador a `municipis`.
-- **`verificacio`**: l'adreça del fitxer a `https://finestraoberta.cat/dades/`, la seva empremta SHA-256 tal com la signa `procedencia.json`, i l'enllaç a [com comprovar que les dades són de la font](institucions.md#com-comprovar-que-les-dades-són-de-la-font).
+- **`verificacio`**: l'adreça del fitxer a la seva versió de `https://dades.finestraoberta.cat/versions/`, que no canvia, la seva empremta SHA-256 tal com la signa `procedencia.json`, i l'enllaç a [com comprovar que les dades són de la font](institucions.md#com-comprovar-que-les-dades-són-de-la-font).
 
-La web publica a `/dades/` els fitxers de la branca `dades` byte a byte, i el build falla si l'empremta d'algun no és la que diu `procedencia.json`. Qualsevol persona pot descarregar-los i comparar-ne l'empremta:
+La web publica a `/dades/` els fitxers de la versió amb què s'ha compilat, byte a byte, i el build falla si l'empremta d'algun no és la que diu `procedencia.json`. Qualsevol persona pot descarregar-los i comparar-ne l'empremta:
 
 ```sh
 curl -s https://finestraoberta.cat/dades/govern.json | sha256sum
@@ -62,7 +62,30 @@ El pla gratuït de Cloudflare Workers dona 10 ms de CPU per petició, i analitza
 - `/conjunts/<conjunt>/<camp>.json`: cada camp del primer nivell.
 - `/conjunts/<conjunt>/<camp>/<pàgina>.json`: les llistes de més de 200 kB, en pàgines d'uns 100 kB, i a `cerca/<camp>.json` el text de cada element en aquell camp, per cercar-hi.
 
-Una consulta només llegeix els trossos que necessita. Un camp del primer nivell que no és una llista, i l'índex de cerca d'un camp, es llegeixen sencers: ara el més gran fa uns 430 kB (`agenda/govern.json`). Els trossos es fan en el mateix build que comprova les empremtes, i no canvien cap valor ni l'ordre: la verificació es fa sempre sobre els fitxers de `/dades/`.
+Una consulta només llegeix els trossos que necessita. Un camp del primer nivell que no és una llista, i l'índex de cerca d'un camp, es llegeixen sencers: ara el més gran fa uns 430 kB (`agenda/govern.json`). Els trossos es fan en el mateix build que comprova les empremtes, i no canvien cap valor ni l'ordre: la verificació es fa sempre sobre els fitxers sencers.
+
+El servidor llegeix `actual.json` de `dades.finestraoberta.cat` com a molt un cop per minut. Si és la versió de la compilació, llegeix els trossos de `/conjunts/` de la mateixa web. Si va per davant, perquè la web encara s'està tornant a compilar o la compilació ha fallat, llegeix els de la versió nova a `dades.finestraoberta.cat`, que el workflow de dades hi publica amb el mateix codi. Si `actual.json` no respon, serveix la versió de la compilació, amb les seves dates. El pla gratuït de Workers permet 50 peticions a fora per petició: una consulta de molts elements repartits en moltes pàgines d'una llista gran podria passar-ne, però només mentre el servidor llegeix d'R2.
+
+## Les versions a `dades.finestraoberta.cat`
+
+Cada versió de la branca `dades` també es publica a `https://dades.finestraoberta.cat`, un bucket R2 de Cloudflare que tothom pot llegir. La web es compila amb la versió que diu `actual.json` (`web/src/dades/baixa.ts`), i el servidor la llegeix d'allà mentre la web no s'ha tornat a compilar.
+
+- **`actual.json`** diu quina versió és la vigent: `versio` (l'hora de la consulta més recent, que també és el nom de la carpeta), `consultat`, l'empremta de `procedencia.json` i de `resums.json`, i l'execució del workflow que va generar les dades. Es pot desar com a molt 60 segons en una memòria cau.
+- **`versions/<versio>/`** té `procedencia.json`, `resums.json` i cada JSON de la branca, byte a byte, i també `conjunts.json` i `conjunts/` amb els trossos que llegeix el servidor. La `verificacio` d'aquests trossos enllaça els fitxers de la mateixa versió, que no canvien. Durant 120 dies, el bucket no deixa sobreescriure ni esborrar res de `versions/`, tampoc amb la clau del workflow.
+- **`captures/` no hi és.** La branca continua sent l'arxiu complet i la base de les comprovacions de [institucions.md](institucions.md#com-comprovar-que-les-dades-són-de-la-font).
+
+Els fitxers es desen comprimits amb gzip, i Cloudflare els descomprimeix per a qui no ho demana. L'empremta és sempre la del fitxer sense comprimir:
+
+```sh
+curl -s https://dades.finestraoberta.cat/actual.json > actual.json
+V=$(jq -r .versio actual.json)
+curl -s "https://dades.finestraoberta.cat/versions/$V/procedencia.json" | sha256sum
+jq -r .procedencia_sha256 actual.json
+gh attestation verify actual.json --repo Gonvar/finestra-oberta \
+  --signer-workflow Gonvar/finestra-oberta/.github/workflows/dades.yml --source-ref refs/heads/main
+```
+
+Les dues empremtes han de coincidir, i `procedencia.json` té la seva pròpia atestació, com a la branca.
 
 ## Les versions a `dades.finestraoberta.cat`
 
@@ -88,7 +111,7 @@ Les dues empremtes han de coincidir, i `procedencia.json` té la seva pròpia at
 ## Límits
 
 - **Una resposta té com a molt 60.000 caràcters**, perquè hi càpiga al context d'un assistent. Si n'hi ha més, el servidor torna un error que diu com demanar-ne menys: un camí més concret o menys elements.
-- **Les dades són les de l'última publicació.** La data de cada font és a `fonts`. La web es torna a compilar després de cada publicació, i fins aleshores el servidor serveix les anteriors.
+- **Les dades són les de l'última publicació.** La data de cada font és a `fonts`.
 
 ## Com provar-lo
 

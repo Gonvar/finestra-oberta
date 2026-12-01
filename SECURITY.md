@@ -19,9 +19,9 @@ El que demana l'assistent sí que arriba a l'API oficial: per exemple, el nom d'
 
 El servidor de les dades publicades és a `https://finestraoberta.cat/mcp`, al mateix Worker de Cloudflare que serveix la web (vegeu [docs/dades-publicades.md](docs/dades-publicades.md)).
 
-- Només llegeix els fitxers que la web ja publica a `/dades/`, que són els de la branca `dades`. No consulta cap altra adreça, no té cap secret i no té autenticació, perquè no hi ha res privat.
+- Només llegeix els fitxers que la web ja publica a `/dades/` i, si n'hi ha una versió més nova, els de `dades.finestraoberta.cat`. No consulta cap altra adreça, no té cap secret i no té autenticació, perquè no hi ha res privat.
 - Les tres eines són de només lectura. No hi ha sessions: cada petició es respon sola.
-- El servidor no escriu cap registre. Cloudflare sí que registra cada petició a `/mcp` (vegeu més avall), però no el que demana l'assistent, que va dins del cos de la petició.
+- El servidor només escriu al registre quan no pot llegir `actual.json`. Cloudflare sí que registra cada petició a `/mcp` (vegeu més avall), però no el que demana l'assistent, que va dins del cos de la petició.
 - El que demana l'assistent (un nom de conjunt, un camí, unes paraules) arriba a Cloudflare, i no surt d'allà. No hi escriguis dades personals.
 
 ## Com es publica la web

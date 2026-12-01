@@ -171,9 +171,10 @@ jobs:
           key: web-node-modules-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ hashFiles('web/package.json', 'web/package-lock.json') }}
       - if: steps.toca.outputs.web == 'true' && steps.dependencies.outputs.cache-hit != 'true'
         run: npm ci
-      # Cloudflare construeix la web amb la branca dades tal com està publicada, que el workflow de
-      # dades només actualitza després de fusionar. La web ha de funcionar amb aquestes dades, encara
-      # que no tinguin els camps nous de la pull request. El prebuild les clona.
+      # Cloudflare construeix la web amb la versió de les dades que diu dades.finestraoberta.cat/actual.json,
+      # que el workflow de dades només actualitza després de fusionar. La web ha de funcionar amb aquestes
+      # dades, encara que no tinguin els camps nous de la pull request. El prebuild les baixa i en
+      # comprova les empremtes.
       - if: steps.toca.outputs.web == 'true'
         run: npm run build
       # Cloudflare no publica cap fitxer de més de 25 MiB, i ho diu en desplegar, després de fusionar.

@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { BRANCA, cataleg, trossos } from './mcp/dades.ts';
-import worker, { llancaWorkflow, WORKFLOWS } from './worker.ts';
+import { BRANCA, cataleg, DADES, trossos } from './mcp/dades.ts';
+import worker, { creaMcp, llancaWorkflow, WORKFLOWS } from './worker.ts';
 
 const procedencia = { data_consulta: '2026-11-23', fitxers: { 'govern.json': 'a'.repeat(64) } };
 const govern = {
@@ -13,7 +13,9 @@ const govern = {
   consellers: [{ nom: 'Persona U' }],
 };
 // Els fitxers que genera el build de la web.
+const COMPILADA = '2026-11-23T05:10:00.000Z';
 const fitxers: Record<string, unknown> = {
+  'versio.json': { versio: COMPILADA },
   'dades/govern.json': govern,
   'conjunts.json': cataleg(procedencia, () => govern, BRANCA),
   ...Object.fromEntries(
@@ -29,7 +31,7 @@ const env = {
   ASSETS: {
     fetch: async (request: Request) => {
       const { pathname } = new URL(request.url);
-      if (falla) return new Response('', { status: 500 });
+      if (falla && pathname !== '/versio.json') return new Response('', { status: 500 });
       demanats.push(pathname);
       const fitxer = pathname.slice(1);
       return fitxer in fitxers ? Response.json(fitxers[fitxer]) : new Response('', { status: 404 });
@@ -37,8 +39,42 @@ const env = {
   },
 };
 
+// dades.finestraoberta.cat, amb el punter a la versió compilada o a una de més nova.
+const NOVA = '2026-11-24T05:10:00.000Z';
+const governNou = { ...govern, consellers: [{ nom: 'Persona Dos' }] };
+const r2: Record<string, unknown> = {
+  'conjunts.json': cataleg(procedencia, () => governNou, `${DADES}/versions/${NOVA}`),
+  ...Object.fromEntries(
+    Object.entries(
+      trossos('govern', 'b'.repeat(64), governNou, '2026-11-24', `${DADES}/versions/${NOVA}`),
+    ).map(([cami, tros]) => [`conjunts/${cami}`, tros]),
+  ),
+};
+const punter = (versio: string) => ({
+  versio,
+  consultat: versio,
+  procedencia_sha256: 'c'.repeat(64),
+  resums_sha256: 'd'.repeat(64),
+  execucio: 'https://github.com/Gonvar/finestra-oberta/actions/runs/1',
+});
+let vigent = COMPILADA;
+let r2Caigut = false;
+const demanatsR2: string[] = [];
+let rellotge = 0;
+const mcp = creaMcp(
+  async (input) => {
+    const url = String(input);
+    demanatsR2.push(url.slice(DADES.length));
+    if (r2Caigut) return new Response('', { status: 503 });
+    if (url === `${DADES}/actual.json`) return Response.json(punter(vigent));
+    const fitxer = url.slice(`${DADES}/versions/${NOVA}/`.length);
+    return fitxer in r2 ? Response.json(r2[fitxer]) : new Response('', { status: 404 });
+  },
+  () => rellotge,
+);
+
 const crida = (body: object) =>
-  worker.fetch(
+  mcp(
     new Request('https://finestraoberta.cat/mcp', {
       method: 'POST',
       headers: {
@@ -69,6 +105,26 @@ test('un error intern no arriba a l’assistent amb els seus detalls', async () 
   assert.equal(result.content[0].text, 'Error intern en consultar la font.');
 });
 
+test('sense la versió de la compilació no tria d’on llegir', async () => {
+  const llegits: string[] = [];
+  const nou = creaMcp(
+    async (input) => {
+      llegits.push(String(input));
+      return Response.json(punter(NOVA));
+    },
+    () => 0,
+  );
+  const senseVersio = {
+    ...env,
+    ASSETS: { fetch: async () => new Response('', { status: 500 }) },
+  };
+  await assert.rejects(
+    nou(new Request('https://finestraoberta.cat/mcp', { method: 'POST' }), senseVersio),
+    /versio\.json ha respost 500/,
+  );
+  assert.deepEqual(llegits, [`${DADES}/actual.json`]);
+});
+
 test('les eines són només de lectura', async () => {
   const { result } = await missatge(await crida({ method: 'tools/list' }));
   assert.deepEqual(
@@ -91,10 +147,52 @@ test('una consulta llegeix els fitxers publicats i porta la font i la verificaci
   assert.equal(resposta.fonts.data_dades, '2026-09-29');
   assert.equal(resposta.verificacio.sha256, 'a'.repeat(64));
   assert.deepEqual(demanats, [
+    '/versio.json',
     '/conjunts.json',
     '/conjunts/govern.json',
     '/conjunts/govern/consellers.json',
   ]);
+});
+
+const consellers = async () =>
+  JSON.parse(
+    (
+      await missatge(
+        await crida({
+          method: 'tools/call',
+          params: { name: 'consultar', arguments: { conjunt: 'govern', cami: 'consellers.0' } },
+        }),
+      )
+    ).result.content[0].text,
+  );
+
+test('si actual.json va per davant de la compilació, llegeix la versió nova a R2, i el punter un cop per minut', async () => {
+  demanatsR2.length = 0;
+  rellotge += 60_000;
+  vigent = NOVA;
+  const resposta = await consellers();
+  assert.deepEqual(resposta.resultat, { nom: 'Persona Dos' });
+  assert.equal(resposta.verificacio.fitxer, `${DADES}/versions/${NOVA}/govern.json`);
+  await consellers();
+  assert.deepEqual(demanatsR2, [
+    '/actual.json',
+    `/versions/${NOVA}/conjunts.json`,
+    `/versions/${NOVA}/conjunts/govern.json`,
+    `/versions/${NOVA}/conjunts/govern/consellers.json`,
+  ]);
+  // Quan la web es torna a compilar, el punter torna a ser la versió dels seus propis fitxers.
+  rellotge += 60_000;
+  vigent = COMPILADA;
+  assert.deepEqual((await consellers()).resultat, { nom: 'Persona U' });
+});
+
+test('si R2 no respon, serveix les dades de la compilació', async () => {
+  rellotge += 60_000;
+  r2Caigut = true;
+  const resposta = await consellers();
+  r2Caigut = false;
+  assert.deepEqual(resposta.resultat, { nom: 'Persona U' });
+  assert.equal(resposta.verificacio.sha256, 'a'.repeat(64));
 });
 
 test('una cerca només d’espais no passa la validació', async () => {

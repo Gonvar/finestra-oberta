@@ -215,13 +215,14 @@ jobs:
             -m "Execució: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           git push origin dades
 
-  # Workers Builds només compila la web quan canvia main, i la web llegeix les dades en compilar-se.
-  # Sense aquest job, la web es quedaria amb les dades d'abans fins al canvi de codi següent. Va a part
-  # perquè, si Cloudflare falla, es pugui tornar a llançar sol: tornar a llançar `publica` no ho
-  # permetria, perquè les dades ja no serien més noves que les publicades.
+  # Workers Builds només compila la web quan canvia main, i la web llegeix les dades en compilar-se, de
+  # la versió que diu actual.json: per això espera `r2`. Sense aquest job, la web es quedaria amb les
+  # dades d'abans fins al canvi de codi següent. Va a part perquè, si Cloudflare falla, es pugui tornar
+  # a llançar sol: tornar a llançar `publica` no ho permetria, perquè les dades ja no serien més noves
+  # que les publicades.
   web:
     name: Torna a compilar la web
-    needs: publica
+    needs: [publica, r2]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     environment: dades

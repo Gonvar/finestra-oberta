@@ -8,6 +8,8 @@ import Avisos from '../components/Avisos.tsx';
 import Moviment from '../components/Moviment.astro';
 import { AMPLE, ALT } from '../previsualitzacio/pinta.ts';
 import { nomImatge, pagina } from '../dades/pagines.ts';
+import { versio } from '../dades/publicades.ts';
+import { DADES } from '../mcp/dades.ts';
 
 // Només la portada té el cercador; a la resta, el botó no obriria res.
 type Props = { cerca?: boolean };
@@ -60,7 +62,7 @@ const textImatge = [previsualitzacio.titol, previsualitzacio.destacat, previsual
     <Navegacio url={canonica} titol={titol} cerca={cerca} />
     <slot />
     <Peu />
-    <Avisos client:idle />
+    <Avisos client:idle versio={versio} punter={`${DADES}/actual.json`} />
     <Moviment />
   </body>
 </html>

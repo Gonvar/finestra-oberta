@@ -2,7 +2,7 @@
 // /mcp, el servidor MCP de les dades publicades, arriba a aquest codi (run_worker_first a
 // wrangler.jsonc). Els crons del Worker llancen la foto del transport i la lectura diària de les dades.
 import { createMcpHandler, type McpHttpHandler } from '@modelcontextprotocol/server';
-import { creaDades } from './mcp/dades.ts';
+import { creaDades, DADES, llegeixPunter } from './mcp/dades.ts';
 import { creaServidor } from './mcp/servidor.ts';
 
 type Env = {
@@ -44,25 +44,82 @@ export async function llancaWorkflow(fetchImpl: typeof fetch, token: string, wor
     );
 }
 
-// Un per Worker, perquè cada fitxer es llegeixi un sol cop: els fitxers de dades són a la mateixa
-// versió del Worker, i no canvien mentre viu.
-let handler: McpHttpHandler | undefined;
+/** El punter es torna a llegir com a molt cada minut, com el seu Cache-Control. */
+const VIDA_PUNTER = 60_000;
+
+/**
+ * El servidor MCP de /mcp, fixat a la versió de les dades que diu actual.json. Si és la de la
+ * compilació, llegeix els trossos de /conjunts/ de la mateixa web, que tenen el format del seu codi.
+ * Si el punter va per davant (la web es torna a compilar després de cada publicació, i fins que acaba,
+ * o si falla), els llegeix de la versió a dades.finestraoberta.cat. Cada versió té el seu servidor, i
+ * cada fitxer es llegeix un sol cop: una versió no canvia.
+ */
+export function creaMcp(fetchImpl: typeof fetch, ara: () => number) {
+  let compilada: Promise<string> | undefined;
+  let punter: { versio: Promise<string>; fins: number } | undefined;
+  let servidor: { versio: string; handler: McpHttpHandler } | undefined;
+
+  const vigent = async () => {
+    const resposta = await fetchImpl(`${DADES}/actual.json`);
+    if (!resposta.ok) throw new Error(`actual.json ha respost ${resposta.status}.`);
+    return llegeixPunter(await resposta.text()).versio;
+  };
+
+  return async (request: Request, env: Env) => {
+    const assets = async (cami: string) => {
+      const resposta = await env.ASSETS.fetch(new Request(new URL(`/${cami}`, request.url)));
+      if (!resposta.ok) throw new Error(`/${cami} ha respost ${resposta.status}.`);
+      return resposta.text();
+    };
+    if (compilada === undefined) {
+      const llegida = assets('versio.json').then(
+        (text) => (JSON.parse(text) as { versio: string }).versio,
+      );
+      // Un error de lectura no es desa: la petició següent ho torna a provar.
+      llegida.catch(() => {
+        if (compilada === llegida) compilada = undefined;
+      });
+      compilada = llegida;
+    }
+    const versioCompilada = compilada;
+    if (punter === undefined || ara() >= punter.fins)
+      punter = { versio: vigent(), fins: ara() + VIDA_PUNTER };
+    let versio: string;
+    try {
+      versio = await punter.versio;
+    } catch (error) {
+      // Si R2 no respon, es serveixen les dades de la compilació, que porten les seves dates: no és
+      // una dada inventada, i l'error queda als registres del Worker.
+      console.error(error);
+      punter = undefined;
+      versio = await versioCompilada;
+    }
+    if (servidor === undefined || servidor.versio !== versio) {
+      const llegeix =
+        versio === (await versioCompilada)
+          ? assets
+          : async (cami: string) => {
+              const url = `${DADES}/versions/${versio}/${cami}`;
+              const resposta = await fetchImpl(url);
+              if (!resposta.ok) throw new Error(`${url} ha respost ${resposta.status}.`);
+              return resposta.text();
+            };
+      // Sense comprovació d'Origin ni de Host: el servidor és públic, no té sessions ni credencials
+      // i només llegeix fitxers que ja són públics. Una pàgina d'un altre lloc no hi pot aconseguir
+      // res que no pugui descarregar directament.
+      const dades = creaDades(llegeix);
+      servidor = { versio, handler: createMcpHandler(() => creaServidor(dades)) };
+    }
+    return servidor.handler.fetch(request);
+  };
+}
+
+const mcp = creaMcp((input, init) => fetch(input, init), Date.now);
 
 export default {
   async fetch(request: Request, env: Env) {
     if (new URL(request.url).pathname !== '/mcp') return env.ASSETS.fetch(request);
-    if (!handler) {
-      const dades = creaDades(async (cami) => {
-        const resposta = await env.ASSETS.fetch(new Request(new URL(`/${cami}`, request.url)));
-        if (!resposta.ok) throw new Error(`/${cami} ha respost ${resposta.status}.`);
-        return resposta.text();
-      });
-      // Sense comprovació d'Origin ni de Host: el servidor és públic, no té sessions ni credencials
-      // i només llegeix fitxers que la web ja publica. Una pàgina d'un altre lloc no hi pot
-      // aconseguir res que no pugui descarregar directament.
-      handler = createMcpHandler(() => creaServidor(dades));
-    }
-    return handler.fetch(request);
+    return mcp(request, env);
   },
 
   async scheduled(controller: { cron: string }, env: Env) {
