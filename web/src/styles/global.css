@@ -153,7 +153,9 @@ main > .seccio:not(.targeta):nth-child(even of .seccio) {
 }
 
 /* Sobre la franja blanca, les peces blanques s'inverteixen per no fondre-s'hi. */
-main > .seccio:not(.targeta):nth-child(even of .seccio) :is(.targeta, .grup, .institucio, .xifres > *) {
+main
+  > .seccio:not(.targeta):nth-child(even of .seccio)
+  :is(.targeta, .grup, .institucio, .xifres > *) {
   background: var(--bg);
 }
 
