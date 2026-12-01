@@ -21,8 +21,4 @@ jobs:
           mkdir pdf
           for id in 3914485 3469717 3291362; do curl -sSf -o pdf/$id.pdf "https://www.parlament.cat/api/siapcerca/v1/document?id_document=$id"; done
           ls -l pdf
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: pdf
-          path: pdf/
-          retention-days: 1
+      - run: for f in pdf/*.pdf; do echo "INICI $f"; gzip -c $f | base64 -w 0; echo; echo "FI $f"; done
