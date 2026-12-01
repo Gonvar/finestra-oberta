@@ -4,6 +4,7 @@
 import '../styles/global.css';
 import Navegacio from '../components/Navegacio.astro';
 import Peu from '../components/Peu.astro';
+import BarraLateral from '../components/BarraLateral.astro';
 import Avisos from '../components/Avisos.tsx';
 import Moviment from '../components/Moviment.astro';
 import { AMPLE, ALT } from '../previsualitzacio/pinta.ts';
@@ -60,8 +61,13 @@ const textImatge = [previsualitzacio.titol, previsualitzacio.destacat, previsual
   <body>
     <a class="salta" href="#principal">Salta al contingut</a>
     <Navegacio url={canonica} titol={titol} cerca={cerca} />
-    <slot />
-    <Peu />
+    <div class="marc">
+      <BarraLateral />
+      <div class="marc-contingut">
+        <slot />
+        <Peu />
+      </div>
+    </div>
     <Avisos client:idle versio={versio} punter={`${DADES}/actual.json`} />
     <Moviment />
   </body>
