@@ -32,7 +32,8 @@ export const PROCEDIMENTS: Record<string, string> = {
     'Contractes donats directament a una empresa que la font no classifica com a menors. La font no en dona més detall.',
   'Licitació amb negociació':
     "S'anuncia, les empreses seleccionades fan ofertes i després l'Administració en negocia les condicions. La llei només ho permet en casos concrets.",
-  'Concurs de projectes': "Un concurs per triar un projecte, com el d'un edifici o d'un espai públic.",
+  'Concurs de projectes':
+    "Un concurs per triar un projecte, com el d'un edifici o d'un espai públic.",
 };
 
 export const SENSE_PROCEDIMENT = 'Sense procediment';
@@ -75,7 +76,9 @@ export function resum(files: Fila[]) {
     total.import += f.import;
   }
   if (total.contractes > 0 && total.import <= 0)
-    throw new Error('contractes.json té contractes però cap import: les parts dels diners no tindrien sentit.');
+    throw new Error(
+      'contractes.json té contractes però cap import: les parts dels diners no tindrien sentit.',
+    );
   const amb = (grups: Grup[]) =>
     grups
       .sort((a, b) => b.import - a.import)

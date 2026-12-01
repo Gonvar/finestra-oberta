@@ -1,11 +1,12 @@
 // El Worker de la web: Cloudflare serveix els fitxers que genera Astro sense passar per aquí, i només
-// /mcp, el servidor MCP de les dades publicades, arriba a aquest codi (run_worker_first a
-// wrangler.jsonc). Els crons del Worker llancen la foto del transport i la lectura diària de les dades.
+// /mcp, el servidor MCP de les dades publicades, i /suggeriments, la bústia de la portada, arriben a
+// aquest codi (run_worker_first a wrangler.jsonc). Els crons del Worker llancen la foto del transport i la lectura diària de les dades.
 import { createMcpHandler, type McpHttpHandler } from '@modelcontextprotocol/server';
 import { creaDades, DADES, llegeixPunter } from './mcp/dades.ts';
 import { creaServidor } from './mcp/servidor.ts';
+import { rebSuggeriment, type EnvSuggeriments } from './suggeriments.ts';
 
-type Env = {
+type Env = EnvSuggeriments & {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
   /** Un token de GitHub que només pot llançar els workflows d'aquest repositori. */
   GITHUB_TOKEN: string;
@@ -118,7 +119,17 @@ const mcp = creaMcp((input, init) => fetch(input, init), Date.now);
 
 export default {
   async fetch(request: Request, env: Env) {
-    if (new URL(request.url).pathname !== '/mcp') return env.ASSETS.fetch(request);
+    const { pathname } = new URL(request.url);
+    if (pathname === '/suggeriments') {
+      try {
+        return await rebSuggeriment(request, env, fetch);
+      } catch (error) {
+        // El detall queda als registres del Worker; a qui escriu només li cal saber que no ha anat.
+        console.error(error);
+        return Response.json({ error: 'servidor' }, { status: 502 });
+      }
+    }
+    if (pathname !== '/mcp') return env.ASSETS.fetch(request);
     return mcp(request, env);
   },
 

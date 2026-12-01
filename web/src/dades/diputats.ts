@@ -17,7 +17,9 @@ export type Fitxa = {
   fitxa: string;
   carrecs: Carrec[];
   biografia?: Biografia;
-  rendes?: Declaracio & { anualitats: { any: number; conceptes: { concepte: string; import: number }[] }[] };
+  rendes?: Declaracio & {
+    anualitats: { any: number; conceptes: { concepte: string; import: number }[] }[];
+  };
   declaracions: Declaracio[];
   compromisos: { titol: string; url: string }[];
   agenda: { url: string; actes: Acte[] };

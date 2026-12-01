@@ -142,7 +142,10 @@ test('la setmana va de dilluns a diumenge, també quan el dia és diumenge', () 
 });
 
 test('compta els actes de cada institució cada dia de la setmana, sense els desconvocats', () => {
-  const desconvocat = { ...parlament('2026-11-24', 'Comissió', '12:00'), desconvocat: '2026-11-20' };
+  const desconvocat = {
+    ...parlament('2026-11-24', 'Comissió', '12:00'),
+    desconvocat: '2026-11-20',
+  };
   const { propers, fets } = ordena(
     agenda(
       [govern('2026-11-22', '09:00', 'Visita'), govern('2026-11-23', '10:00', 'Acte')],

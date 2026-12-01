@@ -3,7 +3,12 @@ import { test } from 'node:test';
 import { enllacWeb, llistesObertes } from './municipis.ts';
 
 // Candidatures sintètiques, amb la forma de dades/eleccions-municipals.json.
-const candidatura = (sigles: string, regidors: number) => ({ sigles, vots: 10, percentatge: 10, regidors });
+const candidatura = (sigles: string, regidors: number) => ({
+  sigles,
+  vots: 10,
+  percentatge: 10,
+  regidors,
+});
 
 test('amb 5 regidors o menys es vota amb llistes obertes', () => {
   assert.equal(llistesObertes([candidatura('A', 3), candidatura('B', 2)]), true);

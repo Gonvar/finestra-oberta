@@ -67,7 +67,13 @@ test('un acte desconvocat no compta, tampoc com a reunió amb un grup d’inter�
 test('les rendes són les de l’any més recent, encara que la pàgina no vagi en ordre', () => {
   const r = rendesDarrerAny(
     fitxa([
-      { any: 2025, conceptes: [{ concepte: 'Indemnització', import: 100 }, { concepte: 'Dietes', import: 20.5 }] },
+      {
+        any: 2025,
+        conceptes: [
+          { concepte: 'Indemnització', import: 100 },
+          { concepte: 'Dietes', import: 20.5 },
+        ],
+      },
       { any: 2024, conceptes: [{ concepte: 'Indemnització', import: 90 }] },
     ]),
   );
@@ -78,7 +84,15 @@ test('una fila de total a les rendes atura el build en lloc de sumar-se dues veg
   assert.throws(
     () =>
       rendesDarrerAny(
-        fitxa([{ any: 2025, conceptes: [{ concepte: 'Sou', import: 10 }, { concepte: 'Total', import: 10 }] }]),
+        fitxa([
+          {
+            any: 2025,
+            conceptes: [
+              { concepte: 'Sou', import: 10 },
+              { concepte: 'Total', import: 10 },
+            ],
+          },
+        ]),
       ),
     /fila de total/,
   );

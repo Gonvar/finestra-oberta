@@ -1,0 +1,29 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import Bustia from '../components/Bustia.tsx';
+import '../styles/subpagines.css';
+import '../styles/pagines-text.css';
+import { REPO } from '../dades/portada.ts';
+---
+
+<Pagina>
+  <main class="contingut" id="principal">
+    <section class="capcalera" aria-labelledby="titol">
+      <p class="avantitol entra">Sobre el web</p>
+      <h1 id="titol" class="entra" style="--ordre: 1">Bústia de suggeriments</h1>
+      <p class="entradeta entra" style="--ordre: 2">No cal cap compte.</p>
+    </section>
+
+    <Bustia client:load repo={REPO} />
+
+    <section class="seccio prosa" aria-labelledby="que-fem">
+      <h2 id="que-fem">Què en fem</h2>
+      <p>
+        Cada suggeriment es converteix en una <i lang="en">issue</i> pública del <a href={REPO}>repositori del web</a>,
+        on hi pots seguir què en fem. Si és una dada equivocada, la comprovem amb la font oficial, com expliquem a <a
+          href="/correccions/">Avisa d'un error</a
+        >.
+      </p>
+    </section>
+  </main>
+</Pagina>
