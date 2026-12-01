@@ -54,6 +54,13 @@ test('colorsRodalies: un color que no és hexadecimal és un error', () => {
   );
 });
 
+test('colorsRodalies: una ruta amb el color buit no en dona cap a la línia', () => {
+  assert.deepEqual(colorsRodalies(`${ROUTES}\n51T0006R7  ,R7  ,A-B,2,      ,FFFFFF`), {
+    R1: '#7DBCEC',
+    R2N: '#D0DF00',
+  });
+});
+
 test('colorsRodalies: sense cap línia del nucli 51 és un error', () => {
   assert.throws(() => colorsRodalies(ROUTES.split('\r\n').slice(0, 1).join('\n')), SourceError);
 });
@@ -74,10 +81,22 @@ test('construirColorsLinies: Rodalies del GTFS de Renfe i FGC de gtfs_routes', a
         { route_short_name: 'S1', route_color: 'EF7900' },
         { route_short_name: 'S1', route_color: 'EF7900' },
         { route_short_name: 'BusX', route_color: null },
+        { route_short_name: 'L9', route_color: '' },
       ]);
     throw new Error(`URL inesperada: ${url}`);
   };
   const colors = await construirColorsLinies(fetchFals);
   assert.deepEqual(colors.rodalies, { R1: '#7DBCEC', R2N: '#D0DF00' });
   assert.deepEqual(colors.fgc, { S1: '#EF7900' });
+});
+
+test('construirColorsLinies: dos colors d’FGC per a la mateixa línia són un error', async () => {
+  const fetchFals: Fetch = async (input) =>
+    String(input) === GTFS_RENFE
+      ? new Response(zip('routes.txt', ROUTES))
+      : Response.json([
+          { route_short_name: 'S1', route_color: 'EF7900' },
+          { route_short_name: 'S1', route_color: '000000' },
+        ]);
+  await assert.rejects(construirColorsLinies(fetchFals), SourceError);
 });

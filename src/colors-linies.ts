@@ -3,8 +3,9 @@
 // transport. Els logotips de Rodalies i d'FGC són marques dels operadors i no es reprodueixen: el
 // distintiu és el codi de la línia sobre el seu color oficial.
 import { inflateRawSync } from 'node:zlib';
-import { getBytes, getJson, SourceError, type Fetch } from './comun.ts';
+import { getBytes, SourceError, type Fetch } from './comun.ts';
 import { FGC, NUCLI_RODALIES } from './operadors.ts';
+import { exportFgc } from './transport.ts';
 
 /** El GTFS de rodalies de tot l'Estat que publica Renfe a data.renfe.com. */
 export const GTFS_RENFE = 'https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip';
@@ -38,8 +39,12 @@ export function fitxerZip(zip: Uint8Array, nom: string) {
 
 const COLOR = /^[0-9A-Fa-f]{6}$/;
 
-/** Afegeix el color d'una línia. Dues rutes de la mateixa línia amb colors diferents són un error. */
+/**
+ * Afegeix el color d'una línia. GTFS permet deixar el color buit: la línia no en té, i el distintiu va
+ * en tinta. Dues rutes de la mateixa línia amb colors diferents són un error.
+ */
 function afegeix(colors: Record<string, string>, linia: string, color: string, operador: string) {
+  if (color.trim() === '') return;
   if (!COLOR.test(color))
     throw new SourceError(
       `${operador} publica un color que no s'entén per a la ${linia}: ${color}.`,
@@ -84,14 +89,10 @@ type RutaFgc = { route_short_name: string; route_color: string | null };
 export async function construirColorsLinies(fetchImpl: Fetch) {
   const [zip, rutesFgc] = await Promise.all([
     getBytes(fetchImpl, GTFS_RENFE),
-    getJson<RutaFgc[]>(
-      fetchImpl,
-      `${FGC}/gtfs_routes/exports/json?${new URLSearchParams({ select: 'route_short_name,route_color' })}`,
-    ),
+    exportFgc<RutaFgc>(fetchImpl, 'gtfs_routes', { select: 'route_short_name,route_color' }),
   ]);
   const routes = new TextDecoder('utf-8', { fatal: true }).decode(fitxerZip(zip, 'routes.txt'));
   const fgc: Record<string, string> = {};
-  // Una línia d'FGC sense color al GTFS no en té: el distintiu va en tinta, com abans.
   for (const r of rutesFgc)
     if (r.route_color !== null) afegeix(fgc, r.route_short_name, r.route_color, 'FGC');
   return {

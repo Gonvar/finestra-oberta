@@ -198,7 +198,11 @@ export async function avisosRodalies(fetchImpl: Fetch) {
 type Meta = { metas: { default: { data_processed: string; title: string } } };
 
 /** Les files d'un conjunt d'FGC. L'export no té el límit de 100 files de /records. */
-function exportFgc<T>(fetchImpl: Fetch, conjunt: string, params: Record<string, string> = {}) {
+export function exportFgc<T>(
+  fetchImpl: Fetch,
+  conjunt: string,
+  params: Record<string, string> = {},
+) {
   return getJson<T[]>(fetchImpl, `${FGC}/${conjunt}/exports/json?${new URLSearchParams(params)}`);
 }
 async function dataFgc(fetchImpl: Fetch, conjunt: string) {
