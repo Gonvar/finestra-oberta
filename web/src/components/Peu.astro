@@ -1,48 +1,5 @@
 ---
-const grups = [
-  {
-    titol: 'Entén',
-    enllacos: [
-      { nom: 'Com funciona', href: '/com-funciona/' },
-      { nom: 'Govern', href: '/govern/' },
-      { nom: 'Alts càrrecs i sous', href: '/govern/carrecs/' },
-      { nom: 'Parlament', href: '/parlament/' },
-      { nom: 'Municipis', href: '/municipis/' },
-    ],
-  },
-  {
-    titol: 'Segueix',
-    enllacos: [
-      { nom: 'Agenda', href: '/agenda/' },
-      { nom: 'Què ha decidit el Parlament', href: '/parlament/decisions/' },
-      { nom: 'Transport', href: '/transport/' },
-    ],
-  },
-  {
-    titol: 'Serveis',
-    enllacos: [
-      { nom: 'Ajuts oberts', href: '/ajuts/' },
-      { nom: 'Feina pública', href: '/feina-publica/' },
-    ],
-  },
-  {
-    titol: 'Diners',
-    enllacos: [
-      { nom: 'Pressupost', href: '/pressupost/' },
-      { nom: 'Contractes', href: '/contractes/' },
-      { nom: 'Totes les dades', href: '/dades/' },
-    ],
-  },
-  {
-    titol: 'Sobre el web',
-    enllacos: [
-      { nom: "D'on surten les dades", href: '/metodologia/' },
-      { nom: "Avisa d'un error", href: '/correccions/' },
-      { nom: 'Privadesa', href: '/privadesa/' },
-      { nom: 'Avís legal', href: '/avis-legal/' },
-    ],
-  },
-];
+import { grups } from '../dades/navegacio.ts';
 ---
 
 <footer class="peu">
@@ -89,7 +46,7 @@ const grups = [
 
   @media (min-width: 48em) {
     .graella {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
     }
   }
 

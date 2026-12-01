@@ -1,5 +1,6 @@
 ---
 import Comparteix from './Comparteix.tsx';
+import LlistaSeccions from './LlistaSeccions.astro';
 
 // L'enllaç de cerca és fora de l'illa de React perquè la barra es pinti sense esperar JavaScript;
 // l'illa del cercador escolta l'esdeveniment que envia. Només la portada porta l'illa, perquè la
@@ -7,19 +8,6 @@ import Comparteix from './Comparteix.tsx';
 type Props = { url: string; titol: string; cerca: boolean };
 const { url, titol, cerca } = Astro.props;
 
-// `tambe`: les pàgines que pertanyen a la secció encara que no comencin per la seva ruta, perquè
-// la barra digui sempre on ets. L'agenda és del Govern i del Parlament alhora: no porta color.
-const seccions = [
-  { nom: 'Com funciona', href: '/com-funciona/', color: 'ciu', tambe: ['/ajuts/', '/feina-publica/', '/transport/'] },
-  { nom: 'Govern', href: '/govern/', color: 'gov', tambe: [] },
-  { nom: 'Parlament', href: '/parlament/', color: 'par', tambe: [] },
-  { nom: 'Municipis', href: '/municipis/', color: 'mun', tambe: [] },
-  { nom: 'Diners', href: '/pressupost/', color: 'dad', tambe: ['/contractes/', '/dades/'] },
-  { nom: 'Agenda', href: '/agenda/', color: undefined, tambe: [] },
-];
-const actual = decodeURI(Astro.url.pathname).replace(/\/?$/, '/');
-const esActual = (s: { href: string; tambe: string[] }) =>
-  [s.href, ...s.tambe].some((ruta) => actual.startsWith(ruta));
 ---
 
 <header class="nav">
@@ -33,20 +21,6 @@ const esActual = (s: { href: string; tambe: string[] }) =>
       </svg>
       Finestra Oberta
     </a>
-
-    <nav aria-label="Seccions" class="seccions">
-      <ul>
-        {
-          seccions.map((s) => (
-            <li>
-              <a href={s.href} class={s.color && `c-${s.color}`} aria-current={esActual(s) ? 'page' : undefined}>
-                {s.nom}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
 
     <div class="accions">
       {
@@ -85,30 +59,22 @@ const esActual = (s: { href: string; tambe: string[] }) =>
   </div>
 
   <div id="menu" popover class="menu">
+    <div class="menu-cap">
+      <span class="menu-titol">Menú</span>
+      <button
+        type="button"
+        class="icona-boto"
+        popovertarget="menu"
+        popovertargetaction="hide"
+        aria-label="Tanca el menú"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m3.5 3.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
     <nav aria-label="Menú">
-      <ul>
-        {
-          seccions.map((s) => (
-            <li>
-              <a href={s.href} class={s.color && `c-${s.color}`} aria-current={esActual(s) ? 'page' : undefined}>
-                <span class="quadret" aria-hidden="true" />
-                {s.nom}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <ul class="menu-secundari">
-        <li><a href="/govern/carrecs/">Alts càrrecs i sous</a></li>
-        <li><a href="/parlament/decisions/">Què ha decidit el Parlament</a></li>
-        <li><a href="/ajuts/">Ajuts oberts</a></li>
-        <li><a href="/feina-publica/">Feina pública</a></li>
-        <li><a href="/contractes/">Contractes públics</a></li>
-        <li><a href="/transport/">Transport</a></li>
-        <li><a href="/dades/">Totes les dades</a></li>
-        <li><a href="/#ia">Per a la IA</a></li>
-        <li><a href="https://github.com/Gonvar/finestra-oberta">Contribueix</a></li>
-      </ul>
+      <LlistaSeccions />
     </nav>
     <button type="button" class="tanca" popovertarget="menu" popovertargetaction="hide">Tanca</button>
   </div>
@@ -151,6 +117,13 @@ const esActual = (s: { href: string; tambe: string[] }) =>
     gap: 1rem;
   }
 
+  /* A l'escriptori, la barra fa tota l'amplada, alineada amb la barra lateral. */
+  @media (min-width: 62em) {
+    .nav-interior {
+      max-width: none;
+    }
+  }
+
   .marca {
     display: inline-flex;
     align-items: center;
@@ -177,71 +150,6 @@ const esActual = (s: { href: string; tambe: string[] }) =>
   @media (hover: hover) and (pointer: fine) {
     .marca:hover .logotip {
       transform: rotate(-8deg);
-    }
-  }
-
-  ul {
-    display: flex;
-    align-items: center;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .seccions {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-  }
-
-  .seccions ul {
-    gap: 0.125rem;
-  }
-
-  .seccions a {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 0.75rem;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    color: var(--ink-2);
-    text-decoration: none;
-    border-radius: 999px;
-  }
-
-  .seccions a:hover {
-    color: var(--ink);
-  }
-
-  /* La secció on ets: una línia del color de la institució. */
-  .seccions a::after {
-    content: '';
-    position: absolute;
-    left: 0.75rem;
-    right: 0.75rem;
-    bottom: 6px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--color, var(--ink));
-    transform: scaleX(0);
-    transition: transform var(--t-bloc) var(--ease-out);
-  }
-
-  .seccions a[aria-current='page'] {
-    color: var(--ink);
-  }
-
-  .seccions a[aria-current='page']::after {
-    transform: scaleX(1);
-  }
-
-  /* En una pantalla tàctil, el toc deixaria la línia dibuixada, com si fos la secció on ets. */
-  @media (hover: hover) and (pointer: fine) {
-    .seccions a:hover::after {
-      transform: scaleX(1);
     }
   }
 
@@ -287,18 +195,10 @@ const esActual = (s: { href: string; tambe: string[] }) =>
     height: 1rem;
   }
 
-  /* El menú desplegable només fa falta quan les seccions no hi caben. */
-  .menu-boto {
-    display: none;
-  }
-
-  @media (max-width: 61.9375em) {
-    .seccions {
-      display: none;
-    }
-
+  /* A l'escriptori, les seccions són a la barra lateral; el menú és per a les pantalles estretes. */
+  @media (min-width: 62em) {
     .menu-boto {
-      display: inline-flex;
+      display: none;
     }
   }
 
@@ -326,10 +226,12 @@ const esActual = (s: { href: string; tambe: string[] }) =>
   .menu {
     inset: 0 0 auto 0;
     width: 100%;
-    max-height: 100dvh;
+    /* Sota el menú sempre queda una franja de pàgina: tocar-la també el tanca. */
+    max-height: calc(100dvh - 4rem);
     overflow-y: auto;
+    overscroll-behavior: contain;
     margin: 0;
-    padding: max(1rem, env(safe-area-inset-top)) var(--marge-d) 1.5rem var(--marge-e);
+    padding: 0 var(--marge-d) 1.5rem var(--marge-e);
     border: 0;
     border-radius: 0 0 var(--r-l) var(--r-l);
     background: var(--bg);
@@ -375,42 +277,28 @@ const esActual = (s: { href: string; tambe: string[] }) =>
     }
   }
 
-  .menu ul {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .menu a {
+  /* La creu de tancar es queda a dalt mentre es desplaça la llista. */
+  .menu-cap {
+    position: sticky;
+    top: 0;
+    z-index: 1;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    min-height: 52px;
-    padding: 0 0.25rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    justify-content: space-between;
+    padding: max(0.5rem, env(safe-area-inset-top)) 0 0.5rem 0.75rem;
+    margin-bottom: 0.5rem;
+    background: var(--bg);
+    box-shadow: 0 1px 0 var(--hair);
+  }
+
+  .menu-titol {
+    font-weight: 650;
     color: var(--ink);
-    text-decoration: none;
-    box-shadow: inset 0 -1px 0 var(--hair);
   }
 
-  .quadret {
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: 3px;
-    background: var(--color, var(--ink));
-  }
-
-  .menu-secundari {
-    margin-top: 1rem !important;
-  }
-
-  .menu .menu-secundari a {
-    min-height: 44px;
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--ink-2);
-    box-shadow: none;
+  /* Al menú del mòbil, la lletra de la llista és la del text: s'ha de llegir i tocar bé. */
+  .menu :global(.llista-seccions a) {
+    font-size: 1.0625rem;
   }
 
   .tanca {
