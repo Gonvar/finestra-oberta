@@ -110,7 +110,7 @@ test('el lector de PDF treu el text de cada pàgina en ordre, amb els accents de
   const linies = liniesDelPdf(
     pdf([
       ['Moci\\363 sobre l\\222habitatge', 'Comen\\347a la votaci\\363.'],
-      ['Modi\\036caci\\363 de\\037la llei'],
+      ['Modi\\036caci\\363 de\\037la llei', 'L\x92Ajuntament'],
     ]),
     'prova',
   );
@@ -118,6 +118,7 @@ test('el lector de PDF treu el text de cada pàgina en ordre, amb els accents de
     'Moció sobre l’habitatge',
     'Comença la votació.',
     'Modificació de la llei',
+    'L’Ajuntament',
   ]);
   assert.throws(() => liniesDelPdf(new Uint8Array([1, 2, 3]), 'prova'), SourceError);
 });
@@ -128,6 +129,11 @@ test('el text del Diari treu les capçaleres de pàgina, ajunta els mots partits
   assert.match(text, /3 abstencions\./);
   assert.doesNotMatch(text, /DSPC-P 122/);
   assert.match(text, /Moció sobre els trens ⟦302-00001\/15⟧ El president/);
+  // Un mot partit entre dues pàgines: la capçalera va entre el guionet i la resta del mot.
+  assert.deepEqual(textDelDiari(['impor', '-', ...capcalera(5), 'tància']), {
+    text: 'importància',
+    pagines: [5],
+  });
   // Els Diaris de les primeres sessions no tenen la línia de la sessió a la capçalera.
   assert.deepEqual(textDelDiari(['DSPC-P 4', '25 de juliol de 2024', '8', 'Sessió 4']), {
     text: 'Sessió 4',
@@ -218,7 +224,7 @@ test('un recompte que la frase no diu és null, no zero, i una frase que no quad
   );
 });
 
-test('el recompte amb nombres en lletres, la frase «El resultat…», la correcció i el resultat de la frase següent', () => {
+test('el recompte amb nombres en lletres, la frase «El resultat…», la correcció, el resultat de la frase següent i una votació sense «Comença»', () => {
   const votacions = llegirVotacions(
     [
       'Decret llei 4/2026 ⟦203-00033/15⟧ Passem a la votació sobre la validació del Decret llei 4/2026.',
@@ -228,6 +234,8 @@ test('el recompte amb nombres en lletres, la frase «El resultat…», la correc
       'Moció sobre els trens ⟦302-00001/15⟧ Votem els punts 2. b , 2. c i 3. Comença la votació.',
       'Molt bé. Per tant, el resultat de la votació ha estat el següent: 70 vots en contra, 60 vots a favor i cap abstenció.',
       'Vist el resultat de la votació, aquesta moció ha estat rebutjada.',
+      // Sense «Comença la votació.», però amb «Votem»: és una altra votació, no una correcció.
+      'Votem el punt 4. Aquest punt ha estat aprovat per 100 vots a favor, 30 vots en contra i cap abstenció.',
     ].join(' '),
     'prova',
   );
@@ -250,13 +258,22 @@ test('el recompte amb nombres en lletres, la frase «El resultat…», la correc
         2,
       ],
       ['302-00001/15', 'Votem els punts 2. b , 2. c i 3.', 'rebutjat', 60, 70, 0],
+      ['302-00001/15', null, 'aprovat', 100, 30, 0],
     ],
   );
   assert.match(votacions[0]!.text, /110 vots a favor.*computant aquest vot, seria 111/);
 });
 
-test('les pàgines desordenades són un error: el text es llegiria barrejat', () => {
-  assert.throws(() => llegirDiari(pdf(DIARI, [0, 2, 1]), 'DSPC-P 122'), /no surten en ordre/);
+test('les pàgines desordenades o que falten són un error: el text es llegiria barrejat o incomplet', () => {
+  assert.throws(
+    () => llegirDiari(pdf(DIARI, [0, 2, 1]), 'DSPC-P 122'),
+    /no surten totes i en ordre/,
+  );
+  // Una pàgina que falta també: se'n perdrien les votacions.
+  assert.throws(
+    () => llegirDiari(pdf([DIARI[0]!, DIARI[2]!]), 'DSPC-P 122'),
+    /no surten totes i en ordre/,
+  );
 });
 
 // El cercador d'APEX: la pàgina amb el formulari i la resposta del POST amb la taula.

@@ -74,6 +74,7 @@ export const FONTS = {
   }),
   iniciatives: async (fetchImpl: Fetch, avui: string, pausaMs: number) => ({
     'iniciatives.json': await construirIniciatives(fetchImpl, avui, pausaMs),
+  }),
   votacions: async (fetchImpl: Fetch, avui: string, pausaMs: number) => ({
     'votacions.json': await construirVotacions(fetchImpl, avui, pausaMs),
   }),

@@ -8,7 +8,10 @@
 import { constants, inflateRawSync } from 'node:zlib';
 import { SourceError } from './comun.ts';
 
-const LATIN1 = new TextDecoder('latin1');
+// Un caràcter per byte, sense canviar-ne cap: TextDecoder('latin1') és en realitat windows-1252, que
+// converteix els bytes 0x80–0x9F en caràcters de més d'un byte.
+const bytesEnText = (bytes: Uint8Array) =>
+  Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString('latin1');
 /** El caràcter de cada byte en WinAnsi (cp1252), la codificació si el tipus de lletra no en diu cap altra. */
 const WINANSI = [
   ...new TextDecoder('windows-1252').decode(Uint8Array.from({ length: 256 }, (_, i) => i)),
@@ -120,7 +123,7 @@ function objectes(pdf: string, bytes: Uint8Array, nom: string) {
   }
   for (const flux of fluxos.values()) {
     if (!/\/Type\s*\/ObjStm\b/.test(flux.dic)) continue;
-    const contingut = LATIN1.decode(descomprimeix(flux, nom));
+    const contingut = bytesEnText(descomprimeix(flux, nom));
     const primer = Number(valor(flux.dic, 'First'));
     const parells = contingut.slice(0, primer).trim().split(/\s+/).map(Number);
     for (let i = 0; i < parells.length; i += 2) {
@@ -252,7 +255,7 @@ function textDelFlux(
  * línies buides no hi són, i els espais seguits (també els no separables) en són un de sol.
  */
 export function liniesDelPdf(bytes: Uint8Array, nom: string) {
-  const pdf = LATIN1.decode(bytes);
+  const pdf = bytesEnText(bytes);
   if (!pdf.startsWith('%PDF-')) throw new SourceError(`${nom} no és un PDF.`);
   const { dics, fluxos } = objectes(pdf, bytes, nom);
   const resol = (v: string | null) => {
@@ -290,13 +293,12 @@ export function liniesDelPdf(bytes: Uint8Array, nom: string) {
   };
   // Els recursos d'una pàgina poden ser a la pàgina o heretats del node de l'arbre que la conté.
   const recursosDe = (dic: string) => {
-    for (
-      let actual: string | null = dic;
-      actual !== null;
-      actual = resol(valor(actual, 'Parent'))
-    ) {
+    let actual: string | null = dic;
+    for (let nivell = 0; actual !== null; nivell++) {
+      if (nivell > 32) throw new SourceError(`${nom} té un arbre de pàgines circular.`);
       const recursos = resol(valor(actual, 'Resources'));
       if (recursos !== null) return recursos;
+      actual = resol(valor(actual, 'Parent'));
     }
     return null;
   };
@@ -319,7 +321,7 @@ export function liniesDelPdf(bytes: Uint8Array, nom: string) {
       const propis = resol(valor(formulari.dic, 'Resources'));
       return llegeix(objecte, propis === null ? recursos : propis);
     };
-    const text = textDelFlux(LATIN1.decode(descomprimeix(flux, nom)), fontsDe(recursos), dibuixa);
+    const text = textDelFlux(bytesEnText(descomprimeix(flux, nom)), fontsDe(recursos), dibuixa);
     dibuixant.delete(num);
     return text;
   };

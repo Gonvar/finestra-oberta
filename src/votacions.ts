@@ -125,14 +125,17 @@ export function llegirResultats(html: string) {
     if (pdf === null) throw new SourceError(`${titol} no té l'enllaç al PDF.`);
     if (!/^DSPC-P \d+$/.test(titol))
       throw new SourceError(`Un resultat no és un Diari del Ple: ${titol}.`);
+    const llistaDeSessions = [...sessions.matchAll(/(\d+\.\d+), ([^\d]+?)(?=\s+\d+\.\d+,|$)/g)].map(
+      ([, numero, caracter]) => ({ numero: numero!, caracter: caracter! }),
+    );
+    if (llistaDeSessions.length === 0)
+      throw new SourceError(`${titol} no diu de quina sessió és: «${sessions}».`);
     return {
       titol,
       legislatura: Number(cela('LEGISLATURA')),
       data: `${data[3]}-${data[2]}-${data[1]}`,
       // «56.2, ordinària» o, si un Diari en recull més d'una, «50.3, ordinària 51.1, específica».
-      sessions: [...sessions.matchAll(/(\d+\.\d+), ([^\d]+?)(?=\s+\d+\.\d+,|$)/g)].map(
-        ([, numero, caracter]) => ({ numero: numero!, caracter: caracter! }),
-      ),
+      sessions: llistaDeSessions,
       url: pdf[1]!,
     };
   });
@@ -153,17 +156,26 @@ const DIA = /^\d{1,2} (?:d(?:e |’))?\p{L}+ de \d{4}$/u;
 export function textDelDiari(linies: string[]) {
   const pagines: number[] = [];
   const net: string[] = [];
+  // Les línies que fa la capçalera que comença a la línia i, o 0 si no n'hi comença cap. Els Diaris de
+  // les primeres sessions de la legislatura no hi tenen la línia de la sessió.
+  const capcalera = (i: number) => {
+    if (i + 2 >= linies.length || !CAPCALERA.test(linies[i]!) || !DIA.test(linies[i + 1]!))
+      return 0;
+    const ambSessio = /^Sessió /.test(linies[i + 2]!) ? 1 : 0;
+    const pagina = linies[i + 2 + ambSessio];
+    if (pagina === undefined || !/^\d+$/.test(pagina)) return 0;
+    pagines.push(Number(pagina));
+    return 3 + ambSessio;
+  };
   for (let i = 0; i < linies.length; i++) {
     const linia = linies[i]!;
-    // Els Diaris de les primeres sessions de la legislatura no hi tenen la línia de la sessió.
-    const ambSessio = /^Sessió /.test(linies[i + 2] ?? '') ? 1 : 0;
-    const pagina = linies[i + 2 + ambSessio] ?? '';
-    if (CAPCALERA.test(linia) && DIA.test(linies[i + 1] ?? '') && /^\d+$/.test(pagina)) {
-      pagines.push(Number(pagina));
-      i += 2 + ambSessio;
-    } else if (linia === '-' && net.length > 0 && i + 1 < linies.length) {
-      // El guionet de partició de mots va sol en una línia: «competènci» «-» «es».
-      net[net.length - 1] += linies[++i]!;
+    const llargada = capcalera(i);
+    if (llargada > 0) i += llargada - 1;
+    else if (linia === '-' && net.length > 0 && i + 1 < linies.length) {
+      // El guionet de partició de mots va sol en una línia: «competènci» «-» «es». Si el mot es parteix
+      // entre dues pàgines, la capçalera de la pàgina nova va entremig.
+      i += 1 + capcalera(i + 1);
+      if (i < linies.length) net[net.length - 1] += linies[i]!;
     } else if (/^\d{3}-\d{5}\/\d{2}$/.test(linia)) net.push(`⟦${linia}⟧`);
     else net.push(linia);
   }
@@ -324,7 +336,8 @@ export function llegirVotacions(text: string, nom: string) {
       ? { unanimitat: true as const, a_favor: null, en_contra: null, abstencions: null }
       : { unanimitat: false as const, ...recomptes(recompte) };
 
-    // Un resultat just després d'un altre, sense cap «Comença la votació.» entremig, el corregeix:
+    // Un resultat just després d'un altre, sense cap «Comença la votació.» ni cap «Votem…» entremig, el
+    // corregeix:
     // «… per unanimitat. (Remor de veus.) Ah, no… Aquests punts s’han aprovat per 133 vots…», o un
     // vot a distància que s'hi afegeix.
     const darrera = votacions.at(-1);
@@ -332,6 +345,7 @@ export function llegirVotacions(text: string, nom: string) {
       darrera !== undefined &&
       darrera.expedient === expedient[1] &&
       !tram.includes('Comença la votació.') &&
+      !/\b(?:[Vv]otem|[Vv]otarem|[Tt]ornem a votar|[Rr]epetim la votació)\b/.test(tram) &&
       tram.length < 400
     ) {
       votacions[votacions.length - 1] = {
@@ -361,9 +375,11 @@ export function llegirVotacions(text: string, nom: string) {
 export function llegirDiari(bytes: Uint8Array, nom: string) {
   const { text, pagines } = textDelDiari(liniesDelPdf(bytes, nom));
   if (pagines.length === 0) throw new SourceError(`${nom} no té cap encapçalament de pàgina.`);
-  if (pagines.some((p, i) => i > 0 && p <= pagines[i - 1]!))
+  // Les pàgines han de ser totes i en ordre: una que falta, o un flux tallat que se'n menja la
+  // capçalera, deixaria votacions fora sense cap avís.
+  if (pagines.some((p, i) => i > 0 && p !== pagines[i - 1]! + 1))
     throw new SourceError(
-      `Les pàgines de ${nom} no surten en ordre: el text es llegiria barrejat.`,
+      `Les pàgines de ${nom} no surten totes i en ordre: el text es llegiria barrejat o incomplet.`,
     );
   return llegirVotacions(text, nom);
 }
@@ -400,6 +416,11 @@ export async function construirVotacions(fetchImpl: Fetch, avui: string, pausaMs
         `El cercador ha tornat ${altres[0]!.titol} de la legislatura ${altres[0]!.legislatura}.`,
       );
     diaris.push(...files);
+    // Si el cercador no fes cas del desplaçament, tornaria sempre la mateixa pàgina.
+    if (new Set(diaris.map((d) => d.titol)).size !== diaris.length)
+      throw new SourceError(
+        `El cercador ha tornat un Diari repetit a la pàgina ${desplacament / PER_PAGINA + 1}.`,
+      );
     if (files.length < PER_PAGINA) break;
   }
   const titols = new Set(diaris.map((d) => d.titol));

@@ -21,7 +21,7 @@ const anysOberts = new Set(diaris.slice(0, OBERTS).map((d) => d.data.slice(0, 4)
   <main class="contingut" id="principal">
     <section class="capcalera" aria-labelledby="titol">
       <p class="avantitol c-par entra">Parlament de Catalunya</p>
-      <h1 id="titol" class="entra" style="--ordre: 1">Com s'ha votat al Ple</h1>
+      <h1 id="titol" class="entra" style="--ordre: 1">Com s’ha votat al Ple</h1>
       <p class="entradeta entra" style="--ordre: 2">
         Quants vots a favor, en contra i abstencions ha tingut cada votació del Ple, tal com ho diu la presidència.
       </p>
@@ -46,7 +46,7 @@ const anysOberts = new Set(diaris.slice(0, OBERTS).map((d) => d.data.slice(0, 4)
     {
       votacions === undefined ? (
         <section class="seccio">
-          <p class="nota">Les votacions encara no s'han publicat. Hi seran quan s'actualitzin les dades.</p>
+          <p class="nota">Les votacions encara no s’han publicat. Hi seran quan s'actualitzin les dades.</p>
         </section>
       ) : (
         <section class="seccio" aria-labelledby="ple-titol">
@@ -56,7 +56,7 @@ const anysOberts = new Set(diaris.slice(0, OBERTS).map((d) => d.data.slice(0, 4)
               <summary>Per què una moció té diverses votacions?</summary>
               <p>
                 Una moció o una proposta es pot votar per parts: cada punt, o cada grup de punts, té el seu recompte. Si
-                es vota sencera, n'hi ha un de sol.
+                es vota sencera, n’hi ha un de sol.
               </p>
             </details>
             <details class="explica c-par">
@@ -93,7 +93,7 @@ const anysOberts = new Set(diaris.slice(0, OBERTS).map((d) => d.data.slice(0, 4)
           ))}
           <p class="font-dada peu">
             Font: <a href={votacions.url}>Diari de Sessions del Ple</a>, al web del Parlament de Catalunya, consultat
-            el {dia(votacions.data_consulta)}. Les frases són les del Diari: <a href="/parlament/decisions/">què s'ha
+            el {dia(votacions.data_consulta)}. Les frases són les del Diari: <a href="/parlament/decisions/">què s’ha
             decidit a cada sessió</a> té el text de cada acord.
           </p>
         </section>
