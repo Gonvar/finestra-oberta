@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { GET } from './.well-known/security.txt.ts';
+import { GET } from './pages/.well-known/security.txt.ts';
 
 test('security.txt té un contacte i caduca d’aquí a menys d’un any (RFC 9116)', async () => {
   const resposta = await GET({} as Parameters<typeof GET>[0]);
