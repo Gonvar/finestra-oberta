@@ -9,7 +9,7 @@ permissions:
 jobs:
   prova:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -18,17 +18,11 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: |
-          cat > /tmp/prova.ts <<'JS'
-          import { construirVotacions } from '${{ github.workspace }}/src/votacions.ts';
-          const t0 = Date.now();
-          const f: typeof fetch = async (input, init) => {
-            const t = Date.now();
-            const r = await fetch(input, init);
-            const cos = await r.arrayBuffer();
-            console.error(`${((Date.now() - t0) / 1000).toFixed(1)}s ${init?.method ?? 'GET'} ${r.status} ${cos.byteLength}B ${Date.now() - t}ms ${String(input).slice(-60)}`);
-            return new Response(cos, { status: r.status, headers: r.headers });
-          };
-          const v = await construirVotacions(f, '2026-12-01');
-          console.log(`Total: ${(Date.now() - t0) / 1000}s, ${v.diaris.length} diaris, ${v.diaris.reduce((n, d) => n + d.votacions.length, 0)} votacions`);
-          JS
-          node /tmp/prova.ts
+          mkdir pdf
+          for id in 3914485 3469717 3291362; do curl -sSf -o pdf/$id.pdf "https://www.parlament.cat/api/siapcerca/v1/document?id_document=$id"; done
+          ls -l pdf
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pdf
+          path: pdf/
+          retention-days: 1
