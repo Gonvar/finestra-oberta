@@ -1,7 +1,7 @@
 ---
 import Comparteix from './Comparteix.tsx';
 
-// El botó de cerca és fora de l'illa de React perquè la barra es pinti sense esperar JavaScript;
+// L'enllaç de cerca és fora de l'illa de React perquè la barra es pinti sense esperar JavaScript;
 // l'illa del cercador escolta l'esdeveniment que envia. Només la portada porta l'illa, perquè la
 // llista de municipis i persones pesaria a cada pàgina: a la resta, «Cerca» porta a la portada i l'obre.
 type Props = { url: string; titol: string; cerca: boolean };
@@ -51,11 +51,10 @@ const esActual = (s: { href: string; tambe: string[] }) =>
     <div class="accions">
       {
         cerca ? (
-          <button
-            type="button"
+          <a
             class="icona-boto"
+            href="#consulta"
             data-obre-cercador
-            disabled
             aria-label="Cerca"
             aria-keyshortcuts="Meta+K Control+K"
           >
@@ -64,7 +63,7 @@ const esActual = (s: { href: string; tambe: string[] }) =>
               <path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
             </svg>
             <span class="etiqueta-boto" aria-hidden="true">Cerca</span>
-          </button>
+          </a>
         ) : (
           <a class="icona-boto" href="/#cerca" aria-label="Cerca">
             <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -115,8 +114,14 @@ const esActual = (s: { href: string; tambe: string[] }) =>
 </header>
 
 <script>
+  // Fins que l'illa del cercador escolta, o sense JavaScript, l'enllaç porta a les seccions de la
+  // portada: un clic no es perd mai.
   for (const boto of document.querySelectorAll('[data-obre-cercador]')) {
-    boto.addEventListener('click', () => document.dispatchEvent(new CustomEvent('obre-cercador')));
+    boto.addEventListener('click', (e) => {
+      if (document.documentElement.dataset.cercador !== 'llest') return;
+      e.preventDefault();
+      document.dispatchEvent(new CustomEvent('obre-cercador'));
+    });
   }
 </script>
 

@@ -87,9 +87,8 @@ export default function Cercador({ exemple, respostes, llocs, municipis, persone
     }
     document.addEventListener('keydown', tecla);
     document.addEventListener('obre-cercador', boto);
-    // Els botons de la barra surten desactivats de l'HTML perquè un clic abans que l'illa escolti es perdria.
-    for (const b of document.querySelectorAll<HTMLButtonElement>('[data-obre-cercador]'))
-      b.disabled = false;
+    // Fins ara, «Cerca» de la barra portava a les seccions de la portada; des d'ara obre el diàleg.
+    document.documentElement.dataset.cercador = 'llest';
     // «Cerca» de les altres pàgines porta aquí amb #cerca; es treu perquè tornar enrere no el reobri.
     if (location.hash === '#cerca') {
       history.replaceState(null, '', location.pathname + location.search);

@@ -19,15 +19,6 @@ const llocs = [
 
 <Pagina cerca>
   <main class="contingut" id="principal">
-    {/* Només el diàleg de cerca, que obre el botó de la barra. */}
-    <Cercador
-      client:load
-      exemple="Un municipi, una persona o una secció"
-      respostes={respostes}
-      llocs={llocs}
-      municipis={cercables.municipis}
-      persones={cercables.persones}
-    />
     {/* Primer, què és la web i què s'hi troba: qui hi arriba per primer cop no ho sap. */}
     <section class="portada" aria-labelledby="portada-titol">
       <h1 id="portada-titol" class="titol-portada">Com es governa Catalunya, i qui decideix què</h1>
@@ -36,11 +27,11 @@ const llocs = [
           Finestra Oberta reuneix en un sol lloc les dades públiques del Parlament, del Govern, dels
           ajuntaments i dels diners públics, i les explica perquè les entengui tothom.
         </p>
-        <p class="entradeta">Totes surten de fonts oficials i porten la font i la data.</p>
+        <p class="entradeta">Cada xifra surt d’una font oficial i diu quina és i de quan.</p>
       </div>
     </section>
 
-    <section class="seccio consulta" aria-labelledby="consulta-titol">
+    <section class="seccio consulta" id="consulta" aria-labelledby="consulta-titol">
       <h2 class="titol-seccio" id="consulta-titol">Què hi pots consultar</h2>
       <GraellaDades primerOrdre={1} />
     </section>
@@ -71,6 +62,15 @@ const llocs = [
 
     {ambCronologia && <Cronologia fets={cronologia} />}
     <BlocIA />
+    {/* Només el diàleg de cerca, que obre el botó de la barra. */}
+    <Cercador
+      client:load
+      exemple="Un municipi, una persona o una secció"
+      respostes={respostes}
+      llocs={llocs}
+      municipis={cercables.municipis}
+      persones={cercables.persones}
+    />
   </main>
 </Pagina>
 
