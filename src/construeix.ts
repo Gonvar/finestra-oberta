@@ -9,6 +9,12 @@ import { construirActivitat } from './activitat.ts';
 import { construirAgenda } from './agenda.ts';
 import { construirAjuntaments } from './ajuntaments.ts';
 import { construirAjuts } from './ajuts.ts';
+import {
+  construirAltsCarrecs,
+  construirCarrecsTransparencia,
+  construirDirectius,
+  construirEventuals,
+} from './carrecs.ts';
 import { construirColorsLinies } from './colors-linies.ts';
 import type { Fetch } from './comun.ts';
 import { construirContractes } from './contractes.ts';
@@ -75,6 +81,18 @@ export const FONTS = {
   }),
   acords: async (fetchImpl: Fetch) => ({
     'acords-govern.json': await construirAcords(fetchImpl),
+  }),
+  carrecs: async (fetchImpl: Fetch) => ({
+    'alts-carrecs.json': await construirAltsCarrecs(fetchImpl),
+  }),
+  directius: async (fetchImpl: Fetch) => ({
+    'directius.json': await construirDirectius(fetchImpl),
+  }),
+  eventuals: async (fetchImpl: Fetch) => ({
+    'personal-eventual.json': await construirEventuals(fetchImpl),
+  }),
+  obligacions: async (fetchImpl: Fetch) => ({
+    'carrecs-transparencia.json': await construirCarrecsTransparencia(fetchImpl),
   }),
   linies: async (fetchImpl: Fetch) => ({
     'colors-linies.json': await construirColorsLinies(fetchImpl),
