@@ -23,6 +23,7 @@ Normes:
 - Dels altres punts, digues només de quin tipus són (per exemple, preguntes al Govern, interpel·lacions o compareixences), sense triar-ne cap tema. No diguis que se n'ha aprovat ni rebutjat res.
 - No comptis els punts ni donis xifres de vots: la llista no té vots, i el nombre de punts ja el dona la web.
 - No expliquis què vol dir cap terme de la llista, com «substanciar» o «debat de totalitat»: escriu-lo tal com hi surt.
+- Quan el tema d'un punt el dius amb paraules copiades del títol i són una descripció o una frase que el grup que l'ha presentat ha triat, escriu-les entre cometes baixes, com «així», perquè són del títol i no del resum. Els noms de lleis, institucions, llocs i persones van sense cometes.
 - Si l'acord diu el nom de la comissió on passa un punt, escriu-lo. Si només en dona el codi, com «CAI» o «CET», digues que passa a comissió, sense el codi.
 - No facis servir quantificadors vagues, com «molts», «pocs» o «nombrosos».
 - No diguis que a la llista hi falta informació ni que no se n'entén alguna cosa.
