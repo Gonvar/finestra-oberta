@@ -32,8 +32,6 @@ const llocs = [
       </div>
     </section>
 
-    <Bustia client:visible repo={REPO} />
-
     <section class="seccio consulta" id="consulta" aria-labelledby="consulta-titol">
       <h2 class="titol-seccio" id="consulta-titol">Què hi pots consultar</h2>
       <GraellaDades primerOrdre={1} />
@@ -65,6 +63,7 @@ const llocs = [
 
     {ambCronologia && <Cronologia fets={cronologia} />}
     <BlocIA />
+    <div class="seccio"><Bustia client:visible repo={REPO} /></div>
     {/* Només el diàleg de cerca, que obre el botó de la barra. */}
     <Cercador
       client:load
