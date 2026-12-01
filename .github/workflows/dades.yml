@@ -305,6 +305,8 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_DADES_SECRET_ACCESS_KEY }}
           AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
         run: |
+          # Una clau d'R2 no té espais: si n'hi ha, són d'haver-la enganxada al secret amb un salt de línia.
+          export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID//[[:space:]]/}" AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY//[[:space:]]/}"
           if sortida=$(aws s3api get-object --bucket "$BUCKET" --key actual.json publicat.json 2>&1); then
             echo "etag=$(jq -r .ETag <<< "$sortida")" >> "$GITHUB_OUTPUT"
             PUBLICADA=$(jq -r .versio publicat.json)
@@ -331,6 +333,8 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_DADES_SECRET_ACCESS_KEY }}
           AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
         run: |
+          # Una clau d'R2 no té espais: si n'hi ha, són d'haver-la enganxada al secret amb un salt de línia.
+          export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID//[[:space:]]/}" AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY//[[:space:]]/}"
           PROVA="proves/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           rebutja() {
             if sortida=$(aws s3api put-object --bucket "$BUCKET" --key "$PROVA" --body actual.json "$@" 2>&1); then
@@ -360,6 +364,8 @@ jobs:
           AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
           ETAG: ${{ steps.publicat.outputs.etag }}
         run: |
+          # Una clau d'R2 no té espais: si n'hi ha, són d'haver-la enganxada al secret amb un salt de línia.
+          export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID//[[:space:]]/}" AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY//[[:space:]]/}"
           # Es desa comprimit (Cloudflare el descomprimeix per a qui no accepta gzip) i amb l'empremta
           # del contingut sense comprimir, que és la que es compara: un altre gzip donaria uns altres bytes.
           puja() {
@@ -398,6 +404,8 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_DADES_SECRET_ACCESS_KEY }}
           AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
         run: |
+          # Una clau d'R2 no té espais: si n'hi ha, són d'haver-la enganxada al secret amb un salt de línia.
+          export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID//[[:space:]]/}" AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY//[[:space:]]/}"
           aws s3api get-object --bucket "$BUCKET" --key actual.json publicat.json > /dev/null
           ESPERAT=$(sha256sum < branca/procedencia.json | cut -d' ' -f1)
           if [ "$(jq -r .procedencia_sha256 publicat.json)" != "$ESPERAT" ] || [ "$(jq -r .versio publicat.json)" != "$VERSIO" ]; then
