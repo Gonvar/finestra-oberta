@@ -159,7 +159,7 @@ Cada pàgina fa servir [Pagina.astro](web/src/layouts/Pagina.astro): l'enllaç �
 
 ### Seccions de les pàgines
 
-Una `.seccio` de cada dues dins de `<main>` va sobre una franja `--surface` d'amplada completa (dins la columna del contingut, sense passar per sota de la barra lateral). Les targetes d'aquestes seccions tenen el fons `--bg`. Així es veu on comença i on acaba cada secció.
+Una `.seccio` de cada dues dins de `<main>` va sobre una franja `--surface` d'amplada completa (dins la columna del contingut, sense passar per sota de la barra lateral). Les targetes i les altres peces blanques d'aquestes seccions tenen el fons `--bg`. Com que `--surface` i `--bg` són molt semblants, la franja porta una línia `--hair` a dalt i a baix: és l'única excepció a «sense vores» de §2.3. Així es veu on comença i on acaba cada secció.
 
 ### Ruta
 

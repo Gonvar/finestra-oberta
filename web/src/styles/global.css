@@ -138,7 +138,7 @@ section[tabindex='-1']:focus {
 /* Una secció de cada dues va sobre una franja blanca d'amplada completa: es veu on acaba una i
    comença l'altra. La franja surt de la columna amb clip-path, i .marc-contingut la talla perquè no
    passi per sota de la barra lateral. */
-main > .seccio:nth-child(even of .seccio) {
+main > .seccio:not(.targeta):nth-child(even of .seccio) {
   padding-block: 3rem;
   background: var(--surface);
   box-shadow:
@@ -152,8 +152,8 @@ main > .seccio:nth-child(even of .seccio) {
   overflow-x: clip;
 }
 
-/* Sobre la franja blanca, les targetes s'inverteixen per no fondre-s'hi. */
-main > .seccio:nth-child(even of .seccio) .targeta {
+/* Sobre la franja blanca, les peces blanques s'inverteixen per no fondre-s'hi. */
+main > .seccio:not(.targeta):nth-child(even of .seccio) :is(.targeta, .grup, .institucio, .xifres > *) {
   background: var(--bg);
 }
 
