@@ -9,7 +9,8 @@ import Faceta from '../../components/serveis/Faceta.astro';
 import Explica from '../../components/com-funciona/Explica.astro';
 import '../../styles/subpagines.css';
 import '../../components/serveis/serveis.css';
-import { dia, euros, nombre } from '../../dades/institucions.ts';
+import { dia, nombre } from '../../dades/institucions.ts';
+import { textSou } from '../../dades/carrecs-sou.ts';
 import {
   alts,
   compacta,
@@ -17,7 +18,7 @@ import {
   departamentNet,
   directius,
   eventuals,
-  perSou,
+  perCarrec,
   perTram,
   persones,
   quantsPerDepartament,
@@ -34,25 +35,29 @@ const dades = JSON.stringify({
   departaments: departament.map((o) => o.valor),
 }).replace(/</g, '\\u003c');
 
-const sousAlts = perSou(alts.persones.map((p) => p.retribucio_anual)).map((s) => ({
-  nom: euros(s.sou),
-  n: s.n,
-  valor: nombre(s.n),
+const eurosSenseCentims = (n: number) =>
+  new Intl.NumberFormat('ca', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(
+    n,
+  );
+const carrecs = perCarrec(alts.persones);
+const sousCarrec = carrecs.map((c) => ({
+  nom: c.carrec,
+  secundari: `${nombre(c.persones)} ${c.persones === 1 ? 'persona' : 'persones'}`,
+  n: c.sou,
+  valor: eurosSenseCentims(c.sou),
 }));
-const habitual = perSou(alts.persones.map((p) => p.retribucio_anual)).reduce((a, b) =>
-  b.n > a.n ? b : a,
-);
-const perAlts = quantsPerDepartament(alts.persones.map((p) => departamentNet(p.departament))).map(
-  (d) => ({ nom: d.departament, n: d.n, valor: nombre(d.n) }),
-);
+const directorGeneral = carrecs.find((c) => c.carrec === 'Director/a general')!;
+const conseller = carrecs.find((c) => c.carrec === 'Conseller/a')!;
 const sousDirectius = perTram(directius.persones.map((p) => p.retribucio_fixa_anual)).map((t) => ({
   ...t,
   valor: nombre(t.n),
 }));
 const eventualsAra = delDarrerAny(eventuals.llocs);
-const perEventuals = quantsPerDepartament(
+const [mesEventuals, ...altresEventuals] = quantsPerDepartament(
   eventualsAra.llocs.map((l) => departamentNet(l.departament)),
-).map((d) => ({ nom: d.departament, n: d.n, valor: nombre(d.n) }));
+);
+const minEventuals = Math.min(...altresEventuals.map((d) => d.n));
+const maxEventuals = Math.max(...altresEventuals.map((d) => d.n));
 ---
 
 <Pagina>
@@ -68,44 +73,41 @@ const perEventuals = quantsPerDepartament(
 
     <div class="xifres c-gov">
       <div class="entra" style="--ordre: 3">
-        <p class="valor" data-compta>{nombre(alts.persones.length)}</p>
-        <p class="que">alts càrrecs als departaments</p>
+        <p class="valor">{eurosSenseCentims(conseller.sou)}</p>
+        <p class="que">l'any cobra un conseller o una consellera</p>
       </div>
       <div class="entra" style="--ordre: 4">
-        <p class="valor">{euros(habitual.sou)}</p>
-        <p class="que">el sou més habitual d'un alt càrrec, el de {nombre(habitual.n)} persones</p>
+        <p class="valor">{eurosSenseCentims(directorGeneral.sou)}</p>
+        <p class="que">l'any cobra la majoria dels {nombre(directorGeneral.persones)} directors generals</p>
       </div>
       <div class="entra" style="--ordre: 5">
-        <p class="valor" data-compta>{nombre(directius.persones.length)}</p>
-        <p class="que">directius d'empreses i organismes públics</p>
+        <p class="valor" data-compta>{nombre(alts.persones.length + directius.persones.length)}</p>
+        <p class="que">
+          persones a la llista: {nombre(alts.persones.length)} alts càrrecs i {
+            nombre(directius.persones.length)
+          } directius
+        </p>
       </div>
     </div>
 
     <div class="grafics-serveis dos c-gov">
       <Barres
-        id="sous-alts"
-        unitat="persones"
-        titol="Quant cobren els alts càrrecs"
-        descripcio="Quantes persones cobren cada sou anual previst, del més alt al més baix."
-        files={sousAlts}
-      />
-      <Barres
-        id="per-departament"
-        unitat="alts càrrecs"
-        titol="Quants alts càrrecs té cada departament"
-        descripcio="De més a menys."
-        files={perAlts}
+        id="sou-carrec"
+        unitat="l'any"
+        titol="Quant cobra cada alt càrrec"
+        descripcio="El sou anual previst que cobren més persones de cada càrrec."
+        files={sousCarrec}
       />
       <Barres
         id="sous-directius"
         unitat="persones"
         titol="Quant cobren els directius del sector públic"
-        descripcio="Quantes persones cobren cada tram de sou fix anual."
+        descripcio="Quantes persones hi ha en cada tram de sou fix anual."
         files={sousDirectius}
       />
     </div>
     <p class="font-dada font-bloc">
-      Font: <a href={alts.url}>relació d'alts càrrecs</a>, actualitzada el {dia(alts.data_dades)}, i
+      Font: <a href={alts.url}>relació d'alts càrrecs</a>, actualitzada el {dia(alts.data_dades)}, i{' '}
       <a href={directius.url}>relació del personal directiu del sector públic</a>, actualitzada el {
         dia(directius.data_dades)
       }.
@@ -146,7 +148,9 @@ const perEventuals = quantsPerDepartament(
         />
       </Fragment>
       {
-        totes.slice(0, PAS).map((p) => (
+        totes.slice(0, PAS).map((p) => {
+          const sou = textSou(p.sou, p.tipus !== 'Alt càrrec');
+          return (
           <li class="servei persona" data-fila>
             <h3 class="titol-servei" data-camp="nom">
               {p.nom ?? 'Sense nom a la font'}
@@ -165,31 +169,33 @@ const perEventuals = quantsPerDepartament(
             </p>
             <p class="quantitat">
               <span class="xifra" data-camp="sou">
-                {euros(p.sou)}
+                {sou.xifra}
               </span>
-              <span class="unitat">l'any</span>
+              <span class="unitat" data-camp="unitat" hidden={sou.unitat === null}>
+                {sou.unitat}
+              </span>
             </p>
           </li>
-        ))
+          );
+        })
       }
+      <noscript slot="peu">
+        <p class="font-dada">
+          Sense JavaScript, aquí només hi ha les {nombre(PAS)} persones amb el sou més alt. Les{' '}
+          {nombre(totes.length)} són a la <a href={alts.url}>relació d'alts càrrecs</a> i a la{' '}
+          <a href={directius.url}>relació del personal directiu</a>.
+        </p>
+      </noscript>
     </Cercador>
 
     <section class="seccio c-gov" aria-labelledby="eventuals-titol">
       <h2 class="titol-seccio" id="eventuals-titol">Personal eventual</h2>
       <p class="entradeta">
-        {nombre(eventualsAra.llocs.length)} llocs de personal eventual als departaments el {eventualsAra.any}.
-        La relació no diu qui els ocupa.
+        {nombre(eventualsAra.llocs.length)} llocs el {eventualsAra.any}: {nombre(mesEventuals!.n)} al departament
+        de {mesEventuals!.departament}, i entre {nombre(minEventuals)} i {nombre(maxEventuals)} a cadascun dels
+        altres. La relació no diu qui els ocupa.
       </p>
       <Explica id="personal-eventual" paraula="personal eventual" color="gov" />
-      <div class="grafics-serveis">
-        <Barres
-          id="eventuals"
-          unitat="llocs"
-          titol="Quants llocs de personal eventual té cada departament"
-          descripcio="De més a menys."
-          files={perEventuals}
-        />
-      </div>
       <p class="font-dada">
         Font: <a href={eventuals.url}>relació de llocs de treball del personal eventual</a>, actualitzada el {
           dia(eventuals.data_dades)
@@ -205,11 +211,10 @@ const perEventuals = quantsPerDepartament(
   import type { FilaPersona } from '../../dades/carrecs.ts';
   import { llegeix, munta, posa } from '../../components/serveis/llista.ts';
   import { nombre } from '../../components/serveis/format.ts';
+  import { textSou } from '../../dades/carrecs-sou.ts';
 
   type Dades = { pas: number; files: FilaPersona[]; tipus: string[]; departaments: string[] };
-  const { pas, files, departaments } = llegeix<Dades>('dades-carrecs');
-  const euros = (n: number) =>
-    new Intl.NumberFormat('ca', { style: 'currency', currency: 'EUR' }).format(n);
+  const { pas, files, tipus, departaments } = llegeix<Dades>('dades-carrecs');
 
   const amaga = (node: HTMLElement, camp: string, text: string | null) => {
     const el = node.querySelector<HTMLElement>(`[data-camp="${camp}"]`)!;
@@ -228,7 +233,9 @@ const perEventuals = quantsPerDepartament(
       amaga(node, 'entitat', f[3]);
       amaga(node, 'acumulat', f[6]);
       posa(node, 'departament', departaments[f[4]]!);
-      posa(node, 'sou', euros(f[5]));
+      const sou = textSou(f[5], tipus[f[0]] !== 'Alt càrrec');
+      posa(node, 'sou', sou.xifra);
+      amaga(node, 'unitat', sou.unitat);
     },
     estat: (visibles, mostrades) =>
       visibles === 0
@@ -241,6 +248,10 @@ const perEventuals = quantsPerDepartament(
 <style>
   .persona .qui > span {
     display: block;
+  }
+
+  .persona [hidden] {
+    display: none;
   }
 
   .persona .acumulat {

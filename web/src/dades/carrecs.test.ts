@@ -1,13 +1,16 @@
 // Proves amb noms, llocs i sous inventats, amb la forma que tenen a les relacions de la font.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { textSou } from './carrecs-sou.ts';
 import {
+  carrec,
   delDarrerAny,
   departamentNet,
   llocLlegible,
   nomDeLaFont,
   nomLlegible,
   paraulesPropies,
+  perCarrec,
   perSou,
   perTram,
   quantsPerDepartament,
@@ -35,6 +38,12 @@ test('torna la majúscula als noms propis d’un lloc escrit en majúscules', ()
   assert.equal(
     llocLlegible('PRESIDENT DE LA GENERALITAT DE CATALUNYA', propies),
     'President de la Generalitat de Catalunya',
+  );
+  // Només els noms propis: «Pública» és d'un departament, però «hisenda» no ho és de cap.
+  assert.equal(llocLlegible("SECRETARI/ÀRIA D'HISENDA", propies), "Secretari/ària d'hisenda");
+  assert.equal(
+    llocLlegible('DIRECTOR/A GENERAL DE POLÍTIQUES LGBTI+', propies),
+    'Director/a general de polítiques LGBTI+',
   );
   // Un lloc que la font ja escriu en minúscules es deixa com és.
   assert.equal(llocLlegible('Director/a de Salut', propies), 'Director/a de Salut');
@@ -93,4 +102,31 @@ test('dels llocs eventuals, només la relació de l’any més recent', () => {
       { any: '2026', codi: '280' },
     ],
   });
+});
+
+test('el sou de cada càrrec és el que cobren més persones', () => {
+  const p = (lloc: string, retribucio_anual: number) => ({ lloc, retribucio_anual });
+  assert.equal(carrec('SECRETARI/ÀRIA GENERAL DE SALUT'), 'Secretari/ària general');
+  assert.equal(carrec('SECRETARI/ÀRIA  DE SALUT PÚBLICA'), 'Altres secretaris/àries');
+  assert.equal(carrec('ASSESSORIA JURIDICA'), 'Altres càrrecs');
+  assert.deepEqual(
+    perCarrec([
+      p('DIRECTOR/A GENERAL DE PROVES', 99_345.92),
+      p('DIRECTOR/A GENERAL D’EXEMPLES', 99_345.92),
+      p('DIRECTOR/A GENERAL DE MOSTRES', 103_645.82),
+      p('CONSELLER/A DE PROVES', 130_049.1),
+      p('ASSESSORIA JURIDICA', 99_345.92),
+    ]),
+    [
+      { carrec: 'Conseller/a', persones: 1, sou: 130_049.1 },
+      { carrec: 'Director/a general', persones: 3, sou: 99_345.92 },
+      { carrec: 'Altres càrrecs', persones: 1, sou: 99_345.92 },
+    ],
+  );
+});
+
+test('un directiu amb 0 € a la font no té sou fix', () => {
+  assert.deepEqual(textSou(0, true), { xifra: 'Sense sou fix', unitat: null });
+  assert.equal(textSou(97_396.88, true).unitat, 'fix l’any');
+  assert.equal(textSou(99_345.92, false).unitat, 'l’any');
 });

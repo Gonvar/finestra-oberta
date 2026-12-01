@@ -50,15 +50,18 @@ export function nomLlegible(nom: string) {
 }
 
 /**
- * Les paraules que la font escriu amb majúscula en un nom propi (dels departaments i de les entitats),
- * per tornar-les-hi quan un lloc ve tot en majúscules: «CONSELLER/A DE LA PRESIDÈNCIA».
+ * Les paraules dels noms dels departaments, que la font escriu amb majúscula, i les de les institucions i
+ * els territoris que surten als llocs, per tornar-les-hi quan un lloc ve tot en majúscules: «CONSELLER/A
+ * DE LA PRESIDÈNCIA». Una paraula que no hi és queda en minúscula, que en català és el més habitual.
  */
-export function paraulesPropies(noms: readonly string[]) {
-  // Les institucions, que no surten als noms dels departaments.
-  const propies = new Set(['generalitat', 'govern', 'parlament', 'estat', 'catalunya', 'aran']);
-  for (const nom of noms)
-    for (const p of nom.split(/[\s,()'’]+/).slice(1))
-      if (/^\p{Lu}\p{Ll}{2}/u.test(p)) propies.add(p.toLocaleLowerCase('ca'));
+export function paraulesPropies(departaments: readonly string[]) {
+  const propies = new Set([
+    ...['generalitat', 'govern', 'parlament', 'estat', 'catalunya', 'aran', 'madrid', 'europa'],
+    ...['barcelona', 'girona', 'lleida', 'tarragona', 'penedès', 'ebre', 'pirineu', 'perpinyà'],
+  ]);
+  for (const nom of departaments)
+    for (const p of nom.split(/[\s,()'’]+/))
+      if (p !== 'Departament' && /^\p{Lu}\p{Ll}{2}/u.test(p)) propies.add(p.toLocaleLowerCase('ca'));
   return propies;
 }
 
@@ -71,7 +74,9 @@ export function llocLlegible(lloc: string, propies: ReadonlySet<string>) {
     .trim()
     .replace(/(^|[\s'’(])(\p{L}[\p{L}·]*)/gu, (tot, abans: string, p: string) =>
       propies.has(p) ? abans + capitalitza(p) : tot,
-    );
+    )
+    // Una sigla, com «LGBTI+», es queda en majúscules.
+    .replace(/\b(\p{L}+)\+/gu, (_, sigla: string) => `${sigla.toLocaleUpperCase('ca')}+`);
   return text.charAt(0).toLocaleUpperCase('ca') + text.slice(1);
 }
 
@@ -79,22 +84,51 @@ export function llocLlegible(lloc: string, propies: ReadonlySet<string>) {
 export const departamentNet = (departament: string) =>
   departament.replace(/’/g, "'").replace(/ I /g, ' i ');
 
-/** Els trams de sou del gràfic del personal directiu, en euros a l'any. */
-export const TRAMS = [1, 60_000, 80_000, 100_000, 120_000];
+/** Els trams del sou fix anual del personal directiu, en euros. */
+const TRAMS = [60_000, 80_000, 100_000, 120_000];
 
-/** Quantes persones cobren dins de cada tram, del sou més baix al més alt. */
-export function perTram(sous: readonly number[], limits = TRAMS) {
+/** Quantes persones cobren dins de cada tram, de qui no té sou fix al sou més alt. */
+export function perTram(sous: readonly number[]) {
   const euros = (n: number) => `${new Intl.NumberFormat('ca').format(n)} €`;
   const noms = [
-    limits[0] === 1 ? 'Sense sou fix' : `Menys de ${euros(limits[0]!)}`,
-    ...limits
-      .slice(1)
-      .map((l, i) => (i === 0 && limits[0] === 1 ? `Menys de ${euros(l)}` : `De ${euros(limits[i]!)} a ${euros(l)}`)),
-    `${euros(limits.at(-1)!)} o més`,
+    'Sense sou fix',
+    `Menys de ${euros(TRAMS[0]!)}`,
+    ...TRAMS.slice(1).map((l, i) => `De ${euros(TRAMS[i]!)} a ${euros(l)}`),
+    `${euros(TRAMS.at(-1)!)} o més`,
   ];
   const n = noms.map(() => 0);
-  for (const s of sous) n[limits.filter((l) => s >= l).length]!++;
+  for (const s of sous) n[s === 0 ? 0 : 1 + TRAMS.filter((l) => s >= l).length]!++;
   return noms.map((nom, i) => ({ nom, n: n[i]! }));
+}
+
+// Els càrrecs, pel principi del lloc tal com l'escriu la font, de més amunt a més avall. El primer que
+// encaixa mana: un «SECRETARI/ÀRIA GENERAL» no compta també com a «SECRETARI/ÀRIA».
+const CARRECS = [
+  ['PRESIDENT DE LA GENERALITAT', 'President de la Generalitat'],
+  ['CONSELLER/A', 'Conseller/a'],
+  ['SECRETARI/ÀRIA GENERAL', 'Secretari/ària general'],
+  ['SECRETARI/ÀRIA', 'Altres secretaris/àries'],
+  ['DIRECTOR/A GENERAL', 'Director/a general'],
+  ['DELEGAT/ADA', 'Delegat/ada del Govern'],
+] as const;
+export const ALTRES_CARRECS = 'Altres càrrecs';
+
+/** El càrrec d'un lloc dels alts càrrecs, o «Altres càrrecs». */
+export const carrec = (lloc: string) =>
+  CARRECS.find(([prefix]) => lloc.replace(/\s+/g, ' ').startsWith(prefix))?.[1] ?? ALTRES_CARRECS;
+
+/**
+ * Per a cada càrrec, quantes persones l'ocupen i el sou més habitual, que és el que cobren més persones
+ * (si empaten, el més alt). En l'ordre de CARRECS, i els altres al final.
+ */
+export function perCarrec(persones: readonly { lloc: string; retribucio_anual: number }[]) {
+  const ordre = [...CARRECS.map(([, nom]) => nom), ALTRES_CARRECS];
+  return ordre.flatMap((nom) => {
+    const sous = persones.filter((p) => carrec(p.lloc) === nom).map((p) => p.retribucio_anual);
+    if (sous.length === 0) return [];
+    const [habitual] = perSou(sous).sort((a, b) => b.n - a.n || b.sou - a.sou);
+    return [{ carrec: nom, persones: sous.length, sou: habitual!.sou }];
+  });
 }
 
 /** Quantes persones cobren cada sou, del més alt al més baix. */
@@ -134,10 +168,7 @@ export type Persona = {
 
 /** Totes les persones de les dues relacions, del sou més alt al més baix i, si empaten, pel nom. */
 export function persones(): Persona[] {
-  const propies = paraulesPropies([
-    ...alts.persones.map((p) => p.departament),
-    ...directius.persones.flatMap((p) => [p.departament, p.entitat]),
-  ]);
+  const propies = paraulesPropies(alts.persones.map((p) => p.departament));
   const totes: Persona[] = [
     ...alts.persones.map((p) => ({
       tipus: 'Alt càrrec' as const,
@@ -159,7 +190,11 @@ export function persones(): Persona[] {
     })),
   ];
   return totes.sort(
-    (a, b) => b.sou - a.sou || String(a.nom).localeCompare(String(b.nom), 'ca'),
+    // A igual sou, per nom, i el lloc que la font no diu qui ocupa, al final.
+    (a, b) =>
+      b.sou - a.sou ||
+      (a.nom === null ? 1 : 0) - (b.nom === null ? 1 : 0) ||
+      (a.nom ?? '').localeCompare(b.nom ?? '', 'ca'),
   );
 }
 
