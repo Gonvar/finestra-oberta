@@ -1,10 +1,11 @@
 import { useRef, useState, type FormEvent } from 'react';
+import { MAX, MIN } from '../suggeriments-mida.ts';
 import './bustia.css';
 
 // La clau pública del giny de Turnstile. La secreta és el secret TURNSTILE_SECRET del Worker.
 const CLAU_TURNSTILE = '1x00000000000000000000AA';
-const MIN = 10;
-const MAX = 2000;
+// Si Turnstile no respon en aquest temps, l'enviament s'atura i es proposa GitHub.
+const ESPERA = 30_000;
 
 type Turnstile = {
   render: (
@@ -12,12 +13,13 @@ type Turnstile = {
     opcions: {
       sitekey: string;
       appearance: 'interaction-only';
+      execution: 'execute';
       language: string;
       callback: (token: string) => void;
-      'expired-callback': () => void;
       'error-callback': () => void;
     },
   ) => string;
+  execute: (giny: string) => void;
   reset: (giny: string) => void;
 };
 
@@ -40,7 +42,10 @@ function carregaTurnstile() {
     guio.src =
       'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=bustiaTurnstile';
     guio.async = true;
-    guio.onerror = () => rebutja(new Error('Turnstile no carrega.'));
+    guio.onerror = () => {
+      guio.remove();
+      rebutja(new Error('Turnstile no carrega.'));
+    };
     document.head.append(guio);
   });
 }
@@ -52,68 +57,82 @@ type Estat =
   | { tipus: 'error'; missatge: string };
 
 const ERRORS: Record<string, string> = {
+  curt: `Escriu-hi almenys ${MIN} caràcters.`,
   limit: "Has enviat massa suggeriments seguits. Torna-ho a provar d'aquí a un minut.",
-  robot: 'No hem pogut comprovar que no ets un robot. Torna-ho a provar.',
 };
-const ERROR = "No s'ha pogut enviar. Torna-ho a provar d'aquí a una estona.";
+const ERROR = "No s'ha pogut enviar.";
 
 export default function Bustia({ repo }: { repo: string }) {
   const [estat, setEstat] = useState<Estat>({ tipus: 'escrivint' });
   const [text, setText] = useState('');
   const lloc = useRef<HTMLDivElement>(null);
-  const giny = useRef<{ turnstile: Turnstile; id: string } | null>(null);
-  const token = useRef<Promise<string> | null>(null);
-  const resolToken = useRef<(token: string) => void>(() => {});
+  const giny = useRef<Promise<{ turnstile: Turnstile; id: string }> | null>(null);
+  const pendent = useRef<{
+    resol: (token: string) => void;
+    rebutja: (error: Error) => void;
+  } | null>(null);
 
-  const nouToken = () => {
-    token.current = new Promise((resol) => (resolToken.current = resol));
+  // Un sol giny per a tota la visita. Si no carrega, el proper intent ho torna a provar.
+  const prepara = () => {
+    if (giny.current !== null) return giny.current;
+    const carregat = carregaTurnstile().then((turnstile) => ({
+      turnstile,
+      id: turnstile.render(lloc.current as HTMLDivElement, {
+        sitekey: CLAU_TURNSTILE,
+        appearance: 'interaction-only',
+        execution: 'execute',
+        language: 'ca',
+        callback: (token) => pendent.current?.resol(token),
+        'error-callback': () => pendent.current?.rebutja(new Error('Turnstile ha fallat.')),
+      }),
+    }));
+    carregat.catch(() => (giny.current = null));
+    giny.current = carregat;
+    return carregat;
   };
 
-  const prepara = () => {
-    if (token.current !== null) return;
-    nouToken();
-    carregaTurnstile()
-      .then((turnstile) => {
-        const id = turnstile.render(lloc.current as HTMLDivElement, {
-          sitekey: CLAU_TURNSTILE,
-          appearance: 'interaction-only',
-          language: 'ca',
-          callback: (t) => resolToken.current(t),
-          'expired-callback': () => {
-            nouToken();
-            turnstile.reset(id);
-          },
-          'error-callback': () => setEstat({ tipus: 'error', missatge: ERRORS.robot }),
-        });
-        giny.current = { turnstile, id };
-      })
-      .catch(() => setEstat({ tipus: 'error', missatge: ERROR }));
+  // Cada token serveix per a un sol enviament: se'n demana un de nou cada vegada.
+  const token = async () => {
+    const { turnstile, id } = await prepara();
+    return new Promise<string>((resol, rebutja) => {
+      const temps = setTimeout(() => rebutja(new Error('Turnstile no respon.')), ESPERA);
+      pendent.current = {
+        resol: (t) => {
+          clearTimeout(temps);
+          resol(t);
+        },
+        rebutja: (error) => {
+          clearTimeout(temps);
+          rebutja(error);
+        },
+      };
+      turnstile.reset(id);
+      turnstile.execute(id);
+    });
   };
 
   const envia = async (event: FormEvent) => {
     event.preventDefault();
-    prepara();
+    if (text.trim().length < MIN) return setEstat({ tipus: 'error', missatge: ERRORS.curt });
     setEstat({ tipus: 'enviant' });
     try {
       const resposta = await fetch('/suggeriments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, token: await token.current }),
+        body: JSON.stringify({ text, token: await token() }),
       });
       const cos = (await resposta.json()) as { url?: string; error?: string };
       if (resposta.ok && cos.url !== undefined) {
         setText('');
         setEstat({ tipus: 'enviat', url: cos.url });
-      } else setEstat({ tipus: 'error', missatge: ERRORS[cos.error ?? ''] ?? ERROR });
+      } else setEstat({ tipus: 'error', missatge: ERRORS[String(cos.error)] ?? ERROR });
     } catch {
       setEstat({ tipus: 'error', missatge: ERROR });
     }
-    // Cada token de Turnstile serveix per a un sol enviament.
-    if (giny.current !== null) {
-      nouToken();
-      giny.current.turnstile.reset(giny.current.id);
-    }
   };
+
+  // Si l'enviament falla, el mateix text es pot obrir a GitHub, que demana un compte.
+  const aGithub = `${repo}/issues/new?${new URLSearchParams({ labels: 'suggeriment', title: 'Suggeriment', body: text })}`;
 
   return (
     <section className="bustia" aria-labelledby="bustia-titol">
@@ -139,7 +158,7 @@ export default function Bustia({ repo }: { repo: string }) {
             setText(e.target.value);
             if (estat.tipus !== 'enviant') setEstat({ tipus: 'escrivint' });
           }}
-          onFocus={prepara}
+          onFocus={() => void prepara().catch(() => {})}
           aria-describedby="bustia-ajuda bustia-avis"
         />
         <div className="bustia-peu">
@@ -159,6 +178,12 @@ export default function Bustia({ repo }: { repo: string }) {
             </>
           )}
           {estat.tipus === 'error' && estat.missatge}
+          {estat.tipus === 'error' && estat.missatge === ERROR && (
+            <>
+              {' '}
+              Torna-ho a provar, o <a href={aGithub}>escriu-lo directament a GitHub</a>.
+            </>
+          )}
         </p>
       </form>
     </section>

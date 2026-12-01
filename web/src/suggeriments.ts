@@ -2,9 +2,8 @@
 // s'obre com una issue pública del repositori, amb el token GITHUB_TOKEN_SUGGERIMENTS, que només pot
 // crear issues. No es desa res més: ni l'adreça IP, que només serveix de clau del límit, ni cap nom.
 import { z } from 'zod';
+import { MAX, MIN } from './suggeriments-mida.ts';
 
-export const MIN = 10;
-export const MAX = 2000;
 export const ETIQUETA = 'suggeriment';
 
 const Entrada = z.object({
@@ -66,7 +65,7 @@ export async function rebSuggeriment(
     body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: entrada.data.token }),
   });
   if (!verificacio.ok) throw new Error(`Turnstile ha respost ${verificacio.status}.`);
-  if (!((await verificacio.json()) as { success: boolean }).success)
+  if (!z.object({ success: z.boolean() }).parse(await verificacio.json()).success)
     return json(403, { error: 'robot' });
 
   const resposta = await fetchImpl('https://api.github.com/repos/Gonvar/finestra-oberta/issues', {
@@ -88,6 +87,6 @@ export async function rebSuggeriment(
     throw new Error(
       `GitHub no ha creat la issue: ${resposta.status} ${(await resposta.text()).slice(0, 300)}`,
     );
-  const { html_url } = (await resposta.json()) as { html_url: string };
+  const { html_url } = z.object({ html_url: z.url() }).parse(await resposta.json());
   return json(201, { url: html_url });
 }
