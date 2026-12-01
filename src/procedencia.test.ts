@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { test } from 'node:test';
-import { getJson, getText, SourceError, type Fetch } from './comun.ts';
+import { mock, test } from 'node:test';
+import { getJson, getText, SourceError, TEMPS_LIMIT_MS, type Fetch } from './comun.ts';
 import {
   DesquadreError,
   genera,
@@ -189,6 +189,59 @@ test('genera falla si la font no respon després de tres intents', async () => {
   const carpeta = await mkdtemp(join(tmpdir(), 'procedencia-'));
   await assert.rejects(genera(carpeta, fontCaiguda, '2026-11-22', fonts, 0), SourceError);
   await rm(carpeta, { recursive: true });
+});
+
+test('quan una font no respon, el registre en diu el motiu', async (t) => {
+  const errors = t.mock.method(console, 'error', () => {});
+  const causa = Object.assign(new Error('Connect Timeout Error'), {
+    code: 'UND_ERR_CONNECT_TIMEOUT',
+  });
+  const fontCaiguda: Fetch = async () => {
+    throw new TypeError('fetch failed', { cause: causa });
+  };
+  const carpeta = await mkdtemp(join(tmpdir(), 'procedencia-'));
+  await assert.rejects(genera(carpeta, fontCaiguda, '2026-11-22', fonts, 0), SourceError);
+  assert.match(
+    String(errors.mock.calls[0]!.arguments[0]),
+    /no ha respost \(intent 1 de 3\): fetch failed: UND_ERR_CONNECT_TIMEOUT Connect Timeout Error/,
+  );
+  await rm(carpeta, { recursive: true });
+});
+
+test('un cos que tarda més que el temps límit de la resposta en baixar no es talla', async () => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  try {
+    let envia = () => {};
+    let demanada = () => {};
+    const haDemanatA = new Promise<void>((resol) => (demanada = resol));
+    const fontLenta: Fetch = async (input, init) => {
+      if (String(input) !== A) return font(input, init);
+      demanada();
+      return new Response(
+        new ReadableStream({
+          start: (control) => {
+            // Com fetch, el cos s'atura quan s'avorta el senyal.
+            init!.signal!.addEventListener('abort', () => control.error(init!.signal!.reason));
+            envia = () => {
+              control.enqueue(new TextEncoder().encode('{"valor":7}'));
+              control.close();
+            };
+          },
+        }),
+      );
+    };
+    const carpeta = await mkdtemp(join(tmpdir(), 'procedencia-'));
+    const generacio = genera(carpeta, fontLenta, '2026-11-22', fonts, 0);
+    await haDemanatA;
+    await new Promise((resol) => setImmediate(resol));
+    mock.timers.tick(TEMPS_LIMIT_MS * 2);
+    envia();
+    await generacio;
+    await verifica(carpeta, fonts);
+    await rm(carpeta, { recursive: true });
+  } finally {
+    mock.timers.reset();
+  }
 });
 
 test('genera torna a provar un 503 i una resposta tallada a mig cos, i només desa la bona', async () => {
