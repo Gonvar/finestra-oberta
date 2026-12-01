@@ -1,0 +1,28 @@
+{
+  "meta": {
+     "date": "01122026193145"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00028%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00028\/15"
+,"titol_tramitacio":"Projecte de llei de mesures urgents en l\u0027\u00E0mbit urban\u00EDstic i de la contractaci\u00F3 en relaci\u00F3 amb els municipis rurals"
+,"codi_tipologia":"200"
+,"data_obertura":"2026-06-17T00:00:00Z"
+,"proponents_llarg":"Ple del Parlament"
+,"entitat_com_tramitadora":"Comissi\u00F3 de Territori i Habitatge"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"urbanisme|contractaci\u00F3 administrativa|administraci\u00F3 local"
+,"codi_procediment":"O"
+,"codi_expedients_relacionats":"203-00035\/15|352-02763\/15|352-02764\/15|352-02765\/15|352-02766\/15|352-02767\/15|352-02768\/15|352-02794\/15|352-02795\/15|352-02796\/15|352-02797\/15|352-02798\/15|352-02799\/15|352-02800\/15|352-02801\/15|352-02802\/15|352-02803\/15|352-02804\/15|352-02816\/15|352-02817\/15|352-02818\/15|352-02819\/15|352-02820\/15|352-02821\/15|352-02822\/15|352-02823\/15|352-02824\/15|352-02825\/15|352-02826\/15|352-02827\/15|352-02828\/15"
+,"proponents_breu":"Ple del Parlament"
+}
+]
+}
+
+}

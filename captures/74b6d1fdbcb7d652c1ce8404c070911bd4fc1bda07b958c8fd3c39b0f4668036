@@ -1,0 +1,32 @@
+{
+  "meta": {
+     "date": "01122026193209"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00047%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00047\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 5\/2017, de mesures fiscals, administratives, financeres i del sector p\u00FAblic i de creaci\u00F3 i regulaci\u00F3 dels impostos sobre grans establiments comercials, sobre estades en establiments tur\u00EDstics, sobre elements radiot\u00F2xics, sobre begudes ensucrades envasades i sobre emissions de di\u00F2xid de carboni"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-04-30T00:00:00Z"
+,"proponents_llarg":"Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Salvad\u00F3 Fern\u00E0ndez Albert, Ca\u00F1igueral Oliv\u00E9 Laia"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Economia i Finances"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"24"
+,"data_cloenda":"2025-11-05T00:00:00Z"
+,"descriptors":"turisme|pol\u00EDtica de turisme|impost|recaptaci\u00F3 d\u0027impostos"
+,"titol_definitiu":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 5\/2017, de mesures fiscals, administratives, financeres i del sector p\u00FAblic i de creaci\u00F3 i regulaci\u00F3 dels impostos sobre grans establiments comercials, sobre estades en establiments tur\u00EDstics, sobre elements radiot\u00F2xics, sobre begudes ensucrades envasades i sobre emissions de di\u00F2xid de carboni"
+,"codi_procediment":"O"
+,"codi_expedients_relacionats":"200-00015\/15"
+,"num_entrada":"36708"
+,"proponents_breu":"Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Albert Salvad\u00F3 Fern\u00E0ndez (GP ERC), Laia Ca\u00F1igueral Oliv\u00E9 (GP ERC)"
+}
+]
+}
+
+}

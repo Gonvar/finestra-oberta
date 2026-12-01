@@ -1,0 +1,33 @@
+{
+  "meta": {
+     "date": "01122026193136"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00007%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00007\/15"
+,"titol_tramitacio":"Projecte de llei de modificaci\u00F3 parcial de la Llei 22\/1998, de 30 desembre, de la Carta municipal de Barcelona"
+,"codi_tipologia":"200"
+,"data_obertura":"2024-12-19T00:00:00Z"
+,"proponents_llarg":"Pres. Gralitat. (Govern de la Generalitat)"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2025-02-26T00:00:00Z"
+,"descriptors":"administraci\u00F3 local|autonomia|legislaci\u00F3 local|modificaci\u00F3 de la llei|reglamentaci\u00F3 urban\u00EDstica|pla d\u0027urbanisme"
+,"titol_definitiu":"Llei 3\/2025, de 18 de mar\u00E7, de modificaci\u00F3 de la Llei 22\/1998, de la Carta municipal de Barcelona"
+,"codi_procediment":"L"
+,"num_expedient_definitiu":"L0003\/2025"
+,"data_promulgacio_llei":"2025-03-18T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"num_entrada":"16825"
+,"proponents_breu":"Pres. Gralitat. (Govern)"
+}
+]
+}
+
+}

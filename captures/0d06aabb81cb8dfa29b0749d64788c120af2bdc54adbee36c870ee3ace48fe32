@@ -1,0 +1,34 @@
+{
+  "meta": {
+     "date": "01122026193139"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00013%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00013\/15"
+,"titol_tramitacio":"Projecte de llei d\u0027adopci\u00F3 de mesures urgents en mat\u00E8ria d\u0027habitatge i urbanisme"
+,"codi_tipologia":"200"
+,"data_obertura":"2025-04-09T00:00:00Z"
+,"proponents_llarg":"Ple del Parlament"
+,"entitat_com_tramitadora":"Comissi\u00F3 de Territori i Habitatge"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2025-12-18T00:00:00Z"
+,"descriptors":"modificaci\u00F3 de la llei|reglamentaci\u00F3 urban\u00EDstica|pla d\u0027urbanisme|pol\u00EDtica de l\u0027habitatge"
+,"titol_definitiu":"Llei 11\/2025, de 29 de desembre, de mesures en mat\u00E8ria d\u0027habitatge i urbanisme"
+,"codi_procediment":"O"
+,"num_expedient_definitiu":"L0011\/2025"
+,"data_promulgacio_llei":"2025-12-29T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"codi_expedients_relacionats":"203-00008\/15|352-00405\/15|352-00406\/15|352-00407\/15|352-00408\/15|352-00409\/15|352-00410\/15|352-00411\/15|352-00412\/15|352-00413\/15|352-00414\/15|352-00415\/15|352-00416\/15|352-00417\/15|352-00418\/15|352-00419\/15|352-00420\/15|352-00421\/15|352-00422\/15|352-00423\/15|352-00443\/15|352-00444\/15|352-00445\/15|352-00424\/15|352-00425\/15|352-00426\/15|352-00427\/15|352-00428\/15|352-00429\/15|352-00430\/15|352-00431\/15|352-00432\/15|352-00433\/15|352-00434\/15|352-00435\/15|352-00436\/15|352-00437\/15|352-00438\/15|352-00439\/15|352-00440\/15|352-00441\/15|352-00442\/15|352-00446\/15|352-00447\/15|352-00448\/15|352-00449\/15|352-00450\/15|352-00451\/15|352-00452\/15"
+,"proponents_breu":"Ple del Parlament"
+}
+]
+}
+
+}

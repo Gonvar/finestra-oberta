@@ -1,0 +1,29 @@
+{
+  "meta": {
+     "date": "01122026193141"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00020%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00020\/15"
+,"titol_tramitacio":"Projecte de llei del llibre cinqu\u00E8 del Codi de finances p\u00FAbliques de Catalunya, relatiu a la tresoreria, l\u0027endeutament i les garanties"
+,"codi_tipologia":"200"
+,"data_obertura":"2026-01-15T15:50:48Z"
+,"proponents_llarg":"Pres. Gralitat. (Govern de la Generalitat)"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Economia i Finances"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"hisenda regional|finan\u00E7ament p\u00FAblic|autonomia financera|pol\u00EDtica pressupost\u00E0ria"
+,"codi_procediment":"O"
+,"codi_expedients_relacionats":"352-02758\/15|352-02759\/15|352-02760\/15|352-02761\/15|352-02762\/15|352-02722\/15|352-02723\/15|352-02724\/15|352-02725\/15|352-02726\/15"
+,"num_entrada":"74722"
+,"proponents_breu":"Pres. Gralitat. (Govern)"
+}
+]
+}
+
+}

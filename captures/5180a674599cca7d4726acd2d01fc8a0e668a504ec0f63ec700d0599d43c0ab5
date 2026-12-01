@@ -1,0 +1,28 @@
+{
+  "meta": {
+     "date": "01122026193144"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00025%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00025\/15"
+,"titol_tramitacio":"Projecte de llei de mesures urgents en mat\u00E8ria fiscal, de simplificaci\u00F3 i agilitzaci\u00F3 en la gesti\u00F3, en l\u0027\u00E0mbit de l\u0027urbanisme i l\u0027habitatge, en l\u0027\u00E0mbit de personal i altres mesures urgents en pr\u00F2rroga pressupost\u00E0ria"
+,"codi_tipologia":"200"
+,"data_obertura":"2026-04-15T00:00:00Z"
+,"proponents_llarg":"Ple del Parlament"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Economia i Finances"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"pol\u00EDtica de l\u0027habitatge|habitatge social|gesti\u00F3 de residus|gesti\u00F3 de l\u0027aigua|urbanisme"
+,"codi_procediment":"O"
+,"codi_expedients_relacionats":"203-00032\/15|352-02613\/15|352-02614\/15|352-02615\/15|352-02616\/15|352-02617\/15|352-02618\/15|352-02619\/15|352-02620\/15|352-02621\/15|352-02622\/15|352-02623\/15|352-02624\/15|352-02625\/15|352-02626\/15|352-02633\/15|352-02627\/15|352-02628\/15|352-02629\/15|352-02630\/15|352-02631\/15|352-02632\/15|352-02634\/15|352-02635\/15|352-02636\/15|352-02637\/15|352-02638\/15|352-02639\/15"
+,"proponents_breu":"Ple del Parlament"
+}
+]
+}
+
+}

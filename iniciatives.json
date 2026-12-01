@@ -1,0 +1,3468 @@
+{
+  "font": "Parlament de Catalunya: iniciatives legislatives i cercador d’expedients (SIAP)",
+  "url": "https://www.parlament.cat/web/activitat-parlamentaria/iniciatives-legislatives/index.html",
+  "data_consulta": "2026-12-01",
+  "nota": "Les iniciatives legislatives de la legislatura en curs: els projectes de llei (els presenta el Govern), les proposicions de llei (els grups parlamentaris, els diputats i diputades o òrgans del Parlament) i les iniciatives legislatives populars (ILP, una comissió promotora de ciutadans). `proponents` és el camp `proponents_breu` del SIAP partit per les comes (els diputats i diputades de vegades hi porten la sigla del seu grup), i `grups`, els que comencen per «Grup Parlamentari». Les ILP no porten proponents: són persones sense càrrec públic. `estat` és «llei» quan el SIAP diu que la iniciativa ha acabat en llei, «tancada» quan s’ha tancat d’una altra manera, i «en tràmit» quan no té dia de cloenda. `temes` són els descriptors que el Parlament assigna a l’expedient, si n’hi ha. `cloenda` és el motiu que escriu la llista del Parlament. Una iniciativa presentada per diversos grups surt a cadascun.",
+  "legislatura": 15,
+  "iniciatives": [
+    {
+      "expedient": "202-00099/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei del sistema català d'aprenentatge professionalitzador",
+      "presentada": "2026-11-18",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": null,
+      "temes": [],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00099/15"
+    },
+    {
+      "expedient": "202-00098/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de l'Estatut de les dones rurals de Catalunya",
+      "presentada": "2026-11-12",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Neus Comes Pon (GP PSC-Units)",
+        "Rosa Maria Ibarra Ollé (GP PSC-Units)"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar"
+      ],
+      "comissio": "Comissió d'Agricultura, Ramaderia, Pesca i Alimentació",
+      "temes": [],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00098/15"
+    },
+    {
+      "expedient": "202-00097/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei d'impuls, desenvolupament i ordenació de la intel·ligència artificial a Catalunya",
+      "presentada": "2026-11-11",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió d'Afers Institucionals",
+      "temes": [],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00097/15"
+    },
+    {
+      "expedient": "202-00096/15",
+      "tipus": "ilp",
+      "titol": "Proposició de llei de modificació de la Llei 4/2006, ferroviària, amb relació als operadors del servei de transport de viatgers per ferrocarril de rodalies i regionals",
+      "presentada": "2026-11-04",
+      "proponents": [],
+      "grups": [],
+      "comissio": null,
+      "temes": [],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00096/15"
+    },
+    {
+      "expedient": "202-00095/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 4/1997, de 20 de maig, de protecció civil de Catalunya, per a la creació i la regulació del cos de protecció civil de Catalunya",
+      "presentada": "2026-10-28",
+      "proponents": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió d'Interior i Seguretat Pública",
+      "temes": [],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00095/15"
+    },
+    {
+      "expedient": "202-00094/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de la producció agrària sostenible (PAS)",
+      "presentada": "2026-10-27",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Manel Ezquerra Tomàs (GP PSC-Units)",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Montse Bergés i Saura (GP ERC)"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya"
+      ],
+      "comissio": "Comissió d'Agricultura, Ramaderia, Pesca i Alimentació",
+      "temes": [],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00094/15"
+    },
+    {
+      "expedient": "202-00093/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 9/2022, de 21 de desembre, de la ciència, per al reconeixement de Biocat de Catalunya, com a agent estratègic del sistema de recerca, transferència i innovació en ciències de la vida i de la salut",
+      "presentada": "2026-10-26",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns"
+      ],
+      "comissio": null,
+      "temes": [],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00093/15"
+    },
+    {
+      "expedient": "202-00092/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei sobre la caça i la gestió sostenible d'espècies cinegètiques",
+      "presentada": "2026-10-21",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió d'Agricultura, Ramaderia, Pesca i Alimentació",
+      "temes": [],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00092/15"
+    },
+    {
+      "expedient": "202-00091/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 9/2022, de 21 de desembre, de la ciència, per al reconeixement de Biocat com a agent estratègic del sistema de recerca, transferència i innovació en ciències de la vida i de la salut",
+      "presentada": "2026-10-20",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns"
+      ],
+      "comissio": null,
+      "temes": [],
+      "estat": "tancada",
+      "data_cloenda": "2026-10-27",
+      "cloenda": "Retirada",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00091/15"
+    },
+    {
+      "expedient": "202-00090/15",
+      "tipus": "ilp",
+      "titol": "Proposició de llei per blindar el caràcter públic del sistema sanitari català",
+      "presentada": "2026-10-19",
+      "proponents": [],
+      "grups": [],
+      "comissio": null,
+      "temes": [],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00090/15"
+    },
+    {
+      "expedient": "200-00031/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de l'Escola d'Administració Pública de Catalunya",
+      "presentada": "2026-10-08",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Afers Institucionals",
+      "temes": [
+        "organització administrativa",
+        "administració pública",
+        "servei públic"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00031/15"
+    },
+    {
+      "expedient": "202-00089/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei d'incorporació del contracte d'arrendament de béns al llibre sisè del Codi civil de Catalunya",
+      "presentada": "2026-10-07",
+      "proponents": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Mar Besses Casanovas (GP ERC)"
+      ],
+      "grups": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya"
+      ],
+      "comissio": "Comissió de Justícia i Qualitat Democràtica",
+      "temes": [],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00089/15"
+    },
+    {
+      "expedient": "202-00088/15",
+      "tipus": "ilp",
+      "titol": "Proposició de llei de mesures d'agilitació en la resolució de reclamacions sanitàries a Catalunya",
+      "presentada": "2026-09-21",
+      "proponents": [],
+      "grups": [],
+      "comissio": null,
+      "temes": [],
+      "estat": "tancada",
+      "data_cloenda": "2026-10-02",
+      "cloenda": "Retirada",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00088/15"
+    },
+    {
+      "expedient": "202-00087/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 19/2009, de l'accés a l'entorn de les persones acompanyades de gossos d'assistència",
+      "presentada": "2026-07-31",
+      "proponents": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+        "Lluïsa Llop Fernàndez (GP ERC)",
+        "Judit Alcalá González (GP PSC-Units)",
+        "Isaac Padrós i Suarez (GP Junts)",
+        "Núria Lozano Montoya (GP Comuns)",
+        "Maria Pilar Castillejo Medina (GP CUP-DT)"
+      ],
+      "grups": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": "Comissió de Drets Socials i Inclusió",
+      "temes": [
+        "ajuda als discapacitats",
+        "animal domèstic",
+        "zona de lleure",
+        "benestar dels animals",
+        "discriminació per motiu de minusvalidesa",
+        "drets socials"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00087/15"
+    },
+    {
+      "expedient": "200-00030/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de la direcció pública professional de l'Administració de la Generalitat de Catalunya i del seu sector públic institucional",
+      "presentada": "2026-07-30",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Afers Institucionals",
+      "temes": [
+        "administració pública",
+        "política pública",
+        "servei públic"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00030/15"
+    },
+    {
+      "expedient": "202-00086/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de mesures excepcionals i temporals per a accelerar la construcció d'habitatge de protecció pública, intensificar el seu ús i garantir l'ús de residència habitual i permanent dels habitatges",
+      "presentada": "2026-07-27",
+      "proponents": [
+        "Judit Alcalá González (GP PSC-Units)",
+        "Francesc Jesús Becerra Ramírez (GP PSC-Units)",
+        "Alberto Bondesio Martínez (GP PSC-Units)",
+        "Eva Candela López (GP PSC-Units)",
+        "Neus Comes Pon (GP PSC-Units)",
+        "Elena Díaz Torrevejano (GP PSC-Units)",
+        "Lídia Ferré Ferré (GP PSC-Units)",
+        "Imma Ferret Raventós (GP PSC-Units)",
+        "Cristòfol Gimeno Iglesias (GP PSC-Units)",
+        "David González Chanca (GP PSC-Units)",
+        "Rosa Maria Ibarra Ollé (GP PSC-Units)",
+        "Sara Jaurrieta Guarner (GP PSC-Units)",
+        "Conchi Jiménez Cruz (GP PSC-Units)",
+        "Susana Martínez Heredia (GP PSC-Units)",
+        "Ivana Martínez Valverde (GP PSC-Units)",
+        "Guillem Mateo Sellas (GP PSC-Units)",
+        "Gisela Navarro Fuster (GP PSC-Units)",
+        "Núria Navarro Hurtado (GP PSC-Units)",
+        "Joaquim Paladella Curto (GP PSC-Units)",
+        "Antoni Poyato Rodríguez (GP PSC-Units)",
+        "Jordi Riba Colom (GP PSC-Units)",
+        "Mónica Ríos García (GP PSC-Units)",
+        "Beatriz Silva Gallardo (GP PSC-Units)",
+        "Christian Soriano García (GP PSC-Units)",
+        "Andrea Zapata Alfonso (GP PSC-Units)",
+        "David Cid Colomer (GP Comuns)",
+        "Andrés Garcia Berrio (GP Comuns)",
+        "Núria Lozano Montoya (GP Comuns)",
+        "Lluís Mijoler Martínez (GP Comuns)",
+        "Susanna Segovia Sánchez (GP Comuns)"
+      ],
+      "grups": [],
+      "comissio": "Comissió de Territori i Habitatge",
+      "temes": [
+        "habitatge social",
+        "política de l'habitatge",
+        "necessitat d'habitatge",
+        "dret a l'habitatge"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00086/15"
+    },
+    {
+      "expedient": "200-00029/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de regulació de la prestació del servei d'inspecció tècnica de vehicles (ITV) a Catalunya",
+      "presentada": "2026-07-16",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Empresa i Treball",
+      "temes": [
+        "inspecció tècnica",
+        "reglamentació del transport",
+        "transport per carretera"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00029/15"
+    },
+    {
+      "expedient": "202-00085/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei sobre l'equitat territorial",
+      "presentada": "2026-06-18",
+      "proponents": [
+        "Grup Parlamentari Comuns",
+        "Lluís Mijoler Martínez (GP Comuns)"
+      ],
+      "grups": [
+        "Grup Parlamentari Comuns"
+      ],
+      "comissio": "Comissió de Territori i Habitatge",
+      "temes": [
+        "desigualtat social",
+        "administració pública",
+        "servei públic",
+        "ordenació del territori",
+        "desenvolupament sostenible",
+        "cooperació administrativa"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00085/15"
+    },
+    {
+      "expedient": "200-00028/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de mesures urgents en l'àmbit urbanístic i de la contractació en relació amb els municipis rurals",
+      "presentada": "2026-06-17",
+      "proponents": [
+        "Ple del Parlament"
+      ],
+      "grups": [],
+      "comissio": "Comissió de Territori i Habitatge",
+      "temes": [
+        "urbanisme",
+        "contractació administrativa",
+        "administració local"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00028/15"
+    },
+    {
+      "expedient": "202-00084/15",
+      "tipus": "ilp",
+      "titol": "Proposició de llei per a permetre la circulació responsable de vehicles per camins rurals a Catalunya",
+      "presentada": "2026-05-27",
+      "proponents": [],
+      "grups": [],
+      "comissio": null,
+      "temes": [
+        "trànsit rodat",
+        "via rural",
+        "protecció del medi ambient",
+        "vigilància del medi ambient"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00084/15"
+    },
+    {
+      "expedient": "200-00027/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de mesures fiscals, financeres, administratives i del sector públic per al 2026",
+      "presentada": "2026-05-22",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "política fiscal",
+        "impost",
+        "hisenda regional",
+        "mercat financer"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-07-02",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 11/2026, de 9 de juliol, de mesures fiscals, financeres, administratives i del sector públic",
+        "data": "2026-07-09"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00027/15"
+    },
+    {
+      "expedient": "200-00026/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de pressupostos de la Generalitat de Catalunya per al 2026",
+      "presentada": "2026-05-22",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "pressupost regional",
+        "política pressupostària",
+        "procediment pressupostari"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-07-02",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 10/2026, de 9 de juliol, de pressupostos de la Generalitat de Catalunya per al 2026",
+        "data": "2026-07-09"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00026/15"
+    },
+    {
+      "expedient": "202-00083/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei d'actualització de la legislació amb relació als termes emprats per a referir-se a les persones amb discapacitat",
+      "presentada": "2026-05-14",
+      "proponents": [
+        "Guillem Mateo Sellas (Ponència conjunta 202-00050/15)",
+        "Isaac Padrós i Suarez (Ponència conjunta 202-00050/15)",
+        "Carles Campuzano i Canadés (Ponència conjunta 202-00050/15)",
+        "Montserrat Berenguer Messeguer (Ponència conjunta 202-00050/15)",
+        "Núria Lozano Montoya (Ponència conjunta 202-00050/15)",
+        "Maria Pilar Castillejo Medina (Ponència conjunta 202-00050/15)"
+      ],
+      "grups": [],
+      "comissio": null,
+      "temes": [
+        "discapacitat físic",
+        "discapacitat",
+        "discapacitat psíquic"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-10-21",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 15/2026, de 6 de novembre, d'actualització de la legislació amb relació als termes emprats per a referir-se a les persones amb discapacitat",
+        "data": "2026-11-06"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00083/15"
+    },
+    {
+      "expedient": "202-00082/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de foment del mecenatge",
+      "presentada": "2026-05-11",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya"
+      ],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "mecenatge",
+        "patrocini",
+        "política cultural",
+        "ajuda pública",
+        "control de les ajudes públiques"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00082/15"
+    },
+    {
+      "expedient": "202-00081/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació del Decret Legislatiu 1/2024, de 12 de març, pel qual s'aprova el llibre sisè del Codi tributari de Catalunya, que integra el text refós dels preceptes legals vigents a Catalunya en matèria de tributs cedits",
+      "presentada": "2026-05-04",
+      "proponents": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "grups": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": null,
+      "temes": [
+        "política fiscal",
+        "política financera",
+        "impost"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00081/15"
+    },
+    {
+      "expedient": "202-00080/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei sobre l'impost a les emissions portuàries dels grans vaixells",
+      "presentada": "2026-04-21",
+      "proponents": [
+        "Grup Parlamentari Comuns"
+      ],
+      "grups": [
+        "Grup Parlamentari Comuns"
+      ],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "contaminació",
+        "instal·lació portuària"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00080/15"
+    },
+    {
+      "expedient": "202-00079/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de creació d'una deducció fiscal per a famílies amb malaltia celíaca diagnosticada",
+      "presentada": "2026-04-17",
+      "proponents": [
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Montserrat Berenguer Messeguer (GP PPC)",
+        "Míriam Casanova Domènech (GP PPC)",
+        "Cristian Escribano Ramírez (GP PPC)",
+        "Àngels Esteller Ruedas (GP PPC)",
+        "Juan Fernández Benítez (GP PPC)",
+        "Pau Ferran Navarro (GP PPC)",
+        "Eva García Rodríguez (GP PPC)",
+        "Pere Lluís Huguet Tous (GP PPC)",
+        "Hugo Manchón García (GP PPC)",
+        "M. Belén Pajares Ribas (GP PPC)",
+        "Manuel Reyes López (GP PPC)",
+        "Lorena Roldán Suárez (GP PPC)",
+        "Jaume Veray Cama (GP PPC)",
+        "Alberto Villagrasa Gil (GP PPC)"
+      ],
+      "grups": [
+        "Grup Parlamentari del Partit Popular de Catalunya"
+      ],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "malaltia del sistema digestiu",
+        "al·lèrgia",
+        "deducció fiscal",
+        "ajuda pública",
+        "etiquetatge",
+        "informació al consumidor",
+        "producte dietètic"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00079/15"
+    },
+    {
+      "expedient": "200-00025/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de mesures urgents en matèria fiscal, de simplificació i agilització en la gestió, en l'àmbit de l'urbanisme i l'habitatge, en l'àmbit de personal i altres mesures urgents en pròrroga pressupostària",
+      "presentada": "2026-04-15",
+      "proponents": [
+        "Ple del Parlament"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "política de l'habitatge",
+        "habitatge social",
+        "gestió de residus",
+        "gestió de l'aigua",
+        "urbanisme"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00025/15"
+    },
+    {
+      "expedient": "200-00024/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de participació ciutadana",
+      "presentada": "2026-04-09",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Afers Institucionals",
+      "temes": [
+        "democràcia participativa",
+        "participació política",
+        "consulta pública",
+        "referèndum",
+        "democràcia directa"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00024/15"
+    },
+    {
+      "expedient": "202-00078/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei per a la reducció fiscal dels afectats per la talidomida",
+      "presentada": "2026-04-08",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "sistema sanitari",
+        "malaltia congènita",
+        "medicament",
+        "víctima",
+        "maternitat",
+        "deducció fiscal"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2026-11-24",
+      "cloenda": "Retirada",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00078/15"
+    },
+    {
+      "expedient": "202-00077/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de reconeixement de l'Institut d'Estudis Catalans com a Acadèmia Nacional",
+      "presentada": "2026-03-17",
+      "proponents": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "grups": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": null,
+      "temes": [
+        "ús de les llengües",
+        "llengua catalana",
+        "cultura regional",
+        "organització cultural",
+        "política lingüística"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-06-17",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 9/2026, de 6 de juliol, de reconeixement de l'Institut d'Estudis Catalans com a acadèmia nacional",
+        "data": "2026-07-06"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00077/15"
+    },
+    {
+      "expedient": "202-00076/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de mesures per a prohibir l'ús especulatiu de l'habitatge i el sòl",
+      "presentada": "2026-03-13",
+      "proponents": [
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+        "Dani Cornellà Detrell (GP CUP-DT)",
+        "Laura Fernández Vega (GP CUP-DT)",
+        "Xavier Pellicer Pareja (GP CUP-DT)"
+      ],
+      "grups": [
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": null,
+      "temes": [
+        "urbanisme",
+        "especulació immobiliària",
+        "dret a l'habitatge",
+        "mercat immobiliari"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00076/15"
+    },
+    {
+      "expedient": "202-00075/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de mesures per prohibir l'ús especulatiu de l'habitatge i el sòl",
+      "presentada": "2026-03-02",
+      "proponents": [
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+        "Dani Cornellà Detrell (GP CUP-DT)",
+        "Laura Fernández Vega (GP CUP-DT)",
+        "Xavier Pellicer Pareja (GP CUP-DT)"
+      ],
+      "grups": [
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": null,
+      "temes": [
+        "especulació immobiliària",
+        "dret a l'habitatge",
+        "mercat immobiliari",
+        "urbanisme"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2026-03-17",
+      "cloenda": "Retirada",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00075/15"
+    },
+    {
+      "expedient": "200-00023/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de mesures fiscals, financeres, administratives i del sector públic per al 2026",
+      "presentada": "2026-02-27",
+      "proponents": [
+        "Govern de la Generalitat"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "política fiscal",
+        "impost",
+        "hisenda regional",
+        "mercat financer"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2026-03-19",
+      "cloenda": "Retirada",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00023/15"
+    },
+    {
+      "expedient": "200-00022/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de pressupostos de la Generalitat de Catalunya per al 2026",
+      "presentada": "2026-02-27",
+      "proponents": [
+        "Govern de la Generalitat"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "política pressupostària",
+        "pressupost regional",
+        "procediment pressupostari"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2026-03-19",
+      "cloenda": "Retirada",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00022/15"
+    },
+    {
+      "expedient": "202-00074/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de creació del salari mínim de referència de Catalunya",
+      "presentada": "2026-02-12",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió d'Empresa i Treball",
+      "temes": [
+        "salari mínim",
+        "redistribució de la renda",
+        "prestació social"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00074/15"
+    },
+    {
+      "expedient": "202-00073/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de mesures per a prohibir l'ús especulatiu de l'habitatge i el sòl",
+      "presentada": "2026-02-12",
+      "proponents": [
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+        "Dani Cornellà Detrell (GP CUP-DT)",
+        "Laura Fernández Vega (GP CUP-DT)",
+        "Xavier Pellicer Pareja (GP CUP-DT)"
+      ],
+      "grups": [
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": null,
+      "temes": [
+        "especulació immobiliària",
+        "dret a l'habitatge",
+        "urbanisme",
+        "propietat immobiliària",
+        "mercat immobiliari"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2026-03-03",
+      "cloenda": "Retirada",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00073/15"
+    },
+    {
+      "expedient": "202-00072/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei per a la creació i el desenvolupament de l'Escola Nacional de Govern i Administracions Públiques Enric Prat de la Riba",
+      "presentada": "2026-02-03",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió d'Afers Institucionals",
+      "temes": [
+        "administració pública",
+        "funció pública",
+        "formació professional",
+        "institució pública"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00072/15"
+    },
+    {
+      "expedient": "200-00021/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de l'ocupació pública catalana",
+      "presentada": "2026-01-26",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Afers Institucionals",
+      "temes": [
+        "funció pública",
+        "oferta d'ocupació",
+        "mercat laboral",
+        "funcionari"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00021/15"
+    },
+    {
+      "expedient": "200-00020/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei del llibre cinquè del Codi de finances públiques de Catalunya, relatiu a la tresoreria, l'endeutament i les garanties",
+      "presentada": "2026-01-15",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "hisenda regional",
+        "finançament públic",
+        "autonomia financera",
+        "política pressupostària"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00020/15"
+    },
+    {
+      "expedient": "202-00071/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de regulació de la prestació del servei d'inspecció tècnica de vehicles",
+      "presentada": "2025-12-24",
+      "proponents": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Jordi Albert i Caballero (GP ERC)",
+        "Joan Ignasi Elena Garcia (GP ERC)"
+      ],
+      "grups": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya"
+      ],
+      "comissio": null,
+      "temes": [
+        "inspecció tècnica",
+        "reglamentació del transport",
+        "transport per carretera"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2025-12-29",
+      "cloenda": "Retirada",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00071/15"
+    },
+    {
+      "expedient": "202-00070/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de protecció i promoció de la salut mental infantil i juvenil a Catalunya",
+      "presentada": "2025-12-23",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió de Salut",
+      "temes": [
+        "salut mental",
+        "malaltia mental",
+        "psicologia",
+        "protecció de la infància",
+        "drets de l'infant"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00070/15"
+    },
+    {
+      "expedient": "202-00069/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de protecció de l'agricultura professional directa",
+      "presentada": "2025-12-17",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": null,
+      "temes": [
+        "política agrària",
+        "explotació agrària",
+        "sector primari"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-11-04",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 16/2026, de 20 de novembre, de protecció de l'agricultura professional directa",
+        "data": "2026-11-20"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00069/15"
+    },
+    {
+      "expedient": "202-00068/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei sobre la regulació i simplificació de la donació del cos a la ciència",
+      "presentada": "2025-12-03",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió de Salut",
+      "temes": [
+        "investigació mèdica",
+        "trasplantació d'òrgans",
+        "bioètica"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00068/15"
+    },
+    {
+      "expedient": "200-00019/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de mesures urgents de suport al sector agrari i forestal",
+      "presentada": "2025-11-19",
+      "proponents": [
+        "Ple del Parlament"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Agricultura, Ramaderia, Pesca i Alimentació",
+      "temes": [
+        "sector agrari",
+        "política agrària",
+        "silvicultura",
+        "política forestal"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-04-29",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 5/2026, de 20 de maig, de mesures urgents de suport al sector agrari i forestal",
+        "data": "2026-05-20"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00019/15"
+    },
+    {
+      "expedient": "202-00067/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei sobre el reconeixement de la singularitat d'Aran",
+      "presentada": "2025-11-18",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": null,
+      "temes": [
+        "organització administrativa",
+        "Val d'Aran"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-02-25",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 3/2026, de 12 de març, de modificació del text refós de la Llei municipal i de règim local de Catalunya, amb relació al règim jurídic aplicable a Aran",
+        "data": "2026-03-12"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00067/15"
+    },
+    {
+      "expedient": "202-00066/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 38/1991, de 30 de desembre, d'instal·lacions destinades a activitats amb infants i joves",
+      "presentada": "2025-11-06",
+      "proponents": [
+        "Grup Parlamentari de VOX en Cataluña",
+        "Sergio Macián de Greef (GP VOX)"
+      ],
+      "grups": [
+        "Grup Parlamentari de VOX en Cataluña"
+      ],
+      "comissio": null,
+      "temes": [
+        "instal·lació esportiva",
+        "jove"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2025-12-09",
+      "cloenda": "Disconformitat del Govern",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00066/15"
+    },
+    {
+      "expedient": "202-00065/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei per a garantir la subrogació del personal en processos d'internalització del Sistema d'Emergències Mèdiques",
+      "presentada": "2025-11-03",
+      "proponents": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Jordi Albert i Caballero (GP ERC)",
+        "Grup Parlamentari Comuns"
+      ],
+      "grups": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns"
+      ],
+      "comissio": null,
+      "temes": [
+        "medicina d'urgència",
+        "organització sanitària",
+        "contractació de personal"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2026-04-29",
+      "cloenda": "Rebuig",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00065/15"
+    },
+    {
+      "expedient": "202-00064/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació del Decret legislatiu 1/2010, de 3 d'agost, pel qual s'aprova el text refós de la Llei d'urbanisme, per a l'adopció de mesures de contenció de l'especulació en les zones de mercat residencial tensionat",
+      "presentada": "2025-10-31",
+      "proponents": [
+        "Grup Parlamentari Comuns",
+        "Susanna Segovia Sánchez (GP Comuns)"
+      ],
+      "grups": [
+        "Grup Parlamentari Comuns"
+      ],
+      "comissio": null,
+      "temes": [
+        "urbanisme",
+        "especulació immobiliària",
+        "dret a l'habitatge",
+        "mercat immobiliari"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00064/15"
+    },
+    {
+      "expedient": "202-00063/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei sobre la modificació de la normativa tributària de Catalunya per a la reducció fiscal",
+      "presentada": "2025-10-22",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "fiscalitat",
+        "recaptació d'impostos"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2026-04-15",
+      "cloenda": "Rebuig",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00063/15"
+    },
+    {
+      "expedient": "202-00062/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 4/2006, de 31 de març, ferroviària, per a modificar el règim sancionador de les conductes que desllueixen les infraestructures ferroviàries",
+      "presentada": "2025-10-15",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar"
+      ],
+      "comissio": null,
+      "temes": [
+        "xarxa ferroviària",
+        "transport ferroviari",
+        "sanció administrativa"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-05-20",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 7/2026, de 4 de juny, de modificació de la Llei 4/2006, ferroviària, amb relació al règim sancionador de les conductes que desllueixen o deterioren les infraestructures ferroviàries",
+        "data": "2026-06-04"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00062/15"
+    },
+    {
+      "expedient": "200-00018/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei del Codi de finances públiques de Catalunya i d'aprovació del llibre primer, relatiu a les disposicions generals",
+      "presentada": "2025-09-27",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "finançament públic",
+        "hisenda regional",
+        "autonomia financera",
+        "política pressupostària"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00018/15"
+    },
+    {
+      "expedient": "202-00061/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de transport de persones en vehicles de fins a nou places",
+      "presentada": "2025-09-25",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": "Comissió de Territori i Habitatge",
+      "temes": [
+        "transport públic",
+        "transport de viatgers",
+        "empresa de transport",
+        "xarxa de transports",
+        "taxi"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00061/15"
+    },
+    {
+      "expedient": "202-00060/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 26/2010, de 3 d'agost, en relació amb el dret a una atenció adequada i una bona administració",
+      "presentada": "2025-09-23",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns"
+      ],
+      "comissio": null,
+      "temes": [
+        "governança",
+        "servei públic",
+        "relació administració-administrat"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2025-11-05",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 9/2025, de 13 de novembre, de modificació de la Llei 26/2010, de règim jurídic i de procediment de les administracions públiques de Catalunya",
+        "data": "2025-11-13"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00060/15"
+    },
+    {
+      "expedient": "202-00059/15",
+      "tipus": "ilp",
+      "titol": "Proposició de llei electoral de Catalunya",
+      "presentada": "2025-09-15",
+      "proponents": [],
+      "grups": [],
+      "comissio": null,
+      "temes": [
+        "dret electoral",
+        "eleccions",
+        "sistema electoral"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00059/15"
+    },
+    {
+      "expedient": "200-00017/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de drets culturals de Catalunya",
+      "presentada": "2025-09-04",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió de Cultura",
+      "temes": [
+        "política cultural",
+        "identitat cultural",
+        "moviment associatiu",
+        "dret a la cultura"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00017/15"
+    },
+    {
+      "expedient": "202-00058/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 12/2015, de cooperatives",
+      "presentada": "2025-07-09",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": "Comissió d'Empresa i Treball",
+      "temes": [
+        "cooperativa",
+        "modificació de la llei",
+        "tutela administrativa",
+        "cooperativa de crèdit",
+        "reglament administratiu"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00058/15"
+    },
+    {
+      "expedient": "202-00057/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 26/2010, de règim jurídic i de procediment de les administracions públiques de Catalunya, en relació amb el dret a una atenció adequada i a una bona administració",
+      "presentada": "2025-07-09",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns"
+      ],
+      "comissio": "Comissió d'Afers Institucionals",
+      "temes": [
+        "administració pública",
+        "procediment administratiu"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2025-09-30",
+      "cloenda": "Retirada",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00057/15"
+    },
+    {
+      "expedient": "202-00056/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei dels usos lingüístics en els projectes educatius de centre",
+      "presentada": "2025-07-07",
+      "proponents": [
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+        "Dani Cornellà Detrell (GP CUP-DT)",
+        "Maria Pilar Castillejo Medina (GP CUP-DT)",
+        "Laura Fernández Vega (GP CUP-DT)"
+      ],
+      "grups": [
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": "Comissió d'Educació i Formació Professional",
+      "temes": [
+        "multilingüisme",
+        "política lingüística",
+        "política educativa"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00056/15"
+    },
+    {
+      "expedient": "202-00055/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de les cambres oficials de comerç, indústria, serveis i navegació de Catalunya i del Consell General de les Cambres",
+      "presentada": "2025-07-03",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari del Partit Popular de Catalunya"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari del Partit Popular de Catalunya"
+      ],
+      "comissio": "Comissió d'Empresa i Treball",
+      "temes": [
+        "empresa",
+        "activitat de l'empresa",
+        "dret del treball",
+        "cambra de comerç i d'indústria"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-10-07",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 14/2026, de 21 d'octubre, de les cambres oficials de comerç, indústria, serveis i navegació i del Consell General de les Cambres Oficials de Comerç, Indústria, Serveis i Navegació de Catalunya",
+        "data": "2026-10-21"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00055/15"
+    },
+    {
+      "expedient": "202-00054/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 5/2008, del dret de les dones a erradicar la violència masclista",
+      "presentada": "2025-06-30",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya"
+      ],
+      "comissio": "Comissió d'Igualtat i Feminisme",
+      "temes": [
+        "violència",
+        "violència domèstica",
+        "delicte contra les persones",
+        "condició de la dona"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00054/15"
+    },
+    {
+      "expedient": "202-00053/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei d'atenció pal·liativa pediàtrica integral",
+      "presentada": "2025-06-20",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió de Salut",
+      "temes": [
+        "salut pública",
+        "pediatria",
+        "Atenció al Malalt Crònic, programa d'"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00053/15"
+    },
+    {
+      "expedient": "200-00016/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei pel qual es modifica el Decret llei 6/2025, pel qual s'adopten mesures urgents en matèria de l'impost sobre les estades en establiments turístics",
+      "presentada": "2025-06-18",
+      "proponents": [
+        "Ple del Parlament"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "política de turisme",
+        "infraestructura turística",
+        "urbanisme",
+        "reglamentació urbanística"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00016/15"
+    },
+    {
+      "expedient": "202-00052/15",
+      "tipus": "ilp",
+      "titol": "Proposició de llei de modificació de la Llei 12/2009, de 10 de juliol, d'educació",
+      "presentada": "2025-06-04",
+      "proponents": [],
+      "grups": [],
+      "comissio": null,
+      "temes": [
+        "educació",
+        "política educativa",
+        "ensenyament"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00052/15"
+    },
+    {
+      "expedient": "202-00051/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de derogació de la Llei 16/2014, de 4 de desembre, d'acció exterior i de relacions amb la Unió Europea",
+      "presentada": "2025-05-29",
+      "proponents": [
+        "Grup Parlamentari de VOX en Cataluña",
+        "Sergio Macián de Greef (GP VOX)",
+        "Alberto Tarradas Paneque (GP VOX)"
+      ],
+      "grups": [
+        "Grup Parlamentari de VOX en Cataluña"
+      ],
+      "comissio": "Comissió d'Unió Europea i Acció Exterior",
+      "temes": [
+        "modificació de la llei",
+        "estat",
+        "competències de l'Executiu",
+        "estatut jurídic",
+        "política exterior",
+        "relació diplomàtica",
+        "sobirania nacional"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00051/15"
+    },
+    {
+      "expedient": "202-00050/15",
+      "tipus": "proposicio",
+      "titol": "Procediment d'elaboració d'una proposició de llei d'actualització terminològica de la legislació en matèria de discapacitat per una ponència redactora",
+      "presentada": "2025-05-26",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": "Comissió de Drets Socials i Inclusió",
+      "temes": [
+        "discapacitat físic",
+        "autonomia dels discapacitats",
+        "política social",
+        "terminologia"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2026-05-14",
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00050/15"
+    },
+    {
+      "expedient": "202-00049/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació del Decret legislatiu 1/2010, de 3 d'agost, pel qual s'aprova el text refós de la Llei d'urbanisme, amb relació al règim d'ús del sòl no urbanitzable",
+      "presentada": "2025-05-26",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió de Territori i Habitatge",
+      "temes": [
+        "urbanisme",
+        "reglamentació urbanística",
+        "habitatge"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00049/15"
+    },
+    {
+      "expedient": "202-00048/15",
+      "tipus": "ilp",
+      "titol": "Proposició de llei per a garantir la concertació social exclusiva en la provisió dels serveis socials adreçats a persones amb discapacitat amb necessitats de suports personalitzats, integrals i de continuïtat, mitjançant entitats d'iniciativa social sense afany de lucre",
+      "presentada": "2025-05-09",
+      "proponents": [],
+      "grups": [],
+      "comissio": null,
+      "temes": [
+        "discapacitat",
+        "assistència a la gent gran",
+        "ajuda pública",
+        "política social"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00048/15"
+    },
+    {
+      "expedient": "200-00015/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei pel qual s'adopten mesures urgents en matèria de l'impost sobre les estades en establiments turístics",
+      "presentada": "2025-05-07",
+      "proponents": [
+        "Ple del Parlament"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "política de turisme",
+        "infraestructura turística",
+        "urbanisme",
+        "reglamentació urbanística"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-02-25",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 2/2026, de 6 de març, de modificació de l'impost sobre les estades en establiments turístics i de creació de la taxa pel servei de gestió i recaptació del recàrrec municipal de l'impost",
+        "data": "2026-03-06"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00015/15"
+    },
+    {
+      "expedient": "200-00014/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei pel qual s'adopten mesures urgents en matèria fiscal, de despeses de personal i altres d'administratives",
+      "presentada": "2025-05-07",
+      "proponents": [
+        "Ple del Parlament"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "política fiscal",
+        "impost",
+        "hisenda regional",
+        "organització administrativa"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00014/15"
+    },
+    {
+      "expedient": "202-00047/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 5/2017, de mesures fiscals, administratives, financeres i del sector públic i de creació i regulació dels impostos sobre grans establiments comercials, sobre estades en establiments turístics, sobre elements radiotòxics, sobre begudes ensucrades envasades i sobre emissions de diòxid de carboni",
+      "presentada": "2025-04-30",
+      "proponents": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Albert Salvadó Fernàndez (GP ERC)",
+        "Laia Cañigueral Olivé (GP ERC)"
+      ],
+      "grups": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya"
+      ],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "turisme",
+        "política de turisme",
+        "impost",
+        "recaptació d'impostos"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2025-11-05",
+      "cloenda": "Decaïment",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00047/15"
+    },
+    {
+      "expedient": "200-00013/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei d'adopció de mesures urgents en matèria d'habitatge i urbanisme",
+      "presentada": "2025-04-09",
+      "proponents": [
+        "Ple del Parlament"
+      ],
+      "grups": [],
+      "comissio": "Comissió de Territori i Habitatge",
+      "temes": [
+        "modificació de la llei",
+        "reglamentació urbanística",
+        "pla d'urbanisme",
+        "política de l'habitatge"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2025-12-18",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 11/2025, de 29 de desembre, de mesures en matèria d'habitatge i urbanisme",
+        "data": "2025-12-29"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00013/15"
+    },
+    {
+      "expedient": "202-00046/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 5/2008, de 24 d'abril, del dret de les dones a erradicar la violència masclista",
+      "presentada": "2025-04-08",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar"
+      ],
+      "comissio": null,
+      "temes": [
+        "violència",
+        "violència domèstica",
+        "delicte contra les persones",
+        "condició de la dona"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2025-07-01",
+      "cloenda": "Retirada",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00046/15"
+    },
+    {
+      "expedient": "202-00045/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació del Decret legislatiu 1/1997, de 31 d'octubre, pel qual s'aprova la refosa en un text únic dels preceptes de determinats textos legals vigents a Catalunya en matèria de funció pública",
+      "presentada": "2025-04-07",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar"
+      ],
+      "comissio": null,
+      "temes": [
+        "modificació de la llei",
+        "institució pública",
+        "formació professional",
+        "funció pública"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-01-29",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 1/2026, de 4 de febrer, de modificació del text únic de la Llei de la funció pública de l'Administració de la Generalitat de Catalunya aprovat pel Decret legislatiu 1/1997",
+        "data": "2026-02-04"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00045/15"
+    },
+    {
+      "expedient": "202-00044/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de la comunicació audiovisual de Catalunya",
+      "presentada": "2025-04-02",
+      "proponents": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Joan Ignasi Elena Garcia (GP ERC)",
+        "Raquel Sans Guerra (GP ERC)"
+      ],
+      "grups": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya"
+      ],
+      "comissio": "Comissió d'Afers Institucionals",
+      "temes": [
+        "política audiovisual",
+        "mitjà de comunicació de masses",
+        "política de comunicació"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00044/15"
+    },
+    {
+      "expedient": "202-00043/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de la gent gran de Catalunya",
+      "presentada": "2025-04-01",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Mónica Ríos García (GP PSC-Units)"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar"
+      ],
+      "comissio": "Comissió de Drets Socials i Inclusió",
+      "temes": [
+        "gerontologia",
+        "tercera edat",
+        "equipament social",
+        "política social"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00043/15"
+    },
+    {
+      "expedient": "202-00042/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de la renda garantida de ciutadania",
+      "presentada": "2025-04-01",
+      "proponents": [
+        "Mesa del Parlament"
+      ],
+      "grups": [],
+      "comissio": "Comissió de Drets Socials i Inclusió",
+      "temes": [
+        "pobresa",
+        "estadística econòmica",
+        "ajuda pública",
+        "garantia de la renda"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00042/15"
+    },
+    {
+      "expedient": "202-00041/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de supressió del Centre d'Estudis d'Opinió",
+      "presentada": "2025-03-19",
+      "proponents": [
+        "Grup Parlamentari de VOX en Cataluña",
+        "Sergio Macián de Greef (GP VOX)"
+      ],
+      "grups": [
+        "Grup Parlamentari de VOX en Cataluña"
+      ],
+      "comissio": "Comissió d'Afers Institucionals",
+      "temes": [
+        "sondeig d'opinió",
+        "control administratiu",
+        "administració regional",
+        "informe d'activitat",
+        "política governamental"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00041/15"
+    },
+    {
+      "expedient": "202-00040/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei per a garantir la no tributació del salari mínim interprofessional a l'IRPF a Catalunya",
+      "presentada": "2025-03-13",
+      "proponents": [
+        "Juan Fernández Benítez (GP PPC)",
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Montserrat Berenguer Messeguer (GP PPC)",
+        "Pau Ferran Navarro (GP PPC)",
+        "Míriam Casanova Domènech (GP PPC)",
+        "Cristian Escribano Ramírez (GP PPC)",
+        "Àngels Esteller Ruedas (GP PPC)",
+        "Eva García Rodríguez (GP PPC)",
+        "Pere Lluís Huguet Tous (GP PPC)",
+        "Hugo Manchón García (GP PPC)",
+        "M. Belén Pajares Ribas (GP PPC)",
+        "Manuel Reyes López (GP PPC)",
+        "Lorena Roldán Suárez (GP PPC)",
+        "Jaume Veray Cama (GP PPC)",
+        "Alberto Villagrasa Gil (GP PPC)"
+      ],
+      "grups": [
+        "Grup Parlamentari del Partit Popular de Catalunya"
+      ],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "prestació social",
+        "redistribució de la renda",
+        "salari mínim"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00040/15"
+    },
+    {
+      "expedient": "202-00039/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 5/2008, de 24 d'abril, del dret de les dones a erradicar la violència masclista",
+      "presentada": "2025-03-06",
+      "proponents": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Tània Verge Mestre (GP ERC)"
+      ],
+      "grups": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya"
+      ],
+      "comissio": null,
+      "temes": [
+        "violència",
+        "violència domèstica",
+        "delicte contra les persones",
+        "condició de la dona"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2025-07-01",
+      "cloenda": "Retirada",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00039/15"
+    },
+    {
+      "expedient": "202-00038/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de creació del Centre Català d'Empresa i Drets Humans",
+      "presentada": "2025-03-06",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": "Comissió d'Unió Europea i Acció Exterior",
+      "temes": [
+        "iniciativa legislativa",
+        "drets humans",
+        "política de l'empresa",
+        "responsabilitat social de l'empresa",
+        "empresa pública"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-07-01",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 12/2026, de 20 de juliol, del Centre Català d'Empresa i Drets Humans",
+        "data": "2026-07-20"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00038/15"
+    },
+    {
+      "expedient": "202-00037/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei del tercer sector",
+      "presentada": "2025-03-05",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+        "Mónica Ríos García (GP PSC-Units)",
+        "Ennatu Domingo i Soler (GP Junts)",
+        "Najat Driouech Ben Moussa (GP ERC)",
+        "Montserrat Berenguer Messeguer (GP PPC)",
+        "Núria Lozano Montoya (GP Comuns)",
+        "Maria Pilar Castillejo Medina (GP CUP-DT)"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": "Comissió de Drets Socials i Inclusió",
+      "temes": [
+        "política social",
+        "vida associativa",
+        "organització no governamental",
+        "societat sense finalitat de lucre",
+        "integració social"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-05-20",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 6/2026, de 28 de maig, del tercer sector social",
+        "data": "2026-05-28"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00037/15"
+    },
+    {
+      "expedient": "202-00036/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de mesures transitòries i urgents per a fer front al sensellarisme i erradicar-lo",
+      "presentada": "2025-02-26",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+        "Mónica Ríos García (GP PSC-Units)",
+        "Ennatu Domingo i Soler (GP Junts)",
+        "Najat Driouech Ben Moussa (GP ERC)",
+        "Montserrat Berenguer Messeguer (GP PPC)",
+        "Núria Lozano Montoya (GP Comuns)",
+        "Maria Pilar Castillejo Medina (GP CUP-DT)"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": "Comissió de Drets Socials i Inclusió",
+      "temes": [
+        "benestar social",
+        "política social",
+        "necessitat d'habitatge"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00036/15"
+    },
+    {
+      "expedient": "200-00012/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de canvi d'adscripció comarcal i veguerial del municipi d'Aiguafreda",
+      "presentada": "2025-02-21",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": null,
+      "temes": [
+        "entitat territorial",
+        "ordenació del territori",
+        "organització administrativa",
+        "planificació regional",
+        "modificació de la llei"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2025-07-23",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 7/2025, de 30 de juliol, de canvi d'adscripció comarcal i veguerial del municipi d'Aiguafreda",
+        "data": "2025-07-30"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00012/15"
+    },
+    {
+      "expedient": "202-00035/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei per a garantir l'ensenyament plurilingüe a Catalunya",
+      "presentada": "2025-02-20",
+      "proponents": [
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Portaveu (GP PPC)",
+        "Montserrat Berenguer Messeguer (GP PPC)",
+        "Míriam Casanova Domènech (GP PPC)",
+        "Cristian Escribano Ramírez (GP PPC)",
+        "Àngels Esteller Ruedas (GP PPC)",
+        "Pau Ferran Navarro (GP PPC)",
+        "Eva García Rodríguez (GP PPC)",
+        "Pere Lluís Huguet Tous (GP PPC)",
+        "Hugo Manchón García (GP PPC)",
+        "M. Belén Pajares Ribas (GP PPC)",
+        "Manuel Reyes López (GP PPC)",
+        "Lorena Roldán Suárez (GP PPC)",
+        "Jaume Veray Cama (GP PPC)",
+        "Alberto Villagrasa Gil (GP PPC)"
+      ],
+      "grups": [
+        "Grup Parlamentari del Partit Popular de Catalunya"
+      ],
+      "comissio": "Comissió d'Educació i Formació Professional",
+      "temes": [
+        "multilingüisme",
+        "política lingüística",
+        "política educativa"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00035/15"
+    },
+    {
+      "expedient": "202-00034/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 16/2002, de 28 de juny, de protecció contra la contaminació acústica",
+      "presentada": "2025-02-18",
+      "proponents": [
+        "Grup Parlamentari de VOX en Cataluña"
+      ],
+      "grups": [
+        "Grup Parlamentari de VOX en Cataluña"
+      ],
+      "comissio": "Comissió de Transició Ecològica",
+      "temes": [
+        "contaminació acústica"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00034/15"
+    },
+    {
+      "expedient": "202-00033/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 16/2002, de 28 de juny, de protecció contra la contaminació acústica",
+      "presentada": "2025-02-18",
+      "proponents": [
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+        "Grup Parlamentari Comuns"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+        "Grup Parlamentari Comuns"
+      ],
+      "comissio": null,
+      "temes": [
+        "contaminació acústica"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2025-03-12",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 4/2025, de 26 de març, de modificació de la Llei 16/2002, de protecció contra la contaminació acústica",
+        "data": "2025-03-26"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00033/15"
+    },
+    {
+      "expedient": "202-00032/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de supressió de l'impost sobre successions i donacions",
+      "presentada": "2025-02-17",
+      "proponents": [
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Montserrat Berenguer Messeguer (GP PPC)",
+        "Míriam Casanova Domènech (GP PPC)",
+        "Cristian Escribano Ramírez (GP PPC)",
+        "Àngels Esteller Ruedas (GP PPC)",
+        "Juan Fernández Benítez (GP PPC)",
+        "Pau Ferran Navarro (GP PPC)",
+        "Eva García Rodríguez (GP PPC)",
+        "Pere Lluís Huguet Tous (GP PPC)",
+        "Hugo Manchón García (GP PPC)",
+        "M. Belén Pajares Ribas (GP PPC)",
+        "Manuel Reyes López (GP PPC)",
+        "Lorena Roldán Suárez (GP PPC)",
+        "Jaume Veray Cama (GP PPC)",
+        "Alberto Villagrasa Gil (GP PPC)"
+      ],
+      "grups": [
+        "Grup Parlamentari del Partit Popular de Catalunya"
+      ],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "impost sobre transmissions patrimonials",
+        "modificació de la llei",
+        "herència",
+        "donació",
+        "transmissió de la propietat"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2026-02-25",
+      "cloenda": "Rebuig",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00032/15"
+    },
+    {
+      "expedient": "200-00011/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de l'Institut de la Filmoteca de Catalunya",
+      "presentada": "2025-02-13",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió de Cultura",
+      "temes": [
+        "política audiovisual",
+        "mitjà de comunicació de masses",
+        "política de comunicació",
+        "cinematografia"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-04-29",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 4/2026, d'11 de maig, de l'Institut de la Filmoteca Nacional de Catalunya",
+        "data": "2026-05-11"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00011/15"
+    },
+    {
+      "expedient": "202-00031/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de mesures urgents de suport econòmic",
+      "presentada": "2025-02-12",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": null,
+      "temes": [
+        "suport econòmic",
+        "programa d'actuació",
+        "política d'ajudes"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2025-03-18",
+      "cloenda": "Disconformitat del Govern",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00031/15"
+    },
+    {
+      "expedient": "200-00010/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei del patrimoni cultural immaterial",
+      "presentada": "2025-02-07",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió de Cultura",
+      "temes": [
+        "patrimoni cultural",
+        "protecció del patrimoni"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00010/15"
+    },
+    {
+      "expedient": "202-00030/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 5/2006, de 10 de maig, del llibre cinquè del Codi civil de Catalunya, relatiu als drets reals, i de la Llei 18/2007, de 28 de desembre, del dret a l'habitatge",
+      "presentada": "2025-02-06",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió de Justícia i Qualitat Democràtica",
+      "temes": [
+        "urbanisme",
+        "reglamentació urbanística",
+        "habitatge"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00030/15"
+    },
+    {
+      "expedient": "200-00009/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de l'economia social i solidària",
+      "presentada": "2025-02-06",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Empresa i Treball",
+      "temes": [
+        "política social",
+        "economia social",
+        "societat sense finalitat de lucre"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00009/15"
+    },
+    {
+      "expedient": "202-00029/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei del patrimoni cultural immaterial i de l'associacionisme cultural",
+      "presentada": "2025-01-24",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió de Cultura",
+      "temes": [
+        "protecció del patrimoni",
+        "patrimoni cultural"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2025-05-21",
+      "cloenda": "Decaïment",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00029/15"
+    },
+    {
+      "expedient": "200-00008/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei dels instruments de provisió del sistema públic de serveis socials",
+      "presentada": "2025-01-24",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió de Drets Socials i Inclusió",
+      "temes": [
+        "política social",
+        "ajuda social",
+        "cooperació institucional",
+        "administració local"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00008/15"
+    },
+    {
+      "expedient": "202-00028/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de mecenatge de Catalunya",
+      "presentada": "2025-01-21",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió de Cultura",
+      "temes": [
+        "patrocini",
+        "mecenatge",
+        "ajuda pública",
+        "política fiscal",
+        "control administratiu",
+        "control de les ajudes públiques"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2026-05-12",
+      "cloenda": "Retirada",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00028/15"
+    },
+    {
+      "expedient": "202-00027/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de mesures urgents de protecció de la seguretat climàtica",
+      "presentada": "2025-01-21",
+      "proponents": [
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+        "Dani Cornellà Detrell (GP CUP-DT)",
+        "Maria Pilar Castillejo Medina (GP CUP-DT)",
+        "Laura Fernández Vega (GP CUP-DT)"
+      ],
+      "grups": [
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": "Comissió de Transició Ecològica",
+      "temes": [
+        "canvi climàtic",
+        "efecte hivernacle",
+        "cooperació administrativa",
+        "programa d'investigació",
+        "drets d'emissió",
+        "desenvolupament sostenible",
+        "consum d'energia",
+        "política en matèria de canvi climàtic"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00027/15"
+    },
+    {
+      "expedient": "202-00026/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 21/2003, de 4 de juliol, de foment de la pau",
+      "presentada": "2025-01-17",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": null,
+      "temes": [
+        "manteniment de la pau",
+        "cooperació institucional",
+        "pacifisme",
+        "moviment social",
+        "moviment pels drets humans"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2025-03-12",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 5/2025, de 26 de març, de modificació de la Llei 21/2003, de foment de la pau",
+        "data": "2025-03-26"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00026/15"
+    },
+    {
+      "expedient": "202-00025/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de renda garantida de ciutadania",
+      "presentada": "2025-01-14",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Mónica Ríos García (GP PSC-Units)"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar"
+      ],
+      "comissio": "Comissió de Drets Socials i Inclusió",
+      "temes": [
+        "pobresa",
+        "estadística econòmica",
+        "ajuda pública",
+        "garantia de la renda"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2025-04-01",
+      "cloenda": "Decaïment",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00025/15"
+    },
+    {
+      "expedient": "202-00024/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de derogació de la Llei 19/2020, de 30 de desembre, d'igualtat de tracte i no-discriminació",
+      "presentada": "2025-01-14",
+      "proponents": [
+        "Grup Parlamentari de VOX en Cataluña",
+        "Mónica Lora Cisquer (GP VOX)",
+        "Sergio Macián de Greef (GP VOX)"
+      ],
+      "grups": [
+        "Grup Parlamentari de VOX en Cataluña"
+      ],
+      "comissio": "Comissió d'Igualtat i Feminisme",
+      "temes": [
+        "igualtat de tracte",
+        "discriminació sexual",
+        "lluita contra la discriminació",
+        "discriminació basada en l'orientació sexual"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00024/15"
+    },
+    {
+      "expedient": "200-00007/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de modificació parcial de la Llei 22/1998, de 30 desembre, de la Carta municipal de Barcelona",
+      "presentada": "2024-12-19",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": null,
+      "temes": [
+        "administració local",
+        "autonomia",
+        "legislació local",
+        "modificació de la llei",
+        "reglamentació urbanística",
+        "pla d'urbanisme"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2025-02-26",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 3/2025, de 18 de març, de modificació de la Llei 22/1998, de la Carta municipal de Barcelona",
+        "data": "2025-03-18"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00007/15"
+    },
+    {
+      "expedient": "202-00023/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 11/2014, de 10 d'octubre, per a garantir els drets de lesbianes, gais, bisexuals, transgèneres i intersexuals i per a erradicar l'homofòbia, la bifòbia i la transfòbia",
+      "presentada": "2024-12-16",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "M. Àngels Planas i Crous (GP Junts)",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Tània Verge Mestre (GP ERC)",
+        "Grup Parlamentari Comuns",
+        "Susanna Segovia Sánchez (GP Comuns)",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+        "Maria Pilar Castillejo Medina (GP CUP-DT)"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": "Comissió d'Igualtat i Feminisme",
+      "temes": [
+        "moviment feminista",
+        "igualtat de tracte",
+        "discriminació sexual",
+        "lluita contra la discriminació",
+        "discriminació basada en l'orientació sexual",
+        "minoria sexual"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2025-12-17",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 13/2025, de 29 de desembre, dels drets de les persones LGBTI i l'erradicació de l'LGBTI-fòbia",
+        "data": "2025-12-29"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00023/15"
+    },
+    {
+      "expedient": "200-00006/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei per a la modificació de la Llei 18/2017, d'1 d'agost, de comerç, serveis i fires, i del Decret llei 1/2009, de 22 de desembre, d'ordenació dels equipaments comercials",
+      "presentada": "2024-12-13",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Empresa i Treball",
+      "temes": [
+        "reglamentació comercial",
+        "comerç al detall",
+        "gestió de l'espai",
+        "implantació d'activitat",
+        "reglamentació urbanística",
+        "restricció de la competència",
+        "control administratiu"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2025-12-18",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 12/2025, de 29 de desembre, de modificació de la Llei 18/2017, de comerç, serveis i fires, i del Decret llei 1/2009, d'ordenació dels equipaments comercials",
+        "data": "2025-12-29"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00006/15"
+    },
+    {
+      "expedient": "200-00005/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de memòria democràtica de Catalunya",
+      "presentada": "2024-12-13",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió de Justícia i Qualitat Democràtica",
+      "temes": [
+        "desaparició de persones",
+        "dictadura",
+        "guerra civil",
+        "pres polític",
+        "refugiat polític",
+        "víctima de guerra"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00005/15"
+    },
+    {
+      "expedient": "200-00004/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei per a l'erradicació de l'amiant",
+      "presentada": "2024-12-05",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Afers Institucionals",
+      "temes": [
+        "amiant",
+        "malaltia professional",
+        "ajuda pública",
+        "material de construcció",
+        "residus perillosos"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-06-17",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 8/2026, de 2 de juliol, de l'erradicació de l'amiant",
+        "data": "2026-07-02"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00004/15"
+    },
+    {
+      "expedient": "202-00022/15",
+      "tipus": "ilp",
+      "titol": "Proposició de llei de declaració d'independència de Catalunya",
+      "presentada": "2024-12-03",
+      "proponents": [],
+      "grups": [],
+      "comissio": null,
+      "temes": [
+        "independència nacional",
+        "declaració del govern"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00022/15"
+    },
+    {
+      "expedient": "202-00021/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de l'habitatge de Catalunya",
+      "presentada": "2024-12-02",
+      "proponents": [
+        "Grup Parlamentari de Junts",
+        "Toni Castellà i Clavé (GP Junts)",
+        "David Saldoni i de Tena (GP Junts)",
+        "Carles Puigdemont i Casamajó (GP Junts)",
+        "Montse Ortiz i Martí (GP Junts)",
+        "Francesc de Dalmases i Thió (GP Junts)",
+        "Mònica Sales de la Cruz (GP Junts)",
+        "Joan Canadell i Bruguera (GP Junts)",
+        "Lluís Puig Gordi (GP Junts)",
+        "Mercè Esteve i Pi (GP Junts)",
+        "Judith Toronjo i Nofuentes (GP Junts)",
+        "Salvador Vergés i Tejero (GP Junts)",
+        "Jordi Fàbrega i Sabaté (GP Junts)",
+        "Glòria Freixa i Vilardell (GP Junts)",
+        "Jaume Giró i Ribas (GP Junts)",
+        "Joaquim Calatayud Casals (GP Junts)",
+        "Irene Negre i Estorach (GP Junts)",
+        "Maite Selva i Huertas (GP Junts)",
+        "Ignasi Prat i Sarri (GP Junts)",
+        "Agustí Colomines i Companys (GP Junts)",
+        "Noemí Nieto i Fumanal (GP Junts)",
+        "Anna Navarro i Descals (GP Junts)",
+        "Sònia Martínez i Juli (GP Junts)",
+        "Isaac Padrós i Suarez (GP Junts)",
+        "Ennatu Domingo i Soler (GP Junts)",
+        "Josep Rull i Andreu (GP Junts)",
+        "Jordi Munell i Garcia (GP Junts)",
+        "Albert Batet i Canadell (GP Junts)",
+        "Anna Feliu i Moragues (GP Junts)",
+        "Anna Erra i Solà (GP Junts)",
+        "Josep Rius i Alcaraz (GP Junts)",
+        "Jordi Bertran i Luengo (GP Junts)",
+        "M. Àngels Planas i Crous (GP Junts)",
+        "Rosa Jové i Montañola (GP Junts)",
+        "Carme Renedo i Puig (GP Junts)"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": null,
+      "temes": [
+        "urbanisme",
+        "reglamentació urbanística",
+        "habitatge"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2025-02-04",
+      "cloenda": "Decaïment",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00021/15"
+    },
+    {
+      "expedient": "202-00020/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 18/2007, de 28 de desembre, del dret a l'habitatge, per tal de regular el lloguer d'habitatges subscrits per temporada i l'arrendament d'habitacions",
+      "presentada": "2024-12-02",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió de Territori i Habitatge",
+      "temes": [
+        "política de turisme",
+        "infraestructura turística",
+        "urbanisme",
+        "reglamentació urbanística"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2025-04-09",
+      "cloenda": "Rebuig",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00020/15"
+    },
+    {
+      "expedient": "202-00019/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei sobre els habitatges d'ús turístic",
+      "presentada": "2024-12-02",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": "Comissió de Territori i Habitatge",
+      "temes": [
+        "política de turisme",
+        "infraestructura turística",
+        "urbanisme",
+        "reglamentació urbanística"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2026-06-30",
+      "cloenda": "Rebuig",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00019/15"
+    },
+    {
+      "expedient": "202-00018/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 16/2014, de 4 de desembre, d'acció exterior i de relacions amb la Unió Europea, i creació del cos d'acció exterior i Unió Europea de la Generalitat de Catalunya",
+      "presentada": "2024-12-02",
+      "proponents": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Jordi Albert i Caballero (GP ERC)",
+        "Ana Balsera i Marín (GP ERC)",
+        "Juli Fernàndez Olivares (GP ERC)",
+        "Ruben Wagensberg Ramon (GP ERC)"
+      ],
+      "grups": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya"
+      ],
+      "comissio": null,
+      "temes": [
+        "modificació de la llei",
+        "estat",
+        "competències de l'Executiu",
+        "estatut jurídic",
+        "política exterior",
+        "relació diplomàtica",
+        "sobirania nacional"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2025-05-07",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 6/2025, de 21 de maig, de modificació de la Llei 16/2014, d'acció exterior i de relacions amb la Unió Europea",
+        "data": "2025-05-21"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00018/15"
+    },
+    {
+      "expedient": "202-00017/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de supressió del recàrrec metropolità de l'Àrea Metropolitana de Barcelona",
+      "presentada": "2024-11-28",
+      "proponents": [
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Juan Fernández Benítez (GP PPC)",
+        "Lorena Roldán Suárez (GP PPC)",
+        "Manuel Reyes López (GP PPC)",
+        "Montserrat Berenguer Messeguer (GP PPC)",
+        "Míriam Casanova Domènech (GP PPC)",
+        "Cristian Escribano Ramírez (GP PPC)",
+        "Àngels Esteller Ruedas (GP PPC)",
+        "Pau Ferran Navarro (GP PPC)",
+        "Eva García Rodríguez (GP PPC)",
+        "Pere Lluís Huguet Tous (GP PPC)",
+        "Hugo Manchón García (GP PPC)",
+        "M. Belén Pajares Ribas (GP PPC)",
+        "Jaume Veray Cama (GP PPC)",
+        "Alberto Villagrasa Gil (GP PPC)"
+      ],
+      "grups": [
+        "Grup Parlamentari del Partit Popular de Catalunya"
+      ],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "impost",
+        "metròpoli"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00017/15"
+    },
+    {
+      "expedient": "202-00016/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de concòrdia entre espanyols",
+      "presentada": "2024-11-26",
+      "proponents": [
+        "Sergio Macián de Greef (GP VOX)",
+        "Rafael Villafranca Mercé (GP VOX)",
+        "Grup Parlamentari de VOX en Cataluña"
+      ],
+      "grups": [
+        "Grup Parlamentari de VOX en Cataluña"
+      ],
+      "comissio": "Comissió de Justícia i Qualitat Democràtica",
+      "temes": [
+        "desaparició de persones",
+        "dictadura",
+        "guerra civil",
+        "pres polític",
+        "refugiat polític",
+        "víctima de guerra"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00016/15"
+    },
+    {
+      "expedient": "202-00015/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei sobre les defensories i sindicatures locals de greuges",
+      "presentada": "2024-11-21",
+      "proponents": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "grups": [
+        "Grup Parlamentari d'Esquerra Republicana de Catalunya",
+        "Grup Parlamentari de Junts",
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Grup Parlamentari Comuns",
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": "Comissió d'Afers Institucionals",
+      "temes": [
+        "càrrec públic",
+        "defensor del poble"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00015/15"
+    },
+    {
+      "expedient": "202-00014/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei sobre la revisió del règim fiscal singular aprovat per a impulsar el Centre Recreatiu i Turístic de Vila-seca i Salou",
+      "presentada": "2024-11-14",
+      "proponents": [
+        "Jordi Albert i Caballero (GP ERC)",
+        "Irene Aragonès Gràcia (GP ERC)",
+        "Ana Balsera i Marín (GP ERC)",
+        "Montse Bergés i Saura (GP ERC)",
+        "Mar Besses Casanovas (GP ERC)",
+        "Carles Campuzano i Canadés (GP ERC)",
+        "Laia Cañigueral Olivé (GP ERC)",
+        "Ester Capella i Farré (GP ERC)",
+        "Najat Driouech Ben Moussa (GP ERC)",
+        "Joan Ignasi Elena Garcia (GP ERC)",
+        "Juli Fernàndez Olivares (GP ERC)",
+        "Josep M. Jové Lladó (GP ERC)",
+        "Albert Salvadó Fernàndez (GP ERC)",
+        "Raquel Sans Guerra (GP ERC)",
+        "Tània Verge Mestre (GP ERC)",
+        "Josep Vidal Bringué (GP ERC)",
+        "Laura Vilagrà i Pons (GP ERC)",
+        "Marta Vilalta i Torres (GP ERC)",
+        "Jordi Viñas i Xifra (GP ERC)",
+        "Ruben Wagensberg Ramon (GP ERC)"
+      ],
+      "grups": [],
+      "comissio": null,
+      "temes": [
+        "política de turisme",
+        "infraestructura turística",
+        "fiscalitat"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2025-01-29",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 2/2025, de 6 de febrer, de modificació de la Llei 15/1984, del joc, i la Llei 6/2014, de modificació de la Llei 2/1989, del 16 de febrer, sobre centres recreatius turístics, i d'establiment de normes en matèria de tributació, comerç i joc",
+        "data": "2025-02-06"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00014/15"
+    },
+    {
+      "expedient": "202-00013/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei d'eliminació dels privilegis de caràcter retributiu dels expresidents de la Generalitat i del Parlament",
+      "presentada": "2024-11-13",
+      "proponents": [
+        "Grup Parlamentari de VOX en Cataluña",
+        "Sergio Macián de Greef (GP VOX)"
+      ],
+      "grups": [
+        "Grup Parlamentari de VOX en Cataluña"
+      ],
+      "comissio": "Comissió d'Afers Institucionals",
+      "temes": [
+        "modificació de la llei",
+        "president del parlament",
+        "president d'una institució"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00013/15"
+    },
+    {
+      "expedient": "202-00012/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 6/2014, de 10 de juny, de modificació de la Llei 2/1989, de 16 de febrer, sobre centres recreatius turístics, i d'establiment de normes en matèria de tributació, comerç i joc",
+      "presentada": "2024-11-13",
+      "proponents": [
+        "Grup Parlamentari Comuns"
+      ],
+      "grups": [
+        "Grup Parlamentari Comuns"
+      ],
+      "comissio": null,
+      "temes": [
+        "política de turisme",
+        "infraestructura turística",
+        "fiscalitat"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2025-01-29",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 2/2025, de 6 de febrer, de modificació de la Llei 15/1984, del joc, i la Llei 6/2014, de modificació de la Llei 2/1989, del 16 de febrer, sobre centres recreatius turístics, i d'establiment de normes en matèria de tributació, comerç i joc",
+        "data": "2025-02-06"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00012/15"
+    },
+    {
+      "expedient": "200-00003/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de l'Agència d'Atenció Integrada Social i Sanitària de Catalunya",
+      "presentada": "2024-11-04",
+      "proponents": [
+        "Govern de la Generalitat"
+      ],
+      "grups": [],
+      "comissio": "Comissió de Drets Socials i Inclusió",
+      "temes": [
+        "política sanitària",
+        "política social",
+        "organització sanitària"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2025-11-19",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 10/2025, de 26 de novembre, de l'Agència d'Atenció Integrada Social i Sanitària de Catalunya",
+        "data": "2025-11-26"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00003/15"
+    },
+    {
+      "expedient": "202-00011/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de creació del Fons Agrari i Ramader",
+      "presentada": "2024-10-29",
+      "proponents": [
+        "Grup Parlamentari Socialistes i Units per Avançar",
+        "Manel Ezquerra Tomàs (GP PSC-Units)",
+        "Joaquim Paladella Curto (GP PSC-Units)"
+      ],
+      "grups": [
+        "Grup Parlamentari Socialistes i Units per Avançar"
+      ],
+      "comissio": null,
+      "temes": [
+        "situació de l'agricultura",
+        "política agrària",
+        "política d'ajudes",
+        "ajuda a l'agricultura"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2024-12-11",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 1/2025, de 8 de gener, del Fons Agrari i Ramader",
+        "data": "2025-01-08"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00011/15"
+    },
+    {
+      "expedient": "200-00002/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de modificació del Codi civil de Catalunya en matèria de suports a l'exercici de la capacitat jurídica de les persones",
+      "presentada": "2024-10-29",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió de Justícia i Qualitat Democràtica",
+      "temes": [
+        "Codi civil",
+        "modificació de la llei",
+        "capacitat jurídica"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2026-07-22",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 13/2026, de 3 d'agost, de modificació del Codi civil de Catalunya en matèria de suports a l'exercici de la capacitat jurídica de les persones",
+        "data": "2026-08-03"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00002/15"
+    },
+    {
+      "expedient": "202-00010/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 1/2015, del 5 de febrer, del règim especial d'Aran",
+      "presentada": "2024-10-24",
+      "proponents": [
+        "Grup Parlamentari de Junts"
+      ],
+      "grups": [
+        "Grup Parlamentari de Junts"
+      ],
+      "comissio": null,
+      "temes": [
+        "desequilibri regional",
+        "desenvolupament sostenible",
+        "planificació regional"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2024-10-29",
+      "cloenda": "Retirada",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00010/15"
+    },
+    {
+      "expedient": "202-00009/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de rebaixa de l'impost sobre la renda de les persones físiques",
+      "presentada": "2024-10-24",
+      "proponents": [
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Montserrat Berenguer Messeguer (GP PPC)",
+        "Míriam Casanova Domènech (GP PPC)",
+        "Cristian Escribano Ramírez (GP PPC)",
+        "Àngels Esteller Ruedas (GP PPC)",
+        "Juan Fernández Benítez (GP PPC)",
+        "Pau Ferran Navarro (GP PPC)",
+        "Eva García Rodríguez (GP PPC)",
+        "Hugo Manchón García (GP PPC)",
+        "M. Belén Pajares Ribas (GP PPC)",
+        "Manuel Reyes López (GP PPC)",
+        "Lorena Roldán Suárez (GP PPC)",
+        "Pere Lluís Huguet Tous (GP PPC)",
+        "Jaume Veray Cama (GP PPC)",
+        "Alberto Villagrasa Gil (GP PPC)"
+      ],
+      "grups": [
+        "Grup Parlamentari del Partit Popular de Catalunya"
+      ],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "impost",
+        "impost sobre la renda",
+        "deducció fiscal"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2025-12-03",
+      "cloenda": "Rebuig",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00009/15"
+    },
+    {
+      "expedient": "202-00008/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 5/2020, de 29 d'abril, de mesures fiscals, financeres, administratives i del sector públic i de creació de l'impost sobre les instal·lacions que incideixen en el medi ambient",
+      "presentada": "2024-10-18",
+      "proponents": [
+        "Grup Parlamentari Comuns",
+        "Lluís Mijoler Martínez (GP Comuns)"
+      ],
+      "grups": [
+        "Grup Parlamentari Comuns"
+      ],
+      "comissio": null,
+      "temes": [
+        "política fiscal",
+        "política financera",
+        "protecció del medi ambient",
+        "impost ecològic"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00008/15"
+    },
+    {
+      "expedient": "202-00007/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de finances locals de Catalunya",
+      "presentada": "2024-10-18",
+      "proponents": [
+        "Grup Parlamentari Comuns",
+        "Lluís Mijoler Martínez (GP Comuns)"
+      ],
+      "grups": [
+        "Grup Parlamentari Comuns"
+      ],
+      "comissio": "Comissió d'Economia i Finances",
+      "temes": [
+        "legislació",
+        "codi jurídic",
+        "Reglament financer",
+        "administració local"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00007/15"
+    },
+    {
+      "expedient": "202-00006/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 6/2003, de 22 d'abril, de l'estatut dels expresidents de la Generalitat",
+      "presentada": "2024-10-18",
+      "proponents": [
+        "Grup Parlamentari Comuns"
+      ],
+      "grups": [
+        "Grup Parlamentari Comuns"
+      ],
+      "comissio": "Comissió d'Afers Institucionals",
+      "temes": [
+        "modificació de la llei",
+        "president del parlament",
+        "president d'una institució"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00006/15"
+    },
+    {
+      "expedient": "202-00005/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 14/2017, de 20 de juliol, de la renda garantida de ciutadania",
+      "presentada": "2024-10-18",
+      "proponents": [
+        "Grup Parlamentari Comuns",
+        "Núria Lozano Montoya (GP Comuns)"
+      ],
+      "grups": [
+        "Grup Parlamentari Comuns"
+      ],
+      "comissio": "Comissió de Drets Socials i Inclusió",
+      "temes": [
+        "benestar social",
+        "prestació social",
+        "ajuda social",
+        "renda baixa",
+        "ingrés mínim de subsistència",
+        "modificació de la llei"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2025-04-01",
+      "cloenda": "Decaïment",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00005/15"
+    },
+    {
+      "expedient": "200-00001/15",
+      "tipus": "projecte",
+      "titol": "Projecte de llei de l'Estatut de municipis rurals",
+      "presentada": "2024-10-18",
+      "proponents": [
+        "Pres. Gralitat. (Govern)"
+      ],
+      "grups": [],
+      "comissio": "Comissió d'Afers Institucionals",
+      "temes": [
+        "administració local",
+        "legislació local",
+        "cooperació administrativa",
+        "repartiment de competències"
+      ],
+      "estat": "llei",
+      "data_cloenda": "2025-07-16",
+      "cloenda": null,
+      "llei": {
+        "titol": "Llei 8/2025, de 30 de juliol, de l'Estatut de municipis rurals",
+        "data": "2025-07-30"
+      },
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00001/15"
+    },
+    {
+      "expedient": "202-00004/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de modificació de la Llei 14/2010, de 27 de maig, dels drets i les oportunitats en la infància i l'adolescència, per a garantir els drets dels menors en acolliment",
+      "presentada": "2024-10-07",
+      "proponents": [
+        "Grup Parlamentari del Partit Popular de Catalunya",
+        "Juan Fernández Benítez (GP PPC)",
+        "Montserrat Berenguer Messeguer (GP PPC)",
+        "Míriam Casanova Domènech (GP PPC)",
+        "Cristian Escribano Ramírez (GP PPC)",
+        "Àngels Esteller Ruedas (GP PPC)",
+        "Pau Ferran Navarro (GP PPC)",
+        "Eva García Rodríguez (GP PPC)",
+        "Pere Lluís Huguet Tous (GP PPC)",
+        "Hugo Manchón García (GP PPC)",
+        "M. Belén Pajares Ribas (GP PPC)",
+        "Manuel Reyes López (GP PPC)",
+        "Lorena Roldán Suárez (GP PPC)",
+        "Jaume Veray Cama (GP PPC)",
+        "Alberto Villagrasa Gil (GP PPC)"
+      ],
+      "grups": [
+        "Grup Parlamentari del Partit Popular de Catalunya"
+      ],
+      "comissio": "Comissió de Drets Socials i Inclusió",
+      "temes": [
+        "prestació social",
+        "ajuda social",
+        "renda baixa",
+        "ingrés mínim de subsistència",
+        "modificació de la llei",
+        "infant",
+        "jove"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00004/15"
+    },
+    {
+      "expedient": "202-00003/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei sobre l'efectivitat del dret a l'avortament",
+      "presentada": "2024-10-03",
+      "proponents": [
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra",
+        "Dani Cornellà Detrell (GP CUP-DT)"
+      ],
+      "grups": [
+        "Grup Parlamentari de la Candidatura d'Unitat Popular - Defensem la Terra"
+      ],
+      "comissio": "Comissió de Salut",
+      "temes": [
+        "avortament",
+        "política sanitària",
+        "dret a la salut"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00003/15"
+    },
+    {
+      "expedient": "202-00002/15",
+      "tipus": "proposicio",
+      "titol": "Proposició de llei de derogació de la Llei 11/2014, de 10 d'octubre, per a garantir els drets de lesbianes, gais, bisexuals, transgèneres i intersexuals i per a erradicar l'homofòbia, la bifòbia i la transfòbia",
+      "presentada": "2024-09-26",
+      "proponents": [
+        "Mónica Lora Cisquer (GP VOX)",
+        "Sergio Macián de Greef (GP VOX)",
+        "Grup Parlamentari de VOX en Cataluña"
+      ],
+      "grups": [
+        "Grup Parlamentari de VOX en Cataluña"
+      ],
+      "comissio": "Comissió d'Igualtat i Feminisme",
+      "temes": [
+        "igualtat de tracte",
+        "discriminació sexual",
+        "lluita contra la discriminació",
+        "discriminació basada en l'orientació sexual",
+        "minoria sexual"
+      ],
+      "estat": "en tràmit",
+      "data_cloenda": null,
+      "cloenda": null,
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00002/15"
+    },
+    {
+      "expedient": "202-00001/15",
+      "tipus": "ilp",
+      "titol": "Proposició de llei de modificació de la Llei 14/2017, del 20 de juliol, de la renda garantida de ciutadania, i del seu reglament",
+      "presentada": "2024-09-19",
+      "proponents": [],
+      "grups": [],
+      "comissio": null,
+      "temes": [
+        "pobresa",
+        "estadística econòmica",
+        "ajuda pública",
+        "garantia de la renda"
+      ],
+      "estat": "tancada",
+      "data_cloenda": "2026-03-17",
+      "cloenda": "Caducitat",
+      "llei": null,
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00001/15"
+    }
+  ]
+}

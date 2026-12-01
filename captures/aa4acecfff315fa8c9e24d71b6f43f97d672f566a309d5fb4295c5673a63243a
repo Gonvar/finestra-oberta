@@ -1,0 +1,29 @@
+{
+  "meta": {
+     "date": "01122026193226"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00088%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00088\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de mesures d\u0027agilitaci\u00F3 en la resoluci\u00F3 de reclamacions sanit\u00E0ries a Catalunya"
+,"codi_tipologia":"202"
+,"data_obertura":"2026-09-21T10:02:39Z"
+,"proponents_llarg":"Rios Dom\u00EDnguez Francisca, Sierra Rios Judit, Sierra Tom\u00E1s Jorge"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"22"
+,"data_cloenda":"2026-10-02T00:00:00Z"
+,"titol_definitiu":"Proposici\u00F3 de llei de mesures d\u0027agilitaci\u00F3 en la resoluci\u00F3 de reclamacions sanit\u00E0ries a Catalunya"
+,"codi_procediment":"I"
+,"num_entrada":"106505"
+,"proponents_breu":"Francisca Rios Dom\u00EDnguez (CP ILP Reclamacions sanit\u00E0ries), Judit Sierra Rios (CP ILP Reclamacions sanit\u00E0ries), Jorge Sierra Tom\u00E1s (CP ILP Reclamacions sanit\u00E0ries)"
+}
+]
+}
+
+}

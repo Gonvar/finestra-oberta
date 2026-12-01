@@ -1,0 +1,35 @@
+{
+  "meta": {
+     "date": "01122026193138"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00011%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00011\/15"
+,"titol_tramitacio":"Projecte de llei de l\u0027Institut de la Filmoteca de Catalunya"
+,"codi_tipologia":"200"
+,"data_obertura":"2025-02-13T12:06:52Z"
+,"proponents_llarg":"Pres. Gralitat. (Govern de la Generalitat)"
+,"entitat_com_tramitadora":"Comissi\u00F3 de Cultura"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2026-04-29T00:00:00Z"
+,"descriptors":"pol\u00EDtica audiovisual|mitj\u00E0 de comunicaci\u00F3 de masses|pol\u00EDtica de comunicaci\u00F3|cinematografia"
+,"titol_definitiu":"Llei 4\/2026, d\u002711 de maig, de l\u0027Institut de la Filmoteca Nacional de Catalunya"
+,"codi_procediment":"O"
+,"num_expedient_definitiu":"L0004\/2026"
+,"data_promulgacio_llei":"2026-05-11T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"codi_expedients_relacionats":"352-00748\/15|352-00749\/15|352-00750\/15|352-00751\/15|352-00752\/15|352-00753\/15|352-00754\/15|352-00755\/15|352-00756\/15|352-00835\/15|352-00836\/15|352-00837\/15|352-00838\/15|352-00839\/15|352-00840\/15|352-00841\/15|352-00842\/15|352-00843\/15|352-00844\/15|352-00845\/15|352-00846\/15|352-00847\/15|352-00848\/15|352-00849\/15|352-00850\/15|352-00851\/15|352-00852\/15|352-00853\/15|352-00854\/15|352-00855\/15|352-00856\/15|352-00857\/15|352-00858\/15|352-00859\/15|352-00860\/15|352-00861\/15|352-00862\/15|352-00863\/15"
+,"num_entrada":"23778"
+,"proponents_breu":"Pres. Gralitat. (Govern)"
+}
+]
+}
+
+}

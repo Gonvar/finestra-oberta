@@ -1,0 +1,27 @@
+{
+  "meta": {
+     "date": "01122026193224"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00084%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00084\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei per a permetre la circulaci\u00F3 responsable de vehicles per camins rurals a Catalunya"
+,"codi_tipologia":"202"
+,"data_obertura":"2026-05-27T00:00:00Z"
+,"proponents_llarg":"Comissi\u00F3 Promotora ILP per a permetre la circulaci\u00F3 responsable de vehicles per camins rurals a Catalunya"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"tr\u00E0nsit rodat|via rural|protecci\u00F3 del medi ambient|vigil\u00E0ncia del medi ambient"
+,"codi_procediment":"I"
+,"num_entrada":"91366"
+,"proponents_breu":"Comissi\u00F3 Promotora ILP per a permetre la circulaci\u00F3 responsable de vehicles per camins rurals a Catalunya"
+}
+]
+}
+
+}

@@ -1,0 +1,28 @@
+{
+  "meta": {
+     "date": "01122026193222"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00080%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00080\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei sobre l\u0027impost a les emissions portu\u00E0ries dels grans vaixells"
+,"codi_tipologia":"202"
+,"data_obertura":"2026-04-21T17:05:51Z"
+,"proponents_llarg":"Grup Parlamentari Comuns"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Economia i Finances"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"contaminaci\u00F3|instal\u00B7laci\u00F3 portu\u00E0ria"
+,"codi_procediment":"O"
+,"num_entrada":"86979"
+,"proponents_breu":"Grup Parlamentari Comuns"
+}
+]
+}
+
+}
