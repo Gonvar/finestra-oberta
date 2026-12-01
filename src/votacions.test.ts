@@ -128,6 +128,11 @@ test('el text del Diari treu les capçaleres de pàgina, ajunta els mots partits
   assert.match(text, /3 abstencions\./);
   assert.doesNotMatch(text, /DSPC-P 122/);
   assert.match(text, /Moció sobre els trens ⟦302-00001\/15⟧ El president/);
+  // Els Diaris de les primeres sessions no tenen la línia de la sessió a la capçalera.
+  assert.deepEqual(textDelDiari(['DSPC-P 4', '25 de juliol de 2024', '8', 'Sessió 4']), {
+    text: 'Sessió 4',
+    pagines: [8],
+  });
 });
 
 test('cada votació té el seu expedient, l’anunci, la frase literal i el recompte', () => {
@@ -190,6 +195,22 @@ test('un recompte que la frase no diu és null, no zero, i una frase que no quad
   assert.deepEqual(
     recompte('Han estat rebutjades per 73 vots en contra, 62 favorables i cap abs- tenció.'),
     [[62, 73, 0]],
+  );
+  assert.deepEqual(
+    recompte(
+      'El resultat de la votació és de: 117 vots a favor, 12 abstenció, 5 diputats no han votat.',
+    ),
+    [[117, null, 12]],
+  );
+  assert.deepEqual(
+    recompte('S’ha produït un empat: 44 vots a favor, 44 vots en contra i 46 abstencions.'),
+    [[44, 44, 46]],
+  );
+  assert.deepEqual(
+    recompte(
+      'El text de la llei queda aprovat per 102 vots a favor, 2 vots en contra i 29 abstencions.',
+    ),
+    [[102, 2, 29]],
   );
   assert.throws(
     () => llegirVotacions('Aquest punt ha estat aprovat per unanimitat.', 'prova'),

@@ -139,10 +139,11 @@ export function llegirResultats(html: string) {
 }
 
 /**
- * Una línia d'encapçalament de pàgina del Diari, «DSPC-P 122», seguida del dia, la sessió i el número
- * de pàgina. Les quatre línies es treuen perquè tallen les frases del text.
+ * Una línia d'encapçalament de pàgina del Diari, «DSPC-P 122», seguida del dia, la sessió (no sempre) i
+ * el número de pàgina. Aquestes línies es treuen perquè tallen les frases del text.
  */
 const CAPCALERA = /^DSPC-P \d+$/;
+const DIA = /^\d{1,2} d(?:e |’)\p{L}+ de \d{4}$/u;
 
 /**
  * El text del Diari en un sol paràgraf, amb un marcador «⟦302-00310/15⟧» on hi ha un encapçalament
@@ -154,13 +155,12 @@ export function textDelDiari(linies: string[]) {
   const net: string[] = [];
   for (let i = 0; i < linies.length; i++) {
     const linia = linies[i]!;
-    if (
-      CAPCALERA.test(linia) &&
-      /^Sessió /.test(linies[i + 2] ?? '') &&
-      /^\d+$/.test(linies[i + 3] ?? '')
-    ) {
-      pagines.push(Number(linies[i + 3]));
-      i += 3;
+    // Els Diaris de les primeres sessions de la legislatura no hi tenen la línia de la sessió.
+    const ambSessio = /^Sessió /.test(linies[i + 2] ?? '') ? 1 : 0;
+    const pagina = linies[i + 2 + ambSessio] ?? '';
+    if (CAPCALERA.test(linia) && DIA.test(linies[i + 1] ?? '') && /^\d+$/.test(pagina)) {
+      pagines.push(Number(pagina));
+      i += 2 + ambSessio;
     } else if (linia === '-' && net.length > 0 && i + 1 < linies.length) {
       // El guionet de partició de mots va sol en una línia: «competènci» «-» «es».
       net[net.length - 1] += linies[++i]!;
@@ -239,15 +239,17 @@ const sentitDelVerb = (verb: string) =>
         : null;
 
 // Les frases de resultat que diu la presidència: «Aquest punt ha estat aprovat per 70 vots…», «Ha
-// quedat aprovada per…», «Aquests punts s’han aprovat per…», «El resultat de la votació ha estat el
-// següent: 70 vots…» o «… és el següent:», i la correcció «el resultat, computant aquest vot, seria…».
+// quedat aprovada per…», «Aquests punts s’han aprovat per…», «El text … queda aprovat per…», «El
+// resultat de la votació ha estat el següent: 70 vots…» o «… és el següent:», la correcció «el
+// resultat, computant aquest vot, seria…», i els empats («S’ha produït un empat: 44 vots…»).
 // Només compten si després hi ha un recompte o «unanimitat»: «ha estat aprovat per aquest Parlament»,
 // dins d'un discurs, no és un resultat.
 const RESULTAT = new RegExp(
   `(?:${[
-    `\\b(?:[Hh]an?|[Ss][’']han?) (?:(?:estat|quedat) )?(\\p{L}+) (?:per|amb) (${NOMBRE} vots? [^.]*|unanimitat[^.]*)`,
-    `\\b[Ee]l resultat(?: de la votació)? (?:ha estat|és|són)(?: el següent:)? (${NOMBRE} vots? [^.]*)`,
+    `\\b(?:(?:[Hh]an?|[Ss][’']han?) (?:(?:estat|quedat) )?|[Qq]ueda(?:n)? )(\\p{L}+),? (?:per|amb) (${NOMBRE} vots? [^.]*|unanimitat[^.]*)`,
+    `\\b[Ee]l resultat(?: de la votació)? (?:ha estat|és|són)(?: el següent:| de:)? (${NOMBRE} vots? [^.]*)`,
     `\\b[Ee]l resultat, computant [^,.]*, seria (${NOMBRE} vots? [^.]*)`,
+    `\\bempat(?: persisteix)?: (${NOMBRE} vots? [^.]*)`,
   ]
     .map((r) => `(?:${r})`)
     .join('|')})\\.`,
@@ -257,8 +259,16 @@ const A_FAVOR = new RegExp(`\\b(${NOMBRE})(?: vots?)? (?:a favor|favor|favorable
 const EN_CONTRA = new RegExp(`\\b(${NOMBRE})(?: vots?)? (?:en contra|contraris?)\\b`, 'g');
 const ABSTENCIONS = new RegExp(`\\b(${NOMBRE})(?: vots? d’)? abs-? ?ten`, 'g');
 
+// «… i hi ha hagut un diputat o una diputada que no ha votat», «5 diputats no han votat»: no és cap
+// dels tres recomptes, i no es desa.
+const NO_VOTEN = new RegExp(
+  `\\b${NOMBRE} (?:diputa|persones)[^.]*?no (?:ha|han) (?:votat|participat)|\\bno han votat ${NOMBRE} \\p{L}+`,
+  'giu',
+);
+
 /** Els tres recomptes d'una frase, o null si no quadra. */
-function recomptes(frase: string) {
+function recomptes(tota: string) {
+  const frase = tota.replace(NO_VOTEN, '');
   const compta = (re: RegExp) => {
     const trobats = [...frase.matchAll(re)];
     return { n: trobats.length === 1 ? nombre(trobats[0]![1]!) : null, trobats: trobats.length };
@@ -304,7 +314,7 @@ export function llegirVotacions(text: string, nom: string) {
       .match(/^\s*Vist el resultat de la votació, [^.]*?\b(?:ha|han) (?:estat|quedat) (\p{L}+)\./u);
     const verb = m[1] ?? (seguent === null ? null : seguent[1]!);
     const resultat = verb === null ? null : sentitDelVerb(verb);
-    const recompte = m[2] ?? m[3] ?? m[4]!;
+    const recompte = m[2] ?? m[3] ?? m[4] ?? m[5]!;
     const vots = /^unanimitat/.test(recompte)
       ? { unanimitat: true as const, a_favor: null, en_contra: null, abstencions: null }
       : { unanimitat: false as const, ...recomptes(recompte) };

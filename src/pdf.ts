@@ -5,7 +5,7 @@
 // exemple, van en codis de control que canvien d'un tipus de lletra a l'altre). No és un lector de PDF
 // general: el que no sap llegir ho deixa fora, i qui el fa servir ha de comprovar que el text que
 // n'espera hi és.
-import { inflateSync } from 'node:zlib';
+import { constants, inflateRawSync } from 'node:zlib';
 import { SourceError } from './comun.ts';
 
 const LATIN1 = new TextDecoder('latin1');
@@ -73,10 +73,13 @@ function descomprimeix(flux: Flux, nom: string) {
   if (filtre === null) return flux.dades;
   if (filtre !== '/FlateDecode' && filtre !== '[/FlateDecode]')
     throw new SourceError(`${nom} té un flux amb el filtre ${filtre}, que no sabem llegir.`);
+  // Alguns Diaris tenen fluxos tallats o amb la suma de control final malament, i els lectors de PDF
+  // els mostren igualment: es llegeix tot el que es pot descomprimir, sense la suma de control. Que el
+  // text sigui sencer ho comproven les capçaleres de pàgina del Diari (vegeu votacions.ts).
   try {
-    return inflateSync(flux.dades);
+    return inflateRawSync(flux.dades.subarray(2), { finishFlush: constants.Z_SYNC_FLUSH });
   } catch (error) {
-    // zlib diu que les dades no són un flux comprimit vàlid: el PDF està malmès.
+    // zlib diu que les dades no són un flux comprimit: el PDF està malmès.
     if (!(error instanceof Error && 'code' in error && String(error.code).startsWith('Z_')))
       throw error;
     throw new SourceError(`${nom} té un flux comprimit malmès: ${error.message}`);
