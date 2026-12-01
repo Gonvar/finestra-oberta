@@ -20,6 +20,10 @@ const MUNICIPIS = [
     cens: '1200',
     any_cens: '2025',
     web: 'http://www.exemple.cat',
+    president: 'Persona U',
+    carrec_president: 'Alcalde President',
+    partitpol: 'P1',
+    data_actualitzacio: '2024-07-21T00:00:00.000',
   },
   {
     codi_ens: '1799980002',
@@ -80,9 +84,18 @@ test('cada municipi surt amb el seu ple, en l’ordre de la font, i amb els mate
     habitants: 1200,
     any_habitants: 2025,
     web: 'http://www.exemple.cat',
+    alcalde: {
+      nom: 'Persona U',
+      sense_persona: false,
+      carrec: 'Alcalde President',
+      partit: 'P1',
+      data_actualitzacio: '2024-07-21',
+      coincideix_amb_ple: true,
+    },
     ple: [
       {
         nom: 'PERSONA U',
+        sense_persona: false,
         carrec: 'Alcalde President',
         area: 'Hisenda',
         partit: 'P1',
@@ -91,6 +104,7 @@ test('cada municipi surt amb el seu ple, en l’ordre de la font, i amb els mate
       },
       {
         nom: 'Persona Dos',
+        sense_persona: false,
         carrec: 'Regidora',
         area: null,
         partit: 'P2',
@@ -103,8 +117,82 @@ test('cada municipi surt amb el seu ple, en l’ordre de la font, i amb els mate
   assert.deepEqual(ager!.habitants, null);
   assert.deepEqual(ager!.web, null);
   assert.deepEqual(ager!.ple, [
-    { nom: null, carrec: null, area: null, partit: null, ordre: 1, data_nomenament: null },
+    {
+      nom: null,
+      sense_persona: false,
+      carrec: null,
+      area: null,
+      partit: null,
+      ordre: 1,
+      data_nomenament: null,
+    },
   ]);
+  // El registre tampoc no en dona l'alcalde, i ningú del ple no té càrrec d'alcalde.
+  assert.deepEqual(ager!.alcalde, {
+    nom: null,
+    sense_persona: false,
+    carrec: null,
+    partit: null,
+    data_actualitzacio: null,
+    coincideix_amb_ple: null,
+  });
+});
+
+test('el nom del registre coincideix amb el del ple encara que l’escriguin diferent', async () => {
+  const municipis = [{ ...MUNICIPIS[0]!, president: 'Persona Úna Tres' }, MUNICIPIS[1]!];
+  const electes = [{ ...ELECTES[0]!, nom: 'PERSONA UNA I TRES (Ind.)' }, ...ELECTES.slice(1)];
+  const { fetchImpl } = fake(municipis, electes);
+  const [, vilanova] = (await construirAjuntaments(fetchImpl)).municipis;
+  assert.equal(vilanova!.alcalde.coincideix_amb_ple, true);
+  // Cada font conserva el nom tal com l'escriu.
+  assert.equal(vilanova!.alcalde.nom, 'Persona Úna Tres');
+  assert.equal(vilanova!.ple[0]!.nom, 'PERSONA UNA I TRES (Ind.)');
+});
+
+test('si el registre i el ple donen noms diferents, es publiquen tots dos i no se’n tria cap', async () => {
+  const municipis = [
+    { ...MUNICIPIS[0]!, president: 'Persona Dos', partitpol: 'P2' },
+    MUNICIPIS[1]!,
+  ];
+  const { fetchImpl } = fake(municipis);
+  const [, vilanova] = (await construirAjuntaments(fetchImpl)).municipis;
+  assert.equal(vilanova!.alcalde.nom, 'Persona Dos');
+  assert.equal(vilanova!.alcalde.partit, 'P2');
+  assert.equal(vilanova!.alcalde.coincideix_amb_ple, false);
+  // El ple queda igual: Persona Dos hi és com a regidora i PERSONA U com a alcalde.
+  assert.deepEqual(
+    vilanova!.ple.map((p) => [p.nom, p.carrec]),
+    [
+      ['PERSONA U', 'Alcalde President'],
+      ['Persona Dos', 'Regidora'],
+    ],
+  );
+});
+
+test('un tinent d’alcalde no compta com a alcalde del ple', async () => {
+  const electes = [{ ...ELECTES[0]!, carrec: "1r Tinent d'Alcalde" }, ...ELECTES.slice(1)];
+  const { fetchImpl } = fake(MUNICIPIS, electes);
+  const [, vilanova] = (await construirAjuntaments(fetchImpl)).municipis;
+  assert.equal(vilanova!.alcalde.coincideix_amb_ple, null);
+  assert.equal(vilanova!.alcalde.nom, 'Persona U');
+});
+
+test('un nom que és l’estat del seient es publica tal com és i es marca', async () => {
+  const electes = [
+    ELECTES[0]!,
+    { ...ELECTES[1]!, nom: "Pendent d'acreditacio Junta Electoral Central" },
+    { ...ELECTES[2]!, nom: 'VACANT' },
+  ];
+  const { fetchImpl } = fake(MUNICIPIS, electes);
+  const [ager, vilanova] = (await construirAjuntaments(fetchImpl)).municipis;
+  assert.deepEqual(
+    [...vilanova!.ple, ...ager!.ple].map((p) => [p.nom, p.sense_persona]),
+    [
+      ['PERSONA U', false],
+      ["Pendent d'acreditacio Junta Electoral Central", true],
+      ['VACANT', true],
+    ],
+  );
 });
 
 test('el ple va per l’ordre de la font, encara que vingui barrejat per codi', async () => {
