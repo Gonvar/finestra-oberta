@@ -83,24 +83,35 @@ const senseCap = parlament.grups.filter((g) => !perGrup(llista).some((p) => p.gr
               {nombre(ilps.filter((i) => i.estat === 'llei').length)} ja són llei i{' '}
               {nombre(ilps.filter((i) => i.estat === 'tancada').length)} s’han tancat sense llei.
             </p>
-            <ol class="iniciatives ilps">
+            <ul class="ilps">
               {ilps.map((i) => (
-                <li>
-                  <a href={i.url}>{i.titol}</a>
-                  <span class="detall">
-                    {i.temes.length > 0 && `Temes: ${i.temes.join(', ')}. `}
-                    Presentada el {dia(i.presentada)}.{' '}
+                <li class="targeta ilp">
+                  <p class={`estat-ilp ${i.estat === 'en tràmit' ? 'viva' : ''}`}>
                     {i.estat === 'en tràmit'
-                      ? 'En tràmit.'
+                      ? 'En tràmit'
                       : i.estat === 'llei'
-                        ? `${i.llei!.titol}.`
-                        : i.cloenda === null
-                          ? `Tancada el ${dia(i.data_cloenda!)}.`
-                          : `${i.cloenda}, el ${dia(i.data_cloenda!)}.`}
-                  </span>
+                        ? 'Ja és llei'
+                        : (i.cloenda ?? 'Tancada')}
+                  </p>
+                  <h3 class="titol-ilp">{i.titol}</h3>
+                  {i.temes.length > 0 && (
+                    <ul class="temes" aria-label="Temes">
+                      {i.temes.map((t) => (
+                        <li>{t}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <p class="dates">
+                    Presentada el {dia(i.presentada)}.
+                    {i.llei !== null && ` ${i.llei.titol}.`}
+                    {i.estat === 'tancada' && ` Tancada el ${dia(i.data_cloenda!)}.`}
+                  </p>
+                  <a class="expedient" href={i.url}>
+                    L’expedient al Parlament
+                  </a>
                 </li>
               ))}
-            </ol>
+            </ul>
           </section>
 
           <section class="seccio c-par" aria-labelledby="totes-titol">
@@ -216,8 +227,71 @@ const senseCap = parlament.grups.filter((g) => !perGrup(llista).some((p) => p.gr
   }
 
   .ilps {
-    margin-top: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 0;
     padding: 0;
+    list-style: none;
+  }
+
+  .ilp {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .estat-ilp {
+    align-self: flex-start;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    background: var(--bg-2);
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .estat-ilp.viva {
+    background: var(--tint);
+    color: var(--color);
+  }
+
+  .titol-ilp {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .temes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .temes li {
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--hair);
+    border-radius: var(--r-s);
+    color: var(--ink-3);
+    font-size: 0.8125rem;
+  }
+
+  .dates {
+    color: var(--ink-3);
+    font-size: 0.875rem;
+  }
+
+  .expedient {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: auto;
+    font-size: 0.9375rem;
+    font-weight: 600;
   }
 
   .motius {
