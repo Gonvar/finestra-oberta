@@ -11,6 +11,8 @@ export const resums = publicats as Resums;
  */
 const NOMS: Record<string, string> = {
   'claude-sonnet-5-5': 'Claude Sonnet 5.5',
+  // La web també es construeix amb les dades publicades, i els resums publicats fins ara els va escriure Haiku.
+  'claude-haiku-5-5': 'Claude Haiku 5.5',
 };
 
 export function nomDelModel(model: string) {
