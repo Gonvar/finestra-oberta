@@ -14,7 +14,6 @@ type Turnstile = {
       sitekey: string;
       appearance: 'interaction-only';
       execution: 'execute';
-      language: string;
       callback: (token: string) => void;
       'error-callback': () => void;
     },
@@ -81,7 +80,6 @@ export default function Bustia({ repo }: { repo: string }) {
         sitekey: CLAU_TURNSTILE,
         appearance: 'interaction-only',
         execution: 'execute',
-        language: 'ca',
         callback: (token) => pendent.current?.resol(token),
         'error-callback': () => pendent.current?.rebutja(new Error('Turnstile ha fallat.')),
       }),
