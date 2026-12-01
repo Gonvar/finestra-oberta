@@ -18,7 +18,7 @@ import {
   FONTS,
   FONTS_FGC,
   type Captura,
-  type Dia,
+  type DiaDesat,
   type Font,
   type Foto,
   type Resum,
@@ -84,7 +84,7 @@ try {
   const foto: Foto = { ...sense, captures };
 
   const entrada = join(carpeta, 'entrada');
-  const diaAnterior = await llegeixSiHiEs<Dia>(join(entrada, 'dies', `${dia}.json`));
+  const diaAnterior = await llegeixSiHiEs<DiaDesat>(join(entrada, 'dies', `${dia}.json`));
   const resumAnterior = await llegeixSiHiEs<Resum>(join(entrada, 'resum.json'));
   const diaNou = afegeixFoto(diaAnterior, foto);
   const resum = actualitzaResum(resumAnterior, diaNou, foto);
@@ -100,7 +100,7 @@ try {
       ('linies' in foto.fgc
         ? `${Object.values(foto.fgc.linies).reduce((n, l) => n + Object.keys(l).length, 0)} d'FGC i `
         : "cap d'FGC, que no ha respost, i ") +
-      `${foto.tmb.metro.length + foto.tmb.bus.length} avisos de TMB. El dia en porta ${diaNou.fotos.length}.`,
+      `${foto.avisos_rodalies.avisos.length} avisos de Rodalies i ${foto.tmb.metro.length + foto.tmb.bus.length} de TMB. El dia en porta ${diaNou.fotos.length}.`,
   );
 } catch (error) {
   if (!(error instanceof SourceError)) throw error;

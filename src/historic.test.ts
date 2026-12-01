@@ -16,6 +16,7 @@ import {
   empremta,
   FONTS,
   resumDia,
+  type Dia,
   type Font,
   type Foto,
 } from './historic.ts';
@@ -31,9 +32,14 @@ function respostes(
   fgc: object[],
   metro: object[] = [],
   bus: object[] = [],
+  avisosRodalies: object[] = [],
 ): Record<Font, string> {
   return {
     rodalies: JSON.stringify({ header: { timestamp: '1795420800' }, entity: rodalies }),
+    'rodalies-avisos': JSON.stringify({
+      header: { timestamp: '1795420790' },
+      entity: avisosRodalies,
+    }),
     fgc: JSON.stringify(fgc),
     'fgc-metadades': JSON.stringify({
       metas: { default: { data_processed: '2026-11-23T07:56:02+00:00' } },
@@ -46,6 +52,15 @@ function respostes(
 const foto = (r: Record<Font, string>, consultat: string): Foto => ({
   ...construeixFoto(r, consultat, null),
   captures: [],
+});
+
+const avisRenfe = (id: string, entitats: object[], text: string, start?: string) => ({
+  id,
+  alert: {
+    ...(start && { activePeriod: [{ start }] }),
+    informedEntity: entitats,
+    descriptionText: { translation: [{ text, language: 'es' }] },
+  },
 });
 
 const metro = (id: number, linia: string, text: string) => ({
@@ -195,6 +210,7 @@ test('una foto es pot tornar a fer amb les còpies, i una còpia tocada es detec
     [{ id: 'a', lin: 'S1', en_hora: 'True' }],
     [],
     bus,
+    [avisRenfe('AVISO_1', [{ routeId: '51T0030R7' }], 'Obras.', '1795000000')],
   );
   const fonts = Object.keys(FONTS) as Font[];
   const captures = fonts.map((font) => ({
@@ -214,6 +230,11 @@ test('una foto es pot tornar a fer amb les còpies, i una còpia tocada es detec
   retocada.rodalies.linies.R2N!.retards['5126L1R2N'] = 0;
   await writeFile(join(carpeta, 'retocada.json'), JSON.stringify(retocada));
   await assert.rejects(verificaFoto(carpeta, 'retocada.json'), /no surt de les seves còpies/);
+
+  const senseAvis = structuredClone(f);
+  senseAvis.avisos_rodalies.avisos = [];
+  await writeFile(join(carpeta, 'sense-avis.json'), JSON.stringify(senseAvis));
+  await assert.rejects(verificaFoto(carpeta, 'sense-avis.json'), /no surt de les seves còpies/);
 
   await writeFile(join(carpeta, 'captures/fgc.json.gz'), gzipSync('[]'));
   await assert.rejects(verificaFoto(carpeta, 'foto.json'), /no té l'empremta/);
@@ -283,4 +304,84 @@ test('només és «no respon» una connexió que falla o un 429 o 5xx, no una ad
     ),
     (e) => e instanceof SourceError && !(e instanceof FontNoRespon),
   );
+});
+
+test('desa els avisos de Rodalies de cada foto, ajuntats per id, i deixa fora els d’altres nuclis', () => {
+  const r = respostes(
+    [],
+    [],
+    [],
+    [],
+    [
+      avisRenfe('AVISO_1', [{ routeId: '51T0030R7' }], 'Sin servicio.', '1795000000'),
+      avisRenfe('AVISO_1', [{ routeId: '51T0029R7' }, { routeId: '51T0025R2' }], 'Sin servicio.'),
+      avisRenfe('AVISO_2', [{ routeId: '10T0075C10' }], 'Madrid.'),
+      // Sense la llista d'estacions, un avís que només diu l'estació no se sap de quin nucli és.
+      avisRenfe('INFO_3', [{ stopId: '71801' }], 'Ascensor fuera de servicio.'),
+    ],
+  );
+  assert.deepEqual(construeixFoto(r, '2026-11-30T08:07:00Z', null).avisos_rodalies, {
+    dades_de: '2026-11-23T07:59:50.000Z',
+    avisos: [
+      {
+        id: 'AVISO_1',
+        inici: '2026-11-18T11:06:40.000Z',
+        fi: undefined,
+        linies: ['R2', 'R7'],
+        textos: ['Sin servicio.'],
+      },
+    ],
+  });
+});
+
+test('un avís de Rodalies amb una ruta que no s’entén atura la foto, no desapareix', () => {
+  const r = respostes(
+    [],
+    [],
+    [],
+    [],
+    [avisRenfe('AVISO_9', [{ routeId: '51T0025R2-BIS' }], 'Obras.')],
+  );
+  assert.throws(() => construeixFoto(r, '2026-11-30T08:07:00Z', null), /51T0025R2-BIS/);
+});
+
+test('sense la resposta dels avisos de Renfe no hi ha foto', () => {
+  const { 'rodalies-avisos': _, ...r } = respostes([], []);
+  assert.throws(() => construeixFoto(r, '2026-11-30T08:07:00Z', null), /rodalies-avisos/);
+});
+
+test('de nit, el feed d’avisos de Renfe pot arribar sense entity i la foto es fa igual', () => {
+  const r = respostes([], []);
+  r['rodalies-avisos'] = JSON.stringify({ header: { timestamp: '1795420800' } });
+  assert.deepEqual(construeixFoto(r, '2026-11-30T00:07:00Z', null).avisos_rodalies.avisos, []);
+});
+
+test('el dia guarda cada avís de Rodalies amb la primera i l’última foto on surt', () => {
+  const avis = avisRenfe('AVISO_1', [{ routeId: '51T0030R7' }], 'Obras.');
+  const f1 = foto(respostes([], [], [], [], [avis]), '2026-11-30T08:07:00Z');
+  const f2 = foto(respostes([], [], [], [], []), '2026-11-30T08:37:00Z');
+  const f3 = foto(respostes([], [], [], [], [avis]), '2026-11-30T09:07:00Z');
+  const dia = afegeixFoto(afegeixFoto(afegeixFoto(null, f1), f2), f3);
+  assert.deepEqual(dia.avisos_rodalies, {
+    AVISO_1: {
+      inici: undefined,
+      fi: undefined,
+      linies: ['R7'],
+      textos: ['Obras.'],
+      primer: '2026-11-30T08:07:00Z',
+      darrer: '2026-11-30T09:07:00Z',
+    },
+  });
+});
+
+test('un dia desat abans que hi hagués avisos de Rodalies continua amb la foto següent', () => {
+  const f1 = foto(respostes([viatge('5126L1R2N', 600)], []), '2026-11-30T05:01:00Z');
+  // Tal com és a R2 el dia desat per la versió anterior: sense el camp.
+  const { avisos_rodalies: _, ...desat } = JSON.parse(JSON.stringify(afegeixFoto(null, f1))) as Dia;
+  const avis = avisRenfe('AVISO_1', [{ routeId: '51T0030R7' }], 'Obras.');
+  const f2 = foto(respostes([], [], [], [], [avis]), '2026-11-30T08:07:00Z');
+  const dia = afegeixFoto(desat, f2);
+  assert.deepEqual(dia.fotos, ['2026-11-30T05:01:00Z', '2026-11-30T08:07:00Z']);
+  assert.equal(dia.rodalies.R2N!.retards['5126L1R2N'], 600);
+  assert.deepEqual(Object.keys(dia.avisos_rodalies), ['AVISO_1']);
 });
