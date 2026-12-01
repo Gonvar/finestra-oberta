@@ -87,9 +87,28 @@ export const serialitza = (dades: unknown) => `${JSON.stringify(dades, null, 2)}
 const INTENTS = 3;
 
 /**
+ * Un fitxer gran, com el GTFS de Renfe (16 MB), pot tardar més a baixar que TEMPS_LIMIT_MS sense que
+ * la font estigui caiguda. TEMPS_LIMIT_MS limita l'espera de la resposta, i aquest, la del cos.
+ */
+const TEMPS_DESCARREGA_MS = 120_000;
+
+/**
+ * El motiu del tall, amb el codi de la causa quan n'hi ha: «fetch failed» sol no distingeix un
+ * servidor que no accepta la connexió d'un que la talla a mitges.
+ */
+function motiuDelTall(error: Error) {
+  const { cause } = error;
+  if (!(cause instanceof Error)) return error.message;
+  const codi = (cause as NodeJS.ErrnoException).code;
+  return `${error.message}: ${codi === undefined ? '' : `${codi} `}${cause.message}`;
+}
+
+/**
  * Les fonts oficials de tant en tant tallen una connexió, o responen 429 o 5xx, quan s'hi fan desenes
  * de consultes seguides. En aquests casos es torna a provar, i només es desa l'última resposta, amb
- * el cos sencer. L'URL va a stderr perquè el registre de la tasca digui quina font ha fallat.
+ * el cos sencer. L'URL i el motiu van a stderr perquè el registre de la tasca digui quina font ha
+ * fallat i com. La pausa entre intents és de mig minut i d'un minut perquè una font que no accepta
+ * connexions sol trigar més d'uns segons a tornar.
  */
 async function consultaAmbReintents(
   fetchImpl: Fetch,
@@ -100,12 +119,18 @@ async function consultaAmbReintents(
   // Una URL mal formada és un error del codi, no de la font: no es torna a provar.
   new URL(String(input));
   for (let intent = 1; ; intent++) {
+    // Cada intent té els seus temps límit: els del primer ja poden haver vençut.
+    const control = new AbortController();
+    const limit = (ms: number, que: string) =>
+      setTimeout(
+        () => control.abort(new DOMException(`${que} en ${ms / 1000} s.`, 'TimeoutError')),
+        ms,
+      );
+    let temporitzador = limit(TEMPS_LIMIT_MS, 'La font no ha respost');
     try {
-      // Cada intent té el seu temps límit, el mateix que comun.ts: el del primer ja pot haver vençut.
-      const resposta = await fetchImpl(input, {
-        ...init,
-        signal: AbortSignal.timeout(TEMPS_LIMIT_MS),
-      });
+      const resposta = await fetchImpl(input, { ...init, signal: control.signal });
+      clearTimeout(temporitzador);
+      temporitzador = limit(TEMPS_DESCARREGA_MS, "La font no ha acabat d'enviar la resposta");
       const cos = new Uint8Array(await resposta.arrayBuffer());
       const transitori = resposta.status === 429 || resposta.status >= 500;
       if (!transitori || intent === INTENTS) return { resposta, cos };
@@ -114,10 +139,14 @@ async function consultaAmbReintents(
       );
     } catch (error) {
       if (!esTall(error)) throw error;
-      console.error(`${String(input)} no ha respost (intent ${intent} de ${INTENTS}).`);
+      console.error(
+        `${String(input)} no ha respost (intent ${intent} de ${INTENTS}): ${motiuDelTall(error as Error)}`,
+      );
       if (intent === INTENTS) throw error;
+    } finally {
+      clearTimeout(temporitzador);
     }
-    await new Promise((resol) => setTimeout(resol, pausaMs * 10 * intent));
+    await new Promise((resol) => setTimeout(resol, pausaMs * 100 * intent));
   }
 }
 
