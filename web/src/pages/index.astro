@@ -5,7 +5,8 @@ import BlocInstitucio from '../components/BlocInstitucio.astro';
 import Cronologia from '../components/Cronologia.astro';
 import GraellaDades from '../components/GraellaDades.astro';
 import BlocIA from '../components/BlocIA.astro';
-import { cercables, cronologia, peces, preguntes, respostes } from '../dades/portada.ts';
+import Bustia from '../components/Bustia.tsx';
+import { REPO, cercables, cronologia, peces, preguntes, respostes } from '../dades/portada.ts';
 
 // «Què ha passat» només surt quan hi ha fets: una secció buida no respon cap pregunta.
 const ambCronologia = cronologia.length > 0;
@@ -62,6 +63,7 @@ const llocs = [
 
     {ambCronologia && <Cronologia fets={cronologia} />}
     <BlocIA />
+    <div class="seccio"><Bustia client:visible repo={REPO} /></div>
     {/* Només el diàleg de cerca, que obre el botó de la barra. */}
     <Cercador
       client:load

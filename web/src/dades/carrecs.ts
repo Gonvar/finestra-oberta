@@ -19,8 +19,9 @@ const PARTICULES = new Set(['de', 'del', 'la', 'les', 'los', 'i', 'y', 'da', 'do
 
 /** La primera lletra de cada part d'una paraula en majúscula: «joan-maria» → «Joan-Maria». */
 const capitalitza = (paraula: string) =>
-  paraula.replace(/(^|[-.])(\p{L})/gu, (_, abans: string, lletra: string) =>
-    abans + lletra.toLocaleUpperCase('ca'),
+  paraula.replace(
+    /(^|[-.])(\p{L})/gu,
+    (_, abans: string, lletra: string) => abans + lletra.toLocaleUpperCase('ca'),
   );
 
 /** «alPrincipi»: la primera paraula va al principi del nom, i llavors una partícula també porta majúscula. */
@@ -61,7 +62,8 @@ export function paraulesPropies(departaments: readonly string[]) {
   ]);
   for (const nom of departaments)
     for (const p of nom.split(/[\s,()'’]+/))
-      if (p !== 'Departament' && /^\p{Lu}\p{Ll}{2}/u.test(p)) propies.add(p.toLocaleLowerCase('ca'));
+      if (p !== 'Departament' && /^\p{Lu}\p{Ll}{2}/u.test(p))
+        propies.add(p.toLocaleLowerCase('ca'));
   return propies;
 }
 
@@ -199,18 +201,34 @@ export function persones(): Persona[] {
 }
 
 /** Una persona per a la llista del navegador: [tipus, nom, lloc, entitat, departament, sou, acumulat]. */
-export type FilaPersona = [number, string | null, string, string | null, number, number, string | null];
+export type FilaPersona = [
+  number,
+  string | null,
+  string,
+  string | null,
+  number,
+  number,
+  string | null,
+];
 
 /** Les opcions de cada faceta i les files amb els índexs, per al JSON de la pàgina. */
 export function compacta(totes: readonly Persona[]) {
   const tipus = opcionsDe(totes, (p) => [p.tipus]);
-  const departament = opcionsDe(totes, (p) => [p.departament], (a, b) =>
-    String(a.valor).localeCompare(String(b.valor), 'ca'),
+  const departament = opcionsDe(
+    totes,
+    (p) => [p.departament],
+    (a, b) => String(a.valor).localeCompare(String(b.valor), 'ca'),
   );
   const t = indexador(tipus);
   const d = indexador(departament);
-  const files = totes.map(
-    (p): FilaPersona => [t(p.tipus), p.nom, p.lloc, p.entitat, d(p.departament), p.sou, p.acumulat],
-  );
+  const files = totes.map((p): FilaPersona => [
+    t(p.tipus),
+    p.nom,
+    p.lloc,
+    p.entitat,
+    d(p.departament),
+    p.sou,
+    p.acumulat,
+  ]);
   return { tipus, departament, files };
 }

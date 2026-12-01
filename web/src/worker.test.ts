@@ -28,6 +28,9 @@ const demanats: string[] = [];
 let falla = false;
 const env = {
   GITHUB_TOKEN: 'token-de-prova',
+  GITHUB_TOKEN_SUGGERIMENTS: 'token-de-prova',
+  TURNSTILE_SECRET: 'secret-de-prova',
+  LIMIT_SUGGERIMENTS: { limit: async () => ({ success: true }) },
   ASSETS: {
     fetch: async (request: Request) => {
       const { pathname } = new URL(request.url);

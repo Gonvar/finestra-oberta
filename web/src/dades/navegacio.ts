@@ -45,6 +45,7 @@ export const grups: Grup[] = [
     titol: 'Sobre el web',
     enllacos: [
       { nom: "D'on surten les dades", href: '/metodologia/' },
+      { nom: 'Bústia de suggeriments', href: '/bustia/' },
       { nom: "Avisa d'un error", href: '/correccions/' },
       { nom: 'Privadesa', href: '/privadesa/' },
       { nom: 'Avís legal', href: '/avis-legal/' },
