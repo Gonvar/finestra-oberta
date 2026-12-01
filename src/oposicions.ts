@@ -1,6 +1,6 @@
-// Els processos de selecció de personal de les administracions a Catalunya, també les de l'Estat, que
-// tenen el termini de presentació obert, del CIDO (Cercador d'informació i documentació oficials) de la Diputació de
-// Barcelona. No és un servidor MCP: src/dades.ts ho desa a la branca `dades`. Tots els processos
+// Els processos de selecció de personal de les administracions a Catalunya, també les de l'Estat,
+// que tenen el termini de presentació obert, del CIDO (Cercador d'informació i documentació
+// oficials) de la Diputació de Barcelona. No és un servidor MCP: src/dades.ts ho desa a la branca `dades`. Tots els processos
 // tenen els mateixos camps: el que la font no dona és null.
 import { getJson, SourceError, type Fetch } from './comun.ts';
 

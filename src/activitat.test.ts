@@ -6,10 +6,10 @@ import {
   construirActivitat,
   construirNormes,
   llegirAcords,
-  unaConvalidacio,
   llegirLlista,
   NORMATIVA,
   SESSIONS_ORGANS,
+  unaConvalidacio,
 } from './activitat.ts';
 import type { Fetch } from './comun.ts';
 
@@ -272,13 +272,20 @@ test('un decret llei convalidat i tramitat com a projecte de llei compta una sol
         '200-00029/15',
         "Es convalida el Decret llei i se n'acorda la tramitació com a projecte de llei.",
       ),
+      punt(5, 'Decret llei 9/2026, derogat', '203-00037/15', 'Es deroga el Decret llei.'),
+      punt(
+        6,
+        'Decret llei 9/2026, derogat',
+        '200-00030/15',
+        "Es convalida el Decret llei i se n'acorda la tramitació com a projecte de llei.",
+      ),
     ]),
     'u',
   );
   const resultat = unaConvalidacio(punts);
   assert.deepEqual(
     resultat.map((p) => p.resultat),
-    [null, 'convalidat', 'convalidat', 'convalidat'],
+    [null, 'convalidat', 'convalidat', 'convalidat', 'derogat', 'convalidat'],
   );
   assert.equal(resultat[0]!.acord, punts[0]!.acord);
 });

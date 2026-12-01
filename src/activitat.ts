@@ -230,7 +230,7 @@ export async function construirActivitat(fetchImpl: Fetch, avui: string, pausaMs
     font: 'Parlament de Catalunya: sessions tingudes i acords del Ple',
     url: ple.url,
     data_consulta: avui,
-    nota: 'El Parlament no publica qui ha votat què ni l’assistència de cada persona diputada, i el recompte de vots només surt al Diari de Sessions, en PDF. Per això aquí hi ha el resultat de cada punt, però no els vots. `acord` és el text del Parlament; `resultat` només hi és quan l’acord diu que la iniciativa s’aprova, es convalida, es deroga o es rebutja (vegeu RESULTATS a src/activitat.ts). Les normes són les lleis i els decrets llei publicats al DOGC des de la sessió constitutiva de la legislatura.',
+    nota: 'El Parlament no publica qui ha votat què ni l’assistència de cada persona diputada, i el recompte de vots només surt al Diari de Sessions, en PDF. Per això aquí hi ha el resultat de cada punt, però no els vots. `acord` és el text del Parlament; `resultat` només hi és quan l’acord diu que la iniciativa s’aprova, es convalida, es deroga o es rebutja (vegeu RESULTATS a src/activitat.ts). Quan el mateix acord de convalidació surt al punt del decret llei i al del projecte de llei que en neix, només compta al del decret llei. Les normes són les lleis i els decrets llei publicats al DOGC des de la sessió constitutiva de la legislatura.',
     legislatura: ple.legislatura,
     sessions,
     normes: await construirNormes(fetchImpl, constitutiva.data),
