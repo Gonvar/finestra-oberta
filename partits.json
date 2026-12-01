@@ -3,7 +3,7 @@
     "font": "Dades obertes de Catalunya: Processos electorals - Vots (Subdirecció General de Processos Electorals i Democràcia Directa)",
     "url": "https://analisi.transparenciacatalunya.cat/d/ntc4-rnwr",
     "data_dades": "2026-11-04",
-    "nota": "Els escons de cada candidatura a les últimes eleccions de cada institució, a Catalunya, tal com els dona la font. Cada elecció té les seves candidatures, amb el codi, les sigles i el nom de la font: el mateix partit pot tenir noms diferents a cada elecció, i aquí no es lliguen. Al Congrés i al Senat només hi ha els escons de Catalunya. Al Senat es vota cada persona, i els consells comarcals i les diputacions es reparteixen amb els vots de les municipals: per això no hi ha vots de la candidatura. De més a menys escons, després de més a menys vots i, si empaten, per les sigles.",
+    "nota": "Els resultats a Catalunya de les últimes eleccions al Parlament, al Congrés, al Senat i al Parlament Europeu, tal com els dona la font. Cada elecció té les seves candidatures, amb el codi, les sigles, el nom i el color de la font: el mateix partit pot tenir noms diferents a cada elecció, i aquí no es lliguen. Al Congrés i al Senat només hi ha els escons de Catalunya. Al Senat es vota cada persona, i per això no hi ha vots de la candidatura. El Parlament Europeu es tria en una sola circumscripció per a tot l’Estat, i per això no hi ha escons de Catalunya. De més a menys escons, després de més a menys vots i, si empaten, per les sigles.",
     "institucions": [
       {
         "institucio": "Parlament de Catalunya",
@@ -17,6 +17,7 @@
             "codi": "6",
             "sigles": "PSC",
             "denominacio": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+            "color": "#E20A16",
             "vots": 882589,
             "escons": 42
           },
@@ -24,6 +25,7 @@
             "codi": "1143",
             "sigles": "CAT-JUNTS+",
             "denominacio": "Junts + Carles Puigdemont per Catalunya-Junts+",
+            "color": "#3952A0",
             "vots": 681470,
             "escons": 35
           },
@@ -31,6 +33,7 @@
             "codi": "10",
             "sigles": "ERC",
             "denominacio": "Esquerra Republicana de Catalunya",
+            "color": "#FDB94D",
             "vots": 431128,
             "escons": 20
           },
@@ -38,6 +41,7 @@
             "codi": "86",
             "sigles": "PP",
             "denominacio": "Partit Popular / Partido Popular",
+            "color": "#3796FF",
             "vots": 347170,
             "escons": 15
           },
@@ -45,6 +49,7 @@
             "codi": "693",
             "sigles": "VOX",
             "denominacio": "Vox",
+            "color": "#68B42D",
             "vots": 251096,
             "escons": 11
           },
@@ -52,6 +57,7 @@
             "codi": "1140",
             "sigles": "COMUNS SUMAR",
             "denominacio": "Comuns Sumar",
+            "color": "#A6214B",
             "vots": 184297,
             "escons": 6
           },
@@ -59,6 +65,7 @@
             "codi": "1141",
             "sigles": "CUP - DT",
             "denominacio": "Candidatura d'Unitat Popular - Defensem la Terra",
+            "color": "#FFEF01",
             "vots": 129059,
             "escons": 4
           },
@@ -66,6 +73,7 @@
             "codi": "1130",
             "sigles": "ALIANÇA.CAT",
             "denominacio": "Aliança Catalana",
+            "color": "#283A72",
             "vots": 119149,
             "escons": 2
           },
@@ -73,6 +81,7 @@
             "codi": "1129",
             "sigles": "PACMA",
             "denominacio": "Partit Animalista amb el Medi Ambient",
+            "color": "#3A8645",
             "vots": 34493,
             "escons": 0
           },
@@ -80,6 +89,7 @@
             "codi": "301",
             "sigles": "Cs",
             "denominacio": "Ciutadans-Partido de la Ciudadanía",
+            "color": "#E95E2D",
             "vots": 22947,
             "escons": 0
           },
@@ -87,6 +97,7 @@
             "codi": "1144",
             "sigles": "ALHORA",
             "denominacio": "Alhora",
+            "color": "#EE2D49",
             "vots": 14104,
             "escons": 0
           },
@@ -94,6 +105,7 @@
             "codi": "1134",
             "sigles": "FO",
             "denominacio": "Frente Obrero",
+            "color": "#757171",
             "vots": 10118,
             "escons": 0
           },
@@ -101,6 +113,7 @@
             "codi": "1034",
             "sigles": "PCTC",
             "denominacio": "Partit Comunista dels Treballadors de Catalunya",
+            "color": "#E3061A",
             "vots": 4212,
             "escons": 0
           },
@@ -108,6 +121,7 @@
             "codi": "697",
             "sigles": "RECORTES CERO",
             "denominacio": "Recortes Cero",
+            "color": "#FFFFFF",
             "vots": 3487,
             "escons": 0
           },
@@ -115,6 +129,7 @@
             "codi": "350",
             "sigles": "PUM+J",
             "denominacio": "Per un Món Mes Just",
+            "color": "#F7C394",
             "vots": 2760,
             "escons": 0
           },
@@ -122,6 +137,7 @@
             "codi": "1142",
             "sigles": "IZQP - UNIDOS - DEf",
             "denominacio": "Izquierda por España",
+            "color": "#B73128",
             "vots": 1892,
             "escons": 0
           },
@@ -129,6 +145,7 @@
             "codi": "546",
             "sigles": "F.N.C.",
             "denominacio": "Front Nacional de Catalunya",
+            "color": "#55B1FF",
             "vots": 269,
             "escons": 0
           },
@@ -136,6 +153,7 @@
             "codi": "1018",
             "sigles": "CNV",
             "denominacio": "Convergents",
+            "color": "#F19600",
             "vots": 263,
             "escons": 0
           }
@@ -153,6 +171,7 @@
             "codi": "6",
             "sigles": "PSC",
             "denominacio": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+            "color": "#E11318",
             "vots": 1221335,
             "escons": 19
           },
@@ -160,6 +179,7 @@
             "codi": "1135",
             "sigles": "SUMAR - ECP",
             "denominacio": "Sumar - En Comú Podem",
+            "color": "#FF0B57",
             "vots": 497617,
             "escons": 7
           },
@@ -167,6 +187,7 @@
             "codi": "10",
             "sigles": "ERC",
             "denominacio": "Esquerra Republicana de Catalunya",
+            "color": "#FF4D5A",
             "vots": 466020,
             "escons": 7
           },
@@ -174,6 +195,7 @@
             "codi": "1031",
             "sigles": "JxCAT - JUNTS",
             "denominacio": "Junts Per Catalunya - Junts",
+            "color": "#00C5B3",
             "vots": 395429,
             "escons": 7
           },
@@ -181,6 +203,7 @@
             "codi": "86",
             "sigles": "PP",
             "denominacio": "Partit Popular / Partido Popular",
+            "color": "#0556A1",
             "vots": 473620,
             "escons": 6
           },
@@ -188,6 +211,7 @@
             "codi": "693",
             "sigles": "VOX",
             "denominacio": "Vox",
+            "color": "#1EC118",
             "vots": 275080,
             "escons": 2
           },
@@ -195,6 +219,7 @@
             "codi": "1109",
             "sigles": "CUP-PR",
             "denominacio": "Candidatura d'Unitat Popular-Per la Ruptura",
+            "color": "#E0C900",
             "vots": 99644,
             "escons": 0
           },
@@ -202,6 +227,7 @@
             "codi": "1129",
             "sigles": "PACMA",
             "denominacio": "Partit Animalista amb el Medi Ambient",
+            "color": "#00D752",
             "vots": 36881,
             "escons": 0
           },
@@ -209,6 +235,7 @@
             "codi": "1136",
             "sigles": "PDeCAT-E-CiU",
             "denominacio": "Partit Demòcrata Europeu Català-Espai CIU",
+            "color": "#E3B000",
             "vots": 32016,
             "escons": 0
           },
@@ -216,6 +243,7 @@
             "codi": "1134",
             "sigles": "FO",
             "denominacio": "Frente Obrero",
+            "color": "#4D0C0F",
             "vots": 7526,
             "escons": 0
           },
@@ -223,6 +251,7 @@
             "codi": "1034",
             "sigles": "PCTC",
             "denominacio": "Partit Comunista dels Treballadors de Catalunya",
+            "color": "#820505",
             "vots": 3875,
             "escons": 0
           },
@@ -230,6 +259,7 @@
             "codi": "697",
             "sigles": "RECORTES CERO",
             "denominacio": "Recortes Cero",
+            "color": "#005000",
             "vots": 3739,
             "escons": 0
           },
@@ -237,6 +267,7 @@
             "codi": "643",
             "sigles": "ESCONS EN BLANC",
             "denominacio": "Escons en Blanc",
+            "color": "#BE823C",
             "vots": 462,
             "escons": 0
           },
@@ -244,6 +275,7 @@
             "codi": "1137",
             "sigles": "EVC",
             "denominacio": "Entre Veïns Catalunya",
+            "color": "#FCE4D6",
             "vots": 265,
             "escons": 0
           },
@@ -251,6 +283,7 @@
             "codi": "1138",
             "sigles": "UNIDOS SI",
             "denominacio": "Unidos por la Solidaridad Internacional",
+            "color": "#951F59",
             "vots": 253,
             "escons": 0
           }
@@ -268,6 +301,7 @@
             "codi": "6",
             "sigles": "PSC",
             "denominacio": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+            "color": "#E11318",
             "vots": null,
             "escons": 12
           },
@@ -275,6 +309,7 @@
             "codi": "1139",
             "sigles": "ERC-ESQUERRES PER LA INDEPENDÈNCIA",
             "denominacio": "Esquerra Republicana de Catalunya-Esquerres per la Independència",
+            "color": "#FF4D5A",
             "vots": null,
             "escons": 3
           },
@@ -282,6 +317,7 @@
             "codi": "1031",
             "sigles": "JxCAT - JUNTS",
             "denominacio": "Junts Per Catalunya - Junts",
+            "color": "#00C5B3",
             "vots": null,
             "escons": 1
           },
@@ -289,6 +325,7 @@
             "codi": "643",
             "sigles": "ESCONS EN BLANC",
             "denominacio": "Escons en Blanc",
+            "color": "#BE823C",
             "vots": null,
             "escons": 0
           },
@@ -296,6 +333,7 @@
             "codi": "1137",
             "sigles": "EVC",
             "denominacio": "Entre Veïns Catalunya",
+            "color": "#FCE4D6",
             "vots": null,
             "escons": 0
           },
@@ -303,6 +341,7 @@
             "codi": "1129",
             "sigles": "PACMA",
             "denominacio": "Partit Animalista amb el Medi Ambient",
+            "color": "#00D752",
             "vots": null,
             "escons": 0
           },
@@ -310,6 +349,7 @@
             "codi": "1034",
             "sigles": "PCTC",
             "denominacio": "Partit Comunista dels Treballadors de Catalunya",
+            "color": "#820505",
             "vots": null,
             "escons": 0
           },
@@ -317,6 +357,7 @@
             "codi": "1136",
             "sigles": "PDeCAT-E-CiU",
             "denominacio": "Partit Demòcrata Europeu Català-Espai CIU",
+            "color": "#E3B000",
             "vots": null,
             "escons": 0
           },
@@ -324,6 +365,7 @@
             "codi": "86",
             "sigles": "PP",
             "denominacio": "Partit Popular",
+            "color": "#0556A1",
             "vots": null,
             "escons": 0
           },
@@ -331,6 +373,7 @@
             "codi": "697",
             "sigles": "RECORTES CERO",
             "denominacio": "Recortes Cero",
+            "color": "#005000",
             "vots": null,
             "escons": 0
           },
@@ -338,6 +381,7 @@
             "codi": "1135",
             "sigles": "SUMAR - ECP",
             "denominacio": "Sumar - En Comú Podem",
+            "color": "#FF0B57",
             "vots": null,
             "escons": 0
           },
@@ -345,4476 +389,291 @@
             "codi": "693",
             "sigles": "VOX",
             "denominacio": "Vox",
+            "color": "#1EC118",
             "vots": null,
             "escons": 0
           }
         ]
       },
       {
-        "institucio": "Ajuntaments",
-        "tipus": "M",
-        "eleccio": "M20231",
-        "nom": "Eleccions Municipals 2023",
-        "data": "2023-05-28",
-        "escons": 9146,
+        "institucio": "Parlament Europeu",
+        "tipus": "E",
+        "eleccio": "E20241",
+        "nom": "Eleccions al Parlament Europeu 2024",
+        "data": "2024-06-09",
+        "escons": null,
         "candidatures": [
           {
-            "codi": "20231127",
-            "sigles": "AM",
-            "denominacio": "Acord Municipal",
-            "vots": 520561,
-            "escons": 2898
+            "codi": "6",
+            "sigles": "PSC",
+            "denominacio": "Partit dels Socialistes de Catalunya (PSC-PSOE)",
+            "color": "#DD2809",
+            "vots": 734741,
+            "escons": null
           },
           {
-            "codi": "20231121",
-            "sigles": "CM",
-            "denominacio": "Compromís Municipal",
-            "vots": 553872,
-            "escons": 2687
+            "codi": "1111",
+            "sigles": "JxCAT-JUNTS",
+            "denominacio": "Junts per Catalunya-Lliures per Europa",
+            "color": "#F03B3B",
+            "vots": 433200,
+            "escons": null
           },
           {
-            "codi": "2023842",
-            "sigles": "PSC-CP",
-            "denominacio": "Partit dels Socialistes de Catalunya - Candidatura de Progrés",
-            "vots": 713837,
-            "escons": 1463
+            "codi": "1087",
+            "sigles": "ERC-ARA REPÚBL",
+            "denominacio": "Esquerra Republicana de Catalunya-Ara Repúbliques",
+            "color": "#E30514",
+            "vots": 355460,
+            "escons": null
           },
           {
-            "codi": "20231128",
-            "sigles": "AMUNT",
-            "denominacio": "Alternativa Municipalista",
-            "vots": 133852,
-            "escons": 315
-          },
-          {
-            "codi": "3000000",
-            "sigles": "ALTRES",
-            "denominacio": "Altres partits",
-            "vots": 151584,
-            "escons": 299
-          },
-          {
-            "codi": "20231119",
-            "sigles": "C",
-            "denominacio": "Confluència",
-            "vots": 266739,
-            "escons": 244
-          },
-          {
-            "codi": "202386",
+            "codi": "86",
             "sigles": "PP",
-            "denominacio": "Partido Popular",
-            "vots": 247030,
-            "escons": 196
-          },
-          {
-            "codi": "20231124",
-            "sigles": "ARA PL",
-            "denominacio": "Ara Pacte Local",
-            "vots": 55276,
-            "escons": 186
+            "denominacio": "Partit Popular",
+            "color": "#01A7E3",
+            "vots": 330969,
+            "escons": null
           },
           {
             "codi": "693",
             "sigles": "VOX",
-            "denominacio": "VOX",
-            "vots": 150021,
-            "escons": 121
-          },
-          {
-            "codi": "20231050",
-            "sigles": "TE",
-            "denominacio": "Tots Empordà",
-            "vots": 12799,
-            "escons": 79
-          },
-          {
-            "codi": "2023548",
-            "sigles": "FIC",
-            "denominacio": "Federació d'Independents de Catalunya",
-            "vots": 6486,
-            "escons": 67
-          },
-          {
-            "codi": "202324111",
-            "sigles": "AAE1OSONA",
-            "denominacio": "Associació Agrupació Electors 1 Osona",
-            "vots": 5661,
-            "escons": 64
-          },
-          {
-            "codi": "20231051",
-            "sigles": "IdLS",
-            "denominacio": "Independents de la Selva",
-            "vots": 8091,
-            "escons": 50
-          },
-          {
-            "codi": "1125",
-            "sigles": "xtu",
-            "denominacio": "Per Tu",
-            "vots": 2488,
-            "escons": 32
-          },
-          {
-            "codi": "20231047",
-            "sigles": "IDC",
-            "denominacio": "Independents de Catalunya",
-            "vots": 4781,
-            "escons": 27
-          },
-          {
-            "codi": "2023434",
-            "sigles": "CDA-PNA",
-            "denominacio": "Convergéncia Democratica Aranesa - Partit Nacionalista Aranés",
-            "vots": 1462,
-            "escons": 17
-          },
-          {
-            "codi": "20231120",
-            "sigles": "somMEScat",
-            "denominacio": "Som Moviment d'Esquerres de Catalunya",
-            "vots": 4296,
-            "escons": 12
-          },
-          {
-            "codi": "1116",
-            "sigles": "TxT",
-            "denominacio": "Tot per Terrassa",
-            "vots": 26732,
-            "escons": 11
-          },
-          {
-            "codi": "82504230",
-            "sigles": "AM-LVDVDM",
-            "denominacio": "Ara Montbui - la Veu dels Veïns de Montbui",
-            "vots": 2577,
-            "escons": 11
-          },
-          {
-            "codi": "82484231",
-            "sigles": "POBLE UNIT",
-            "denominacio": "Poble Unit Ser",
-            "vots": 2160,
-            "escons": 11
-          },
-          {
-            "codi": "80924230",
-            "sigles": "MxGi",
-            "denominacio": "Més per Gironella",
-            "vots": 1862,
-            "escons": 11
-          },
-          {
-            "codi": "430054230",
-            "sigles": "ApCANVI",
-            "denominacio": "Alcoverencs Pel Canvi",
-            "vots": 1638,
-            "escons": 11
-          },
-          {
-            "codi": "301",
-            "sigles": "Cs",
-            "denominacio": "Ciutadans - Partido de la Ciudadanía",
-            "vots": 36562,
-            "escons": 10
-          },
-          {
-            "codi": "202326111",
-            "sigles": "AAE1PALLARSSOBIRA",
-            "denominacio": "Associació Agrupació Electors 1 Pallars Sobirà",
-            "vots": 321,
-            "escons": 10
-          },
-          {
-            "codi": "82134230",
-            "sigles": "GfP",
-            "denominacio": "Gent Fent Poble",
-            "vots": 2358,
-            "escons": 9
-          },
-          {
-            "codi": "82094232",
-            "sigles": "IUSF",
-            "denominacio": "Independents Units per Sant Fost",
-            "vots": 2100,
-            "escons": 9
-          },
-          {
-            "codi": "431094230",
-            "sigles": "UAS-POBLA",
-            "denominacio": "Units Amb Sarda per la Pobla",
-            "vots": 1283,
-            "escons": 9
-          },
-          {
-            "codi": "252484230",
-            "sigles": "EV",
-            "denominacio": "Endavant Vilanova",
-            "vots": 363,
-            "escons": 9
-          },
-          {
-            "codi": "82824230",
-            "sigles": "JUNTS",
-            "denominacio": "Junts per Tiana",
-            "vots": 2026,
-            "escons": 8
-          },
-          {
-            "codi": "1130",
-            "sigles": "ALIANÇA.CAT",
-            "denominacio": "Aliança Catalana",
-            "vots": 1806,
-            "escons": 8
-          },
-          {
-            "codi": "250124231",
-            "sigles": "AGRUPACIÓ D'ELECTORS-PRIMER ALCOLETGE",
-            "denominacio": "Agrupació d'Electors Primer Alcoletge",
-            "vots": 847,
-            "escons": 8
-          },
-          {
-            "codi": "80114230",
-            "sigles": "SA",
-            "denominacio": "Som Avià",
-            "vots": 756,
-            "escons": 8
-          },
-          {
-            "codi": "431314230",
-            "sigles": "TRIA RODA",
-            "denominacio": "Agrupació d'Electors Tria Roda de Berà",
-            "vots": 1323,
-            "escons": 7
-          },
-          {
-            "codi": "171334230",
-            "sigles": "ELPH",
-            "denominacio": "Estimem les Planes",
-            "vots": 709,
-            "escons": 7
-          },
-          {
-            "codi": "171094230",
-            "sigles": "SMO",
-            "denominacio": "Som Montagut I Oix, Municipi Actiu",
-            "vots": 254,
-            "escons": 7
-          },
-          {
-            "codi": "431324230",
-            "sigles": "AERA",
-            "denominacio": "Rodonyà Avança",
-            "vots": 227,
-            "escons": 7
-          },
-          {
-            "codi": "431244230",
-            "sigles": "TxLR",
-            "denominacio": "Tots per la Riba",
-            "vots": 205,
-            "escons": 7
-          },
-          {
-            "codi": "430984230",
-            "sigles": "SOM-HI NULLES",
-            "denominacio": "Som-Hi Nulles",
-            "vots": 159,
-            "escons": 7
-          },
-          {
-            "codi": "170104230",
-            "sigles": "IpA",
-            "denominacio": "Independents per Argelaguer",
-            "vots": 153,
-            "escons": 7
-          },
-          {
-            "codi": "80714230",
-            "sigles": "AC",
-            "denominacio": "Agrupació d'Electors Ara Copons",
-            "vots": 151,
-            "escons": 7
-          },
-          {
-            "codi": "80024230",
-            "sigles": "UxA",
-            "denominacio": "Units per Aguilar",
-            "vots": 142,
-            "escons": 7
-          },
-          {
-            "codi": "80784230",
-            "sigles": "PdR",
-            "denominacio": "Peu de Roques",
-            "vots": 121,
-            "escons": 7
-          },
-          {
-            "codi": "171054230",
-            "sigles": "VM",
-            "denominacio": "Vivim Mieres",
-            "vots": 109,
-            "escons": 7
-          },
-          {
-            "codi": "171534230",
-            "sigles": "SR",
-            "denominacio": "Som Rupià",
-            "vots": 91,
-            "escons": 7
-          },
-          {
-            "codi": "81804232",
-            "sigles": "ADR",
-            "denominacio": "Ara Decidim Ripollet",
-            "vots": 3651,
-            "escons": 6
-          },
-          {
-            "codi": "546",
-            "sigles": "FNC",
-            "denominacio": "Front Nacional de Catalunya",
-            "vots": 3524,
-            "escons": 6
-          },
-          {
-            "codi": "430384230",
-            "sigles": "NMC",
-            "denominacio": "Nou Moviment Ciutadá per Cambrils",
-            "vots": 2707,
-            "escons": 6
-          },
-          {
-            "codi": "82184232",
-            "sigles": "AXSJ",
-            "denominacio": "Alternativa per Sant Joan",
-            "vots": 1441,
-            "escons": 6
-          },
-          {
-            "codi": "80054232",
-            "sigles": "A't",
-            "denominacio": "Ametlla´T",
-            "vots": 1308,
-            "escons": 6
-          },
-          {
-            "codi": "245",
-            "sigles": "UPM",
-            "denominacio": "Unitat i Progrés Municipal",
-            "vots": 1191,
-            "escons": 6
-          },
-          {
-            "codi": "82104231",
-            "sigles": "PRIMÀRIES CODINES",
-            "denominacio": "Primàries Codines",
-            "vots": 1182,
-            "escons": 6
-          },
-          {
-            "codi": "89024230",
-            "sigles": "iVDV",
-            "denominacio": "Impulsem Vilanova",
-            "vots": 1044,
-            "escons": 6
-          },
-          {
-            "codi": "250344230",
-            "sigles": "APC",
-            "denominacio": "Artesa Pel Canvi - APC",
-            "vots": 783,
-            "escons": 6
-          },
-          {
-            "codi": "170944230",
-            "sigles": "FLL",
-            "denominacio": "Agrupació d'Electors Fem Llívia",
-            "vots": 431,
-            "escons": 6
-          },
-          {
-            "codi": "80824230",
-            "sigles": "IF",
-            "denominacio": "Independents Fogars",
-            "vots": 408,
-            "escons": 6
-          },
-          {
-            "codi": "80594230",
-            "sigles": "ICB",
-            "denominacio": "Independents de Castellfollit del Boix",
-            "vots": 184,
-            "escons": 6
-          },
-          {
-            "codi": "82194231",
-            "sigles": "BABORD",
-            "denominacio": "Babord",
-            "vots": 1957,
-            "escons": 5
-          },
-          {
-            "codi": "81204231",
-            "sigles": "SOM-HI MATADEPERA",
-            "denominacio": "Som-hi Matadepera",
-            "vots": 1463,
-            "escons": 5
-          },
-          {
-            "codi": "909",
-            "sigles": "TxA",
-            "denominacio": "Tots per Argentona",
-            "vots": 1370,
-            "escons": 5
-          },
-          {
-            "codi": "82104232",
-            "sigles": "JUNTS per SFC",
-            "denominacio": "Junts per Sant Feliu de Codines",
-            "vots": 1012,
-            "escons": 5
-          },
-          {
-            "codi": "776",
-            "sigles": "UpVV",
-            "denominacio": "Unitat per Vilanova",
-            "vots": 835,
-            "escons": 5
-          },
-          {
-            "codi": "430164230",
-            "sigles": "AxL´A",
-            "denominacio": "Alternativa per L'Arboç",
-            "vots": 832,
-            "escons": 5
-          },
-          {
-            "codi": "82894231",
-            "sigles": "CAT",
-            "denominacio": "Compromís I Acord per Torrelles",
-            "vots": 800,
-            "escons": 5
-          },
-          {
-            "codi": "81454231",
-            "sigles": "APO",
-            "denominacio": "Alternativa per Olèrdola",
-            "vots": 772,
-            "escons": 5
-          },
-          {
-            "codi": "250164230",
-            "sigles": "HORITZÓ32",
-            "denominacio": "Horitzó Alguaire 31",
-            "vots": 558,
-            "escons": 5
-          },
-          {
-            "codi": "81654230",
-            "sigles": "P!",
-            "denominacio": "Participa#Volemunapoblamillor",
-            "vots": 454,
-            "escons": 5
-          },
-          {
-            "codi": "251734230",
-            "sigles": "TOTHOM AGRUPACIÓ ELECTORAL DEL PONT DE SUERT",
-            "denominacio": "Tothom Agrupació Electoral Del Pont de Suert",
-            "vots": 413,
-            "escons": 5
-          },
-          {
-            "codi": "80624230",
-            "sigles": "CESM",
-            "denominacio": "Castellnou Es Mou",
-            "vots": 376,
-            "escons": 5
-          },
-          {
-            "codi": "81344233",
-            "sigles": "CUP-AMUNT",
-            "denominacio": "Candidatura d'Unitat Popular el Figueró - Alternativa Municipalista",
-            "vots": 241,
-            "escons": 5
-          },
-          {
-            "codi": "81794231",
-            "sigles": "G.I.R.",
-            "denominacio": "Grup Independent de Rellinars",
-            "vots": 241,
-            "escons": 5
-          },
-          {
-            "codi": "171954230",
-            "sigles": "VCTMT",
-            "denominacio": "Veïns de Canet, la Tallada, Marenyà I Tor",
-            "vots": 189,
-            "escons": 5
-          },
-          {
-            "codi": "170854230",
-            "sigles": "GdJ",
-            "denominacio": "Gent de Jafre",
-            "vots": 170,
-            "escons": 5
-          },
-          {
-            "codi": "251574230",
-            "sigles": "FMO",
-            "denominacio": "Fem Municipi a Ossó de Sió",
-            "vots": 81,
-            "escons": 5
-          },
-          {
-            "codi": "431054230",
-            "sigles": "LPpF",
-            "denominacio": "Les Piles Pel Futur",
-            "vots": 60,
-            "escons": 5
-          }
-        ]
-      },
-      {
-        "institucio": "Consells comarcals",
-        "tipus": "C",
-        "eleccio": "C20231",
-        "nom": "Eleccions a Consells Comarcals 2023",
-        "data": "2023-05-28",
-        "escons": 1028,
-        "candidatures": [
-          {
-            "codi": "20231127",
-            "sigles": "AM",
-            "denominacio": "Acord Municipal",
-            "vots": null,
-            "escons": 337
-          },
-          {
-            "codi": "20231121",
-            "sigles": "CM",
-            "denominacio": "Compromís Municipal",
-            "vots": null,
-            "escons": 321
-          },
-          {
-            "codi": "2023842",
-            "sigles": "PSC-CP",
-            "denominacio": "Partit dels Socialistes de Catalunya - Candidatura de Progrés",
-            "vots": null,
-            "escons": 198
-          },
-          {
-            "codi": "20231128",
-            "sigles": "AMUNT",
-            "denominacio": "Alternativa Municipalista",
-            "vots": null,
-            "escons": 39
-          },
-          {
-            "codi": "20231119",
-            "sigles": "C",
-            "denominacio": "Confluència",
-            "vots": null,
-            "escons": 25
-          },
-          {
-            "codi": "202386",
-            "sigles": "PP",
-            "denominacio": "Partido Popular/Partit Popular",
-            "vots": null,
-            "escons": 23
-          },
-          {
-            "codi": "20231124",
-            "sigles": "ARA PL",
-            "denominacio": "Ara Pacte Local",
-            "vots": null,
-            "escons": 18
-          },
-          {
-            "codi": "693",
-            "sigles": "VOX",
-            "denominacio": "VOX",
-            "vots": null,
-            "escons": 18
-          },
-          {
-            "codi": "20231050",
-            "sigles": "TE",
-            "denominacio": "Tots Empordà",
-            "vots": null,
-            "escons": 9
-          },
-          {
-            "codi": "20231051",
-            "sigles": "IdLS",
-            "denominacio": "Independents de la Selva",
-            "vots": null,
-            "escons": 5
-          },
-          {
-            "codi": "202324111",
-            "sigles": "AAE1OSONA",
-            "denominacio": "Associació Agrupació Electors 1 Osona",
-            "vots": null,
-            "escons": 4
-          },
-          {
-            "codi": "251734230",
-            "sigles": "TOTHOM AGRUPACIÓ ELECTORAL DEL PONT DE SUERT",
-            "denominacio": "Tothom Agrupació Electoral Del Pont de Suert",
-            "vots": null,
-            "escons": 4
-          },
-          {
-            "codi": "2023548",
-            "sigles": "FIC",
-            "denominacio": "Federació d'Independents de Catalunya",
-            "vots": null,
-            "escons": 3
-          },
-          {
-            "codi": "1130",
-            "sigles": "ALIANÇA.CAT",
-            "denominacio": "Aliança Catalana",
-            "vots": null,
-            "escons": 2
-          },
-          {
-            "codi": "430054230",
-            "sigles": "APCANVI",
-            "denominacio": "Alcoverencs Pel Canvi",
-            "vots": null,
-            "escons": 2
-          },
-          {
-            "codi": "80924230",
-            "sigles": "MxGi",
-            "denominacio": "Més per Gironella",
-            "vots": null,
-            "escons": 2
-          },
-          {
-            "codi": "1116",
-            "sigles": "TxT",
-            "denominacio": "Tot per Terrassa",
-            "vots": null,
-            "escons": 2
-          },
-          {
-            "codi": "1125",
-            "sigles": "xtu",
-            "denominacio": "Per Tu",
-            "vots": null,
-            "escons": 2
-          },
-          {
-            "codi": "202326111",
-            "sigles": "AAE1PALLARSSOBIRA",
-            "denominacio": "Associació Agrupació Electors 1 Pallars Sobirà",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "82504230",
-            "sigles": "AM-LVDVDM",
-            "denominacio": "Ara Montbui - La Veu dels Veïns de Montbui",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "250584230",
-            "sigles": "Bx Rep-xtu",
-            "denominacio": "Borges per la República-Per Tu",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "80644231",
-            "sigles": "CeP",
-            "denominacio": "Castell En Positiu",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "171334230",
-            "sigles": "ELPH",
-            "denominacio": "Estimem Les Planes",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "170944230",
-            "sigles": "FLL",
-            "denominacio": "Agrupació d'Electors Fem Llívia",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "171414232",
-            "sigles": "FTR",
-            "denominacio": "Futur per Puigcerdà",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "252094231",
-            "sigles": "GENT DE POBLE",
-            "denominacio": "Gent de Poble",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "82134230",
-            "sigles": "GfP",
-            "denominacio": "Gent Fent Poble",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "20231047",
-            "sigles": "IDC",
-            "denominacio": "Independents de Catalunya",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "430384230",
-            "sigles": "NMC",
-            "denominacio": "Nou Moviment Ciutadá per Cambrils",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "80114230",
-            "sigles": "SA",
-            "denominacio": "Som Avià",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "20231120",
-            "sigles": "somMEScat",
-            "denominacio": "Som Moviment d'Esquerres de Catalunya",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "83074230",
-            "sigles": "TRANSFORMEM-VNG",
-            "denominacio": "Transformem Vilanova i La Geltrú",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "80884233",
-            "sigles": "100% LA GARRIGA",
-            "denominacio": "100% La Garriga",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1066",
-            "sigles": "3e",
-            "denominacio": "Tercera Edad en Acción",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1073",
-            "sigles": "A per TGN",
-            "denominacio": "Asamblea Por Tarragona",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430334230",
-            "sigles": "A.E.U.P.B.",
-            "denominacio": "Agrupación de Electores Units per Botarell",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80054232",
-            "sigles": "A'T",
-            "denominacio": "Ametlla´T",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250064230",
-            "sigles": "AA-xtu",
-            "denominacio": "Activem l'Albagés-Per Tu",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80714230",
-            "sigles": "AC",
-            "denominacio": "Agrupació d'Electors Ara Copons",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171144231",
-            "sigles": "ACTIVEM",
-            "denominacio": "Activem Olot",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80994230",
-            "sigles": "AD'EG",
-            "denominacio": "Agrupació d'Electors de Guardiola",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171194230",
-            "sigles": "ad'ePdSE",
-            "denominacio": "Agrupació d'Electors Palau de Santa Eulàlia",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430384231",
-            "sigles": "ADNC",
-            "denominacio": "Ara Decidim Nosaltres Cambrils",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81804232",
-            "sigles": "ADR",
-            "denominacio": "Ara Decidim Ripollet",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80164231",
-            "sigles": "AEBE",
-            "denominacio": "Agrupació d'Electors Bagà Endavant",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431324230",
-            "sigles": "AERA",
-            "denominacio": "Rodonyà Avança",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80234231",
-            "sigles": "AGBIR",
-            "denominacio": "Agrupació Veïnal Bigues I Riells",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430174230",
-            "sigles": "AGL'A",
-            "denominacio": "Agrupació de Electores I Electors Gent de L'Argentera",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81704231",
-            "sigles": "AGRUPACIÓ D'ELECTORS \"RECUPEREM EL SENY, RECUPEREM LA DIGNITAT\"",
-            "denominacio": "Agrupació d'Electors \"Recuperem El Seny, Recuperem la Dignitat\"",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "259124230",
-            "sigles": "AGRUPACIÓ D'ELECTORS \"SOM POBLE\"",
-            "denominacio": "Agrupació d'Electors \"Som Poble\"",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250124231",
-            "sigles": "AGRUPACIÓ D'ELECTORS PRIMER ALCOLETGE",
-            "denominacio": "Agrupació d'Electors Primer Alcoletge",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431534230",
-            "sigles": "ALTERNATIVA TORREDEMBARRA",
-            "denominacio": "Alternativa Torredembarra",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171174233",
-            "sigles": "AMDP",
-            "denominacio": "Acció Municipal de Palafrugell",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250344230",
-            "sigles": "APC",
-            "denominacio": "Artesa Pel Canvi - APC",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81974232",
-            "sigles": "APLL",
-            "denominacio": "Acord per Llavaneres",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82424232",
-            "sigles": "APM",
-            "denominacio": "Acord per Marganell - APM",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81454231",
-            "sigles": "APO",
-            "denominacio": "Alternativa per Olèrdola",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "172234230",
-            "sigles": "APV",
-            "denominacio": "Assemblea per Vilajuïga",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81814234",
-            "sigles": "ARALAROCa",
-            "denominacio": "Ara La Roca",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82084236",
-            "sigles": "ARASES",
-            "denominacio": "Ara i Sempre Sant Esteve",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430444232",
-            "sigles": "AS",
-            "denominacio": "Alternativa Senienca",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "251014231",
-            "sigles": "ASG-X TU",
-            "denominacio": "Alternativa Social La Granadella-Per Tu",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1065",
-            "sigles": "ATULADOVECINOS",
-            "denominacio": "A tu lado Vecinos Municipalistas",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82034232",
-            "sigles": "AVSC",
-            "denominacio": "Agrupación de Electores \"Agrupació Sant Cebrià\"",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430164230",
-            "sigles": "AXL´A",
-            "denominacio": "Alternativa per L'Arboç",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82184232",
-            "sigles": "AXSJ",
-            "denominacio": "Alternativa per Sant Joan",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82194231",
-            "sigles": "BABORD",
-            "denominacio": "Babord",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82664234",
-            "sigles": "BE!",
-            "denominacio": "Bellaterra Endavant",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80224230",
-            "sigles": "BeGI",
-            "denominacio": "Berga Grup Independent",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170484234",
-            "sigles": "BNC",
-            "denominacio": "Bloc Nacionalista Catalá",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430464231",
-            "sigles": "C+",
-            "denominacio": "Conesa En Positiu",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80284230",
-            "sigles": "CACTUA",
-            "denominacio": "Cabrera Actúa",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "869",
-            "sigles": "CANETENCS",
-            "denominacio": "Canetencs Independents",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81984232",
-            "sigles": "Canvi",
-            "denominacio": "Canvi - Candidatura per Vilamajor",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82894231",
-            "sigles": "CAT",
-            "denominacio": "Compromís I Acord per Torrelles",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80624230",
-            "sigles": "CESM",
-            "denominacio": "Castellnou És Mou",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81244231",
-            "sigles": "CMM",
-            "denominacio": "Canviem Mollet",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1018",
-            "sigles": "CNV",
-            "denominacio": "Convergents",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80694232",
-            "sigles": "COLLBATOTS",
-            "denominacio": "Agrupación de Electores \"Collbatots\"",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "301",
-            "sigles": "Cs",
-            "denominacio": "Ciudadanos - Partido de la Ciudadanía",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82614232",
-            "sigles": "Cs AxSS-CS",
-            "denominacio": "Alternativa x Santa Susanna - Ciutadans",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171364230",
-            "sigles": "CxP",
-            "denominacio": "Compromís per Pontós",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430364231",
-            "sigles": "DpC",
-            "denominacio": "Demòcrates per Cabra",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "2023643",
-            "sigles": "EB",
-            "denominacio": "Escons en Blanc per Deixar Escons Buits - Escaños en Blanco Para Dejar Escaños Vacíos",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81184234",
-            "sigles": "EMARA",
-            "denominacio": "El Masnou Ara",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80184230",
-            "sigles": "Endavant Balsareny",
-            "denominacio": "Endavant Balsareny",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170824231",
-            "sigles": "ESCOLTEM",
-            "denominacio": "Escoltem",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82004232",
-            "sigles": "EU",
-            "denominacio": "Esquerra Unida",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "252484230",
-            "sigles": "EV",
-            "denominacio": "Endavant Vilanova",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431234231",
-            "sigles": "EVR",
-            "denominacio": "Entre Veïns Reus",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81354232",
-            "sigles": "FEM",
-            "denominacio": "Fem Montmeló Opció Municipal",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431564231",
-            "sigles": "FEM POBLE",
-            "denominacio": "Fem Poble! Ulldecona",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431634234",
-            "sigles": "FEMEV",
-            "denominacio": "Fem Vendrell",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81364232",
-            "sigles": "FEMM",
-            "denominacio": "Fem Montornés",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82174231",
-            "sigles": "FES-SANT JOAN",
-            "denominacio": "Alternativa Municipalista Asamblearia Por Sant Joan Despí",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82704231",
-            "sigles": "FETS PER SITGES",
-            "denominacio": "Fets per Sitges",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81184232",
-            "sigles": "FMM",
-            "denominacio": "Fem Masnou",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "251574230",
-            "sigles": "FMO",
-            "denominacio": "Fem Municipi a Ossó de Sió",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "546",
-            "sigles": "FNC",
-            "denominacio": "Front Nacional de Catalunya",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431754231",
-            "sigles": "FO-V",
-            "denominacio": "Frente Obrero",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82274232",
-            "sigles": "FOMENENC",
-            "denominacio": "Foment Martinenc",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430364232",
-            "sigles": "FUTURO",
-            "denominacio": "Grupo de Electores Futuro",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81794231",
-            "sigles": "G.I.R.",
-            "denominacio": "Grup Independent de Rellinars",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80104231",
-            "sigles": "GdA",
-            "denominacio": "Gent D'Artés",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80324231",
-            "sigles": "GDE",
-            "denominacio": "Gent d'Estrac",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170854230",
-            "sigles": "GdJ",
-            "denominacio": "Gent de Jafre",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82814232",
-            "sigles": "GdT",
-            "denominacio": "Gent de Teià",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82964232",
-            "sigles": "GdV",
-            "denominacio": "Gent de Vallromanes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82744231",
-            "sigles": "GIIS",
-            "denominacio": "Grup Independent de Súria",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "220",
-            "sigles": "GIU",
-            "denominacio": "Grup Independent Urbanitzacions",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170794234",
-            "sigles": "GIxGI",
-            "denominacio": "Girona x Girona (Aliança Catalana)",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170234234",
-            "sigles": "GRUP BLANES",
-            "denominacio": "Grup Blanes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250504233",
-            "sigles": "GRUP INDEPENDENT IL·LUSIONA'T",
-            "denominacio": "Grup Independent Il·lusiona’t",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82644230",
-            "sigles": "GSV",
-            "denominacio": "Gent de Sant Vicenç",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82664235",
-            "sigles": "GxB",
-            "denominacio": "Gent per Bellaterra",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250164230",
-            "sigles": "HORITZÓ32",
-            "denominacio": "Horitzó Alguaire 31",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80164232",
-            "sigles": "IB",
-            "denominacio": "Independents per Bagà",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "172344231",
-            "sigles": "IB",
-            "denominacio": "Agrupació d'Electors Independents per Biure",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80594230",
-            "sigles": "ICB",
-            "denominacio": "Independents de Castellfollit Del Boix",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80824230",
-            "sigles": "IF",
-            "denominacio": "Independents Fogars",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430924230",
-            "sigles": "IMM",
-            "denominacio": "Plataforma Impulso Miami - Mont Roig",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1131",
-            "sigles": "IMPULS",
-            "denominacio": "Iniciativa Municipal de Persones Unides Lliure y Solidariament",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82384235",
-            "sigles": "IMPULSA SQV",
-            "denominacio": "Impulsa Sant Quirze del Vallès",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170104230",
-            "sigles": "IpA",
-            "denominacio": "Independents per Argelaguer",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82534231",
-            "sigles": "IpB",
-            "denominacio": "Independents per Besora",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430464230",
-            "sigles": "IPC",
-            "denominacio": "Independents per Conesa",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81834234",
-            "sigles": "IPR",
-            "denominacio": "Independents per al Progrés de Roda",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82714230",
-            "sigles": "IpS",
-            "denominacio": "Independents per Sobremunt",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82644233",
-            "sigles": "IRC",
-            "denominacio": "Impulsors República Catalana",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82344230",
-            "sigles": "ISP",
-            "denominacio": "Independents per Sant Pere",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82094232",
-            "sigles": "IUSF",
-            "denominacio": "Independents Units per Sant Fost",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82964231",
-            "sigles": "IVALL",
-            "denominacio": "Independents de Vallromanes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "89024230",
-            "sigles": "iVDV",
-            "denominacio": "Impulsem Vilanova",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81694231",
-            "sigles": "JPD",
-            "denominacio": "Jóvenes y Pensionistas Decidimos",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82824230",
-            "sigles": "JUNTS",
-            "denominacio": "Junts per Tiana",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82104232",
-            "sigles": "JUNTS per SFC",
-            "denominacio": "Junts per Sant Feliu de Codines",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250434232",
-            "sigles": "LA NOSTRA VALL DE BOÍ",
-            "denominacio": "La Nostra Vall de Boí",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80754230",
-            "sigles": "LA PAC",
-            "denominacio": "La Plataforma Alternativa Ciudadana de Dosrius",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82914231",
-            "sigles": "LAVV",
-            "denominacio": "La Voz de Vacarisses",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431054230",
-            "sigles": "LPpF",
-            "denominacio": "Les Piles Pel Futur",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82074230",
-            "sigles": "M",
-            "denominacio": "Som Vallflorida",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81064233",
-            "sigles": "MALL",
-            "denominacio": "Moviment Alternatiu de Llinars",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "20231122",
-            "sigles": "Mcat",
-            "denominacio": "Municipalistes de Catalunya",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170714231",
-            "sigles": "MESF",
-            "denominacio": "Més Fontcoberta",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80404233",
-            "sigles": "MILLOREM CANET PRIMÀRIES",
-            "denominacio": "Millorem Canet Primàries",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430434232",
-            "sigles": "MO1-TE",
-            "denominacio": "Mo1-Te Pel Catllar",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171204233",
-            "sigles": "MP",
-            "denominacio": "Més Palau",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1101",
-            "sigles": "MPIC",
-            "denominacio": "Moviment Primàries per la Independència de Catalunya",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431364230",
-            "sigles": "mR",
-            "denominacio": "Més Ràpita",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82354231",
-            "sigles": "MSP",
-            "denominacio": "més SANT POL",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80304230",
-            "sigles": "MUC",
-            "denominacio": "Municipalistes per Cabrils",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82844231",
-            "sigles": "MVxT",
-            "denominacio": "Moviment Veinal X Tordera",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1061",
-            "sigles": "NPRS",
-            "denominacio": "Nosotros Partido de la Regeneración Social",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81434231",
-            "sigles": "ÒAF",
-            "denominacio": "Òdena A Fons Avancem",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81654230",
-            "sigles": "P!",
-            "denominacio": "Participa#Volemunapoblamillor",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82524230",
-            "sigles": "P.C.P.B.",
-            "denominacio": "Plataforma Ciutadana per Barberà",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81574231",
-            "sigles": "P.D.F.",
-            "denominacio": "Partit Pel Desenvolupament de Fontpineda",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250304230",
-            "sigles": "P.D.M.",
-            "denominacio": "Progrés de Muntanya",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81984230",
-            "sigles": "P.U.S.A.",
-            "denominacio": "Partit de les Urbanitzacions de Sant Antoni",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1129",
-            "sigles": "PACMA",
-            "denominacio": "Partit Animalista amb el Medi Ambient",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80964234",
-            "sigles": "PAIS CON GESTORES",
-            "denominacio": "Pais Con Gestores",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80564233",
-            "sigles": "PARTICIPA CASTELLDEFELS",
-            "denominacio": "Participa Castelldefels",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170484233",
-            "sigles": "PARTIT AUTÒNOMS",
-            "denominacio": "Partido Autónomos",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430914231",
-            "sigles": "PB.SM",
-            "denominacio": "Poble Som",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430144232",
-            "sigles": "PCCC",
-            "denominacio": "Partit Comunista dels Comitès Catalans",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "332",
-            "sigles": "PCPC",
-            "denominacio": "Partit Comunista del Poble de Catalunya",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1034",
-            "sigles": "PCTC",
-            "denominacio": "Partit Comunista dels Treballadors de Catalunya",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170234233",
-            "sigles": "PDB-PROA",
-            "denominacio": "Partit Democràtic de Blanes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80784230",
-            "sigles": "PdR",
-            "denominacio": "Peu de Roques",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170944231",
-            "sigles": "PerLL",
-            "denominacio": "Per Llívia (Agrupació d’Electors)",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431384231",
-            "sigles": "PerSB'",
-            "denominacio": "Agrupació d'Electores i Electors \"Per Santa Bárbara\"",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "338",
-            "sigles": "PFiV",
-            "denominacio": "Familia y Vida",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170024231",
-            "sigles": "PIA",
-            "denominacio": "Partit Independent d'Aiguaviva",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82684230",
-            "sigles": "PIBER IC",
-            "denominacio": "Independents per Cercs",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430674231",
-            "sigles": "PLA/G",
-            "denominacio": "Pla/G",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81554230",
-            "sigles": "PLS",
-            "denominacio": "Palafolls Som",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82484231",
-            "sigles": "POBLE UNIT",
-            "denominacio": "Poble Unit Ser",
-            "vots": null,
-            "escons": 0
+            "denominacio": "Vox",
+            "color": "#92D050",
+            "vots": 148727,
+            "escons": null
           },
           {
             "codi": "739",
             "sigles": "PODEMOS",
             "denominacio": "Podemos-Podem",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "251724230",
-            "sigles": "PONTS KM0",
-            "denominacio": "Agrupacio d’Electors Km 0",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80964231",
-            "sigles": "PRIG",
-            "denominacio": "Granollers Primaries",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82104231",
-            "sigles": "PRIMÀRIES CODINES",
-            "denominacio": "Primàries Codines",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81904230",
-            "sigles": "pS",
-            "denominacio": "Per Saldes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1132",
-            "sigles": "PTDERV",
-            "denominacio": "Partido del Trabajo - Democracia Efectiva - República Valenciana",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81424231",
-            "sigles": "PUPV",
-            "denominacio": "Agrupació d'Electors per Un Poble Viu",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171424231",
-            "sigles": "QA",
-            "denominacio": "Quart Actiu Activisme Municipal",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82864230",
-            "sigles": "RE",
-            "denominacio": "Republicans d'Esquerra per La Torre",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81804233",
-            "sigles": "RLYD",
-            "denominacio": "Plataforma Ripollet Limpio y Digno",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81804231",
-            "sigles": "Rn.Cat",
-            "denominacio": "Renaixença Nacional Catalana",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80684234",
-            "sigles": "S X C",
-            "denominacio": "Sempre X Cervelló",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81814233",
-            "sigles": "S.L.R.",
-            "denominacio": "Sumem La Roca",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431554232",
-            "sigles": "SALVEM LO MONUMENT-DEFENSEM TORTOSA",
-            "denominacio": "Salvem Lo Monument-Defensem Tortosa",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1106",
-            "sigles": "SCAT",
-            "denominacio": "Suport Civil Català",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81264232",
-            "sigles": "SDM",
-            "denominacio": "Som de Montgat",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80754232",
-            "sigles": "SDP",
-            "denominacio": "Som del Poble",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81924230",
-            "sigles": "SEAM",
-            "denominacio": "Santpedor És Un Altre Món",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81594232",
-            "sigles": "SEAP",
-            "denominacio": "Sumem Esquerres A Parets",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250934230",
-            "sigles": "SF",
-            "denominacio": "Som Fondarella",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80564232",
-            "sigles": "SFELS",
-            "denominacio": "Som Castelldefels",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81574233",
-            "sigles": "SFP",
-            "denominacio": "Somfontpineda",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "905",
-            "sigles": "SI-Solidaritat",
-            "denominacio": "Solidaritat per la Independència",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82704233",
-            "sigles": "SITGES- GI",
-            "denominacio": "Sitges Grup Independent",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170854231",
-            "sigles": "SJ",
-            "denominacio": "Som Jafre",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171094230",
-            "sigles": "SMO",
-            "denominacio": "Som Montagut I Oix, Municipi Actiu",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1069",
-            "sigles": "SOLUCIONS- PDETOTS",
-            "denominacio": "Solucions - El Partit de Tots",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82084235",
-            "sigles": "SOM ALTERNATIVA",
-            "denominacio": "Som Alternativa",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430144231",
-            "sigles": "SOM AMPOSTA",
-            "denominacio": "Som Amposta",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250604230",
-            "sigles": "SOM CABANABONA",
-            "denominacio": "Som Cabanabona",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82684231",
-            "sigles": "SOM CERCS",
-            "denominacio": "Agrupació d'Electors Som Cercs",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430504230",
-            "sigles": "SOM CREIXELL",
-            "denominacio": "Som Creixell",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171764231",
-            "sigles": "SOM SANT MORI",
-            "denominacio": "Som Sant Mori",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "252274231",
-            "sigles": "SOM VALL FOSCA",
-            "denominacio": "Som Vall Fosca",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80544232",
-            "sigles": "SOM VEU",
-            "denominacio": "Som Veu - Som Veïnes i Veïns d'Urbanitzacions de Castellbisbal",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "172154232",
-            "sigles": "SOM VILABLAREIX",
-            "denominacio": "Som Vilablareix",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82644232",
-            "sigles": "SOM-HI",
-            "denominacio": "Som-Hi Sant Vicenç/Primàries",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82224233",
-            "sigles": "Som-hi Hortons",
-            "denominacio": "Som-Hi Hortons",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81204231",
-            "sigles": "SOM-HI MATADEPERA",
-            "denominacio": "Som-hi Matadepera",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430984230",
-            "sigles": "SOM-HI NULLES",
-            "denominacio": "Som-Hi Nulles",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430404231",
-            "sigles": "SOMÇ",
-            "denominacio": "Som Capçanes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170344231",
-            "sigles": "SOMCISA",
-            "denominacio": "Som Calonge I San Antoni",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1070",
-            "sigles": "SOMI",
-            "denominacio": "Som Identitaris",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430434231",
-            "sigles": "SOMOS CATLLAR",
-            "denominacio": "Somos Catllar",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431184230",
-            "sigles": "SP",
-            "denominacio": "Agrupació d'Electors \"Som-Hi! Pratdip\"",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171534230",
-            "sigles": "SR",
-            "denominacio": "Som Rupià",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81964233",
-            "sigles": "SSAB",
-            "denominacio": "Som Sant Andreu de La Barca",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81874232",
-            "sigles": "SSBD",
-            "denominacio": "Sentim Sabadell",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82624231",
-            "sigles": "SV SOU VOSALTRES",
-            "denominacio": "Sant Vicenç Sou Vosaltres",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "83074233",
-            "sigles": "SVNG",
-            "denominacio": "Som VNG",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250814230",
-            "sigles": "TE-XTU",
-            "denominacio": "Treballem per l'Espluga-Per Tu",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170964232",
-            "sigles": "TLLL",
-            "denominacio": "Totes Les Llosses",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "172024231",
-            "sigles": "TOSSA SEMPRE!",
-            "denominacio": "Tossa Sempre!",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431664230",
-            "sigles": "TOT(S)",
-            "denominacio": "Tot(S) Vilallonga Del Camp",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171544230",
-            "sigles": "tpS",
-            "denominacio": "Treballem per Sales - Grup Independent",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431314230",
-            "sigles": "TRIA RODA",
-            "denominacio": "Agrupació d'Electors Tria Roda de Berà",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430284230",
-            "sigles": "TSB",
-            "denominacio": "Tots Som La Bisbal - Urbanizaciones Unidas",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "909",
-            "sigles": "TxA",
-            "denominacio": "Tots per Argentona",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81344233",
-            "sigles": "TXF",
-            "denominacio": "Agrupación de Electores Tots per Figaró",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431244230",
-            "sigles": "TxLR",
-            "denominacio": "Tots per La Riba",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "734",
-            "sigles": "UAM",
-            "denominacio": "Unio I Alternativa Municipal",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431094230",
-            "sigles": "UAS-POBLA",
-            "denominacio": "Units Amb Sarda per La Pobla",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1071",
-            "sigles": "UCIN",
-            "denominacio": "Unión de Ciudadanos Independientes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1104",
-            "sigles": "UEP",
-            "denominacio": "Unión Europea de Pensionistas",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81624231",
-            "sigles": "UHPU",
-            "denominacio": "Urbanitzacions Hostalets de Pierola Unides",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80094230",
-            "sigles": "UNITATAxR",
-            "denominacio": "Unitat - Argentona per La República",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80304232",
-            "sigles": "UNITS X CABRILS",
-            "denominacio": "Units per Cabrils",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "245",
-            "sigles": "UPM",
-            "denominacio": "Unitat i Progrés Municipal",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "776",
-            "sigles": "UpVV",
-            "denominacio": "Unitat per Vilanova",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "439054231",
-            "sigles": "USAP",
-            "denominacio": "Unidos Salou Acció Plural",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80024230",
-            "sigles": "UxA",
-            "denominacio": "Units per Aguilar",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82084232",
-            "sigles": "UXSES",
-            "denominacio": "Units per Sanes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82914233",
-            "sigles": "V per V",
-            "denominacio": "Veïns per Vacarisses",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "919",
-            "sigles": "V Vilanova365",
-            "denominacio": "V Vilanova365",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1126",
-            "sigles": "VALENTS",
-            "denominacio": "Valents",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171954230",
-            "sigles": "VCTMT",
-            "denominacio": "Veïns de Canet, La Tallada, Marenyà I Tor",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82424230",
-            "sigles": "VDM",
-            "denominacio": "Veïns de Marganell",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80054233",
-            "sigles": "VEÏNS",
-            "denominacio": "Veïns Som Tots",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82954232",
-            "sigles": "VET",
-            "denominacio": "Vallirana Ets Tu",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170064231",
-            "sigles": "VIU ALP",
-            "denominacio": "Viu Alp, La Molina, Masella",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1133",
-            "sigles": "VIVA!",
-            "denominacio": "Viva!",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81254231",
-            "sigles": "VIVIMiR",
-            "denominacio": "Vivim Montcada i Reixac",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171054230",
-            "sigles": "VM",
-            "denominacio": "Vivim Mieres",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "920",
-            "sigles": "VR",
-            "denominacio": "Vecinos Por Rubí - Veïns per Rubí",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430364234",
-            "sigles": "VVUU",
-            "denominacio": "Vecinos Unidos",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82114231",
-            "sigles": "VXSF",
-            "denominacio": "Veïns per Sant Feliu de Llobregat",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82634233",
-            "sigles": "VxSVH-Cs",
-            "denominacio": "Veïns per Sant Vicenç dels Horts, Ciutadans",
-            "vots": null,
-            "escons": 0
-          }
-        ]
-      },
-      {
-        "institucio": "Diputacions",
-        "tipus": "D",
-        "eleccio": "D20231",
-        "nom": "Eleccions a Diputacions Provincials 2023",
-        "data": "2023-05-28",
-        "escons": 130,
-        "candidatures": [
-          {
-            "codi": "20231121",
-            "sigles": "CM",
-            "denominacio": "Compromís Municipal",
-            "vots": null,
-            "escons": 40
-          },
-          {
-            "codi": "20231127",
-            "sigles": "AM",
-            "denominacio": "Acord Municipal",
-            "vots": null,
-            "escons": 36
-          },
-          {
-            "codi": "2023842",
-            "sigles": "PSC-CP",
-            "denominacio": "Partit dels Socialistes de Catalunya - Candidatura de Progrés",
-            "vots": null,
-            "escons": 34
-          },
-          {
-            "codi": "202386",
-            "sigles": "PP",
-            "denominacio": "Partido Popular/Partit Popular",
-            "vots": null,
-            "escons": 7
-          },
-          {
-            "codi": "20231119",
-            "sigles": "C",
-            "denominacio": "Confluència",
-            "vots": null,
-            "escons": 5
-          },
-          {
-            "codi": "20231128",
-            "sigles": "AMUNT",
-            "denominacio": "Alternativa Municipalista",
-            "vots": null,
-            "escons": 2
-          },
-          {
-            "codi": "693",
-            "sigles": "VOX",
-            "denominacio": "VOX",
-            "vots": null,
-            "escons": 2
-          },
-          {
-            "codi": "20231124",
-            "sigles": "ARA PL",
-            "denominacio": "Ara Pacte Local",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "20231051",
-            "sigles": "IdLS",
-            "denominacio": "Independents de la Selva",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "20231050",
-            "sigles": "TE",
-            "denominacio": "Tots Empordà",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "1116",
-            "sigles": "TxT",
-            "denominacio": "Tot per Terrassa",
-            "vots": null,
-            "escons": 1
-          },
-          {
-            "codi": "80884233",
-            "sigles": "100% LA GARRIGA",
-            "denominacio": "100% La Garriga",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1066",
-            "sigles": "3e",
-            "denominacio": "Tercera Edad en Acción",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1073",
-            "sigles": "A per TGN",
-            "denominacio": "Asamblea Por Tarragona",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430334230",
-            "sigles": "A.E.U.P.B.",
-            "denominacio": "Agrupación de Electores Units per Botarell",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80054232",
-            "sigles": "A'T",
-            "denominacio": "Ametlla´T",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80264230",
-            "sigles": "AB",
-            "denominacio": "Ara Brull",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80714230",
-            "sigles": "AC",
-            "denominacio": "Agrupació d'Electors Ara Copons",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171144231",
-            "sigles": "ACTIVEM",
-            "denominacio": "Activem Olot",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80994230",
-            "sigles": "AD'EG",
-            "denominacio": "Agrupació d'Electors de Guardiola",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171194230",
-            "sigles": "ad'ePdSE",
-            "denominacio": "Agrupació d'Electors Palau de Santa Eulàlia",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430384231",
-            "sigles": "ADNC",
-            "denominacio": "Ara Decidim Nosaltres Cambrils",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81804232",
-            "sigles": "ADR",
-            "denominacio": "Ara Decidim Ripollet",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80164231",
-            "sigles": "AEBE",
-            "denominacio": "Agrupació d'Electors Bagà Endavant",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81014234",
-            "sigles": "AEL'H",
-            "denominacio": "Alternativa d'Esquerres de L'Hospitalet de Llobregat",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431324230",
-            "sigles": "AERA",
-            "denominacio": "Rodonyà Avança",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80234231",
-            "sigles": "AGBIR",
-            "denominacio": "Agrupació Veïnal Bigues I Riells",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430174230",
-            "sigles": "AGL'A",
-            "denominacio": "Agrupació de Electores I Electors Gent de L'Argentera",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81704231",
-            "sigles": "AGRUPACIÓ D'ELECTORS 'RECUPEREM EL SENY, RECUPEREM",
-            "denominacio": "Agrupació d'Electors \"Recuperem El Seny, Recuperem la Dignitat\"",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "259124230",
-            "sigles": "AGRUPACIÓ D'ELECTORS 'SOM POBLE'",
-            "denominacio": "Agrupació d'Electors \"Som Poble\"",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250124231",
-            "sigles": "AGRUPACIÓ D'ELECTORS-PRIMER ALCOLETGE",
-            "denominacio": "Agrupació d'Electors Primer Alcoletge",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80194236",
-            "sigles": "AIREs-La Izquierda",
-            "denominacio": "Alianza de La Izquierda Republicana de España",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1130",
-            "sigles": "ALIANÇA.CAT",
-            "denominacio": "Aliança Catalana",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431534230",
-            "sigles": "ALTERNATIVA TORREDEMBARRA",
-            "denominacio": "Alternativa Torredembarra",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82504230",
-            "sigles": "AM-LVDVDM",
-            "denominacio": "Ara Montbui - La Veu dels Veïns de Montbui",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171174233",
-            "sigles": "AMDP",
-            "denominacio": "Acció Municipal de Palafrugell",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250344230",
-            "sigles": "APC",
-            "denominacio": "Artesa Pel Canvi - APC",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430054230",
-            "sigles": "APCANVI",
-            "denominacio": "Alcoverencs Pel Canvi",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81974232",
-            "sigles": "APLL",
-            "denominacio": "Acord per Llavaneres",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82424232",
-            "sigles": "APM",
-            "denominacio": "Acord per Marganell - APM",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81454231",
-            "sigles": "APO",
-            "denominacio": "Alternativa per Olèrdola",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "172234230",
-            "sigles": "APV",
-            "denominacio": "Assemblea per Vilajuïga",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81814234",
-            "sigles": "ARALAROCA",
-            "denominacio": "Ara La Roca",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82084236",
-            "sigles": "ARASES",
-            "denominacio": "Ara i Sempre Sant Esteve",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430444232",
-            "sigles": "AS",
-            "denominacio": "Alternativa Senienca",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82834232",
-            "sigles": "AT",
-            "denominacio": "Aixequem Tona",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1065",
-            "sigles": "ATULADOVECINOS",
-            "denominacio": "A tu lado Vecinos Municipalistas",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82034232",
-            "sigles": "AVSC",
-            "denominacio": "Agrupación de Electores \"Agrupació Sant Cebrià\"",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430164230",
-            "sigles": "AXL´A",
-            "denominacio": "Alternativa per L'Arboç",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82184232",
-            "sigles": "AXSJ",
-            "denominacio": "Alternativa per Sant Joan",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82614232",
-            "sigles": "AXSS - CS",
-            "denominacio": "Alternativa x Santa Susanna - Ciutadans",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82194231",
-            "sigles": "BABORD",
-            "denominacio": "Babord",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80194230",
-            "sigles": "BCNETSTU",
-            "denominacio": "Barcelona Ets Tu",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82664234",
-            "sigles": "BE!",
-            "denominacio": "Bellaterra Endavant",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80224230",
-            "sigles": "BeGI",
-            "denominacio": "Berga Grup Independent",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170484234",
-            "sigles": "BNC",
-            "denominacio": "Bloc Nacionalista Catalá",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430464231",
-            "sigles": "C+",
-            "denominacio": "Conesa En Positiu",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80284230",
-            "sigles": "CACTUA",
-            "denominacio": "Cabrera Actúa",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "869",
-            "sigles": "CANETENCS",
-            "denominacio": "Canetencs Independents",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81984232",
-            "sigles": "CANVI",
-            "denominacio": "Canvi - Candidatura per Vilamajor",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82894231",
-            "sigles": "CAT",
-            "denominacio": "Compromís I Acord per Torrelles",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "2023434",
-            "sigles": "CDA-PNA",
-            "denominacio": "Convergéncia Democratica Aranesa - Partit Nacionalista Aranés",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80644231",
-            "sigles": "CeP",
-            "denominacio": "Castell En Positiu",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80624230",
-            "sigles": "CESM",
-            "denominacio": "Castellnou És Mou",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81244231",
-            "sigles": "CMM",
-            "denominacio": "Canviem Mollet",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1018",
-            "sigles": "CNV",
-            "denominacio": "Convergents",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80694232",
-            "sigles": "COLLBATOTS",
-            "denominacio": "Agrupación de Electores \"Collbatots\"",
-            "vots": null,
-            "escons": 0
+            "color": "#8064A2",
+            "vots": 110721,
+            "escons": null
+          },
+          {
+            "codi": "1140",
+            "sigles": "COMUNS SUMAR",
+            "denominacio": "Comuns Sumar",
+            "color": "#FF0857",
+            "vots": 103364,
+            "escons": null
+          },
+          {
+            "codi": "1154",
+            "sigles": "AE Se acabó Fiesta",
+            "denominacio": "Agrupación de Electores \"Se acabó la fiesta\"",
+            "color": "#9D4F2A",
+            "vots": 67337,
+            "escons": null
+          },
+          {
+            "codi": "648",
+            "sigles": "PACMA",
+            "denominacio": "Partit Animalista contra el Maltractament Animal",
+            "color": "#FFFF00",
+            "vots": 31469,
+            "escons": null
           },
           {
             "codi": "301",
             "sigles": "Cs",
-            "denominacio": "Ciudadanos - Partido de la Ciudadanía",
-            "vots": null,
-            "escons": 0
+            "denominacio": "Ciutadans-Partido de la Ciudadanía",
+            "color": "#D48041",
+            "vots": 13418,
+            "escons": null
           },
           {
-            "codi": "80374231",
-            "sigles": "CxC",
-            "denominacio": "Compromís per Calldetenes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171364230",
-            "sigles": "CxP",
-            "denominacio": "Compromís per Pontós",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80674231",
-            "sigles": "CXR",
-            "denominacio": "Centelles X La República",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81014231",
-            "sigles": "DECIDEIX L'H",
-            "denominacio": "Decideix L'Hospitalet",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430364231",
-            "sigles": "DpC",
-            "denominacio": "Demòcrates per Cabra",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "2023643",
-            "sigles": "EB",
-            "denominacio": "Escons en Blanc per Deixar Escons Buits - Escaños en Blanco Para Dejar Escaños Vacíos",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171334230",
-            "sigles": "ELPH",
-            "denominacio": "Estimem Les Planes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81184234",
-            "sigles": "EMARA",
-            "denominacio": "El Masnou Ara",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80184230",
-            "sigles": "Endavant Balsareny",
-            "denominacio": "Endavant Balsareny",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170824231",
-            "sigles": "ESCOLTEM",
-            "denominacio": "Escoltem",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82004232",
-            "sigles": "EU",
-            "denominacio": "Esquerra Unida",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "252484230",
-            "sigles": "EV",
-            "denominacio": "Endavant Vilanova",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "265",
-            "sigles": "EV-AV",
-            "denominacio": "Els Verds - Alternativa Verda",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431234231",
-            "sigles": "EVR",
-            "denominacio": "Entre Veïns Reus",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81354232",
-            "sigles": "FEM",
-            "denominacio": "Fem Montmeló Opció Municipal",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431564231",
-            "sigles": "FEM POBLE",
-            "denominacio": "Fem Poble! Ulldecona",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431634234",
-            "sigles": "FEMEV",
-            "denominacio": "Fem Vendrell",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81364232",
-            "sigles": "FEMM",
-            "denominacio": "Fem Montornés",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82174231",
-            "sigles": "FES-SANT JOAN",
-            "denominacio": "Alternativa Municipalista Asamblearia Por Sant Joan Despí",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82704231",
-            "sigles": "FETS PER SITGES",
-            "denominacio": "Fets per Sitges",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "2023548",
-            "sigles": "FIC",
-            "denominacio": "Federació d'Independents de Catalunya",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170944230",
-            "sigles": "FLL",
-            "denominacio": "Agrupació d'Electors Fem Llívia",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81184232",
-            "sigles": "FMM",
-            "denominacio": "Fem Masnou",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "251574230",
-            "sigles": "FMO",
-            "denominacio": "Fem Municipi a Ossó de Sió",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "546",
-            "sigles": "FNC",
-            "denominacio": "Front Nacional de Catalunya",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431754231",
-            "sigles": "FO-V",
+            "codi": "1134",
+            "sigles": "FO",
             "denominacio": "Frente Obrero",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82274232",
-            "sigles": "FOMENENC",
-            "denominacio": "Foment Martinenc",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171414232",
-            "sigles": "FTR",
-            "denominacio": "Futur per Puigcerdà",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430364232",
-            "sigles": "FUTURO",
-            "denominacio": "Grupo de Electores Futuro",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81794231",
-            "sigles": "G.I.R.",
-            "denominacio": "Grup Independent de Rellinars",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80104231",
-            "sigles": "GdA",
-            "denominacio": "Gent D'Artés",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80324231",
-            "sigles": "GDE",
-            "denominacio": "Gent d'Estrac",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170854230",
-            "sigles": "GdJ",
-            "denominacio": "Gent de Jafre",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82814232",
-            "sigles": "GdT",
-            "denominacio": "Gent de Teià",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82964232",
-            "sigles": "GDV",
-            "denominacio": "Gent de Vallromanes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "252094231",
-            "sigles": "GENT DE POBLE",
-            "denominacio": "Gent de Poble",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82134230",
-            "sigles": "GfP",
-            "denominacio": "Gent Fent Poble",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170794234",
-            "sigles": "GI X GI",
-            "denominacio": "Girona x Girona (Aliança Catalana)",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82744231",
-            "sigles": "GIIS",
-            "denominacio": "Grup Independent de Súria",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "220",
-            "sigles": "GIU",
-            "denominacio": "Grup Independent Urbanitzacions",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170234234",
-            "sigles": "GRUP BLANES",
-            "denominacio": "Grup Blanes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250504233",
-            "sigles": "GRUP INDEPENDENT IL.LUSIONA'T",
-            "denominacio": "Grup Independent Il·lusiona’t",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82644230",
-            "sigles": "GSV",
-            "denominacio": "Gent de Sant Vicenç",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82664235",
-            "sigles": "GXB",
-            "denominacio": "Gent per Bellaterra",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250164230",
-            "sigles": "HORITZÓ32",
-            "denominacio": "Horitzó Alguaire 31",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82244231",
-            "sigles": "I",
-            "denominacio": "Independents de Sant Martí",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80164232",
-            "sigles": "IB",
-            "denominacio": "Independents per Bagà",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "172344231",
-            "sigles": "IB",
-            "denominacio": "Agrupació d'Electors Independents per Biure",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80594230",
-            "sigles": "ICB",
-            "denominacio": "Independents de Castellfollit Del Boix",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "20231047",
-            "sigles": "IDC",
-            "denominacio": "Independents de Catalunya",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80824230",
-            "sigles": "IF",
-            "denominacio": "Independents Fogars",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430924230",
-            "sigles": "IMM",
-            "denominacio": "Plataforma Impulso Miami - Mont Roig",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1131",
-            "sigles": "IMPULS",
-            "denominacio": "Iniciativa Municipal de Persones Unides Lliure y Solidariament",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82384235",
-            "sigles": "IMPULSA SQV",
-            "denominacio": "Impulsa Sant Quirze del Vallès",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82464232",
-            "sigles": "INDEPENDENTS PER SANTA EUGENIA DE BERGA",
-            "denominacio": "Independents per Santa Eugenia de Berga",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81494230",
-            "sigles": "IOiSC",
-            "denominacio": "Independents per Olost I Santa Creu",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170104230",
-            "sigles": "IpA",
-            "denominacio": "Independents per Argelaguer",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82534231",
-            "sigles": "IpB",
-            "denominacio": "Independents per Besora",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430464230",
-            "sigles": "IPC",
-            "denominacio": "Independents per Conesa",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81834234",
-            "sigles": "IPR",
-            "denominacio": "Independents per al Progrés de Roda",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82714230",
-            "sigles": "IpS",
-            "denominacio": "Independents per Sobremunt",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "83034232",
-            "sigles": "IPVS",
-            "denominacio": "Independents per Vilanova de Sau",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82644233",
-            "sigles": "IRC",
-            "denominacio": "Impulsors República Catalana",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82344230",
-            "sigles": "ISP",
-            "denominacio": "Independents per Sant Pere",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82094232",
-            "sigles": "IUSF",
-            "denominacio": "Independents Units per Sant Fost",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "172204231",
-            "sigles": "IV",
-            "denominacio": "Independents Viladrau",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82964231",
-            "sigles": "IVALL",
-            "denominacio": "Independents de Vallromanes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "89024230",
-            "sigles": "IVDV",
-            "denominacio": "Impulsem Vilanova",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80194235",
-            "sigles": "JES-UEP",
-            "denominacio": "Justicia i Unió",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80174232",
-            "sigles": "JpB",
-            "denominacio": "Junts per Balenyà",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81694231",
-            "sigles": "JPD",
-            "denominacio": "Jóvenes y Pensionistas Decidimos",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82824230",
-            "sigles": "JUNTS",
-            "denominacio": "Junts per Tiana",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82104232",
-            "sigles": "JUNTS PER SFC",
-            "denominacio": "Junts per Sant Feliu de Codines",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80674230",
-            "sigles": "L'IMPULS",
-            "denominacio": "L'Impuls",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250434232",
-            "sigles": "LA NOSTRA VALL DE BOÍ",
-            "denominacio": "La Nostra Vall de Boí",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80754230",
-            "sigles": "LA PAC",
-            "denominacio": "La Plataforma Alternativa Ciudadana de Dosrius",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82914231",
-            "sigles": "LAVV",
-            "denominacio": "La Voz de Vacarisses",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431054230",
-            "sigles": "LPpF",
-            "denominacio": "Les Piles Pel Futur",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82074230",
-            "sigles": "M",
-            "denominacio": "Som Vallflorida",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81064233",
-            "sigles": "MALL",
-            "denominacio": "Moviment Alternatiu de Llinars",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "20231122",
-            "sigles": "Mcat",
-            "denominacio": "Municipalistes de Catalunya",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170714231",
-            "sigles": "MESF",
-            "denominacio": "Més Fontcoberta",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80404233",
-            "sigles": "MILLOREM CANET PRIMÀRIES",
-            "denominacio": "Millorem Canet Primàries",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430434232",
-            "sigles": "MO1-TE",
-            "denominacio": "Mo1-Te Pel Catllar",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81714230",
-            "sigles": "MP",
-            "denominacio": "Movem Prats",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171204233",
-            "sigles": "MP",
-            "denominacio": "Més Palau",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1101",
-            "sigles": "MPIC",
-            "denominacio": "Moviment Primàries per la Independència de Catalunya",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431364230",
-            "sigles": "MR",
-            "denominacio": "Més Ràpita",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82354231",
-            "sigles": "MSP",
-            "denominacio": "més SANT POL",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80304230",
-            "sigles": "MUC",
-            "denominacio": "Municipalistes per Cabrils",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82844231",
-            "sigles": "MVXT",
-            "denominacio": "Moviment Veinal X Tordera",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80924230",
-            "sigles": "MxGi",
-            "denominacio": "Més per Gironella",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430384230",
-            "sigles": "NMC",
-            "denominacio": "Nou Moviment Ciutadá per Cambrils",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80194237",
-            "sigles": "NOVAPRIMÀRIES",
-            "denominacio": "Nova Politica Primaries",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1061",
-            "sigles": "NPRS",
-            "denominacio": "Nosotros Partido de la Regeneración Social",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81434231",
-            "sigles": "ÒAF",
-            "denominacio": "Òdena A Fons Avancem",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81654230",
-            "sigles": "P!",
-            "denominacio": "Participa#Volemunapoblamillor",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82524230",
-            "sigles": "P.C.P.B.",
-            "denominacio": "Plataforma Ciutadana per Barberà",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81574231",
-            "sigles": "P.D.F.",
-            "denominacio": "Partit Pel Desenvolupament de Fontpineda",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250304230",
-            "sigles": "P.D.M.",
-            "denominacio": "Progrés de Muntanya",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81984230",
-            "sigles": "P.U.S.A.",
-            "denominacio": "Partit de les Urbanitzacions de Sant Antoni",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1129",
-            "sigles": "PACMA",
-            "denominacio": "Partit Animalista amb el Medi Ambient",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80964234",
-            "sigles": "PAIS CON GESTORES",
-            "denominacio": "Pais Con Gestores",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80564233",
-            "sigles": "PARTICIPA CASTELLDEFELS",
-            "denominacio": "Participa Castelldefels",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170484233",
-            "sigles": "PARTIT AUTÒNOMS",
-            "denominacio": "Partido Autónomos",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430914231",
-            "sigles": "PB.SM",
-            "denominacio": "Poble Som",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80194238",
-            "sigles": "PC-LV",
-            "denominacio": "Partido Cannábico Luz Verde",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430144232",
-            "sigles": "PCCC",
-            "denominacio": "Partit Comunista dels Comitès Catalans",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "332",
-            "sigles": "PCPC",
-            "denominacio": "Partit Comunista del Poble de Catalunya",
-            "vots": null,
-            "escons": 0
+            "color": "#4D0C0F",
+            "vots": 8824,
+            "escons": null
+          },
+          {
+            "codi": "1160",
+            "sigles": "PIRATES.CAT / REBELS",
+            "denominacio": "Pirates de Catalunya - European Pirates - Aliança Rebel",
+            "color": "#4B4A62",
+            "vots": 6258,
+            "escons": null
+          },
+          {
+            "codi": "1150",
+            "sigles": "PFAC",
+            "denominacio": "Feministas al Congreso",
+            "color": "#98E9F2",
+            "vots": 5768,
+            "escons": null
+          },
+          {
+            "codi": "1147",
+            "sigles": "IE",
+            "denominacio": "Iustitia Europa",
+            "color": "#E1E89C",
+            "vots": 5055,
+            "escons": null
+          },
+          {
+            "codi": "1148",
+            "sigles": "ESCAÑOS BLANCO",
+            "denominacio": "Escaños en Blanco para dejar escaños vacíos",
+            "color": "#BE823C",
+            "vots": 3103,
+            "escons": null
+          },
+          {
+            "codi": "1145",
+            "sigles": "IZQESP",
+            "denominacio": "Izquierda Española",
+            "color": "#FF818A",
+            "vots": 2850,
+            "escons": null
+          },
+          {
+            "codi": "1088",
+            "sigles": "VOLT",
+            "denominacio": "Volt Europa",
+            "color": "#501885",
+            "vots": 2835,
+            "escons": null
           },
           {
             "codi": "1034",
             "sigles": "PCTC",
             "denominacio": "Partit Comunista dels Treballadors de Catalunya",
-            "vots": null,
-            "escons": 0
+            "color": "#820505",
+            "vots": 2629,
+            "escons": null
           },
           {
-            "codi": "170234233",
-            "sigles": "PDB-PROA",
-            "denominacio": "Partit Democràtic de Blanes",
-            "vots": null,
-            "escons": 0
+            "codi": "1151",
+            "sigles": "PCPE/PCPC",
+            "denominacio": "Coalición Partido Comunista de los Pueblos de España / Partit Comunista del Poble de Catalunya",
+            "color": "#820505",
+            "vots": 2383,
+            "escons": null
           },
           {
-            "codi": "80784230",
-            "sigles": "PdR",
-            "denominacio": "Peu de Roques",
-            "vots": null,
-            "escons": 0
+            "codi": "1113",
+            "sigles": "CEUS",
+            "denominacio": "Coalició per una Europa Solidària",
+            "color": "#19CF86",
+            "vots": 2230,
+            "escons": null
           },
           {
-            "codi": "170944231",
-            "sigles": "PerLL",
-            "denominacio": "Per Llívia (Agrupació d’Electors)",
-            "vots": null,
-            "escons": 0
+            "codi": "1153",
+            "sigles": "PMR",
+            "denominacio": "País i Moviment Rural",
+            "color": "#E6B9A2",
+            "vots": 2221,
+            "escons": null
           },
           {
-            "codi": "431384231",
-            "sigles": "PerSB'",
-            "denominacio": "Agrupació d'Electores i Electors \"Per Santa Bárbara\"",
-            "vots": null,
-            "escons": 0
+            "codi": "1162",
+            "sigles": "EXISTE",
+            "denominacio": "La España olvidada Existe - Municipalistas - Mundo Justo",
+            "color": "#008050",
+            "vots": 1791,
+            "escons": null
           },
           {
-            "codi": "338",
-            "sigles": "PFiV",
-            "denominacio": "Familia y Vida",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "99",
-            "sigles": "PH",
-            "denominacio": "Partit Humanista",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170024231",
-            "sigles": "PIA",
-            "denominacio": "Partit Independent d'Aiguaviva",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82684230",
-            "sigles": "PIBER IC",
-            "denominacio": "Independents per Cercs",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430674231",
-            "sigles": "PLA/G",
-            "denominacio": "Pla/G",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81554230",
-            "sigles": "PLS",
-            "denominacio": "Palafolls Som",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82484231",
-            "sigles": "POBLE UNIT",
-            "denominacio": "Poble Unit Ser",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "739",
-            "sigles": "PODEMOS",
-            "denominacio": "Podemos-Podem",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "251724230",
-            "sigles": "PONTS KM0",
-            "denominacio": "Agrupacio d’Electors Km 0",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "2023174",
-            "sigles": "PRAG",
-            "denominacio": "Partido Renovador Arties-Garòs",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80964231",
-            "sigles": "PRIG",
-            "denominacio": "Granollers Primaries",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82104231",
-            "sigles": "PRIMÀRIES CODINES",
-            "denominacio": "Primàries Codines",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81014237",
-            "sigles": "PROPONEMOS XM",
-            "denominacio": "Proponemos Por Las Minorías",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81904230",
-            "sigles": "pS",
-            "denominacio": "Per Saldes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1132",
-            "sigles": "PTDERV",
-            "denominacio": "Partido del Trabajo - Democracia Efectiva - República Valenciana",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81424231",
-            "sigles": "PUPV",
-            "denominacio": "Agrupació d'Electors per Un Poble Viu",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82724232",
-            "sigles": "PVS",
-            "denominacio": "Poble Viu Sora",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171424231",
-            "sigles": "QA",
-            "denominacio": "Quart Actiu Activisme Municipal",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81834233",
-            "sigles": "RD",
-            "denominacio": "Rodem!",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82864230",
-            "sigles": "RE",
-            "denominacio": "Republicans d'Esquerra per La Torre",
-            "vots": null,
-            "escons": 0
+            "codi": "1149",
+            "sigles": "CRT",
+            "denominacio": "Corriente Revolucionaria de los Trabajadores",
+            "color": "#BEA6B1",
+            "vots": 1230,
+            "escons": null
           },
           {
             "codi": "697",
             "sigles": "RECORTES CERO",
             "denominacio": "Recortes Cero",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81804233",
-            "sigles": "RLYD",
-            "denominacio": "PLATAFORMA RIPOLLET LIMPIO Y DIGNO",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81804231",
-            "sigles": "Rn.Cat",
-            "denominacio": "Renaixença Nacional Catalana",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80684234",
-            "sigles": "S X C",
-            "denominacio": "Sempre X Cervelló",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81814233",
-            "sigles": "S.L.R.",
-            "denominacio": "Sumem La Roca",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80114230",
-            "sigles": "SA",
-            "denominacio": "Som Avià",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431554232",
-            "sigles": "SALVEM LO MONUMENT-DEFENSEM TORTOSA",
-            "denominacio": "Salvem Lo Monument-Defensem Tortosa",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82544231",
-            "sigles": "SC",
-            "denominacio": "Som Cantoni",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1106",
-            "sigles": "SCAT",
-            "denominacio": "Suport Civil Català",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82434232",
-            "sigles": "SCI",
-            "denominacio": "Santa Cecília Independent",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81264232",
-            "sigles": "SDM",
-            "denominacio": "Som de Montgat",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80754232",
-            "sigles": "SDP",
-            "denominacio": "Som del Poble",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81924230",
-            "sigles": "SEAM",
-            "denominacio": "Santpedor És Un Altre Món",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81594232",
-            "sigles": "SEAP",
-            "denominacio": "Sumem Esquerres A Parets",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82474230",
-            "sigles": "SER",
-            "denominacio": "Ser Riuprimer",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250934230",
-            "sigles": "SF",
-            "denominacio": "Som Fondarella",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80564232",
-            "sigles": "SFELS",
-            "denominacio": "Som Castelldefels",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81574233",
-            "sigles": "SFP",
-            "denominacio": "Somfontpineda",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "905",
-            "sigles": "SI-Solidaritat",
-            "denominacio": "Solidaritat per la Independència",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82704233",
-            "sigles": "SITGES-GI",
-            "denominacio": "Sitges Grup Independent",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170854231",
-            "sigles": "SJ",
-            "denominacio": "Som Jafre",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171094230",
-            "sigles": "SMO",
-            "denominacio": "Som Montagut I Oix, Municipi Actiu",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1069",
-            "sigles": "SOLUCIONS- PDETOTS",
-            "denominacio": "Solucions - El Partit de Tots",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82084235",
-            "sigles": "SOM ALTERNATIVA",
-            "denominacio": "Som Alternativa",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430144231",
-            "sigles": "SOM AMPOSTA",
-            "denominacio": "Som Amposta",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250604230",
-            "sigles": "SOM CABANABONA",
-            "denominacio": "Som Cabanabona",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82684231",
-            "sigles": "SOM CERCS",
-            "denominacio": "Agrupació d'Electors Som Cercs",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430504230",
-            "sigles": "SOM CREIXELL",
-            "denominacio": "Som Creixell",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171764231",
-            "sigles": "SOM SANT MORI",
-            "denominacio": "Som Sant Mori",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "252274231",
-            "sigles": "SOM VALL FOSCA",
-            "denominacio": "Som Vall Fosca",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80544232",
-            "sigles": "SOM VEU",
-            "denominacio": "Som Veu - Som Veïnes i Veïns d'Urbanitzacions de Castellbisbal",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "172154232",
-            "sigles": "SOM VILABLAREIX",
-            "denominacio": "Som Vilablareix",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82644232",
-            "sigles": "SOM-HI",
-            "denominacio": "Som-Hi Sant Vicenç/Primàries",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250394232",
-            "sigles": "SOM-HI BAIX PALLARS",
-            "denominacio": "Som-Hi Baix Pallars",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82224233",
-            "sigles": "Som-hi Hortons",
-            "denominacio": "Som-Hi Hortons",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81204231",
-            "sigles": "SOM-HI MATADEPERA",
-            "denominacio": "Som-hi Matadepera",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430984230",
-            "sigles": "SOM-HI NULLES",
-            "denominacio": "Som-Hi Nulles",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430404231",
-            "sigles": "SOMÇ",
-            "denominacio": "Som Capçanes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170344231",
-            "sigles": "SOMCISA",
-            "denominacio": "Som Calonge I San Antoni",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1070",
-            "sigles": "SOMI",
-            "denominacio": "Som Identitaris",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "20231120",
-            "sigles": "somMEScat",
-            "denominacio": "Som Moviment d'Esquerres de Catalunya",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430434231",
-            "sigles": "SOMOS CATLLAR",
-            "denominacio": "Somos Catllar",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431184230",
-            "sigles": "SP",
-            "denominacio": "Agrupació d'Electors \"Som-Hi! Pratdip\"",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171534230",
-            "sigles": "SR",
-            "denominacio": "Som Rupià",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81964233",
-            "sigles": "SSAB",
-            "denominacio": "Som Sant Andreu de La Barca",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81874232",
-            "sigles": "SSBD",
-            "denominacio": "Sentim Sabadell",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82624231",
-            "sigles": "SV SOU VOSALTRES",
-            "denominacio": "Sant Vicenç Sou Vosaltres",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "83074233",
-            "sigles": "SVNG",
-            "denominacio": "Som VNG",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170964232",
-            "sigles": "TLLL",
-            "denominacio": "Totes Les Llosses",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "172024231",
-            "sigles": "TOSSA SEMPRE!",
-            "denominacio": "Tossa Sempre!",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431664230",
-            "sigles": "TOT(S)",
-            "denominacio": "Tot(S) Vilallonga Del Camp",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "251734230",
-            "sigles": "TOTHOM AGRUPACIÓ ELECTORAL DEL PONT DE SUERT",
-            "denominacio": "Tothom Agrupació Electoral Del Pont de Suert",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171544230",
-            "sigles": "tpS",
-            "denominacio": "Treballem per Sales - Grup Independent",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "83074230",
-            "sigles": "TRANSFORMEM-VNG",
-            "denominacio": "Transformem Vilanova i La Geltrú",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431314230",
-            "sigles": "TRIA RODA",
-            "denominacio": "Agrupació d'Electors Tria Roda de Berà",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430284230",
-            "sigles": "TSB",
-            "denominacio": "Tots Som La Bisbal - Urbanizaciones Unidas",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "909",
-            "sigles": "TxA",
-            "denominacio": "Tots per Argentona",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81344233",
-            "sigles": "TXF",
-            "denominacio": "Agrupación de Electores Tots per Figaró",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431244230",
-            "sigles": "TxLR",
-            "denominacio": "Tots per La Riba",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81114230",
-            "sigles": "U per M",
-            "denominacio": "Units per Malla",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "734",
-            "sigles": "UAM",
-            "denominacio": "Unio I Alternativa Municipal",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "431094230",
-            "sigles": "UAS-POBLA",
-            "denominacio": "Units Amb Sarda per La Pobla",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1071",
-            "sigles": "UCIN",
-            "denominacio": "Unión de Ciudadanos Independientes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1104",
-            "sigles": "UEP",
-            "denominacio": "Unión Europea de Pensionistas",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81624231",
-            "sigles": "UHPU",
-            "denominacio": "Urbanitzacions Hostalets de Pierola Unides",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80194239",
-            "sigles": "UNIDOS SI",
-            "denominacio": "Unidos Por La Solidaridad Internacional",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80094230",
-            "sigles": "UNITAT - AXR",
-            "denominacio": "Unitat - Argentona per La República",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80304232",
-            "sigles": "UNITS X CABRILS",
-            "denominacio": "Units per Cabrils",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "245",
-            "sigles": "UPM",
-            "denominacio": "Unitat i Progrés Municipal",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "776",
-            "sigles": "UpVV",
-            "denominacio": "Unitat per Vilanova",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "439054231",
-            "sigles": "USAP",
-            "denominacio": "Unidos Salou Acció Plural",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82454231",
-            "sigles": "USSP-SCG",
-            "denominacio": "Unidas Si Se Puede Santa Coloma de Gramenet",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80024230",
-            "sigles": "UxA",
-            "denominacio": "Units per Aguilar",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82084232",
-            "sigles": "UXSES",
-            "denominacio": "Units per Sanes",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82914233",
-            "sigles": "V PER V",
-            "denominacio": "Veïns per Vacarisses",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "919",
-            "sigles": "V Vilanova365",
-            "denominacio": "V Vilanova365",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81014236",
-            "sigles": "V..L'H",
-            "denominacio": "Vecinos de L'Hospitalet",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1126",
-            "sigles": "VALENTS",
-            "denominacio": "Valents",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "259014231",
-            "sigles": "VALL DE CARDÓS AMONT",
-            "denominacio": "Vall de Cardós Amont",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "250594230",
-            "sigles": "VB",
-            "denominacio": "Vesin e Vesies de Bossòst, Agropacion d’Electors",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171954230",
-            "sigles": "VCTMT",
-            "denominacio": "Veïns de Canet, La Tallada, Marenyà I Tor",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82424230",
-            "sigles": "VDM",
-            "denominacio": "Veïns de Marganell",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "80054233",
-            "sigles": "VEÏNS",
-            "denominacio": "Veïns Som Tots",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82954232",
-            "sigles": "VET",
-            "denominacio": "Vallirana Ets Tu",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "170064231",
-            "sigles": "VIU ALP",
-            "denominacio": "Viu Alp, La Molina, Masella",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1133",
-            "sigles": "VIVA!",
-            "denominacio": "Viva!",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "81254231",
-            "sigles": "VIVIMIR",
-            "denominacio": "Vivim Montcada i Reixac",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "171054230",
-            "sigles": "VM",
-            "denominacio": "Vivim Mieres",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82204232",
-            "sigles": "VP",
-            "denominacio": "La Veu Del Poble",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "920",
-            "sigles": "VR",
-            "denominacio": "Vecinos Por Rubí - Veïns per Rubí",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "430364234",
-            "sigles": "VVUU",
-            "denominacio": "Vecinos Unidos",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82114231",
-            "sigles": "VXSF",
-            "denominacio": "Veïns per Sant Feliu de Llobregat",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "82634233",
-            "sigles": "VXSVH-CS",
-            "denominacio": "Veïns per Sant Vicenç dels Horts, Ciutadans",
-            "vots": null,
-            "escons": 0
-          },
-          {
-            "codi": "1125",
-            "sigles": "xtu",
-            "denominacio": "Per Tu",
-            "vots": null,
-            "escons": 0
+            "color": "#010101",
+            "vots": 1207,
+            "escons": null
+          },
+          {
+            "codi": "1146",
+            "sigles": "ANDALUCISTAS",
+            "denominacio": "Ahora Andalucía",
+            "color": "#008636",
+            "vots": 1102,
+            "escons": null
+          },
+          {
+            "codi": "1157",
+            "sigles": "J.U.E.X.",
+            "denominacio": "Juntos por Extremadura",
+            "color": "#214F48",
+            "vots": 955,
+            "escons": null
+          },
+          {
+            "codi": "18",
+            "sigles": "FE-JONS",
+            "denominacio": "Falange Española de las J.O.N.S.",
+            "color": "#ED1B24",
+            "vots": 883,
+            "escons": null
+          },
+          {
+            "codi": "1159",
+            "sigles": "GLG",
+            "denominacio": "Partido Galego",
+            "color": "#A6C9EC",
+            "vots": 816,
+            "escons": null
+          },
+          {
+            "codi": "99",
+            "sigles": "PH",
+            "denominacio": "Partit Humanista",
+            "color": "#FFFF00",
+            "vots": 748,
+            "escons": null
+          },
+          {
+            "codi": "1152",
+            "sigles": "CREE EN EUROPA",
+            "denominacio": "Cree en Europa",
+            "color": "#E6A8CD",
+            "vots": 737,
+            "escons": null
+          },
+          {
+            "codi": "1156",
+            "sigles": "SAE",
+            "denominacio": "Soberanía Alimentaria Española",
+            "color": "#ABF429",
+            "vots": 713,
+            "escons": null
+          },
+          {
+            "codi": "1161",
+            "sigles": "PREPAL",
+            "denominacio": "Salamanca-Zamora-León PREPAL",
+            "color": "#B450A0",
+            "vots": 556,
+            "escons": null
+          },
+          {
+            "codi": "1155",
+            "sigles": "F",
+            "denominacio": "Futuro",
+            "color": "#FFFF29",
+            "vots": 512,
+            "escons": null
+          },
+          {
+            "codi": "1158",
+            "sigles": "EXTREMEÑOS",
+            "denominacio": "Extremeños PREX CREX",
+            "color": "#92D050",
+            "vots": 274,
+            "escons": null
           }
         ]
       }
