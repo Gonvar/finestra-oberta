@@ -1,0 +1,233 @@
+---
+// Una faceta del filtre: un grup de botons d'opció amb quantes files hi ha de cadascuna. Sense
+// JavaScript el formulari no es mostra, perquè no filtraria res.
+import type { Opcio } from './filtre.ts';
+import { nombre } from './format.ts';
+import { SENSE_VALOR } from './termini.ts';
+
+type Props = {
+  titol: string;
+  nom: string;
+  opcions: Opcio[];
+  total: number;
+  /** El text de l'opció que les inclou totes. */
+  totes: string;
+  /** Com es diu una opció quan la font no dona el valor. */
+  senseValor?: string;
+  /** Què compten els números, per al lector de pantalla: «convocatòries», «processos»… */
+  unitat: string;
+  forma: 'xips' | 'files' | 'barres';
+  /** Quantes opcions es veuen d'entrada; la resta, plegades. */
+  visibles?: number;
+};
+
+const { titol, nom, opcions, total, totes, senseValor = SENSE_VALOR, unitat, forma } =
+  Astro.props;
+const visibles = Astro.props.visibles ?? opcions.length;
+const maxim = Math.max(...opcions.map((o) => o.n));
+const opcionsAmbIndex = opcions.map((o, i) => ({ ...o, i }));
+const primeres = opcionsAmbIndex.slice(0, visibles);
+const altres = opcionsAmbIndex.slice(visibles);
+---
+
+<fieldset class={`faceta ${forma}`} data-faceta>
+  <legend class="titol-faceta">{titol}</legend>
+  <slot />
+  <div class="opcions">
+    <label class="opcio totes" data-opcio="">
+      <input type="radio" name={nom} value="" checked />
+      <span class="nom">{totes}</span>
+      <span class="compte"
+        ><span data-compte>{nombre(total)}</span><span class="visualment-amagat"> {unitat}</span></span
+      >
+    </label>
+    {
+      primeres.map((o) => (
+        <label class="opcio" data-opcio={o.i} style={`--p: ${o.n / maxim}`}>
+          <input type="radio" name={nom} value={o.i} />
+          <span class="nom">{o.valor ?? senseValor}</span>
+          <span class="compte">
+            <span data-compte>{nombre(o.n)}</span>
+            <span class="visualment-amagat"> {unitat}</span>
+          </span>
+          {forma === 'barres' && <span class="barra-opcio" aria-hidden="true" />}
+        </label>
+      ))
+    }
+  </div>
+  {
+    altres.length > 0 && (
+      <details class="mes-opcions">
+        <summary>Mostra’n {nombre(altres.length)} més</summary>
+        <div class="opcions">
+          {altres.map((o) => (
+            <label class="opcio" data-opcio={o.i} style={`--p: ${o.n / maxim}`}>
+              <input type="radio" name={nom} value={o.i} />
+              <span class="nom">{o.valor ?? senseValor}</span>
+              <span class="compte">
+                <span data-compte>{nombre(o.n)}</span>
+                <span class="visualment-amagat"> {unitat}</span>
+              </span>
+              {forma === 'barres' && <span class="barra-opcio" aria-hidden="true" />}
+            </label>
+          ))}
+        </div>
+      </details>
+    )
+  }
+</fieldset>
+
+<style>
+  .faceta {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .opcions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .opcio {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 0.875rem;
+    border-radius: 999px;
+    background: var(--bg-2);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: transform var(--t-boto) var(--ease-out);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .opcio:active {
+    transform: scale(0.97);
+  }
+
+  /* El botó d'opció real queda a sota, invisible però al seu lloc, perquè el teclat i el lector de
+     pantalla el facin servir com sempre. */
+  .opcio input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .opcio:has(input:focus-visible) {
+    outline: 2px solid var(--color, var(--gov));
+    outline-offset: 2px;
+  }
+
+  .compte {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .opcio:has(input:checked) {
+    background: var(--color, var(--ink));
+    color: #fff;
+  }
+
+  .opcio:has(input:checked) .compte {
+    color: #fff;
+  }
+
+  /* Una opció que ara no tindria cap resultat: es pot triar igualment, però es veu que és buida. */
+  .opcio.zero:not(:has(input:checked)) {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--hair);
+    color: var(--ink-3);
+  }
+
+  @media (hover: hover) {
+    .opcio:not(:has(input:checked)):hover {
+      background: var(--tint, var(--bg-2));
+    }
+  }
+
+  /* En files: una opció per línia, per a textos llargs. */
+  .files .opcions,
+  .barres .opcions {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .files .opcio,
+  .barres .opcio {
+    display: flex;
+    justify-content: space-between;
+    border-radius: var(--r-s);
+  }
+
+  /* En barres: cada opció porta una barra de la mida del seu número, comparada amb la més gran. */
+  .barres .opcio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    row-gap: 0.375rem;
+    padding-block: 0.625rem;
+  }
+
+  .barra-opcio {
+    grid-column: 1 / -1;
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--hair);
+    overflow: hidden;
+  }
+
+  .barra-opcio::before {
+    content: '';
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color, var(--ink));
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+    transition: transform var(--t-bloc) var(--ease-out);
+  }
+
+  .opcio:has(input:checked) .barra-opcio {
+    background: rgb(255 255 255 / 0.3);
+  }
+
+  .opcio:has(input:checked) .barra-opcio::before {
+    background: #fff;
+  }
+
+  .mes-opcions > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.25rem;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .mes-opcions[open] > summary {
+    display: none;
+  }
+
+  .mes-opcions > .opcions {
+    margin-top: 0.5rem;
+  }
+</style>

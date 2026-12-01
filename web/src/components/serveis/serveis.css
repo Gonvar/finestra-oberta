@@ -1,0 +1,492 @@
+/* Les pàgines de serveis (/ajuts/ i /feina-publica/): el cercador, les facetes i les targetes de cada
+   convocatòria. No van dins dels components perquè el navegador clona les targetes. */
+
+/* El cercador ---------------------------------------------------------------------------- */
+
+.cercador-serveis {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.cercador-serveis > .titol-seccio {
+  margin-bottom: 0.25rem;
+}
+
+.filtres {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border-radius: var(--r-l);
+  background: var(--surface);
+  box-shadow: var(--ombra-1);
+}
+
+.filtres[hidden] {
+  display: none;
+}
+
+.titol-faceta {
+  display: block;
+  padding: 0;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.camp-cerca input {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.5rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: var(--r-s);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.5px var(--ink-3);
+  font: inherit;
+  color: var(--ink);
+}
+
+.camp-cerca input::placeholder {
+  color: var(--ink-3);
+}
+
+.camp-cerca input:focus-visible {
+  outline: 2px solid var(--color, var(--gov));
+  outline-offset: 2px;
+}
+
+.plega-filtres > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--tint, var(--bg-2));
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.plega-filtres > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Un signe que gira, no una fletxa: diu que el bloc s'obre. */
+.plega-filtres > summary::after {
+  content: '+';
+  margin-left: auto;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: transform var(--t-bloc) var(--ease-out);
+}
+
+.plega-filtres[open] > summary::after {
+  transform: rotate(45deg);
+}
+
+.plega-filtres > summary:focus-visible {
+  outline: 2px solid var(--color, var(--gov));
+  outline-offset: 2px;
+}
+
+.actius {
+  color: var(--color, var(--ink));
+  font-variant-numeric: tabular-nums;
+}
+
+.facetes {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.25rem;
+}
+
+.columna-llista {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.estat {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.resultats {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.estat.buit {
+  padding: 1.5rem;
+  border-radius: var(--r-l);
+  background: var(--bg-2);
+  color: var(--ink-2);
+}
+
+.mes [hidden] {
+  display: none;
+}
+
+.mes .boto {
+  width: 100%;
+}
+
+@media (min-width: 40em) {
+  .mes .boto {
+    width: auto;
+  }
+}
+
+/* En una pantalla ampla, els filtres al costat de la llista. */
+@media (min-width: 64em) {
+  .cercador-serveis {
+    grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+
+  .cercador-serveis > .titol-seccio {
+    grid-column: 1 / -1;
+  }
+
+  .plega-filtres > summary {
+    display: none;
+  }
+
+  .facetes {
+    margin-top: 0;
+  }
+}
+
+/* Cada convocatòria, en una fila curta ----------------------------------------------------- */
+
+/* El títol, qui la convoca, el termini i l'import, perquè en un mòbil se'n vegin unes quantes d'un cop
+   d'ull. La resta de dades són a «Més dades», que obre el botó de la dreta del títol. */
+.resultats {
+  container-type: inline-size;
+  gap: 0;
+  border-radius: var(--r-l);
+  background: var(--surface);
+  box-shadow: var(--ombra-1);
+}
+
+.resultats:empty {
+  box-shadow: none;
+}
+
+.servei {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'titol titol'
+    'qui qui'
+    'termini quantitat'
+    'detall detall';
+  align-items: baseline;
+  column-gap: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.servei + .servei {
+  box-shadow: inset 0 1px 0 var(--hair);
+}
+
+.servei:focus {
+  outline: 2px solid var(--color, var(--gov));
+  outline-offset: -2px;
+  border-radius: var(--r-s);
+}
+
+.titol-servei {
+  grid-area: titol;
+  /* Lloc per al botó de «Més dades». */
+  padding-right: 2.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+  /* Equilibrar les línies d'un títol retallat en deixaria fora més text. */
+  text-wrap: pretty;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Amb «Més dades» obert, el títol es llegeix sencer. */
+.servei:has(> .detall[open]) .titol-servei {
+  display: block;
+}
+
+.servei .qui {
+  grid-area: qui;
+  margin-top: 0.125rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.servei .termini {
+  grid-area: termini;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.falta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* El que acaba en pocs dies es pinta amb el color de la pàgina; el text ja ho diu igualment. */
+.falta[data-aviat='true'] {
+  background: var(--tint);
+  color: var(--color);
+}
+
+.falta[hidden],
+.termini .fins[hidden] {
+  display: none;
+}
+
+/* Al costat de «Acaba avui» o «Queden 3 dies», «Fins al» sobra a la vista, però el lector de pantalla
+   el llegeix igualment. */
+.falta:not([hidden]) + * > .fins {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.quantitat {
+  grid-area: quantitat;
+  display: grid;
+  justify-items: end;
+  margin-top: 0.375rem;
+  text-align: right;
+  line-height: 1.25;
+}
+
+.quantitat .xifra {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.quantitat .unitat {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.quantitat [hidden] {
+  display: none;
+}
+
+.detall {
+  grid-area: detall;
+}
+
+/* El botó és a la dreta del títol, fora del flux, perquè la fila tancada no creixi. */
+.detall > summary {
+  position: absolute;
+  top: 0.375rem;
+  right: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  cursor: pointer;
+  list-style: none;
+}
+
+.detall > summary::-webkit-details-marker {
+  display: none;
+}
+
+.detall > summary::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.125rem) rotate(45deg);
+  transition: transform var(--t-bloc) var(--ease-out);
+}
+
+.detall[open] > summary::before {
+  transform: translateY(0.125rem) rotate(225deg);
+}
+
+.detall > summary:focus-visible {
+  outline: 2px solid var(--color, var(--gov));
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .detall > summary:hover {
+    background: var(--bg-2);
+    color: var(--ink);
+  }
+}
+
+.dades-servei {
+  display: grid;
+  gap: 0.625rem 1.25rem;
+  margin: 0.75rem 0 0.25rem;
+  padding: 0.75rem 0 0;
+  box-shadow: inset 0 1px 0 var(--hair);
+}
+
+@container (min-width: 34rem) {
+  .dades-servei {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dades-servei dt {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.dades-servei dd {
+  margin: 0.125rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* L'enllaç d'una adreça és tan alt com un dit, encara que el text sigui curt. */
+.adreca a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -0.625rem;
+}
+
+.adreca .original {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.adreca [hidden] {
+  display: none;
+}
+
+/* En una fila ampla: el títol i qui el convoca a l'esquerra; el termini i l'import, en una columna a la
+   dreta, abans del botó. */
+@container (min-width: 40rem) {
+  .servei {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    grid-template-areas:
+      'titol termini'
+      'qui quantitat'
+      'detall detall';
+    column-gap: 1.5rem;
+    padding: 1rem 3.75rem 1rem 1.25rem;
+  }
+
+  .titol-servei {
+    padding-right: 0;
+  }
+
+  .servei .termini {
+    justify-content: flex-end;
+    margin-top: 0;
+    text-align: right;
+  }
+
+  .quantitat {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 0.375rem;
+    margin-top: 0.125rem;
+  }
+
+  .detall > summary {
+    top: 0.625rem;
+    right: 0.5rem;
+  }
+}
+
+/* Les files que entren en filtrar o en demanar-ne més: totes alhora i curt, perquè filtrar es fa moltes
+   vegades i el resultat ha de ser-hi de seguida. Comencen ja mig visibles, per no deixar la llista en
+   blanc ni un instant. */
+@keyframes fila-nova {
+  from {
+    opacity: 0.3;
+  }
+}
+
+.servei.nova {
+  animation: fila-nova 180ms var(--ease-out) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .servei.nova {
+    animation: none;
+  }
+}
+
+/* Els gràfics i la font de les xifres ------------------------------------------------------- */
+
+.grafics-serveis {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 64em) {
+  .grafics-serveis.dos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.font-bloc {
+  margin-top: 0.75rem;
+}
+
+/* Les explicacions dels termes oficials ------------------------------------------------- */
+
+.termes {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 48em) {
+  .termes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

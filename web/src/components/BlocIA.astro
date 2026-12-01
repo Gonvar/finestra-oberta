@@ -1,6 +1,6 @@
 ---
 import Copia from './Copia.tsx';
-import { REPO } from '../dades/portada.ts';
+import { exempleIA, REPO } from '../dades/portada.ts';
 
 const ordres = [
   `git clone ${REPO}.git`,
@@ -13,7 +13,7 @@ const ordres = [
 <section class="seccio" id="ia" aria-labelledby="ia-titol">
   <div class="bloc-ia">
     <div class="connecta">
-      <h2 class="titol-seccio" id="ia-titol">Per a la teva IA</h2>
+      <h2 class="titol-ia" id="ia-titol">Per a la teva IA</h2>
       <p class="frase">
         Amb aquestes ordres, Claude Code pot consultar les dades obertes de la Generalitat i les estadístiques de l'Idescat. Cal
         Node.js 24.
@@ -27,16 +27,16 @@ const ordres = [
       </p>
     </div>
 
-    <figure class="conversa">
-      <p class="tu">Quina comarca va tenir més morts en accidents de trànsit el 2023?</p>
+    {/* Sense xifres: la web només publica xifres calculades de dades/, i la resposta real és a
+        docs/exemples.md. */}
+    <figure class="conversa" data-apareix>
+      <p class="tu">{exempleIA.nom}</p>
       <p class="resposta">
-        El Barcelonès, amb 26 morts en 331 accidents greus. El segueixen el Vallès Oriental, amb 19,
-        i el Baix Llobregat, amb 18.
+        Claude Code busca les dades d’accidents del Departament d’Interior i et respon amb la comarca, el
+        nombre de morts, la font i la data.
       </p>
       <figcaption class="font-dada">
-        Font: <a href="https://analisi.transparenciacatalunya.cat/d/rmgc-ncpb"
-          >Departament d'Interior, Dades obertes de Catalunya</a
-        >. Dades actualitzades el 5 de desembre de 2024 i consultades el 22 de novembre de 2026. El Servei Català de Trànsit compta els morts a 30 dies en un altre conjunt, i les xifres poden ser diferents.
+        <a href={exempleIA.href}>Llegeix la resposta sencera</a>
       </figcaption>
     </figure>
   </div>
@@ -50,17 +50,24 @@ const ordres = [
   .bloc-ia {
     display: grid;
     gap: 2rem;
-    padding: 2rem 1.5rem;
-    border-radius: 28px;
-    background: var(--gov-tint);
+    padding: 1.75rem 1.25rem;
+    border-radius: var(--r-l);
+    background: var(--bg-2);
   }
 
   @media (min-width: 56.25em) {
     .bloc-ia {
       grid-template-columns: 1fr 1fr;
       gap: 3rem;
-      padding: 3rem;
+      padding: 2.5rem;
     }
+  }
+
+  .titol-ia {
+    font-size: 1.5rem;
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
   }
 
   .connecta {
@@ -79,8 +86,8 @@ const ordres = [
     gap: 0.5rem;
     margin-top: 1.5rem;
     padding: 0.75rem 0.75rem 0.75rem 1rem;
-    border-radius: 12px;
-    background: var(--bg);
+    border-radius: var(--r-s);
+    background: var(--surface);
   }
 
   @media (max-width: 29.9375em) {
@@ -113,7 +120,7 @@ const ordres = [
     padding: 0 1.125rem;
     border: 0;
     border-radius: 999px;
-    background: var(--gov);
+    background: var(--ink);
     color: #fff;
     font: inherit;
     font-size: 0.9375rem;
@@ -149,22 +156,42 @@ const ordres = [
   .tu,
   .resposta {
     padding: 0.875rem 1.125rem;
-    border-radius: 22px;
-    font-size: 1.0625rem;
+    border-radius: var(--r-m);
+    font-size: 1rem;
     line-height: 1.45;
   }
 
   .tu {
     align-self: flex-end;
     max-width: 85%;
-    background: var(--gov);
+    background: var(--ciu);
     color: #fff;
   }
 
   .resposta {
     align-self: flex-start;
     max-width: 92%;
-    background: var(--bg);
+    background: var(--surface);
     color: var(--ink);
+  }
+
+  .conversa .font-dada a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* La conversa va per torns: primer la pregunta i, quan ja hi és, la resposta. Una sola vegada,
+     quan s'hi arriba. Si el focus del teclat arriba a l'enllaç abans, es mostra de seguida. */
+  :global(.moviment) .conversa[data-apareix]:not([data-vist], :focus-within) > * {
+    opacity: 0;
+  }
+
+  :global(.moviment) .conversa[data-vist] > * {
+    animation: entra 420ms var(--ease-out) backwards;
+  }
+
+  :global(.moviment) .conversa[data-vist] > :not(.tu) {
+    animation-delay: 260ms;
   }
 </style>

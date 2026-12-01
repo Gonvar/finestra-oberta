@@ -1,6 +1,7 @@
 ---
 import type { Fet } from '../dades/portada.ts';
 
+// La portada només la mostra quan hi ha fets.
 type Props = { fets: Fet[] };
 const { fets } = Astro.props;
 
@@ -14,41 +15,28 @@ const data = new Intl.DateTimeFormat('ca', {
 
 <section class="seccio" id="cronologia" aria-labelledby="cronologia-titol">
   <h2 class="titol-seccio" id="cronologia-titol">Què ha passat</h2>
-  {
-    fets.length === 0 ? (
-      <p class="buit">
-        Encara no hi ha res publicat. Mentrestant, pots consultar les dades obertes{' '}
-        <a href="#ia">amb la teva IA</a>.
-      </p>
-    ) : (
-      <ol>
-        {fets.map((fet) => (
-          <li class="fila">
-            <time datetime={fet.data}>{data.format(new Date(fet.data))}</time>
-            <div>
-              <p class="tipus">
-                <span class:list={['punt', fet.institucio]} aria-hidden="true" />
-                {fet.tipus}
-              </p>
-              <p class="frase">{fet.frase}</p>
-              <p class="meta">
-                {fet.qui} · <a href={fet.font.url}>{fet.font.nom}</a>
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    )
-  }
+  <ol>
+    {
+      fets.map((fet) => (
+        <li class="fila">
+          <time datetime={fet.data}>{data.format(new Date(fet.data))}</time>
+          <div>
+            <p class="tipus">
+              <span class:list={['punt', fet.institucio]} aria-hidden="true" />
+              {fet.tipus}
+            </p>
+            <p class="frase">{fet.frase}</p>
+            <p class="meta">
+              {fet.qui} · <a href={fet.font.url}>{fet.font.nom}</a>
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
 </section>
 
 <style>
-  .buit {
-    margin-top: 1.5rem;
-    max-width: 36rem;
-    color: var(--ink-2);
-  }
-
   ol {
     list-style: none;
     margin: 1.5rem 0 0;

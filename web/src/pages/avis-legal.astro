@@ -1,17 +1,19 @@
 ---
 import Pagina from '../layouts/Pagina.astro';
 import '../styles/subpagines.css';
+import '../styles/pagines-text.css';
 import { REPO } from '../dades/portada';
 ---
 
 <Pagina>
   <main class="contingut" id="principal">
     <section class="capcalera" aria-labelledby="titol">
-      <h1 id="titol" class="entra">Avís legal</h1>
+      <p class="avantitol entra">Sobre el web</p>
+      <h1 id="titol" class="entra" style="--ordre: 1">Avís legal</h1>
     </section>
 
     <section class="seccio prosa" aria-labelledby="responsable">
-      <h2 class="titol-seccio" id="responsable">Qui en és responsable</h2>
+      <h2 id="responsable">Qui en és responsable</h2>
       <p>
         Finestra Oberta és un projecte independent d'Arnau González. No té cap vinculació amb el Govern, el
         Parlament, els ajuntaments ni cap altra administració.
@@ -20,7 +22,7 @@ import { REPO } from '../dades/portada';
     </section>
 
     <section class="seccio prosa" aria-labelledby="dades">
-      <h2 class="titol-seccio" id="dades">Les dades</h2>
+      <h2 id="dades">Les dades</h2>
       <p>
         Totes les dades les publiquen organismes públics, i el web les mostra amb la data i l'enllaç a la font.
         Cadascuna s'explica a <a href="/metodologia/">D'on surten les dades</a>.
@@ -37,18 +39,8 @@ import { REPO } from '../dades/portada';
     </section>
 
     <section class="seccio prosa" aria-labelledby="codi">
-      <h2 class="titol-seccio" id="codi">El codi</h2>
-      <p>
-        El codi és obert, amb llicència MIT, i és a <a href={REPO}>GitHub</a>.
-      </p>
+      <h2 id="codi">El codi</h2>
+      <p>El codi és obert, amb llicència MIT, i és a <a href={REPO}>GitHub</a>.</p>
     </section>
   </main>
 </Pagina>
-
-<style>
-  .prosa > p {
-    margin-top: 1rem;
-    max-width: 40rem;
-    color: var(--ink-2);
-  }
-</style>

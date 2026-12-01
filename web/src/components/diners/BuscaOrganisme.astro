@@ -1,0 +1,143 @@
+---
+// Tots els organismes que han adjudicat contractes, amb un camp per trobar-ne un pel nom. Sense
+// script la llista surt sencera; el camp només la filtra.
+import type { Organisme } from '../../dades/diners-vista.ts';
+import { eurosRodons, nombre } from '../../dades/institucions.ts';
+import { contractesEnText } from '../../dades/contractes.ts';
+
+type Props = { organismes: Organisme[] };
+const { organismes } = Astro.props;
+// Sense accents ni majúscules, perquè «ajuntament de lleida» trobi «Ajuntament de Lleida» i «LLEIDA».
+const pla = (text: string) =>
+  text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('ca');
+---
+
+<div class="busca">
+  <label class="titol-bloc" for="busca-organisme">Busca un organisme</label>
+  <p class="secundari" id="busca-ajuda">Un ajuntament, un departament, una universitat…</p>
+  <input
+    id="busca-organisme"
+    type="search"
+    autocomplete="off"
+    spellcheck="false"
+    aria-describedby="busca-ajuda busca-quants"
+    aria-controls="busca-llista"
+  />
+  <p class="secundari quants" id="busca-quants" role="status">
+    <span data-quants>{nombre(organismes.length)} {organismes.length === 1 ? 'resultat' : 'resultats'}</span>
+  </p>
+  <ol class="llista" id="busca-llista" tabindex="0" aria-label="Organismes, de més a menys import">
+    {
+      organismes.map((o) => (
+        <li data-text={pla(`${o.nom} ${o.ambit}`)}>
+          <p class="nom">{o.nom}</p>
+          <p class="secundari">{o.ambit}</p>
+          <p class="xifres-organisme">
+            <span>{eurosRodons(o.import)}</span>
+            <span class="secundari">{contractesEnText(o.contractes, nombre)}</span>
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  const camp = document.querySelector<HTMLInputElement>('#busca-organisme')!;
+  const files = [...document.querySelectorAll<HTMLElement>('#busca-llista > li')];
+  const quants = document.querySelector('[data-quants]')!;
+  const format = new Intl.NumberFormat('ca');
+  const pla = (text: string) =>
+    text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('ca');
+  let espera: number | undefined;
+  camp.addEventListener('input', () => {
+    // S'espera que s'acabi d'escriure perquè el lector de pantalla no llegeixi cada lletra.
+    clearTimeout(espera);
+    espera = window.setTimeout(() => {
+      const paraules = pla(camp.value).split(/\s+/).filter(Boolean);
+      let vistos = 0;
+      for (const fila of files) {
+        const hi = paraules.every((p) => fila.dataset.text!.includes(p));
+        fila.hidden = !hi;
+        if (hi) vistos++;
+      }
+      quants.textContent = `${format.format(vistos)} ${vistos === 1 ? 'resultat' : 'resultats'}`;
+    }, 250);
+  });
+</script>
+
+<style>
+  .busca {
+    display: grid;
+    margin-top: 2.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--r-l);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
+  }
+
+  .busca > .secundari:first-of-type {
+    margin-top: 0.125rem;
+  }
+
+  input {
+    width: 100%;
+    max-width: 32rem;
+    min-height: 48px;
+    margin-top: 0.75rem;
+    padding: 0.625rem 1rem;
+    border: 0;
+    border-radius: var(--r-s);
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1.5px var(--ink-3);
+    font: inherit;
+    color: var(--ink);
+  }
+
+  input:focus-visible {
+    outline: 2px solid var(--gov);
+    outline-offset: 2px;
+  }
+
+  .quants {
+    margin-top: 0.75rem;
+  }
+
+  .llista {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0 0.5rem 0 0;
+    /* Una altura que talla una fila per la meitat, perquè es vegi que la llista continua. */
+    max-height: 30rem;
+    overflow-y: auto;
+  }
+
+  .llista:focus-visible {
+    outline: 2px solid var(--gov);
+    outline-offset: 3px;
+  }
+
+  .llista > li {
+    padding: 0.875rem 0;
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .llista > li[hidden] {
+    display: none;
+  }
+
+  .nom {
+    font-weight: 500;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .xifres-organisme {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1rem;
+    margin-top: 0.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

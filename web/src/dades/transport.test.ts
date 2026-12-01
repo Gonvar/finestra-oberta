@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   avui,
+  de,
   momentDe,
   nomDia,
   percentatge,
@@ -63,6 +64,23 @@ test('sense trens no hi ha percentatge, i no és un zero', () => {
 test('les dates i les hores són les de Catalunya', () => {
   assert.equal(nomDia('2026-11-23'), '23 de novembre');
   assert.equal(momentDe('2026-11-23T23:20:00Z'), 'el 24 de novembre a les 00.20');
+});
+
+test('davant d’un dia que comença amb vocal, l’article s’apostrofa', () => {
+  assert.equal(momentDe('2026-12-01T08:05:00Z'), 'l’1 de desembre a les 09.05');
+  assert.equal(momentDe('2026-12-11T08:05:00Z'), 'l’11 de desembre a les 09.05');
+  assert.equal(momentDe('2026-12-10T08:05:00Z'), 'el 10 de desembre a les 09.05');
+});
+
+test('«de» s’apostrofa davant dels nombres que es llegeixen amb vocal', () => {
+  assert.equal(de(1), 'd’1');
+  assert.equal(de(11), 'd’11');
+  assert.equal(de(11_500), 'd’11.500');
+  assert.equal(de(1_200_000), 'd’1.200.000');
+  assert.equal(de(10), 'de 10');
+  assert.equal(de(131), 'de 131');
+  assert.equal(de(1_146), 'de 1.146');
+  assert.equal(de(111), 'de 111');
 });
 
 test('avui és el dia a Catalunya', () => {

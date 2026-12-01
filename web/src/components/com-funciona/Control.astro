@@ -1,0 +1,385 @@
+---
+// Qui controla qui: el que el Parlament fa amb el Govern i el que el Govern fa amb el Parlament, i les
+// xifres de cada eina, comptades dels punts del Ple que publica el Parlament.
+// En entrar a la vista, primer es dibuixa la fletxa del Parlament i s'encén el que fa, i després la del
+// Govern, que va en sentit contrari: és l'ordre en què es llegeix la relació.
+import { dia, nombre } from '../../dades/institucions.ts';
+import { control } from '../../dades/com-funciona.ts';
+import { ESTATUT, terme } from './termes.ts';
+
+const eines = [
+  { n: control.preguntes, nom: 'preguntes', terme: terme('pregunta') },
+  { n: control.interpellacions, nom: 'interpel·lacions', terme: terme('interpellacio') },
+  { n: control.mocions, nom: 'mocions votades', terme: terme('mocio') },
+];
+// El color és el de qui fa la norma: les lleis, el Parlament; els decrets llei, el Govern.
+const normes = [
+  { n: control.lleis, nom: 'lleis', terme: terme('llei'), color: 'par' },
+  { n: control.decretsLlei, nom: 'decrets llei', terme: terme('decret-llei'), color: 'gov' },
+];
+---
+
+<div class="relacio" data-apareix>
+  <div class="institucio c-par">
+    <span class="qui-es"><span class="punt" aria-hidden="true"></span>Parlament</span>
+    <span class="qui">Els diputats i les diputades</span>
+  </div>
+
+  <div class="sentits">
+    <div class="sentit c-par">
+      <span class="fletxa baixa" aria-hidden="true"></span>
+      <div>
+        <p class="qui-fa">El Parlament</p>
+        <ul>
+          <li>tria el president o la presidenta</li>
+          <li>aprova les lleis i el pressupost</li>
+          <li>fa preguntes al Govern i el pot fer cessar</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sentit c-gov">
+      <span class="fletxa puja" aria-hidden="true"></span>
+      <div>
+        <p class="qui-fa">El Govern</p>
+        <ul>
+          <li>proposa lleis i prepara el pressupost</li>
+          <li>fa decrets llei, que el Parlament ha de convalidar</li>
+          <li>el president o la presidenta pot avançar les eleccions al Parlament</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="institucio c-gov">
+    <span class="qui-es"><span class="punt" aria-hidden="true"></span>Govern</span>
+    <span class="qui">El president o la presidenta i els consellers</span>
+  </div>
+</div>
+<p class="font-dada">
+  Ho diu l’<a href={ESTATUT}>Estatut d’autonomia</a>, articles 55, 62, 64, 67, 74, 75 i 212.
+</p>
+
+<h3 class="titol-bloc subtitol">Les eines de control, al Ple</h3>
+<p class="secundari">
+  En les {nombre(control.sessions)} sessions del Ple d’aquesta legislatura, des del {dia(control.desDe)}:
+</p>
+<ul class="xifres-cf">
+  {
+    eines.map((e) => (
+      <li class="targeta c-par">
+        <span class="valor" data-compta>{nombre(e.n)}</span>
+        <span class="nom">{e.nom}</span>
+        <span class="que">{e.terme.definicio}</span>
+      </li>
+    ))
+  }
+</ul>
+<p class="font-dada">
+  Comptades pel tipus que diu el títol de cada punt de l’ordre del dia. Cada una es compta una vegada, encara que
+  s’ajorni i torni a sortir. Font: <a href={control.font.url}>sessions del Ple del Parlament</a>, consultades el {
+    dia(control.font.dia)
+  }.
+</p>
+
+<h3 class="titol-bloc subtitol">Les normes publicades</h3>
+<p class="secundari">
+  Al Diari Oficial de la Generalitat de Catalunya (DOGC), des del {dia(control.desDe)}:
+</p>
+<ul class="xifres-cf dues">
+  {
+    normes.map((e) => (
+      <li class={`targeta c-${e.color}`}>
+        <span class="valor" data-compta>{nombre(e.n)}</span>
+        <span class="nom">{e.nom}</span>
+        <span class="que">{e.terme.definicio}</span>
+      </li>
+    ))
+  }
+</ul>
+<p class="font-dada">
+  Font: <a href={control.fontNormes.url}>normativa del DOGC</a>, actualitzades el {dia(control.fontNormes.dia)}.
+</p>
+<p class="mes"><a class="boto c-par" href="/parlament/decisions/">Què ha decidit el Parlament</a></p>
+
+<style>
+  .relacio {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+
+  .institucio {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1.125rem 1.25rem;
+    border-radius: var(--r-l);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
+  }
+
+  .qui-es {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .punt {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 999px;
+    background: var(--color);
+  }
+
+  .qui {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  .sentits {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
+  }
+
+  .sentit {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+
+  .qui-fa {
+    font-weight: 650;
+  }
+
+  .sentit ul {
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.25rem;
+    color: var(--ink-2);
+  }
+
+  /* La fletxa: una línia del color de qui actua amb la punta cap a qui rep. */
+  .fletxa {
+    position: relative;
+    justify-self: center;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--color);
+    margin: 0.375rem 0;
+  }
+
+  .fletxa.baixa {
+    transform-origin: top;
+  }
+
+  .fletxa.puja {
+    transform-origin: bottom;
+  }
+
+  .fletxa::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-right: 2px solid var(--color);
+    border-bottom: 2px solid var(--color);
+  }
+
+  .fletxa.baixa::after {
+    bottom: 1px;
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  .fletxa.puja::after {
+    top: 1px;
+    transform: translateX(-50%) rotate(-135deg);
+  }
+
+  .relacio + .font-dada {
+    margin-top: 1.25rem;
+  }
+
+  .subtitol {
+    margin-top: 3rem;
+  }
+
+  .subtitol + .secundari {
+    margin-top: 0.375rem;
+  }
+
+  .xifres-cf {
+    list-style: none;
+    margin: 1.25rem 0 0.75rem;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .xifres-cf li {
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+  }
+
+  .valor {
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color);
+  }
+
+  .nom {
+    font-weight: 650;
+    font-size: 1.0625rem;
+  }
+
+  .que {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  .mes {
+    margin-top: 1.5rem;
+  }
+
+  @container (min-width: 38em) {
+    .xifres-cf {
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    }
+  }
+
+  /* Prou ample: el Parlament a l'esquerra, el Govern a la dreta, i les fletxes en horitzontal. */
+  @container (min-width: 58em) {
+    .relacio {
+      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 15rem);
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .institucio {
+      padding: 1.5rem;
+      min-height: 9rem;
+      align-content: center;
+    }
+
+    .sentits {
+      gap: 1.5rem;
+    }
+
+    .sentit {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1rem auto;
+      gap: 0.5rem;
+    }
+
+    .fletxa {
+      justify-self: stretch;
+      align-self: center;
+      width: auto;
+      height: 2px;
+      margin: 0 0.25rem;
+    }
+
+    .fletxa.baixa {
+      transform-origin: left;
+    }
+
+    .fletxa.puja {
+      transform-origin: right;
+    }
+
+    .fletxa.baixa::after {
+      left: auto;
+      right: 1px;
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%) rotate(-45deg);
+    }
+
+    .fletxa.puja::after {
+      left: 1px;
+      top: 50%;
+      transform: translateY(-50%) rotate(135deg);
+    }
+
+    .sentit.c-gov {
+      text-align: right;
+    }
+  }
+
+  /* La relació s'explica en dos temps: la fletxa del Parlament es dibuixa (260 ms) i el que fa s'encén
+     línia a línia; la del Govern comença quan la primera gairebé ha acabat. Tot acaba en uns 660 ms. Els
+     estats d'abans només existeixen amb .moviment: sense, tot hi és des del principi. */
+  .fletxa {
+    transition: transform 260ms var(--ease-out);
+  }
+
+  .sentit li,
+  .qui-fa {
+    transition:
+      opacity 260ms var(--ease-out),
+      transform 260ms var(--ease-out);
+  }
+
+  .sentit.c-gov .fletxa {
+    transition-delay: 220ms;
+  }
+
+  .sentit.c-par .qui-fa {
+    transition-delay: 60ms;
+  }
+
+  .sentit.c-par li:nth-child(1) {
+    transition-delay: 100ms;
+  }
+
+  .sentit.c-par li:nth-child(2) {
+    transition-delay: 140ms;
+  }
+
+  .sentit.c-par li:nth-child(3) {
+    transition-delay: 170ms;
+  }
+
+  .sentit.c-gov .qui-fa {
+    transition-delay: 280ms;
+  }
+
+  .sentit.c-gov li:nth-child(1) {
+    transition-delay: 320ms;
+  }
+
+  .sentit.c-gov li:nth-child(2) {
+    transition-delay: 360ms;
+  }
+
+  .sentit.c-gov li:nth-child(3) {
+    transition-delay: 390ms;
+  }
+
+  :global(.moviment) .relacio:not([data-vist]) .fletxa {
+    transform: scaleY(0);
+  }
+
+  :global(.moviment) .relacio:not([data-vist]) :is(.sentit li, .qui-fa) {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  @container (min-width: 58em) {
+    :global(.moviment) .relacio:not([data-vist]) .fletxa {
+      transform: scaleX(0);
+    }
+  }
+</style>

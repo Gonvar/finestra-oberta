@@ -1,6 +1,8 @@
 ---
 import Pagina from '../../layouts/Pagina.astro';
 import '../../styles/subpagines.css';
+import Ple from '../../components/municipis/Ple.astro';
+import Resultats from '../../components/municipis/Resultats.astro';
 import { dia, eurosRodons, nombre, slug } from '../../dades/institucions.ts';
 import {
   ajuntaments,
@@ -15,6 +17,7 @@ import {
   type IdIndicador,
   type Municipi,
 } from '../../dades/municipis.ts';
+import { alcaldia } from '../../dades/municipis-vista.ts';
 
 export function getStaticPaths() {
   return municipis.map((municipi) => ({ params: { municipi: slug(municipi.nom) }, props: { municipi } }));
@@ -37,12 +40,12 @@ const qui: Fila[] = [
     quan: any('f184'),
   },
   { valor: pct(percentatge(v.f73, v.f74)), que: "Van néixer a l'estranger", quan: any('f73') },
-  {
-    valor: pct(percentatge(v.f92, v.f96)),
-    que: 'Saben parlar català, de 2 anys en amunt',
-    quan: `cens del ${any('f92')}, l'últim que ho diu per a cada municipi`,
-  },
 ];
+const llengua: Fila = {
+  valor: pct(percentatge(v.f92, v.f96)),
+  que: 'Saben parlar català, de 2 anys en amunt',
+  quan: `cens del ${any('f92')}, l'últim que ho diu per a cada municipi`,
+};
 const feina: Fila[] = [
   {
     valor: v.f242 === null ? null : nombre(Math.round(v.f242)),
@@ -62,30 +65,134 @@ const feina: Fila[] = [
 ];
 const obertes = llistesObertes(m.candidatures);
 const vots = m.candidatures.reduce((n, c) => n + c.vots, 0);
-// Si l'Idescat no dona una participació, es diu, igual per a tots els municipis.
-const participacio = (valor: number | null, eleccions: string) =>
-  valor === null
-    ? `L'Idescat no dona quanta gent hi va votar a ${eleccions}.`
-    : `A ${eleccions}, hi va votar el ${decimal(valor)} % del cens.`;
 const ple = m.ple;
+const alcalde = alcaldia(ple);
+const fontIdescat = `${indicadors.url}?id=${m.codi}`;
 ---
 
 <Pagina>
   <main class="contingut" id="principal">
+    <nav class="molles entra" aria-label="Ruta">
+      <ol>
+        <li><a href="/municipis/">Municipis</a></li>
+        <li><span aria-current="page">{m.nom}</span></li>
+      </ol>
+    </nav>
+
     <section class="capcalera" aria-labelledby="titol">
-      <p class="etiqueta entra"><a href="/municipis"><span class="punt dad" aria-hidden="true"></span>Municipis</a></p>
       <h1 id="titol" class="entra" style="--ordre: 1">{m.nom}</h1>
-      <p class="entradeta entra" style="--ordre: 2">{m.comarca}, província de {m.provincia}.</p>
+      <p class="entradeta entra" style="--ordre: 2">
+        {m.comarca}, província de {m.provincia}.
+        {v.f171 !== null && ` ${nombre(v.f171)} habitants el ${any('f171')}.`}
+      </p>
+      <p class="font-dada entra" style="--ordre: 2">
+        Fonts: nom, <a href={mapa.condicions}>ICGC</a>, consultades el {dia(mapa.data_consulta)}; comarca i
+        província, <a href={ajuntaments.url_municipis}>registre d'ens locals</a>, actualitzades el {
+          dia(ajuntaments.data_municipis)
+        }; habitants, <a href={fontIdescat}>Idescat</a>.
+      </p>
+    </section>
+
+    <section class="seccio" aria-labelledby="governa-titol">
+      <h2 class="titol-seccio" id="governa-titol">Qui governa {m.nom}</h2>
+
+      <div class="governa">
+        <div class="alcaldia targeta entra" style="--ordre: 3">
+          {
+            alcalde === null ? (
+              <>
+                <p class="avantitol c-mun">Alcaldia</p>
+                <p class="sense-alcaldia">El registre no diu qui té l'alcaldia d'aquest ajuntament.</p>
+              </>
+            ) : (
+              <>
+                <p class="avantitol c-mun">{alcalde.carrec}</p>
+                <p class="persona-nom">{alcalde.nom ?? 'Sense nom al registre'}</p>
+                <p class="secundari">{alcalde.partit ?? 'Sense partit al registre'}</p>
+              </>
+            )
+          }
+          <p class="que-fa">
+            Presideix el ple i dirigeix el govern de l'ajuntament.{' '}
+            <a href="/municipis/#com-es-tria">Com es tria</a>
+          </p>
+        </div>
+
+        <div class="ple-bloc entra" style="--ordre: 4">
+          <h3 class="titol-bloc">El ple</h3>
+          <p class="secundari">
+            Tots els regidors i regidores. Hi voten les decisions principals, com el pressupost.
+          </p>
+          <Ple ple={ple} alcaldia={alcalde} />
+        </div>
+      </div>
+
+      <details class="persones">
+        <summary>{ple.length === 1 ? 'La persona del ple' : `Les ${nombre(ple.length)} persones del ple`}</summary>
+        <ul class="llista-ple">
+          {
+            ple.map((p) => (
+              <li>
+                <span class="persona">{p.nom ?? 'Sense nom al registre'}</span>
+                <span class="secundari">{[p.carrec, p.partit].filter((x) => x !== null).join(' · ')}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="secundari">En l'ordre del registre, amb els noms i els càrrecs tal com hi són escrits.</p>
+      </details>
+
       <p class="font-dada">
-        Nom: <a href={mapa.condicions}>ICGC</a>. Comarca i província: <a href={ajuntaments.url_municipis}>registre d'ens locals</a>, {dia(ajuntaments.data_municipis)}.
+        Font: <a href={ajuntaments.url}>composició dels plens</a>, actualitzades el {dia(ajuntaments.data_dades)}.
+        {
+          m.web !== null && (
+            <>
+              {' '}
+              Web de l'ajuntament: <a href={enllacWeb(m.web)}>{m.web.replace(/^https?:\/\//, '')}</a>.
+            </>
+          )
+        }
+      </p>
+    </section>
+
+    <section class="seccio" aria-labelledby="vots-titol">
+      <h2 class="titol-seccio" id="vots-titol">Com es va votar el {eleccions.any}</h2>
+      <p class="entradeta">
+        {
+          v.f149 === null
+            ? "L'Idescat no dona quanta gent hi va votar."
+            : `Hi va votar el ${decimal(v.f149)} % de les persones que hi podien votar.`
+        }
+      </p>
+      {
+        obertes && (
+          <p class="obertes">
+            Aquí es vota amb <strong>llistes obertes</strong>: cada persona pot triar candidats de llistes diferents. Per
+            això els vots i els percentatges no sumen el total de votants.
+          </p>
+        )
+      }
+      <p class="secundari ordre">Les candidatures, de més a menys vots, en l'ordre de la font.</p>
+      <Resultats candidatures={m.candidatures} />
+      <p class="font-dada">
+        Font: <a href={eleccions.url}>vots de les eleccions municipals</a>, Generalitat de Catalunya, actualitzades el {
+          dia(eleccions.data_dades)
+        }.
+        {!obertes && ` En total, ${nombre(vots)} vots a candidatures.`} La participació és de l'Idescat, <a
+          href={fontIdescat}>El municipi en xifres</a
+        >.
+        {
+          v.f254 !== null &&
+            ` A les eleccions al Parlament del ${any('f254')}, hi va votar el ${decimal(v.f254)} % de les persones que hi podien votar.`
+        }
       </p>
     </section>
 
     <section class="seccio" aria-labelledby="qui-titol">
       <h2 class="titol-seccio" id="qui-titol">Qui hi viu</h2>
-      <dl class="xifres">
+      <dl class="xifres c-mun">
         {
-          qui.map((f) => (
+          [...qui, llengua].map((f) => (
             <div>
               <dt class="que">{f.que}</dt>
               <dd class="valor">{f.valor ?? <span class="sense">Sense dada</span>}</dd>
@@ -95,14 +202,14 @@ const ple = m.ple;
         }
       </dl>
       <p class="font-dada">
-        Font: <a href={`${indicadors.url}?id=${m.codi}`}>Idescat, El municipi en xifres</a>. «Sense dada» vol dir que
-        l'Idescat no la publica per a aquest municipi.
+        Font: <a href={fontIdescat}>Idescat, El municipi en xifres</a>. «Sense dada» vol dir que l'Idescat no la publica
+        per a aquest municipi.
       </p>
     </section>
 
     <section class="seccio" aria-labelledby="feina-titol">
       <h2 class="titol-seccio" id="feina-titol">Feina i diners</h2>
-      <dl class="xifres">
+      <dl class="xifres c-mun">
         {
           feina.map((f) => (
             <div>
@@ -114,80 +221,209 @@ const ple = m.ple;
         }
       </dl>
       <p class="font-dada">
-        Font: <a href={`${indicadors.url}?id=${m.codi}`}>Idescat, El municipi en xifres</a>.
+        Font: <a href={fontIdescat}>Idescat, El municipi en xifres</a>.
       </p>
     </section>
 
-    <section class="seccio" aria-labelledby="ple-titol">
-      <h2 class="titol-seccio" id="ple-titol">Qui forma l'ajuntament</h2>
-      <p class="secundari">{ple.length} {ple.length === 1 ? 'persona' : 'persones'} al ple, en l'ordre del registre.</p>
-      <ul class="files">
-        {
-          ple.map((p) => (
-            <li class="persona">
-              <span class="titol-bloc">{p.nom ?? 'Sense nom al registre'}</span>
-              <span class="secundari">{[p.carrec, p.partit].filter((x) => x !== null).join(' · ')}</span>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="font-dada">
-        Font: <a href={ajuntaments.url}>composició dels plens</a>, {dia(ajuntaments.data_dades)}.
-        {m.web !== null && <> Web de l'ajuntament: <a href={enllacWeb(m.web)}>{m.web.replace(/^https?:\/\//, '')}</a>.</>}
-      </p>
-    </section>
-
-    <section class="seccio" aria-labelledby="vots-titol">
-      <h2 class="titol-seccio" id="vots-titol">Com es va votar a les municipals del {eleccions.any}</h2>
-      <ol class="files">
-        {
-          m.candidatures.map((c) => (
-            <li class="candidatura">
-              <span class="titol-bloc">{c.sigles}</span>
-              <span class="xifra">{decimal(c.percentatge)} %</span>
-              <span class="barra" style={`--part: ${c.percentatge / 100}`} aria-hidden="true" />
-              <span class="secundari">
-                {nombre(c.vots)} vots · {c.regidors} {c.regidors === 1 ? 'regidor' : 'regidors'}
-              </span>
-            </li>
-          ))
-        }
-      </ol>
-      {
-        obertes && (
-          <p class="secundari participacio">
-            Aquí es vota amb llistes obertes, com a tots els municipis amb 5 regidors o menys: cada persona pot triar
-            candidats de llistes diferents. Per això els vots i els percentatges no sumen el total de votants.
-          </p>
-        )
-      }
-      <p class="secundari participacio">
-        {participacio(v.f149, `aquestes municipals`)}
-        {` ${participacio(v.f254, `les eleccions al Parlament del ${any('f254')}`)}`}
-      </p>
-      <p class="font-dada">
-        Font: <a href={eleccions.url}>vots de les eleccions municipals</a>, Generalitat de Catalunya, {dia(eleccions.data_dades)}.
-        {!obertes && `En total, ${nombre(vots)} vots a candidatures.`} La participació és de l'Idescat.
-      </p>
-    </section>
+    <p class="seccio altres">
+      <a class="boto c-mun" href="/municipis/">Busca un altre municipi</a>
+    </p>
   </main>
 </Pagina>
 
 <style>
-  .punt.dad {
-    background: var(--dad);
+  /* On ets: la secció i aquest municipi, com a les fitxes del Govern i del Parlament. */
+  .molles {
+    padding-top: 1.25rem;
   }
 
-  .etiqueta a {
+  .molles ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.9375rem;
+    color: var(--ink-3);
+  }
+
+  .molles li + li::before {
+    content: '/';
+    margin: 0 0.625rem;
+    color: var(--ink-3);
+  }
+
+  .molles a {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
     min-height: 44px;
-    color: inherit;
+    font-weight: 600;
   }
 
-  .xifres {
-    margin-bottom: 0;
+  .molles + .capcalera {
+    padding-top: 0.5rem;
+  }
+
+  .governa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 1.5rem;
+    margin-top: 2rem;
+    align-items: flex-start;
+  }
+
+  .alcaldia {
+    flex: 1 1 16rem;
+  }
+
+  .ple-bloc {
+    flex: 3 1 32rem;
+    min-width: 0;
+  }
+
+  .alcaldia {
+    display: grid;
+    gap: 0.375rem;
+    align-content: start;
+  }
+
+  .persona-nom {
+    margin-top: 0.5rem;
+    font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+    font-weight: 650;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+
+  .sense-alcaldia {
+    margin-top: 0.5rem;
+    font-size: 1.125rem;
+    color: var(--ink-2);
+  }
+
+  .que-fa {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    box-shadow: inset 0 1px 0 var(--hair);
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .ple-bloc {
+    padding: 1.5rem;
+    border-radius: var(--r-l);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
+  }
+
+  .ple-bloc > .secundari {
+    margin: 0.25rem 0 1.5rem;
+  }
+
+  .persones {
+    margin-top: 1.25rem;
+    border-radius: var(--r-l);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
+  }
+
+  .persones > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 44px;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .persones > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Un signe que gira en obrir-se: diu que s'hi pot fer clic sense cap fletxa. */
+  .persones > summary::after {
+    content: '+';
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: var(--mun-tint);
+    color: var(--mun);
+    font-size: 1.25rem;
+    line-height: 1;
+    transition: transform var(--t-bloc) var(--ease-out);
+  }
+
+  .persones[open] > summary::after {
+    transform: rotate(45deg);
+  }
+
+  .persones > :not(summary) {
+    padding: 0 1.5rem;
+  }
+
+  .persones > :last-child {
+    padding-bottom: 1.25rem;
+  }
+
+  .llista-ple {
+    list-style: none;
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+
+  @media (min-width: 40em) {
+    .llista-ple {
+      grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+      column-gap: 1.5rem;
+    }
+  }
+
+  .llista-ple li {
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.625rem 0;
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .persona {
+    font-weight: 600;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .llista-ple + .secundari {
+    padding-top: 0.75rem;
+  }
+
+  .seccio > .font-dada {
+    margin-top: 1.5rem;
+  }
+
+  .seccio > .entradeta {
+    margin-top: 1rem;
+  }
+
+  .obertes {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--r-m);
+    background: var(--mun-tint);
+    max-width: 40rem;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .ordre {
+    margin-top: 1.5rem;
   }
 
   .xifres > div {
@@ -201,10 +437,6 @@ const ple = m.ple;
 
   .xifres dt {
     order: 2;
-    margin-top: 0.5rem;
-    font-size: 0.9375rem;
-    line-height: 1.4;
-    color: var(--ink-2);
   }
 
   .xifres .valor {
@@ -216,6 +448,11 @@ const ple = m.ple;
     margin-top: 0.25rem;
   }
 
+  /* Tantes columnes com hi caben, perquè amb el text ampliat cap xifra quedi tallada. */
+  .xifres {
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  }
+
   .sense {
     font-size: 1.1875rem;
     font-weight: 400;
@@ -223,49 +460,8 @@ const ple = m.ple;
     color: var(--ink-3);
   }
 
-  .seccio > .font-dada {
-    margin-top: 1.5rem;
-  }
-
-  .persona {
+  .altres {
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .candidatura {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.25rem 1rem;
-    align-items: baseline;
-  }
-
-  .candidatura .xifra {
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-  }
-
-  .candidatura .barra {
-    grid-column: 1 / -1;
-    height: 0.375rem;
-    border-radius: 999px;
-    background: var(--bg-2);
-    overflow: hidden;
-  }
-
-  .candidatura .barra::after {
-    content: '';
-    display: block;
-    width: calc(var(--part) * 100%);
-    height: 100%;
-    background: var(--ink-3);
-  }
-
-  .candidatura .secundari {
-    grid-column: 1 / -1;
-  }
-
-  .participacio {
-    margin-top: 1.5rem;
+    justify-content: center;
   }
 </style>

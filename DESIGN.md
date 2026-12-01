@@ -1,25 +1,24 @@
 # Finestra Oberta · Sistema de disseny
 
-Versió 1.1 · 22 de novembre de 2026
+Versió 2.0 · 30 de novembre de 2026
 
-La direcció es diu **Silenci**, amb la paleta **Institucions**. La referència visual és la [portada de mostra](https://claude.ai/artifact/D7dvtutK1o8NQe3rFGamq9), feta amb dades reals.
-
-Aquest document és la font de veritat per a tota la interfície de la web. Quan una decisió no hi surti, segueix els principis i pregunta abans d'inventar-ne una de nova.
+Aquest document descriu la web tal com és al codi i és la norma per als canvis que vinguin. Els tokens són a [web/src/styles/global.css](web/src/styles/global.css). Si el document i el codi no diuen el mateix, un dels dos està malament, i es corregeix a la mateixa pull request. Els desajustos que ja hi són es llisten a «Pendent» (§7). Quan una decisió no hi surti, segueix els principis i pregunta abans d'inventar-ne una de nova.
 
 ## 1. Principis
 
-0. **Qualsevol persona ho entén tot.** La informació de l'Administració ha de ser accessible, senzilla, propera i visual per a tothom. El model és [GOV.UK](https://www.gov.uk/guidance/government-design-principles): text clar, pàgines senzilles i només el que és útil. És la decisió de qui porta el projecte, perquè una web que només entén qui ja sap com funciona l'Administració no obre cap finestra. Aquest principi mana per damunt dels altres, excepte la font (principi 2), la neutralitat (§4 i [NEUTRALITAT.md](NEUTRALITAT.md)) i l'accessibilitat (§5). Vol dir:
-   - **Comença pel que la gent vol saber**, no pas per com s'organitza l'Administració. Una pàgina respon una pregunta («Què ha aprovat el Govern aquesta setmana?»).
-   - **Si un terme oficial és imprescindible** («lectura única», «moció»), s'explica la primera vegada que surt.
-   - **Frases d'unes 20 paraules com a molt**, perquè a partir d'aquí costen d'entendre a la primera, i un paràgraf per idea.
-   - **Visual quan ajuda a entendre**: una barra per a una proporció, una xifra gran per a un total, una línia de temps per a un tràmit. Mai un gràfic que no respongui cap pregunta (§6).
-   - **Treu tot el que no calgui.** Cada text, cada xifra i cada enllaç s'ha de guanyar el lloc. La font i la data d'una dada sempre se'l guanyen.
-1. **Entendre-ho d'un cop d'ull.** Primer la decisió o la xifra; el detall, a sota. Qualsevol persona, sense saber com funciona l'Administració, ha d'entendre què ha passat.
-2. **La font, sempre a la vista.** Cada dada diu d'on ve i de quan és. Una dada sense font no es publica.
-3. **Elegant vol dir silenciós.** Molt d'aire, tipografia gran i poques peces. El color té un significat (§2.1) i no decora.
-4. **Res que sembli fet per IA.** La web ha de semblar feta per algú amb criteri. La llista de coses que no es fan és a §6.
-5. **Per a tothom.** WCAG 2.2 AA com a mínim, el mòbil primer i controls nadius.
-6. **Feta també per a la IA.** Cada secció té el seu servidor MCP, i la web explica com connectar-lo.
+0. **Qualsevol persona ho entén tot.** La informació de l'Administració ha de ser accessible, senzilla, propera i visual per a tothom. El model és [GOV.UK](https://www.gov.uk/guidance/government-design-principles): text clar, pàgines senzilles i només el que és útil. Aquest principi mana per damunt dels altres, excepte la font (principi 2), la neutralitat (principi 3) i l'accessibilitat (§5). Vol dir:
+   - **Primer la resposta.** Cada pàgina respon la pregunta que es fa una persona, no pas com s'organitza l'Administració: «Quins ajuts pots demanar ara», «On van els diners de la Generalitat». La xifra o la decisió, a dalt; el detall, a sota.
+   - **Cada terme oficial s'explica** on surt, amb un «Què vol dir…?» (§3).
+   - **Frases d'unes 20 paraules com a molt** i un paràgraf per idea.
+   - **Visual quan ajuda a entendre**: una barra per a una proporció, una xifra gran per a un total, uns passos per a un procés. Mai un gràfic que no respongui cap pregunta.
+   - **Treu tot el que no calgui.** Cada text, cada xifra i cada enllaç s'ha de guanyar el lloc. La font i la data sempre se'l guanyen.
+1. **El color vol dir una institució.** Cada color diu de qui és el que mires, a tota la web, i no decora (§2.1).
+2. **Cada xifra porta la font i la data.** Una dada sense font no es publica.
+3. **Neutralitat.** Ordre, colors i textos segueixen [NEUTRALITAT.md](NEUTRALITAT.md): cap tria de disseny no afavoreix ningú.
+4. **El moviment explica, una vegada.** Només es mou el que ajuda a entendre un ordre o una mida, i res no fa esperar (§2.4).
+5. **Per a tothom.** WCAG 2.2 AA com a mínim, el mòbil primer i controls nadius (§5).
+6. **Res que sembli fet per IA.** La web ha de semblar feta per algú amb criteri (§6).
+7. **Feta també per a la IA.** Cada secció té el seu servidor MCP, i la portada explica com connectar-lo.
 
 ### 1.1 Què mira cada revisió
 
@@ -31,139 +30,256 @@ Tota revisió d'una pull request que toca la web, també el `/code-review`, es p
 4. El que és visual ajuda a entendre una dada?
 5. Funciona al mòbil, amb el teclat, amb un lector de pantalla i amb el text ampliat al 200 %, i compleix §5?
 
-Si alguna resposta és que no, la pull request es corregeix abans d'entrar.
+La pregunta 4 inclou el moviment i els gràfics (§2.4 i §3, Gràfics). La 5 inclou el moviment reduït i la pàgina sense JavaScript. Si alguna resposta és que no, la pull request es corregeix abans d'entrar.
 
 ## 2. Tokens
 
 ### 2.1 Color
 
-Cada institució té un color, i **només un**. Aquest color identifica la secció a tota la web: als blocs de la portada, als punts de la cronologia, a les etiquetes i als enllaços de la secció.
+Hi ha cinc colors amb significat, cadascun amb un tint per als fons suaus. Una classe `.c-gov`, `.c-par`, `.c-mun`, `.c-dad` o `.c-ciu` posa `--color` i `--tint`, i les peces de §3 en fan servir. Sense classe, fan servir la tinta.
 
-| Token        | Hex       | Ús                                                                         | Contrast                                     |
-| ------------ | --------- | -------------------------------------------------------------------------- | -------------------------------------------- |
-| `--gov`      | `#1F5BD8` | Govern. També és l'accent general: enllaços, focus, botons de la IA        | 5,92:1 amb blanc · 5,32:1 sobre `--gov-tint` |
-| `--gov-tint` | `#EEF3FD` | Fons suau de la secció Govern i del bloc «Per a la teva IA»                | decoratiu                                    |
-| `--par`      | `#A3192F` | Parlament                                                                  | 7,67:1 amb blanc · 6,83:1 sobre `--par-tint` |
-| `--par-tint` | `#FBEFEF` | Fons suau de la secció Parlament                                           | decoratiu                                    |
-| `--dad`      | `#0E7A59` | Dades i estadística                                                        | 5,32:1 amb blanc · 4,81:1 sobre `--dad-tint` |
-| `--dad-tint` | `#EBF6F1` | Fons suau de la secció Dades                                               | decoratiu                                    |
-| `--ink`      | `#1D1D1F` | Text principal i botó principal                                            | 16,83:1 sobre blanc                          |
-| `--ink-2`    | `#424245` | Text secundari                                                             | 10,01:1 sobre blanc                          |
-| `--ink-3`    | `#6E6E73` | Dates, fonts i metadades. **Mai** sobre `--bg-2` en text de menys de 18 px | 5,07:1 sobre blanc · 4,66:1 sobre `--bg-2`   |
-| `--bg`       | `#FFFFFF` | Fons de la pàgina                                                          | —                                            |
-| `--bg-2`     | `#F5F5F7` | Cercador, xips, superfícies secundàries                                    | —                                            |
-| `--hair`     | `#E8E8ED` | Línies que separen files                                                   | decoratiu                                    |
+| Token   | Hex       | Vol dir                                                                                                     | Tint         | Hex       |
+| ------- | --------- | ----------------------------------------------------------------------------------------------------------- | ------------ | --------- |
+| `--gov` | `#1F5BD8` | Govern de la Generalitat                                                                                    | `--gov-tint` | `#EAF0FC` |
+| `--par` | `#A3192F` | Parlament                                                                                                   | `--par-tint` | `#FBECEE` |
+| `--mun` | `#94540A` | Municipis i ajuntaments                                                                                     | `--mun-tint` | `#FAF1E3` |
+| `--dad` | `#0E7A59` | Diners i dades: pressupost, contractes, totes les dades                                                     | `--dad-tint` | `#E6F4EE` |
+| `--ciu` | `#6A3FD1` | La ciutadania: tu, el teu vot i els serveis per a la gent («Com funciona», ajuts, feina pública, transport) | `--ciu-tint` | `#F0EBFC` |
 
-Regles:
+| Token       | Hex       | Ús                                                      |
+| ----------- | --------- | ------------------------------------------------------- |
+| `--ink`     | `#14161F` | Text principal, enllaços, botó principal                |
+| `--ink-2`   | `#3D4150` | Text secundari, entradetes, enllaços de la navegació    |
+| `--ink-3`   | `#5F6475` | Dates, fonts i metadades                                |
+| `--bg`      | `#FBFAF7` | Fons de la pàgina (i `theme-color`)                     |
+| `--bg-2`    | `#F1EFE9` | Peu, xips, fons de les barres, superfícies secundàries  |
+| `--surface` | `#FFFFFF` | Targetes, xifres, marcs dels gràfics                    |
+| `--hair`    | `#E6E3DA` | Línies que separen files. Decoratiu: no fa de límit sol |
 
-- **El color ocupa espai només en blocs sencers**: els tres blocs de les institucions de la portada i, dins de cada secció, la seva capçalera. A la resta, el color de la institució apareix com a punt, etiqueta o enllaç, mai com a fons de targetes.
-- **El text sobre color és sempre blanc**, i només sobre `--gov`, `--par` o `--dad`.
-- **No hi ha cap altre color de marca.** No s'hi afegeixen grocs, taronges ni degradats. Per als estats d'error, d'avís i d'èxit es fan servir tons semàntics a part, que no es confonguin amb cap institució.
-- **Els colors dels grups parlamentaris són dades, no marca.** Són els que fa servir el mapa d'escons del Parlament i només identifiquen cada grup: als seients de l'hemicicle, al punt de la llegenda, a la barra que en mostra la part de la cambra i al títol de cada grup. No es fan servir per a res més, ni com a fons, i sempre van amb el nom del grup al costat.
-- **El color mai és l'únic indicador.** Cada punt de color té al costat el nom del tipus («Acord del Govern», «Parlament», «Reunió»).
-- Cada valor nou es comprova amb el càlcul de contrast de WCAG abans d'entrar en aquesta taula.
+Decisions:
+
+- **Els enllaços van en tinta i subratllats**, amb el subratllat al 45 % i d'1 px, que passa a 2 px en passar-hi per sobre. El blau voldria dir «Govern». Els de la navegació i del peu van en `--ink-2` sense subratllat, i passen a `--ink` en passar-hi per sobre.
+- **Els serveis per a la gent són `--ciu`**, perquè són de qui els fa servir, no de cap institució. A la navegació, «Com funciona» inclou ajuts, feina pública i transport, i «Diners» inclou contractes i dades.
+- **L'agenda va en tinta neutra**, perquè és del Govern i del Parlament alhora. El color de cada institució només és el punt, sempre amb el nom al costat.
+- **Els colors dels grups parlamentaris són dades, no marca.** Surten de la font (el mapa d'escons del Parlament) i no s'escriuen al codi ([NEUTRALITAT.md](NEUTRALITAT.md) §3). Van al seient, a la mostra de la llegenda i al costat de la sigla, sempre amb el nom del grup. Mai com a fons ni per a res més.
+- **Els hemicicles van en tinta neutra.** El marc és una targeta blanca i cada seient té un contorn de tinta al 18 % (`rgb(20 22 31 / 0.18)`), perquè els colors clars de la font es vegin. Les dades municipals no porten colors de partit. El ple d'un ajuntament alterna dos tons de tinta: `--ink-2` i una barreja del 62 % de `--ink-2` amb `--surface`. Mai no s'inventa un color de partit.
+- **On va el color:** com a fons suau, el tint (`.explica`, `.xip`, la fila de «Vull saber…» en passar-hi per sobre); com a color ple, només peces petites (botons, números dels passos, la icona «?», punts, quadrets i barres). Cap targeta no té un fons de color ple.
+- **El text sobre color és sempre blanc**, i només sobre els cinc colors o `--ink`. El text en color (avantítol, xifres de `.xifres`) va en pes 600 o més.
+- **El color mai és l'únic indicador.** Cada punt, quadret o barra de color té el nom al costat.
+- No hi ha cap altre color. Un valor nou es comprova amb el càlcul de contrast de WCAG (§5) abans d'entrar a la taula i a `global.css`. Les imatges per compartir no poden llegir les variables: [pinta.ts](web/src/previsualitzacio/pinta.ts) en repeteix els valors i s'hi ha de canviar alhora.
 
 ### 2.2 Tipografia
 
-S'usa **la font del sistema** (San Francisco a Apple, Segoe UI a Windows i Roboto a Android):
+S'usa la font del sistema (`--font`: San Francisco a Apple, Segoe UI a Windows i la `sans-serif` del sistema a la resta) i `--mono` (`ui-monospace, 'SF Mono', Menlo, monospace`) per al codi. No es carrega cap font externa. Les imatges per compartir fan servir Inter Display, que és al repositori, perquè surtin iguals a qualsevol màquina.
 
-```css
-font-family:
-  -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', sans-serif;
-```
+| Classe           | Mida                                | Pes | Interlineat | Espaiat   |
+| ---------------- | ----------------------------------- | --- | ----------- | --------- |
+| `.titol-portada` | `clamp(2.6rem, 7vw, 5.25rem)`       | 650 | 1,02        | −0,045 em |
+| `.capcalera h1`  | `clamp(2.375rem, 5.6vw, 4.25rem)`   | 650 | 1,03        | −0,042 em |
+| `.xifra-gran`    | `clamp(2.5rem, 5.5vw, 4rem)`        | 650 | 1           | −0,045 em |
+| `.titol-seccio`  | `clamp(1.75rem, 3.4vw, 2.5rem)`     | 650 | 1,08        | −0,035 em |
+| `.xifres .valor` | `clamp(2.125rem, 3.8vw, 3rem)`      | 650 | 1           | −0,04 em  |
+| `.entradeta`     | `clamp(1.125rem, 1.6vw, 1.3125rem)` | 400 | 1,45        | −0,014 em |
+| `.titol-bloc`    | `1.1875rem`                         | 600 | 1,3         | −0,015 em |
+| Text (`body`)    | `1.0625rem`                         | 400 | 1,55        | −0,01 em  |
+| `.secundari`     | `0.9375rem`                         | 400 | 1,45        | 0         |
+| `.avantitol`     | `0.9375rem`                         | 600 | —           | −0,005 em |
+| `.font-dada`     | `0.8125rem`                         | 400 | 1,45        | 0         |
 
-No es carrega cap font externa. La del sistema ja té els ajustos òptics de cada mida, i així la pàgina es veu de seguida i no fa cap petició a tercers. Per a codi i adreces: `ui-monospace, 'SF Mono', Menlo, monospace`.
-
-| Rol                   | Mida                       | Pes | Interlineat | Espaiat   |
-| --------------------- | -------------------------- | --- | ----------- | --------- |
-| Títol de portada      | `clamp(48px, 8.4vw, 96px)` | 600 | 1,02        | −0,045 em |
-| Xifra gran            | `clamp(44px, 5vw, 60px)`   | 600 | 1           | −0,04 em  |
-| Títol de secció       | 32 px                      | 600 | 1,1         | −0,03 em  |
-| Títol de bloc         | 30 px                      | 600 | 1,1         | −0,03 em  |
-| Text destacat (files) | 19 px                      | 400 | 1,45        | −0,012 em |
-| Text                  | 17 px                      | 400 | 1,5         | −0,01 em  |
-| Secundari i metadades | 14–15 px                   | 400 | 1,4         | 0         |
-| Font de la dada       | 12 px                      | 400 | 1,4         | 0         |
-
-- **L'espaiat depèn de la mida:** negatiu als títols grans, zero al text petit. Mai un sol valor per a totes les mides.
-- **La jerarquia surt del pes, la mida i l'interlineat junts.** Només hi ha dos pesos: 400 i 600.
-- **El títol de portada té dues línies:** la primera en `--ink` i la segona en `--gov` («Què decideix el Govern. / Ara, a la vista.»).
-- Les xifres que s'alineen porten `font-variant-numeric: tabular-nums`.
-- Les mides van en `rem` a la implementació, perquè la pàgina respecti la mida de text de cada persona.
+- **L'espaiat depèn de la mida:** negatiu als títols grans, zero al text petit.
+- **Quatre pesos:** 400 per al text, 500 per a la navegació i els botons d'icona, 600 per a etiquetes i títols de bloc, i 650 per als títols grans i les xifres.
+- Els títols porten `text-wrap: balance` i els paràgrafs, `text-wrap: pretty`. L'entradeta fa 40rem com a molt, i les pàgines de text (`.prosa`), 65ch amb interlineat 1,65.
+- Les xifres que s'alineen o que compten porten `font-variant-numeric: tabular-nums`.
+- Les mides van en `rem`, i les unitats de la finestra només dins d'un `clamp()` amb límits en `rem`, perquè la pàgina respecti la mida de text de cada persona.
 
 ### 2.3 Espai, forma i profunditat
 
-- **Contingut:** 1.080 px d'amplada màxima, amb un marge lateral de 20 px com a mínim (`max(20px, env(safe-area-inset-*))`).
-- **Separació entre seccions:** 104 px a l'escriptori i 72 px al mòbil. El blanc separa; no calen línies.
-- **Radis:** 22 px per als blocs d'institució, 28 px per al bloc de la IA, 14 px per al cercador, 12 px per al codi i 999 px per als xips i els botons rodons.
-- **Sense vores ni ombres en repòs.** Una fila es separa de la següent amb una línia interior d'1 px en `--hair` (`box-shadow: inset 0 1px 0`). L'ombra només apareix en dos casos: el cercador quan té el focus i les capes que s'obren damunt de la pàgina (la paleta de cerca i el menú de compartir), que sense ombra es confondrien amb el fons.
-- **Barra de navegació translúcida:** `rgba(255,255,255,0.72)` amb `backdrop-filter: saturate(180%) blur(20px)`, i el contingut passa per sota.
+- **Contingut:** `.contingut`, de `--ample` (72rem) com a molt, amb marges `--marge-e` i `--marge-d` (`max(20px, env(safe-area-inset-*))`).
+- **Entre seccions:** `--entre-seccions`, 4rem i 6rem des de 48em. El blanc separa; no calen línies.
+- **Radis:** `--r-s` (10px) per a files i opcions, `--r-m` (16px) per a `.explica`, el cercador i els nodes de la cadena, `--r-l` (24px) per a targetes, xifres, marcs de gràfic i el menú, i 999px per a botons, xips, barres i punts. Les marques petites fan de 2 a 4px.
+- **Sense vores.** Una targeta es separa del fons amb `--ombra-1`, i una fila de la següent amb `box-shadow: inset 0 1px 0 var(--hair)`. El botó secundari porta un contorn interior d'1px en `--hair`. Un camp de text porta un contorn interior de `--ink-3` (d'1 a 1,5px), perquè es vegi on s'escriu (WCAG 1.4.11). Una barra sobre blanc que ha de destacar (WCAG 1.4.11) porta un contorn interior del seu color.
+- **Ombres:** `--ombra-1` en repòs; `--ombra-2` en passar per sobre d'una targeta enllaç i a les capes que s'obren damunt de la pàgina (menú, etiqueta del mapa).
+- **Barra de navegació translúcida:** `rgb(251 250 247 / 0.8)` amb `backdrop-filter: saturate(180%) blur(20px)` i una línia de tinta al 6 %.
 
 ### 2.4 Moviment
 
-Segueix les skills d'Emil Kowalski que hi ha a `.claude/skills/`.
+Segueix les skills de moviment de `.claude/skills/` (`review-animations`, `animate`, `choreograph`).
 
-- **Corba:** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`. Mai `ease-in` en una entrada.
-- **Durades:** 160 ms per a l'estat dels botons i 220 ms per al moviment dels blocs. L'entrada de la pàgina dura 520 ms, amb un desplaçament de 10 px i un retard de 60 ms entre elements.
-- **En prémer:** `transform: scale(0.97)` als botons i `scale(0.985)` als blocs grans.
-- **Només s'animen `transform` i `opacity`.** Mai `transition: all`.
-- Amb `prefers-reduced-motion: reduce` desapareixen les entrades, i els canvis d'estat queden sense animació.
-- Res fa esperar: cap animació no bloqueja l'ús de la pàgina.
+| Token           | Valor                            | Ús                                                       |
+| --------------- | -------------------------------- | -------------------------------------------------------- |
+| `--ease-out`    | `cubic-bezier(0.23, 1, 0.32, 1)` | Tot el que entra o respon a un gest                      |
+| `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Reservat; avui no el fa servir cap peça                  |
+| `--t-boto`      | 140ms                            | Estat de botons, xips i files                            |
+| `--t-bloc`      | 200ms                            | Targetes, menú, ressaltats                               |
+| `--t-entra`     | 420ms                            | Entrada de la pàgina (`.entra`), amb 40ms entre elements |
+
+**Què es mou i per què:**
+
+- **L'entrada de la pàgina** (`.entra`, amb `--ordre`): situa la mirada. El títol, l'entradeta i el cercador de la portada no es mouen, perquè s'han de poder fer servir de seguida.
+- **Els gràfics, quan hi arribes, una sola vegada:** les barres creixen fins a la seva mida, els passos i les cadenes es dibuixen en l'ordre en què es llegeixen, i els escons s'omplen en l'ordre de la font. El moviment diu l'ordre o la mida, no decora.
+- **La resposta a un gest:** en prémer, `scale(0.97)` als botons i `scale(0.985)` a les targetes. En passar per sobre d'una targeta enllaç, puja 2px i hi apareix `--ombra-2` (per opacitat).
+- **El canvi de pàgina** es fon en 180ms (`@view-transition`), en lloc de parpellejar en blanc.
+
+**Pressupostos:**
+
+- Entrades de 300 a 700ms, amb `--ease-out`. Mai `ease-in` en una entrada.
+- Res no apareix des de `scale(0)`: una capa entra des de 0,96–0,98, i un punt o un seient, des de 0,4–0,6. Només les barres i les línies creixen des de zero.
+- Els retards escalonats d'un grup acaben d'arrencar en uns 600ms com a molt. En un grup llarg (escons, barres, quadrets), els intervals s'escurcen cap al final. Un compte de `data-compta` dura 900ms.
+- Canvis d'estat de 140 a 200ms (`--t-boto`, `--t-bloc`).
+- El moviment en passar per sobre només va dins de `@media (hover: hover)`: en una pantalla tàctil, el toc ja és un clic.
+- Les entrades i els gràfics només animen `transform` i `opacity`. Un canvi d'estat pot fer la transició de `color`, `background-color`, `box-shadow` o `fill`. Mai `transition: all`.
+- Res no fa esperar ni amaga text: el text i els números finals són a l'HTML des del principi.
+
+**Les peces compartides ([Moviment.astro](web/src/components/Moviment.astro)):**
+
+- Si el moviment no és reduït, l'script posa `.moviment` a `<html>`. Sense aquesta classe, tot es veu sencer i quiet.
+- **`data-apareix`:** quan l'element entra a la vista (amb un marge del 12 % per baix) o quan el focus del teclat hi entra, rep `data-vist`, que no es treu mai. L'estat d'abans s'escriu amb `.moviment … [data-apareix]:not([data-vist])`, i la transició només al selector amb `[data-vist]`. Així res no s'esvaeix quan l'script arriba després del primer pintat. Si a dins hi ha enllaços, l'estat d'abans també exclou `:focus-within`: un element amb el focus no pot ser invisible.
+- **Barres (`.barra`):** les que no són dins d'un `[data-apareix]` creixen una vegada en 700ms quan hi arribes. Les que ja es veuen en carregar la pàgina es queden plenes. Canviar un filtre no les torna a fer créixer.
+- **`data-compta`:** el número compta des de zero fins al valor que ja hi ha escrit, amb el mateix format català. Només compten els números de 10 o més que encara no es veuen. El lector de pantalla llegeix el valor final, i la xifra reserva l'amplada final perquè el text del costat no es mogui.
+- **Lligat al desplaçament** només hi ha `.revela` (una entrada curta, del 0 al 35 % de l'entrada a la vista) i els fils que marquen fins on has arribat (`PasAPas`, «Què ha decidit el Parlament»), tots dins de `@supports (animation-timeline: view())`.
+- **Moviment reduït:** desapareixen `.entra`, `.revela` i el fos entre pàgines, i cap transició no s'executa. **Sense JavaScript:** la pàgina és completa i quieta.
 
 ## 3. Components
 
-| Component              | Com és                                                                                                                                                                                                                                                                                                                         |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Navegació**          | Barra translúcida de 52 px. A l'esquerra, el logotip (quatre quadrets com els vidres d'una finestra, tres amb els colors de les institucions i un en `--ink`) i el nom en pes 600. A la dreta, les seccions en 13 px. Si no hi caben, passen a una segona línia, i la barra només és fixa quan la pantalla fa més de 23,5 em.  |
-| **Cercador**           | 56 px d'alçada, fons `--bg-2` i radi de 14 px. A dins, una lupa, el camp i el botó «Pregunta» en `--ink`. El _placeholder_ és una pregunta d'exemple, sense «per exemple:» al davant. A sota, tres xips amb preguntes freqüents.                                                                                               |
-| **Bloc d'institució**  | Un bloc sencer de color, amb el títol, una frase i la xifra de la secció amb el seu període. Tot el bloc és un enllaç, amb una fletxa a dalt a la dreta dins d'un cercle blanc al 18 %. En aquesta pàgina és l'únic lloc on hi ha fletxes.                                                                                     |
-| **Fila de cronologia** | Dues columnes: la data (110 px, `--ink-3`) i el contingut. El contingut té l'etiqueta del tipus, amb el punt de color de la institució, la frase en 19 px i, a sota, qui ho fa i d'on ve, en `--ink-3`. Al mòbil, una sola columna.                                                                                            |
-| **Hemicicle**          | Un seient per escó, del color del grup, al lloc on el situa el mapa d'escons del Parlament: la disposició dels grups a la sala no la decideix el projecte. Al costat, la llegenda: el punt, la sigla, el nom complet, els escons i una barra fina amb la part de la cambra. En passar per sobre d'un grup, la resta s'apaguen. |
-| **Targeta de persona** | La foto oficial a dalt (radi de 22 px al Govern i de 14 px al Parlament), el nom i, a sota, el càrrec o la circumscripció en `--ink-3`. Tota la targeta és un enllaç. A sota de la graella, d'on surten les fotos.                                                                                                             |
-| **Xifra**              | El número gran, i a sota què és i de quan. Sempre amb la font a prop.                                                                                                                                                                                                                                                          |
-| **Bloc per a la IA**   | Fons `--gov-tint`, l'adreça MCP en monoespaiada sobre blanc, un botó «Copia» en `--gov` i un exemple real de conversa.                                                                                                                                                                                                         |
-| **Peu**                | A dalt, els enllaços a les pàgines sobre el web («D'on surten les dades», «Avisa d'un error», «Privadesa», «Avís legal»), de 44 px d'alt. A sota, una línia: «projecte independent, sense vinculació amb cap administració» i el crèdit a Reforma Digital.                                                                     |
+### Pàgina
 
-Quan es construeixi la web: es farà amb [Base UI](https://base-ui.com) per als components accessibles (diàlegs, menús i desplegables), [cmdk](https://cmdk.paco.me) per al cercador ⌘K i [Sonner](https://sonner.emilkowal.ski) per als avisos. Cap component no es fa a mà si una d'aquestes llibreries ja el resol.
+Cada pàgina fa servir [Pagina.astro](web/src/layouts/Pagina.astro): l'enllaç «Salta al contingut», la navegació, el `main` amb `id="principal"`, el peu, els avisos i el moviment. A dalt hi ha la capçalera (`.capcalera`, de [subpagines.css](web/src/styles/subpagines.css)): l'avantítol, el `h1`, l'entradeta i, si cal, la font.
 
-El moviment dels components de Base UI es fa amb [Animate UI](https://animate-ui.com), que s'hi afegeix sense canviar-ne l'estructura ni l'API. Té tres condicions:
+### Navegació
 
-- **Les corbes i les durades són les de §2.4**, no pas les que porta Animate UI per defecte.
-- **Es fa servir com a paquet npm** (`@animate-ui/react`), sense copiar-ne els components al repo. La seva llicència (MIT amb la Commons Clause) no deixa redistribuir els components tal com són, i el repo és públic.
-- **Els estils surten dels tokens de §2**, no pas de Tailwind ni dels estils de shadcn/ui.
+- Barra fixa de 60px, translúcida (§2.3). Amb poca alçada (`max-height: 30em`, per exemple amb el text ampliat), deixa de ser fixa.
+- A l'esquerra, el logotip i el nom en pes 650. El logotip són quatre quadrets com els vidres d'una finestra, en `--gov`, `--par`, `--mun` i `--dad`. La icona del web i les imatges per compartir porten el mateix.
+- Al centre, les seccions: Com funciona (`--ciu`), Govern, Parlament, Municipis, Diners (`--dad`) i Agenda (neutra). La secció on ets porta `aria-current="page"` i una línia de 2px del seu color, també a les pàgines que en depenen.
+- A la dreta, «Cerca» a totes les pàgines: a la portada obre el cercador (⌘K o Ctrl+K), i a la resta porta a la portada i l'obre. Després, «Comparteix» i, per sota de 62em, «Menú», que obre un `popover` des de dalt amb les seccions i els enllaços secundaris. Per sota de 36em, els botons es queden amb la icona i el nom amagat.
+
+### Ruta
+
+Les fitxes (una persona del Govern o del Parlament, un municipi) comencen amb `<nav aria-label="Ruta">` i una llista ordenada «Secció / Nom». La secció és un enllaç de 44px d'alt; el nom porta `aria-current="page"`.
+
+### Avantítol
+
+`.avantitol`: una paraula damunt del títol que diu de quina institució és, amb un quadret i el text del seu color. Sense classe de color, va en `--ink-2` (pàgines «Sobre el web»).
+
+### Targeta i xifres
+
+- **Targeta** (`.targeta`): fons `--surface`, `--r-l`, `--ombra-1` i 1,5rem d'espai. Si tota la targeta és un enllaç (`a.targeta` o `.targeta.enllac`), respon com diu §2.4.
+- **Xifres** (`.xifres`): fins a tres targetes en fila des de 48em. Cada una té el número (`.valor`, del color de la secció) i què és (`.que`). La font va dins del bloc o sota el grup de xifres i gràfics que en surten.
+
+### Font de la dada
+
+`.font-dada`, sota la dada o el gràfic, en `--ink-3` i 13px. Té dues fórmules, segons d'on surt la data:
+
+- «Font: X, actualitzades el D» quan la font diu quan va canviar les dades.
+- «Font: X, consultades el D» quan la data és el dia que el workflow de dades les va llegir.
+
+X és un enllaç a la pàgina oficial. Amb més d'una font, «Fonts:» i cada una amb la seva data. Una nota sobre la dada («Imports en milions d'euros», «En l'ordre de la font») va davant de «Font:».
+
+### «Què vol dir…?»
+
+`.explica`, un `<details>` amb el tint de la secció. El resum és sempre «Què vol dir «terme»?» («Què volen dir «x» i «y»?» si n'explica més d'un), amb la icona «?» del color de la secció. La definició surt del glossari compartit ([termes.ts](web/src/components/com-funciona/termes.ts)) amb `terme(id)`, perquè una paraula vulgui dir el mateix a tota la web. Després de la definició hi pot anar una frase amb les xifres de la pàgina. El glossari de «Com funciona» mostra tots els termes.
+
+### Passos, files i barres
+
+- **Passos** (`.passos`): una llista ordenada amb el número en un cercle del color de la secció i una línia de `--hair` fins al pas següent. Per a un procés de principi a final.
+- **Files** (`.files`): una llista separada per línies interiors.
+- **Barra** (`.barra`): la pista és el total, en `--bg-2`, i la part plena (`span`) és la dada, del color de la secció. Va amb `aria-hidden="true"`: la xifra en text és al costat.
+
+### Xip, botons, etiqueta i punt
+
+- **Xip** (`.xip`): 44px d'alt, 999px de radi, fons `--tint` o `--bg-2`, text `--ink-2`. Per als índexs de pàgina i les marques curtes («Alcaldia»).
+- **Botó** (`.boto`): 44px d'alt, fons `--color` o `--ink`, text blanc en pes 600. El secundari (`.secundari-boto`) és blanc amb contorn `--hair`.
+- **Etiqueta i punt** (`.etiqueta`, `.punt`): un punt de 8px del color de la institució, sempre amb el nom.
+
+### Cadena «Qui tria qui»
+
+[Cadena.astro](web/src/components/comu/Cadena.astro) és la mateixa peça a tota la web: Tu (`--ciu`) → Parlament → President o presidenta → Govern, o Tu → Ple de l'ajuntament → Alcalde o alcaldessa → Ajuntament. És una llista ordenada, i cada fletxa diu en text què fa una baula amb la següent («votes», «tria»). Les xifres es calculen de les dades. Va en vertical i passa a una fila quan la caixa fa 52em (40em la compacta). En entrar a la vista, es dibuixa d'un extrem a l'altre en uns 700ms.
+
+### Peu
+
+Fons `--bg-2`. Cinc grups d'enllaços de 44px (Entén, Segueix, Serveis, Diners i Sobre el web), en dues columnes al mòbil i cinc des de 48em. A sota, una línia: projecte independent, sense vinculació amb cap administració ni cap partit, les dades de fonts oficials i el crèdit a Reforma Digital.
+
+### Gràfics
+
+- **Cada gràfic respon una pregunta**, que és el seu títol: «Quan s'acaben els terminis», «De cada 100 € que pot gastar la Generalitat».
+- **Es construeix en compilar la web, a partir de `dades/`.** L'única excepció és el transport, que llegeix l'històric al navegador.
+- **Té un equivalent en text amb els mateixos números**: les etiquetes de cada fila, una llegenda o una llista. El dibuix va amb `aria-hidden="true"`, o amb `role="img"` i un `<title>` que diu què mostra.
+- **Etiquetes directes:** el nom i el número al costat de cada barra o fila. Quan el dibuix no ho permet (hemicicle, mapa), la llegenda és al costat i fa d'equivalent en text. Així el color no és mai l'única pista (§2.1).
+- **Sense distorsions:** les barres comencen a zero i són proporcionals al valor; l'ordre és el de la font o de més a menys, i es diu.
+- **El ressaltat va amb el ratolí i amb el teclat**: en passar per sobre d'una part o donar-li el focus, la resta s'apaga. Si una part del dibuix no es pot fer servir amb el teclat (els seients, el mapa), una llista o una taula dona el mateix.
+
+### Llibreries
+
+[Base UI](https://base-ui.com) per als diàlegs i els menús (cercador, compartir), [cmdk](https://cmdk.paco.me) per a la paleta de cerca i [Sonner](https://sonner.emilkowal.ski) per als avisos. Quan l'HTML ja ho resol (`<details>`, `popover`), es fa servir l'element nadiu. Els estils surten dels tokens de §2.
 
 ## 4. Text
 
-- **Tot en català**, amb frases curtes i paraules de tots els dies: «Què ha aprovat el Govern», no pas «Acords adoptats en sessió».
-- **Abans d'escriure un text, comprova si ha d'existir**, amb la skill [`clean-copy`](.claude/skills/clean-copy/SKILL.md). No hi van els textos que repeteixen una etiqueta, que expliquen un botó que ja es veu, que fan l'elogi del producte («explicat amb claredat») o que s'avancen a un dubte que ningú no tenia.
-- **El que sí que hi va:** el període i la font al costat d'una xifra, i el que vol dir un estat buit i què es pot fer.
-- **Neutralitat política.** Els exemples i els destacats no prenen partit. Davant del mateix fet, es dona el mateix tractament a tots els grups.
+- **Tot en català**, amb frases curtes i paraules de tots els dies: «Què ha decidit el Parlament», no pas «Acords adoptats en sessió».
+- **Es parla de tu:** «Quins ajuts pots demanar ara», «Votes el Parlament».
+- **Els càrrecs, en femení i masculí:** «diputats i diputades», «el president o la presidenta», «alcalde o alcaldessa».
+- **Abans d'escriure un text, comprova si ha d'existir**, amb la skill [`clean-copy`](.claude/skills/clean-copy/SKILL.md). No hi van els textos que repeteixen una etiqueta, que expliquen un botó que ja es veu, que fan l'elogi del producte o que s'avancen a un dubte que ningú no tenia.
+- **El que sí que hi va:** la font i la data d'una xifra (§3), el que vol dir un terme oficial (§3) i, en un estat buit, què vol dir i què es pot fer.
+- **Els números, en format català:** punt als milers, coma als decimals i un espai abans de «%» («9.147», «1.234,5 milions», «45 %»).
+- **Neutralitat.** Els textos segueixen [NEUTRALITAT.md](NEUTRALITAT.md) §3: descriuen i no valoren, sense adjectius que jutgin («polèmic», «històric»), i tots els grups tenen el mateix tractament. Els exemples, també els de les proves i les imatges per compartir, no fan servir noms ni grups reals.
 
 ## 5. Accessibilitat
 
-- Contrast AA comprovat per a cada parella de color (§2.1).
-- Focus visible: un contorn de 2 px en `--gov` amb 3 px de separació.
-- Els objectius tàctils fan 44 px com a mínim, inclosos els xips (a la portada de mostra encara en fan 32).
-- Cada camp té una etiqueta, encara que no es vegi (`aria-label`). El _placeholder_ no fa d'etiqueta.
-- La pàgina no es desplaça mai en horitzontal, de 320 px en amunt.
-- Les media queries van en `em`, perquè el disseny canviï també quan algú amplia la mida del text.
-- Cada pàgina comença amb l'enllaç «Salta al contingut», que només es veu amb el focus, cap al `main` amb `id="principal"`.
-- La barra fixa no tapa mai l'element amb el focus (`scroll-padding-top`).
+- **WCAG 2.2 AA** com a mínim a totes les pàgines.
+- **Contrast.** Cada parella de text i fons es comprova amb el càlcul de WCAG: 4,5:1 per al text normal i 3:1 per al text gran i els elements gràfics. Les ràtios dels tokens d'avui:
+
+| Text      | `--bg` | `--surface` | `--bg-2` | El seu tint |
+| --------- | ------ | ----------- | -------- | ----------- |
+| `--ink`   | 17,28  | 18,04       | 15,69    | 15,45–16,11 |
+| `--ink-2` | 9,72   | 10,14       | 8,82     | 8,69–9,06   |
+| `--ink-3` | 5,64   | 5,89        | 5,12     | 5,05–5,26   |
+| `--gov`   | 5,67   | 5,92        | 5,15     | 5,18        |
+| `--par`   | 7,35   | 7,67        | 6,67     | 6,70        |
+| `--mun`   | 5,70   | 5,95        | 5,17     | 5,31        |
+| `--dad`   | 5,10   | 5,32        | 4,63     | 4,70        |
+| `--ciu`   | 6,20   | 6,47        | 5,63     | 5,55        |
+
+Text blanc sobre color: `--gov` 5,92, `--par` 7,67, `--mun` 5,95, `--dad` 5,32, `--ciu` 6,47 i `--ink` 18,04. El to clar del ple municipal fa 3,48 sobre blanc, prou per a un element gràfic (3:1). `--hair` fa 1,28 sobre blanc: no pot ser l'únic límit d'un element que s'ha de veure.
+
+- **Focus visible:** contorn de 2px en `--gov`, amb 3px de separació.
+- **Objectius tàctils de 44px** com a mínim: enllaços de la navegació i del peu, xips, botons, resums de `.explica` i files dels gràfics.
+- **De 320px en amunt**, la pàgina no es desplaça mai en horitzontal.
+- **Text al 200 %:** les condicions `@media` van en `em` i les composicions que depenen de l'espai fan servir `@container` (en `em` o `rem`), perquè es tornin a apilar abans que el text quedi encongit.
+- **Teclat:** tot el que fa el ratolí es pot fer amb el teclat. El moviment no amaga mai l'element que té el focus (§2.4).
+- **Gràfics i SVG:** cada un té el seu equivalent en text (§3, Gràfics).
+- Cada camp té una etiqueta, encara que no es vegi (un `<label>` amb `.visualment-amagat`, o `aria-label`). El text d'exemple del camp (`placeholder`) no fa d'etiqueta.
+- Cada pàgina comença amb «Salta al contingut», que només es veu amb el focus. La barra fixa no tapa mai l'element amb el focus (`scroll-padding-top: 5rem`).
+- L'idioma de la pàgina és `lang="ca"`.
 
 ## 6. El que no es fa
 
-Són els recursos que fan que una web sembli feta per IA. Venen de la primera maqueta, que es va descartar per aquest motiu.
+Són els recursos que fan que una web sembli feta per IA, o que no ajuden a entendre res.
 
-- Etiquetes en forma de píndola damunt de cada bloc, i targetes amb vora per tot arreu.
-- Fletxes «→» com a vinyetes de llista.
-- Ombres dures desplaçades («neobrutalisme»).
-- Subratllat de retolador groc sobre els títols.
-- Etiquetes en majúscules i monoespaiada damunt de cada secció.
-- Degradats de color al fons o als títols.
-- Emojis com a icones de secció.
-- Tot centrat.
-- Gràfics de barres decoratius que no responen cap pregunta.
+- Vores a les targetes. La targeta es separa amb l'ombra suau.
+- Degradats de color, al fons o als títols.
+- Emojis com a icones.
+- Gràfics decoratius que no responen cap pregunta, o que no tenen el text al costat.
+- Colors de partit inventats, o colors de la font fora del costat del nom.
+- Enllaços en blau o en el color d'una institució.
+- `transition: all`, i animacions de propietats que no siguin `transform` o `opacity` en una entrada.
+- Moviment a cada desplaçament, o animacions que es repeteixen cada vegada que tornes a passar per un lloc.
+- Etiquetes en majúscules i monoespaiada damunt de cada secció, o en forma de píndola damunt de cada bloc.
+- Fletxes «→» com a vinyetes de llista, ombres dures desplaçades, subratllats de retolador i tot centrat.
 
 ## 7. Com canviar aquest document
 
-Una regla nova surt d'una correcció o d'una decisió de la persona que porta el projecte, i diu per què. Per incorporar-la, fes servir la skill `learn-taste`. Si es pot comprovar amb codi (un color fora de la taula, un `transition: all`), proposa també una regla de lint.
+Una regla nova surt d'una correcció o d'una decisió de la persona que porta el projecte, i diu per què. Per incorporar-la, fes servir la skill `learn-taste`. Si canvia un token, canvia alhora `global.css`, aquest document i, si és un color, `pinta.ts`. Si la regla es pot comprovar amb codi (un color fora de la taula, un `transition: all`), proposa també una regla de lint.
+
+### Pendent
+
+El codi encara no compleix aquestes regles. Es corregeixen al codi, no al document:
+
+- La transició és al selector de base, i no al de `[data-vist]`, a `Cadena`, `ComEsFaUnaLlei`, `BarresPressupost`, `QuiFaQue`, `Control`, els dos `Hemicicle`, l'organigrama del Govern i les barres de la fitxa d'una persona del Govern.
+- L'entrada dels passos de `ComEsFaUnaLlei` anima `background-color` i `color`.
+- A la navegació, el gir del logotip i la línia de la secció en passar per sobre no són dins de `@media (hover: hover)`.
+- `.revela` es desfà quan tornes enrere amb el desplaçament.
+- El cercador ([cercador.css](web/src/components/cercador.css)) fa servir valors fora dels tokens: radi de 22px i 12px, i ombres i fons amb la tinta antiga (`rgba(29, 29, 31, …)`). El mapa de municipis fa servir `#2a1500` per al to més fosc, i «Salta al contingut», un radi de 14px.
+- La navegació posa `.c-neutre` a l'agenda, una classe que no existeix (funciona perquè sense classe es fa servir la tinta).
+- Comentaris que no diuen el que diuen els tokens: a `global.css`, «text blanc a sobre: 5,9:1 o més» (`--dad` fa 5,32), i a l'hemicicle de «Com funciona», que `--ink-3` no arriba a l'AA sobre `--bg-2` (fa 5,12).
+- Dos pesos fora de l'escala: 550 a «Vull saber…» i 700 a la icona «?» de `.explica`.
+- El camp de cerca de municipis només té `--hair` com a límit, i el de l'agenda, `--hair` i `--ombra-1`, en lloc del contorn de `--ink-3`.
+- Dues explicacions no surten del glossari: «municipi del mig» (`Escala`) i «Què són les galetes?» (privadesa).
+- En imprimir, els gràfics que encara no s'han vist surten a mig dibuixar. Només `CentEuros` i els passos de «Diners» tenen `@media print`.

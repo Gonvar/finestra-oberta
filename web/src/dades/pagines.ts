@@ -19,7 +19,7 @@ export type Pagina = {
 };
 
 const ENTRADETA =
-  'Les dades obertes de les institucions catalanes, amb la font i la data de cada dada.';
+  'El Parlament, el Govern, els ajuntaments i els diners públics, explicats amb dades oficials. Cada xifra porta la font i la data.';
 
 export const pagines: Pagina[] = [
   {
@@ -27,15 +27,15 @@ export const pagines: Pagina[] = [
     titol: 'Finestra Oberta',
     descripcio: ENTRADETA,
     previsualitzacio: {
-      titol: 'Què decideix el Govern.',
-      destacat: 'Ara, a la vista.',
+      titol: 'Com es governa Catalunya,',
+      destacat: 'i qui decideix què.',
       frase: ENTRADETA,
     },
   },
   {
     ruta: '/parlament/',
     titol: 'Parlament · Finestra Oberta',
-    descripcio: 'Els grups, els escons i les persones diputades del Parlament de Catalunya.',
+    descripcio: 'Qui seu al Parlament de Catalunya, què fa i com es tria el president o la presidenta de la Generalitat.',
     previsualitzacio: {
       titol: 'Qui seu al Parlament',
       frase: `${parlament.escons} escons en ${parlament.grups.length} grups.`,
@@ -45,7 +45,7 @@ export const pagines: Pagina[] = [
   {
     ruta: '/parlament/decisions/',
     titol: 'Què ha decidit el Parlament · Finestra Oberta',
-    descripcio: 'Què s’ha aprovat i què s’ha rebutjat a cada sessió del Ple, i les lleis noves.',
+    descripcio: 'Com es fa una llei, i què s’ha aprovat i què s’ha rebutjat a cada sessió del Ple.',
     previsualitzacio: {
       titol: 'Què ha decidit el Parlament',
       frase: `${lleis.length} ${lleis.length === 1 ? 'llei' : 'lleis'} del Parlament i ${decretsLlei.length} ${decretsLlei.length === 1 ? 'decret llei' : 'decrets llei'} del Govern en aquesta legislatura.`,
@@ -55,11 +55,42 @@ export const pagines: Pagina[] = [
   {
     ruta: '/govern/',
     titol: 'Govern · Finestra Oberta',
-    descripcio: 'Qui forma el Govern de la Generalitat, què cobra cadascú i què declara.',
+    descripcio: 'Qui forma el Govern de la Generalitat, què porta cadascú, quant pressupost té cada departament i què cobren.',
     previsualitzacio: {
-      titol: 'Qui forma el Govern',
+      titol: 'Qui forma el Govern i què porta cadascú',
       frase: `El president i ${govern.consellers.length} consellers i conselleres, un per departament.`,
       institucio: 'gov',
+    },
+  },
+  {
+    ruta: '/com-funciona/',
+    titol: 'Com funciona · Finestra Oberta',
+    descripcio: 'Qui tria qui, qui decideix què i com arribes als serveis públics a Catalunya.',
+    previsualitzacio: {
+      titol: 'Com funciona',
+      frase: 'Qui tria qui, qui controla qui i com arribes als serveis públics.',
+      institucio: 'ciu',
+    },
+  },
+  {
+    ruta: '/ajuts/',
+    titol: 'Ajuts oberts · Finestra Oberta',
+    descripcio:
+      'Els ajuts i les subvencions de totes les administracions catalanes que encara accepten sol·licituds, amb el termini i l’enllaç a les bases.',
+    previsualitzacio: {
+      titol: 'Quins ajuts pots demanar ara',
+      frase: 'Les convocatòries obertes, primer les que tanquen abans.',
+      institucio: 'ciu',
+    },
+  },
+  {
+    ruta: '/feina-publica/',
+    titol: 'Feina pública · Finestra Oberta',
+    descripcio: 'Les oposicions, els concursos i les borses de treball de les administracions, a Catalunya, amb el termini obert.',
+    previsualitzacio: {
+      titol: 'Oposicions i borses obertes',
+      frase: 'Els processos per treballar a l’administració, primer els que tanquen abans.',
+      institucio: 'ciu',
     },
   },
   {
@@ -67,8 +98,8 @@ export const pagines: Pagina[] = [
     titol: 'Agenda · Finestra Oberta',
     descripcio: 'Els actes públics del Govern i del Parlament de Catalunya, dia a dia.',
     previsualitzacio: {
-      titol: 'Agenda',
-      frase: 'Què fan el Govern i el Parlament, dia a dia.',
+      titol: 'Què fan el Govern i el Parlament',
+      frase: 'Els actes públics de totes dues institucions, dia a dia.',
     },
   },
   {
@@ -76,7 +107,7 @@ export const pagines: Pagina[] = [
     titol: 'Dades · Finestra Oberta',
     descripcio: 'Els diners de la Generalitat, els contractes públics, els trens i els municipis.',
     previsualitzacio: {
-      titol: 'Dades',
+      titol: 'Les xifres públiques, d’un cop d’ull',
       frase: 'Les dades oficials, amb la font de cadascuna.',
       institucio: 'dad',
     },
@@ -109,7 +140,7 @@ export const pagines: Pagina[] = [
     previsualitzacio: {
       titol: 'Com van els trens',
       frase: 'Rodalies, FGC i TMB, línia a línia, amb una foto cada mitja hora.',
-      institucio: 'dad',
+      institucio: 'ciu',
     },
   },
   {
@@ -119,7 +150,7 @@ export const pagines: Pagina[] = [
       'D’on surt cada dada, cada quant s’actualitza, com es pot comprovar i què no publiquem.',
     previsualitzacio: {
       titol: 'D’on surten les dades',
-      frase: 'Totes les dades les publiquen organismes públics. No n’escrivim cap a mà.',
+      frase: 'Totes les dades les publiquen organismes públics. No n’inventem ni en corregim cap.',
     },
   },
   {
@@ -154,19 +185,19 @@ export const pagines: Pagina[] = [
     titol: 'Municipis · Finestra Oberta',
     descripcio: 'Qui hi viu, qui governa l’ajuntament i com s’hi va votar, municipi a municipi.',
     previsualitzacio: {
-      titol: 'Com és el teu municipi',
+      titol: 'Qui governa el teu municipi',
       frase: `Els ${nombre(municipis.length)} municipis de Catalunya, amb dades oficials.`,
-      institucio: 'dad',
+      institucio: 'mun',
     },
   },
   ...municipis.map((m) => ({
     ruta: m.ruta,
     titol: `${m.nom} · Finestra Oberta`,
-    descripcio: `${m.nom}: qui hi viu, qui governa l’ajuntament i com s’hi va votar.`,
+    descripcio: `${m.nom}: qui té l’alcaldia, com es reparteix el ple, com s’hi va votar i qui hi viu.`,
     previsualitzacio: {
       titol: m.nom,
       frase: `${m.comarca}, província de ${m.provincia}.`,
-      institucio: 'dad' as const,
+      institucio: 'mun' as const,
     },
   })),
   ...perfils.map(({ composicio: d, ruta }) => ({
@@ -182,7 +213,7 @@ export const pagines: Pagina[] = [
   ...membres.map((m) => ({
     ruta: `/govern/${slug(m.nom)}/`,
     titol: `${m.nom} · Finestra Oberta`,
-    descripcio: `${m.carrec}: retribució, activitats, agenda i viatges.`,
+    descripcio: `${m.carrec}: sou, pressupost del departament, activitats, agenda i viatges.`,
     previsualitzacio: { titol: m.nom, frase: m.carrec, institucio: 'gov' as const },
   })),
 ];
