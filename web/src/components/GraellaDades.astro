@@ -1,6 +1,6 @@
 ---
 import { pagines } from '../dades/pagines.ts';
-import { quanFont } from '../dades/portada.ts';
+import { nomCurt, quanFont } from '../dades/portada.ts';
 import { ordre, xifres } from '../dades/dades-xifres.ts';
 
 // Una targeta per pàgina amb dades, amb el títol de la previsualització de pagines.ts: la targeta no
@@ -46,7 +46,7 @@ const visualitzacions = ordre.map((ruta) => {
                 {x.fonts.map((f, j) => (
                   <>
                     {j > 0 && (j === x.fonts.length - 1 ? ' i ' : ', ')}
-                    <a href={f.url}>{f.nom}</a>, {quanFont(f)}
+                    <a href={f.url}>{nomCurt(f.nom)}</a>, {quanFont(f)}
                   </>
                 ))}
                 .

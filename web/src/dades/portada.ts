@@ -41,6 +41,15 @@ export const departaments = (persones: { departament: string }[]) =>
 export const regidors = (llista: { ple: unknown[] }[]) =>
   llista.reduce((total, m) => total + m.ple.length, 0);
 
+/**
+ * El nom de qui publica la font, sense el nom del conjunt: «Dades obertes de Catalunya: Relació
+ * d'alts càrrecs…» → «Dades obertes de Catalunya». A les targetes, la font cap en una línia; el nom
+ * sencer és a «D'on surten les dades».
+ */
+export function nomCurt(nom: string): string {
+  return nom.split(/:|,| \(/)[0].trim();
+}
+
 export function quanFont(font: FontDatada): string {
   return font.tipus === 'dades'
     ? `actualitzades el ${dia(font.dia)}`

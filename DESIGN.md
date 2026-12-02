@@ -97,7 +97,7 @@ S'usa la font del sistema (`--font`: San Francisco a Apple, Segoe UI a Windows i
 ### 2.3 Espai, forma i profunditat
 
 - **Contingut:** `.contingut`, de `--ample` (72rem) com a molt, amb marges `--marge-e` i `--marge-d` (`max(20px, env(safe-area-inset-*))`).
-- **Entre seccions:** `--entre-seccions`, 4rem i 6rem des de 48em. El blanc separa; no calen línies.
+- **Entre seccions:** `--entre-seccions`, 4rem i 6rem des de 48em, i 9rem a la portada des de 62em, perquè cada secció es llegeixi sola. El blanc separa; no calen línies.
 - **Radis:** `--r-s` (10px) per a files i opcions, `--r-m` (16px) per a `.explica`, el cercador i els nodes de la cadena, `--r-l` (24px) per a targetes, xifres, marcs de gràfic i el menú, i 999px per a botons, xips, barres i punts. Les marques petites fan de 2 a 4px.
 - **Sense vores.** Una targeta es separa del fons amb `--ombra-1`, i una fila de la següent amb `box-shadow: inset 0 1px 0 var(--hair)`. El botó secundari porta un contorn interior d'1px en `--hair`. Un camp de text porta un contorn interior de `--ink-3` (d'1 a 1,5px), perquè es vegi on s'escriu (WCAG 1.4.11). Una barra sobre blanc que ha de destacar (WCAG 1.4.11) porta un contorn interior del seu color.
 - **Ombres:** `--ombra-1` en repòs; `--ombra-2` en passar per sobre d'una targeta enllaç i a les capes que s'obren damunt de la pàgina (menú, etiqueta del mapa).
@@ -181,7 +181,7 @@ Les fitxes (una persona del Govern o del Parlament, un municipi) comencen amb `<
 - «Font: X, actualitzades el D» quan la font diu quan va canviar les dades.
 - «Font: X, consultades el D» quan la data és el dia que el workflow de dades les va llegir.
 
-X és un enllaç a la pàgina oficial. Amb més d'una font, «Fonts:» i cada una amb la seva data. Una nota sobre la dada («Imports en milions d'euros», «En l'ordre de la font») va davant de «Font:».
+X és un enllaç a la pàgina oficial. Amb més d'una font, «Fonts:» i cada una amb la seva data. Una nota sobre la dada («Imports en milions d'euros», «En l'ordre de la font») va davant de «Font:». A les targetes de la portada, X és el nom de qui la publica (el text fins als primers dos punts, coma o parèntesi), perquè la font càpiga en una o dues línies; el nom sencer és a «D'on surten les dades».
 
 ### «Què vol dir…?»
 

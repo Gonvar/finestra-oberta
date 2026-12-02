@@ -21,6 +21,7 @@ const index = [
   { id: 'resums', text: 'Els resums del Parlament' },
   { id: 'no-publiquem', text: 'Què no publiquem' },
 ];
+import { consultaFonts } from '../dades/publicades.ts';
 ---
 
 <Pagina>
@@ -77,6 +78,7 @@ const index = [
 
     <section class="seccio prosa" aria-labelledby="quan">
       <h2 id="quan">Cada quant s'actualitza</h2>
+      <p>{consultaFonts}</p>
       <p>
         Cada dia, a primera hora del matí, un programa torna a llegir totes les fonts. Si alguna ha canviat, el web
         es torna a publicar amb les dades noves.
