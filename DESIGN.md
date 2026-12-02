@@ -181,7 +181,7 @@ Les fitxes (una persona del Govern o del Parlament, un municipi) comencen amb `<
 - «Font: X, actualitzades el D» quan la font diu quan va canviar les dades.
 - «Font: X, consultades el D» quan la data és el dia que el workflow de dades les va llegir.
 
-X és un enllaç a la pàgina oficial. Amb més d'una font, «Fonts:» i cada una amb la seva data. Una nota sobre la dada («Imports en milions d'euros», «En l'ordre de la font») va davant de «Font:». A les targetes de la portada, X és el nom de qui la publica (el text fins als primers dos punts, coma o parèntesi), perquè la font càpiga en una o dues línies; el nom sencer és a «D'on surten les dades».
+X és un enllaç a la pàgina oficial. Amb més d'una font, «Fonts:» i cada una amb la seva data. Una nota sobre la dada («Imports en milions d'euros», «En l'ordre de la font») va davant de «Font:». A les targetes de dades (la portada i /dades/), X és el nom de qui la publica (el text fins als primers dos punts, coma o parèntesi); si dues fonts d'una targeta són del mateix organisme, porten el nom sencer, perquè la font càpiga en una o dues línies; el nom sencer és a «D'on surten les dades».
 
 ### «Què vol dir…?»
 

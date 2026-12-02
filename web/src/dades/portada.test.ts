@@ -9,6 +9,7 @@ import {
   preguntes,
   pressupostGeneralitat,
   nomCurt,
+  nomsDeLesFonts,
   quanFont,
   regidors,
   respostes,
@@ -89,4 +90,18 @@ test('a la targeta, la font es diu pel nom de qui la publica', () => {
   assert.equal(nomCurt('Parlament de Catalunya: distribució d’escons'), 'Parlament de Catalunya');
   assert.equal(nomCurt('CIDO, Cercador d’informació (Diputació de Barcelona)'), 'CIDO');
   assert.equal(nomCurt('Idescat'), 'Idescat');
+});
+
+test('dues fonts del mateix organisme a la mateixa targeta porten el nom sencer', () => {
+  const a = 'Dades obertes de Catalunya: Actes del Govern';
+  const b = 'Dades obertes de Catalunya: Agenda parlamentària';
+  assert.deepEqual(nomsDeLesFonts([a, b]), [a, b]);
+  assert.deepEqual(nomsDeLesFonts([a, 'Parlament de Catalunya: escons']), [
+    'Dades obertes de Catalunya',
+    'Parlament de Catalunya',
+  ]);
+});
+
+test('un nom de font sense organisme al davant és un error', () => {
+  assert.throws(() => nomCurt('(sense organisme)'));
 });

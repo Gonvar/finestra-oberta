@@ -10,6 +10,6 @@ export function quanEsVanConsultar(dates: string[]): string {
   const primer = ordenades[0];
   const darrer = ordenades[ordenades.length - 1];
   return primer === darrer
-    ? `Dades llegides de les fonts oficials el ${dia(primer)}.`
-    : `Dades llegides de les fonts oficials entre el ${dia(primer)} i el ${dia(darrer)}.`;
+    ? `Dades llegides de les fonts el ${dia(primer)}.`
+    : `Dades llegides de les fonts entre el ${dia(primer)} i el ${dia(darrer)}.`;
 }

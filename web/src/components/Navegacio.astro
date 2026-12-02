@@ -318,6 +318,11 @@ const { url, titol, cerca } = Astro.props;
     color: var(--ink);
   }
 
+  /* La pàgina on ets es distingeix també pel pes, no només pel fons i la senyera. */
+  .menu :global(.llista-seccions a.principal[aria-current='page']) {
+    font-weight: 750;
+  }
+
   /* Amb el text ampliat, dues columnes tallarien els noms. */
   @media (max-width: 22em) {
     .menu :global(.llista-seccions ul) {
