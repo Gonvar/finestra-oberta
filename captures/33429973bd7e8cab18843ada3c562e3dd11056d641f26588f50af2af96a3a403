@@ -1,0 +1,986 @@
+{
+  "id" : "wf87-e34n",
+  "name" : "Actes del Govern",
+  "assetType" : "dataset",
+  "attribution" : "Direcció General de Comunicació",
+  "attributionLink" : "https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
+  "averageRating" : 0,
+  "category" : "Sector Públic",
+  "createdAt" : 1684838976,
+  "description" : "Agenda dels actes del Govern de la Generalitat de Catalunya",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 632,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "SEE_TERMS_OF_USE",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 2695613,
+  "provenance" : "official",
+  "publicationAppendEnabled" : true,
+  "publicationDate" : 1686736858,
+  "publicationGroup" : 1800149,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1796182234,
+  "rowsUpdatedBy" : "a4b5-gx6v",
+  "tableId" : 1812106,
+  "totalTimesRated" : 0,
+  "viewCount" : 2017,
+  "viewLastModified" : 1796182224,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1689928516,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 1360900,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1689928516,
+    "targetAudience" : "public",
+    "workflowId" : 182,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1689928516,
+      "failureCount" : 0,
+      "startedAt" : 1689928516,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a4b5-gx6v",
+      "displayName" : "Dades Obertes Catalunya"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 24739869,
+    "name" : "ID",
+    "dataTypeName" : "text",
+    "description" : "Número d’identificador de l’acte",
+    "fieldName" : "id",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15104095,
+    "cachedContents" : {
+      "non_null" : "43060",
+      "largest" : "999992",
+      "null" : "0",
+      "top" : [ {
+        "item" : "786996",
+        "count" : "2"
+      }, {
+        "item" : "803662",
+        "count" : "2"
+      }, {
+        "item" : "999132",
+        "count" : "2"
+      }, {
+        "item" : "998492",
+        "count" : "2"
+      }, {
+        "item" : "803200",
+        "count" : "2"
+      }, {
+        "item" : "853592",
+        "count" : "2"
+      }, {
+        "item" : "800481",
+        "count" : "2"
+      }, {
+        "item" : "998613",
+        "count" : "2"
+      }, {
+        "item" : "999313",
+        "count" : "2"
+      }, {
+        "item" : "999592",
+        "count" : "2"
+      }, {
+        "item" : "802621",
+        "count" : "2"
+      }, {
+        "item" : "846404",
+        "count" : "2"
+      }, {
+        "item" : "794410",
+        "count" : "2"
+      }, {
+        "item" : "802481",
+        "count" : "2"
+      }, {
+        "item" : "831164",
+        "count" : "2"
+      }, {
+        "item" : "999273",
+        "count" : "2"
+      }, {
+        "item" : "798828",
+        "count" : "2"
+      }, {
+        "item" : "830384",
+        "count" : "2"
+      }, {
+        "item" : "803840",
+        "count" : "2"
+      }, {
+        "item" : "982288",
+        "count" : "2"
+      } ],
+      "smallest" : "1000024",
+      "count" : "43060",
+      "cardinality" : "43060"
+    },
+    "format" : { }
+  }, {
+    "id" : 24739870,
+    "name" : "TITOL",
+    "dataTypeName" : "text",
+    "description" : "Títol de l'Acte de Govern",
+    "fieldName" : "titol",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15104082,
+    "cachedContents" : {
+      "non_null" : "43060",
+      "largest" : "Zoom Marques. Edició titulada &quot;Branded Content amb propòsit&quot;",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Reunió del PROCICAT",
+        "count" : "282"
+      }, {
+        "item" : "Reunió del Consell Executiu",
+        "count" : "183"
+      }, {
+        "item" : "Lliurament de la medalla centenària",
+        "count" : "132"
+      }, {
+        "item" : "Ple del Parlament",
+        "count" : "130"
+      }, {
+        "item" : "La consellera i portaveu Paneque informa dels acords del Govern",
+        "count" : "95"
+      }, {
+        "item" : "Reunió del Consell de Coordinació Territorial de Lleida - Covid-19",
+        "count" : "64"
+      }, {
+        "item" : "Reunió del Govern",
+        "count" : "59"
+      }, {
+        "item" : "Lliurament de medalla centenària",
+        "count" : "48"
+      }, {
+        "item" : "Reunió del Gabinet de coordinació d'emergències de les comarques gironines",
+        "count" : "47"
+      }, {
+        "item" : "La portaveu Plaja informa dels acords del Govern",
+        "count" : "47"
+      }, {
+        "item" : "El Govern respon preguntes orals al Ple del Parlament",
+        "count" : "46"
+      }, {
+        "item" : "Consell de Direcció de l'Administració Territorial de l'Alt Pirineu i Aran",
+        "count" : "34"
+      }, {
+        "item" : "Consell de Coordinació Territorial de la Catalunya Central - Covid-19",
+        "count" : "28"
+      }, {
+        "item" : "El Govern respon preguntes orals al ple del Parlament",
+        "count" : "27"
+      }, {
+        "item" : "Comissió Territorial d'Urbanisme de la Catalunya Central",
+        "count" : "26"
+      }, {
+        "item" : "Consell de Direcció de l'Administració Territorial de la Generalitat a Barcelona",
+        "count" : "26"
+      }, {
+        "item" : "El vicepresident Aragonès presideix la reunió del Comitè Executiu de Crisi per la Covid-19",
+        "count" : "26"
+      }, {
+        "item" : "Consell de Direcció de l'Administració Territorial del Govern a les Terres de l'Ebre",
+        "count" : "24"
+      }, {
+        "item" : "Consell de direcció de l'Administració Territorial de la Generalitat a Girona",
+        "count" : "22"
+      }, {
+        "item" : "Consell de Direcció de l'Administració Territorial de la Generalitat de Catalunya a la Catalunya Central",
+        "count" : "22"
+      } ],
+      "smallest" : "(00:00 hora catalana) Acte de commemoració de l'Any Oró",
+      "count" : "43060",
+      "cardinality" : "43060"
+    },
+    "format" : { }
+  }, {
+    "id" : 24739871,
+    "name" : "DESCRIPCIO",
+    "dataTypeName" : "text",
+    "description" : "Descripció de l'Acte de Govern",
+    "fieldName" : "descripcio",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15104083,
+    "cachedContents" : {
+      "non_null" : "43060",
+      "largest" : "Visita institucional del president de la Generalitat, Pere Aragon&egrave;s i Garcia, a Palma.",
+      "null" : "0",
+      "top" : [ {
+        "item" : "La consellera de Territori, Habitatge i Transició Ecològica, i portaveu del Govern, Sílvia Paneque, informarà dels acords que ha adoptat el Consell Executiu després de la reunió celebrada al matí. La compareixença es podrà seguir en directe des de la web i les xarxes socials de Govern.",
+        "count" : "97"
+      }, {
+        "item" : "El delegat del Govern a Lleida, Ramon Farr&eacute;, participar&agrave; en la reuni&oacute; telem&agrave;tica del Comit&egrave; t&egrave;cnic del Pla d'Actuaci&oacute; del PROCICAT per emerg&egrave;ncies associades a malalties transmissibles emergents amb potencial alt risc.",
+        "count" : "40"
+      }, {
+        "item" : "El delegat del Govern a Girona, Pere Vila, participar&agrave; en la reuni&oacute; del Comit&egrave; t&egrave;cnic del Pla d&rsquo;Actuaci&oacute; del PROCICAT per emerg&egrave;ncies associades a malalties transmissibles emergents amb potencial alt risc. La sessi&oacute; ser&agrave; virtual.",
+        "count" : "31"
+      }, {
+        "item" : "El delegat del Govern a Lleida, Ramon Farr&eacute;, presidir&agrave; la reuni&oacute; telem&agrave;tica del Consell de Coordinaci&oacute; Territorial de Lleida - Covid-19.",
+        "count" : "31"
+      }, {
+        "item" : "El delegat del Govern a Lleida, Bernat Sol&eacute;, presidir&agrave; la reuni&oacute; telem&agrave;tica del Consell de Coordinaci&oacute; Territorial de Lleida - Covid-19.",
+        "count" : "28"
+      }, {
+        "item" : "La delegada del Govern a Girona, Laia Ca&ntilde;igueral, participar&agrave; en la reuni&oacute; del Comit&egrave; t&egrave;cnic del Pla d&rsquo;Actuaci&oacute; del PROCICAT per emerg&egrave;ncies associades a malalties transmissibles emergents amb potencial alt risc.",
+        "count" : "27"
+      }, {
+        "item" : "La delegada del Govern a la Catalunya Central, Alba Camps, participar&agrave; en la reuni&oacute; telem&agrave;tica del Comit&egrave; t&egrave;cnic del Pla d'Actuaci&oacute; del PROCICAT per emerg&egrave;ncies associades a malalties transmissibles emergents amb potencial alt risc.",
+        "count" : "26"
+      }, {
+        "item" : "La delegada del Govern a Girona, Laia Ca&ntilde;igueral, presidir&agrave; la reuni&oacute; del Comit&egrave; de Coordinaci&oacute; d'Emerg&egrave;ncies de les comarques gironines.",
+        "count" : "25"
+      }, {
+        "item" : "El delegat del Govern a Tarragona, &Ograve;scar Peris, participar&agrave; en la reuni&oacute; telem&agrave;tica del Comit&egrave; t&egrave;cnic del Pla d'Actuaci&oacute; del PROCICAT per emerg&egrave;ncies associades a malalties transmissibles emergents amb potencial alt risc.",
+        "count" : "24"
+      }, {
+        "item" : "La delegada del Govern a la Catalunya Central, Rosa Vestit, participar&agrave; en la reuni&oacute; telem&agrave;tica del Comit&egrave; t&egrave;cnic del Pla d'Actuaci&oacute; del PROCICAT per emerg&egrave;ncies associades a malalties transmissibles emergents amb potencial alt risc.",
+        "count" : "23"
+      }, {
+        "item" : "El vicepresident del Govern i conseller d&rsquo;Economia i Hisenda, Pere Aragon&egrave;s, presidir&agrave; la reuni&oacute; del Comit&egrave; Executiu de Crisi per la Covid-19. En la sessi&oacute; de treball, que es far&agrave; per via telem&agrave;tica, tamb&eacute; hi participaran la consellera de la Presid&egrave;ncia i portaveu del Govern, Meritxell Bud&oacute;; el conseller d'Interior, Miquel S&agrave;mper; la consellera de Salut, Alba Verg&eacute;s; el conseller d'Educaci&oacute;, Josep Bargall&oacute;; el conseller de Territori i Sostenibilitat, Dami&agrave; Calvet; la consellera de Just&iacute;cia, Ester Capella; i el conseller d'Empresa i Coneixement, Ramon Tremosa.",
+        "count" : "23"
+      }, {
+        "item" : "Els membres del Govern respondran preguntes orals al Ple del Parlament.",
+        "count" : "21"
+      }, {
+        "item" : "El delegat del Govern a Lleida, Bernat Sol&eacute;, participar&agrave; en la reuni&oacute; telem&agrave;tica del Comit&egrave; t&egrave;cnic del Pla d'Actuaci&oacute; del PROCICAT per emerg&egrave;ncies associades a malalties transmissibles emergents amb potencial alt risc.",
+        "count" : "19"
+      }, {
+        "item" : "La portaveu del Govern, Patrícia Plaja, informarà en roda de premsa dels acords que ha adoptat el Consell Executiu celebrat al matí. Els mitjans podran seguir la convocatòria i fer preguntes de forma presencial des del Palau de la Generalitat.",
+        "count" : "18"
+      }, {
+        "item" : "El delegat del Govern a Girona, Pere Vila, presidir&agrave; la reuni&oacute; del Comit&egrave; de Coordinaci&oacute; d'Emerg&egrave;ncies de les comarques gironines. La sessi&oacute; ser&agrave; virtual.",
+        "count" : "17"
+      }, {
+        "item" : "El president de la Generalitat, Pere Aragonès i Garcia, assistirà al ple del Parlament.",
+        "count" : "17"
+      }, {
+        "item" : "Els membres del Govern respondran preguntes orals al ple del Parlament.",
+        "count" : "16"
+      }, {
+        "item" : "El delegat del Govern a Tarragona, &Ograve;scar Peris, presidir&agrave; la reuni&oacute; telem&agrave;tica del Consell de Coordinaci&oacute; Territorial de seguiment de la Covid-19 al Camp de Tarragona.",
+        "count" : "15"
+      }, {
+        "item" : "La portaveu del Govern, Patrícia Plaja, informarà dels acords que ha adoptat el Consell Executiu després de la reunió celebrada al matí. La compareixença es podrà seguir en directe des de la web i les xarxes socials de Govern.",
+        "count" : "15"
+      }, {
+        "item" : "La delegada del Govern a Girona, Laia Cañigueral, presidirà la reunió del Consell de direcció de l'Administració Territorial de la Generalitat a Girona.",
+        "count" : "14"
+      } ],
+      "smallest" : "A causa del fort vent s'anul·la l'acte previst per avui, on el director de l'ACA, Samuel Reyes, i l'alcalde de Flix, Francesc Barbero, havien d'explicar, al mirador del meandre de Flix, el detall de les actuacions previstes així com de la comissió que en farà el seguiment.",
+      "count" : "43060",
+      "cardinality" : "43060"
+    },
+    "format" : { }
+  }, {
+    "id" : 24739872,
+    "name" : "HORA_ACTE",
+    "dataTypeName" : "text",
+    "description" : "Hora de l’Acte.",
+    "fieldName" : "hora_acte",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15104084,
+    "cachedContents" : {
+      "non_null" : "43060",
+      "largest" : "23:55:00",
+      "null" : "0",
+      "top" : [ {
+        "item" : "10:00:00",
+        "count" : "4376"
+      }, {
+        "item" : "12:00:00",
+        "count" : "3699"
+      }, {
+        "item" : "11:00:00",
+        "count" : "3144"
+      }, {
+        "item" : "09:00:00",
+        "count" : "2815"
+      }, {
+        "item" : "09:30:00",
+        "count" : "2484"
+      }, {
+        "item" : "18:00:00",
+        "count" : "2338"
+      }, {
+        "item" : "19:00:00",
+        "count" : "2171"
+      }, {
+        "item" : "16:00:00",
+        "count" : "1883"
+      }, {
+        "item" : "13:00:00",
+        "count" : "1642"
+      }, {
+        "item" : "12:30:00",
+        "count" : "1631"
+      }, {
+        "item" : "10:30:00",
+        "count" : "1583"
+      }, {
+        "item" : "17:00:00",
+        "count" : "1575"
+      }, {
+        "item" : "11:30:00",
+        "count" : "1465"
+      }, {
+        "item" : "18:30:00",
+        "count" : "1030"
+      }, {
+        "item" : "16:30:00",
+        "count" : "919"
+      }, {
+        "item" : "20:00:00",
+        "count" : "908"
+      }, {
+        "item" : "17:30:00",
+        "count" : "738"
+      }, {
+        "item" : "19:30:00",
+        "count" : "670"
+      }, {
+        "item" : "15:00:00",
+        "count" : "604"
+      }, {
+        "item" : "14:00:00",
+        "count" : "583"
+      } ],
+      "smallest" : "00:00:00",
+      "count" : "43060",
+      "cardinality" : "43060"
+    },
+    "format" : { }
+  }, {
+    "id" : 24739883,
+    "name" : "DATA_ACTE",
+    "dataTypeName" : "calendar_date",
+    "description" : "Data de l’Acte",
+    "fieldName" : "data_acte",
+    "position" : 5,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 15155007,
+    "cachedContents" : {
+      "non_null" : "43060",
+      "largest" : "2026-12-01T00:00:00.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2024-04-18T00:00:00.000",
+        "count" : "66"
+      }, {
+        "item" : "2026-10-14T00:00:00.000",
+        "count" : "66"
+      }, {
+        "item" : "2026-04-23T00:00:00.000",
+        "count" : "66"
+      }, {
+        "item" : "2025-05-16T00:00:00.000",
+        "count" : "63"
+      }, {
+        "item" : "2025-10-16T00:00:00.000",
+        "count" : "63"
+      }, {
+        "item" : "2023-11-30T00:00:00.000",
+        "count" : "61"
+      }, {
+        "item" : "2025-11-26T00:00:00.000",
+        "count" : "61"
+      }, {
+        "item" : "2024-10-24T00:00:00.000",
+        "count" : "61"
+      }, {
+        "item" : "2025-11-12T00:00:00.000",
+        "count" : "59"
+      }, {
+        "item" : "2026-06-11T00:00:00.000",
+        "count" : "58"
+      }, {
+        "item" : "2026-11-19T00:00:00.000",
+        "count" : "58"
+      }, {
+        "item" : "2025-04-22T00:00:00.000",
+        "count" : "58"
+      }, {
+        "item" : "2026-10-15T00:00:00.000",
+        "count" : "58"
+      }, {
+        "item" : "2024-06-19T00:00:00.000",
+        "count" : "57"
+      }, {
+        "item" : "2025-11-14T00:00:00.000",
+        "count" : "57"
+      }, {
+        "item" : "2025-03-05T00:00:00.000",
+        "count" : "57"
+      }, {
+        "item" : "2026-06-19T00:00:00.000",
+        "count" : "56"
+      }, {
+        "item" : "2025-02-18T00:00:00.000",
+        "count" : "56"
+      }, {
+        "item" : "2025-02-05T00:00:00.000",
+        "count" : "56"
+      }, {
+        "item" : "2025-06-11T00:00:00.000",
+        "count" : "56"
+      } ],
+      "smallest" : "2021-02-13T00:00:00.000",
+      "count" : "43060",
+      "cardinality" : "43060"
+    },
+    "format" : {
+      "view" : "date_dmy"
+    }
+  }, {
+    "id" : 24739876,
+    "name" : "ADREÇA",
+    "dataTypeName" : "text",
+    "description" : "Adreça de l’Acte",
+    "fieldName" : "adre_a",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15104088,
+    "cachedContents" : {
+      "non_null" : "41514",
+      "largest" : "Zoom",
+      "null" : "1546",
+      "top" : [ {
+        "item" : "-",
+        "count" : "2075"
+      }, {
+        "item" : "Palau de la Generalitat",
+        "count" : "860"
+      }, {
+        "item" : "Acte telemàtic",
+        "count" : "727"
+      }, {
+        "item" : "Palau de la Generalitat (entrada pel c. Sant Sever)",
+        "count" : "689"
+      }, {
+        "item" : "Reunió telemàtica",
+        "count" : "432"
+      }, {
+        "item" : "Parlament de Catalunya (Parc de la Ciutadella, s/n)",
+        "count" : "339"
+      }, {
+        "item" : "Parlament de Catalunya",
+        "count" : "234"
+      }, {
+        "item" : "C. Pietat, 2",
+        "count" : "203"
+      }, {
+        "item" : "Palau de la Generalitat (Entrada per c. Sant Sever)",
+        "count" : "126"
+      }, {
+        "item" : "Departament de Salut. Pavelló Ave Maria (trav. de les Corts, 131-159)",
+        "count" : "120"
+      }, {
+        "item" : "C. de la Pietat, 2",
+        "count" : "120"
+      }, {
+        "item" : "Palau Robert ( pg. de Gràcia, 107)",
+        "count" : "105"
+      }, {
+        "item" : "Districte Administratiu ( c. Foc, 57)",
+        "count" : "101"
+      }, {
+        "item" : "Acte virtual",
+        "count" : "89"
+      }, {
+        "item" : "Via Laietana, 14",
+        "count" : "88"
+      }, {
+        "item" : "Districte Administratiu ( c. del Foc, 57)",
+        "count" : "87"
+      }, {
+        "item" : "Parlament de Catalunya ( Parc de la Ciutadella, s/n)",
+        "count" : "86"
+      }, {
+        "item" : "Departament d'Interior ( c. de la Diputació, 355)",
+        "count" : "71"
+      }, {
+        "item" : "Palau de la Generalitat (entrada pel carrer Sant Sever)",
+        "count" : "70"
+      }, {
+        "item" : "Palau Robert (pg. de Gràcia, 107)",
+        "count" : "67"
+      } ],
+      "smallest" : "-",
+      "count" : "43060",
+      "cardinality" : "43060"
+    },
+    "format" : { }
+  }, {
+    "id" : 24739877,
+    "name" : "MUNICIPI",
+    "dataTypeName" : "text",
+    "description" : "Municipi de l’Acte",
+    "fieldName" : "municipi",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15104089,
+    "cachedContents" : {
+      "non_null" : "41635",
+      "largest" : "Zurich",
+      "null" : "1425",
+      "top" : [ {
+        "item" : "Barcelona",
+        "count" : "17790"
+      }, {
+        "item" : "Girona",
+        "count" : "1432"
+      }, {
+        "item" : "Lleida",
+        "count" : "1235"
+      }, {
+        "item" : "Tarragona",
+        "count" : "1063"
+      }, {
+        "item" : "Manresa",
+        "count" : "812"
+      }, {
+        "item" : "Tortosa",
+        "count" : "602"
+      }, {
+        "item" : "Madrid",
+        "count" : "569"
+      }, {
+        "item" : "Reus",
+        "count" : "439"
+      }, {
+        "item" : "L'Hospitalet de Llobregat",
+        "count" : "400"
+      }, {
+        "item" : "Vic",
+        "count" : "386"
+      }, {
+        "item" : "Tremp",
+        "count" : "325"
+      }, {
+        "item" : "-",
+        "count" : "317"
+      }, {
+        "item" : "Terrassa",
+        "count" : "294"
+      }, {
+        "item" : "Sabadell",
+        "count" : "292"
+      }, {
+        "item" : "Sant Cugat del Vallès",
+        "count" : "284"
+      }, {
+        "item" : "Telemàtica",
+        "count" : "266"
+      }, {
+        "item" : "En línia",
+        "count" : "235"
+      }, {
+        "item" : "Sant Joan Despí",
+        "count" : "202"
+      }, {
+        "item" : "Mataró",
+        "count" : "201"
+      }, {
+        "item" : "Brussel·les",
+        "count" : "191"
+      } ],
+      "smallest" : "_",
+      "count" : "43060",
+      "cardinality" : "43060"
+    },
+    "format" : { }
+  }, {
+    "id" : 24739878,
+    "name" : "COMARCA",
+    "dataTypeName" : "text",
+    "description" : "Comarca de l’Acte",
+    "fieldName" : "comarca",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15104090,
+    "cachedContents" : {
+      "non_null" : "40805",
+      "largest" : "Zurich",
+      "null" : "2255",
+      "top" : [ {
+        "item" : "Barcelonès",
+        "count" : "18817"
+      }, {
+        "item" : "Gironès",
+        "count" : "1651"
+      }, {
+        "item" : "Segrià",
+        "count" : "1425"
+      }, {
+        "item" : "Tarragonès",
+        "count" : "1370"
+      }, {
+        "item" : "Baix Llobregat",
+        "count" : "1328"
+      }, {
+        "item" : "Vallès Occidental",
+        "count" : "1292"
+      }, {
+        "item" : "Bages",
+        "count" : "1198"
+      }, {
+        "item" : "Baix Ebre",
+        "count" : "811"
+      }, {
+        "item" : "-",
+        "count" : "767"
+      }, {
+        "item" : "Osona",
+        "count" : "677"
+      }, {
+        "item" : "Vallès Oriental",
+        "count" : "620"
+      }, {
+        "item" : "Baix Camp",
+        "count" : "610"
+      }, {
+        "item" : "Maresme",
+        "count" : "521"
+      }, {
+        "item" : "Alt Empordà",
+        "count" : "442"
+      }, {
+        "item" : "Pallars Jussà",
+        "count" : "423"
+      }, {
+        "item" : "Baix Empordà",
+        "count" : "368"
+      }, {
+        "item" : "Montsià",
+        "count" : "325"
+      }, {
+        "item" : "Alt Penedès",
+        "count" : "298"
+      }, {
+        "item" : "Garraf",
+        "count" : "298"
+      }, {
+        "item" : "Portugal",
+        "count" : "281"
+      } ],
+      "smallest" : "-",
+      "count" : "43060",
+      "cardinality" : "43060"
+    },
+    "format" : { }
+  }, {
+    "id" : 24739879,
+    "name" : "TERRITORI",
+    "dataTypeName" : "text",
+    "description" : "Territori de l’Acte",
+    "fieldName" : "territori",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15104091,
+    "cachedContents" : {
+      "non_null" : "43060",
+      "largest" : "Terres Ebre",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Barcelona",
+        "count" : "23822"
+      }, {
+        "item" : "Girona",
+        "count" : "3373"
+      }, {
+        "item" : "Tarragona",
+        "count" : "2674"
+      }, {
+        "item" : "Catalunya central",
+        "count" : "2458"
+      }, {
+        "item" : "Lleida",
+        "count" : "2413"
+      }, {
+        "item" : "Europa",
+        "count" : "2106"
+      }, {
+        "item" : "Resta Món",
+        "count" : "1875"
+      }, {
+        "item" : "Terres Ebre",
+        "count" : "1529"
+      }, {
+        "item" : "Alt Pirineu i Aran",
+        "count" : "1218"
+      }, {
+        "item" : "Madrid",
+        "count" : "624"
+      }, {
+        "item" : "Espanya",
+        "count" : "481"
+      }, {
+        "item" : "Penedès",
+        "count" : "443"
+      }, {
+        "item" : "Segrià",
+        "count" : "15"
+      }, {
+        "item" : "Gironès",
+        "count" : "4"
+      }, {
+        "item" : "Barcelonès",
+        "count" : "4"
+      }, {
+        "item" : "Pallars Sobirà",
+        "count" : "2"
+      }, {
+        "item" : "Selva",
+        "count" : "2"
+      }, {
+        "item" : "Maresme",
+        "count" : "2"
+      }, {
+        "item" : "Baix Llobregat",
+        "count" : "2"
+      }, {
+        "item" : "Osona",
+        "count" : "2"
+      } ],
+      "smallest" : "-",
+      "count" : "43060",
+      "cardinality" : "43060"
+    },
+    "format" : { }
+  }, {
+    "id" : 24739880,
+    "name" : "AUTORITAT",
+    "dataTypeName" : "text",
+    "description" : "Autoritat responsable de l’Acte (president, consellers, delegats...)",
+    "fieldName" : "autoritat",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15104092,
+    "cachedContents" : {
+      "non_null" : "43060",
+      "largest" : "Vicepresidenta",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Consellers",
+        "count" : "16311"
+      }, {
+        "item" : "Delegats",
+        "count" : "9346"
+      }, {
+        "item" : "Directors",
+        "count" : "8399"
+      }, {
+        "item" : "Secretaris",
+        "count" : "4935"
+      }, {
+        "item" : "President",
+        "count" : "3344"
+      }, {
+        "item" : "Vicepresidenta",
+        "count" : "400"
+      }, {
+        "item" : "Portaveu del Govern",
+        "count" : "277"
+      }, {
+        "item" : "Lleida",
+        "count" : "16"
+      }, {
+        "item" : "Barcelona",
+        "count" : "8"
+      }, {
+        "item" : "Girona",
+        "count" : "6"
+      }, {
+        "item" : "Catalunya central",
+        "count" : "4"
+      }, {
+        "item" : "Viceconseller",
+        "count" : "4"
+      }, {
+        "item" : "Alt Pirineu i Aran",
+        "count" : "3"
+      }, {
+        "item" : "Terres Ebre",
+        "count" : "2"
+      }, {
+        "item" : "Noguera",
+        "count" : "1"
+      }, {
+        "item" : "Espanya",
+        "count" : "1"
+      }, {
+        "item" : "Tarragona",
+        "count" : "1"
+      }, {
+        "item" : "Europa",
+        "count" : "1"
+      }, {
+        "item" : "Palerm",
+        "count" : "1"
+      } ],
+      "smallest" : "Alt Pirineu i Aran",
+      "count" : "43060",
+      "cardinality" : "43060"
+    },
+    "format" : { }
+  }, {
+    "id" : 24739881,
+    "name" : "DEPARTAMENT",
+    "dataTypeName" : "text",
+    "description" : "Departament responsable de l’Acte ",
+    "fieldName" : "departament",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15104093,
+    "cachedContents" : {
+      "non_null" : "43060",
+      "largest" : "Vicepresidència, Polítiques Digitals i Territori",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Unió Europea i Acció Exterior",
+        "count" : "4733"
+      }, {
+        "item" : "Drets Socials",
+        "count" : "3779"
+      }, {
+        "item" : "President",
+        "count" : "3352"
+      }, {
+        "item" : "Igualtat i Feminisme",
+        "count" : "3058"
+      }, {
+        "item" : "Justícia i Qualitat Democràtica",
+        "count" : "3053"
+      }, {
+        "item" : "Cultura",
+        "count" : "2320"
+      }, {
+        "item" : "Salut",
+        "count" : "2014"
+      }, {
+        "item" : "Esports",
+        "count" : "1662"
+      }, {
+        "item" : "Territori, Habitatge i Transició Ecològica",
+        "count" : "1562"
+      }, {
+        "item" : "Empresa i Treball",
+        "count" : "1519"
+      }, {
+        "item" : "Direcció General de Comunicació",
+        "count" : "1396"
+      }, {
+        "item" : "Agricultura, Ramaderia, Pesca i Alimentació",
+        "count" : "1269"
+      }, {
+        "item" : "Delegació a Girona",
+        "count" : "1221"
+      }, {
+        "item" : "Delegació a Tarragona",
+        "count" : "1195"
+      }, {
+        "item" : "Economia i Finances",
+        "count" : "1159"
+      }, {
+        "item" : "Delegació a la Catalunya Central",
+        "count" : "1139"
+      }, {
+        "item" : "Interior i Seguretat Pública",
+        "count" : "1061"
+      }, {
+        "item" : "Delegació a Lleida",
+        "count" : "947"
+      }, {
+        "item" : "Recerca i Universitats",
+        "count" : "916"
+      }, {
+        "item" : "Educació i Formació Professional",
+        "count" : "881"
+      } ],
+      "smallest" : "Administració i Funció Pública",
+      "count" : "43060",
+      "cardinality" : "43060"
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "See Terms of Use"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Freqüència d'actualització" : {
+        "Freqüència d'actualització" : "Diària"
+      },
+      "Idioma" : {
+        "Idioma" : "Català",
+        "Dataset name (EN)" : "Government Acts",
+        "Nombre del conjunto de datos (ES)" : "Actos del Govierno"
+      },
+      "Informació de gènere o sexe" : {
+        "Informació de gènere o sexe" : "No aplicable"
+      },
+      "Actors" : {
+        "Departament" : "Presidència",
+        "Tipus actor" : "Generalitat de Catalunya"
+      },
+      "Àmbit geogràfic" : {
+        "Informació geogràfica" : "Codi d'element",
+        "Àmbit geogràfic" : "Catalunya"
+      }
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "a4b5-gx6v",
+    "displayName" : "Dades Obertes Catalunya",
+    "profileImageUrlLarge" : "/api/users/a4b5-gx6v/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/a4b5-gx6v/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/a4b5-gx6v/profile_images/TINY",
+    "screenName" : "Dades Obertes Catalunya",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "a4b5-gx6v",
+    "displayName" : "Dades Obertes Catalunya",
+    "profileImageUrlLarge" : "/api/users/a4b5-gx6v/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/a4b5-gx6v/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/a4b5-gx6v/profile_images/TINY",
+    "screenName" : "Dades Obertes Catalunya",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "tags" : [ "actes", "govern", "agenda", "president", "ods16_pau justícies i institucions sòlides" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

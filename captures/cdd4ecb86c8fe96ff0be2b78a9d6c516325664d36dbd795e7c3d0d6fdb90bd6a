@@ -1,0 +1,29 @@
+{
+  "meta": {
+     "date": "02122026061439"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00018%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00018\/15"
+,"titol_tramitacio":"Projecte de llei del Codi de finances p\u00FAbliques de Catalunya i d\u0027aprovaci\u00F3 del llibre primer, relatiu a les disposicions generals"
+,"codi_tipologia":"200"
+,"data_obertura":"2025-09-26T22:35:45Z"
+,"proponents_llarg":"Pres. Gralitat. (Govern de la Generalitat)"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Economia i Finances"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"finan\u00E7ament p\u00FAblic|hisenda regional|autonomia financera|pol\u00EDtica pressupost\u00E0ria"
+,"codi_procediment":"O"
+,"codi_expedients_relacionats":"352-01565\/15|352-01566\/15|352-01567\/15|352-01568\/15|352-01569\/15|352-01570\/15|352-01571\/15|352-01572\/15|352-01573\/15|352-01574\/15|352-01580\/15"
+,"num_entrada":"56809"
+,"proponents_breu":"Pres. Gralitat. (Govern)"
+}
+]
+}
+
+}

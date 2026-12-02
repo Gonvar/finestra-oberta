@@ -1,0 +1,34 @@
+{
+  "meta": {
+     "date": "02122026061438"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00015%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00015\/15"
+,"titol_tramitacio":"Projecte de llei pel qual s\u0027adopten mesures urgents en mat\u00E8ria de l\u0027impost sobre les estades en establiments tur\u00EDstics"
+,"codi_tipologia":"200"
+,"data_obertura":"2025-05-07T00:00:00Z"
+,"proponents_llarg":"Ple del Parlament"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Economia i Finances"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2026-02-25T00:00:00Z"
+,"descriptors":"pol\u00EDtica de turisme|infraestructura tur\u00EDstica|urbanisme|reglamentaci\u00F3 urban\u00EDstica"
+,"titol_definitiu":"Llei 2\/2026, de 6 de mar\u00E7, de modificaci\u00F3 de l\u0027impost sobre les estades en establiments tur\u00EDstics i de creaci\u00F3 de la taxa pel servei de gesti\u00F3 i recaptaci\u00F3 del rec\u00E0rrec municipal de l\u0027impost"
+,"codi_procediment":"O"
+,"num_expedient_definitiu":"L0002\/2026"
+,"data_promulgacio_llei":"2026-03-06T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"codi_expedients_relacionats":"203-00012\/15|202-00047\/15|352-01420\/15|352-01421\/15|352-01422\/15|352-01423\/15|352-01424\/15|352-01425\/15|352-01426\/15|352-01427\/15|352-01428\/15|352-01429\/15|352-01430\/15|352-01431\/15|352-01432\/15|352-01433\/15|352-01434\/15|352-01435\/15|352-01436\/15|352-01442\/15|352-01443\/15|352-01444\/15|352-01445\/15|352-01446\/15|352-01447\/15|352-01448\/15|352-01449\/15|352-01450\/15|352-01451\/15|352-01452\/15|352-01453\/15|352-01454\/15|352-01455\/15|352-01456\/15|352-01457\/15|352-01458\/15|352-01459\/15|352-01460\/15|352-01461\/15|352-01462\/15|352-01463\/15|352-01464\/15|352-01465\/15|352-01466\/15|352-01467\/15|352-01468\/15|352-01469\/15|352-01470\/15|352-01471\/15|352-01472\/15|352-01473\/15|352-01474\/15|352-01475\/15|352-01476\/15|352-01477\/15|352-01478\/15|352-01490\/15|352-01491\/15|352-01492\/15|352-01493\/15|352-01494\/15|352-01495\/15|352-01496\/15|352-01497\/15|352-01498\/15|352-01499\/15|352-01500\/15|352-01501\/15|352-01502\/15|352-01503\/15|352-01504\/15|352-01505\/15|352-01506\/15|352-01507\/15|352-01508\/15|352-01509\/15|352-01510\/15|352-01511\/15|352-01512\/15|352-01513\/15|352-01514\/15|352-01515\/15|352-01516\/15|352-01517\/15|352-01518\/15|352-01519\/15|352-01520\/15"
+,"proponents_breu":"Ple del Parlament"
+}
+]
+}
+
+}

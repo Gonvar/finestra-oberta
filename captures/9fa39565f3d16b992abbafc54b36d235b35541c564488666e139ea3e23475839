@@ -1,0 +1,35 @@
+{
+  "meta": {
+     "date": "02122026061433"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00006%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00006\/15"
+,"titol_tramitacio":"Projecte de llei per a la modificaci\u00F3 de la Llei 18\/2017, d\u00271 d\u0027agost, de comer\u00E7, serveis i fires, i del Decret llei 1\/2009, de 22 de desembre, d\u0027ordenaci\u00F3 dels equipaments comercials"
+,"codi_tipologia":"200"
+,"data_obertura":"2024-12-13T15:36:45Z"
+,"proponents_llarg":"Pres. Gralitat. (Govern de la Generalitat)"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Empresa i Treball"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2025-12-18T00:00:00Z"
+,"descriptors":"reglamentaci\u00F3 comercial|comer\u00E7 al detall|gesti\u00F3 de l\u0027espai|implantaci\u00F3 d\u0027activitat|reglamentaci\u00F3 urban\u00EDstica|restricci\u00F3 de la compet\u00E8ncia|control administratiu"
+,"titol_definitiu":"Llei 12\/2025, de 29 de desembre, de modificaci\u00F3 de la Llei 18\/2017, de comer\u00E7, serveis i fires, i del Decret llei 1\/2009, d\u0027ordenaci\u00F3 dels equipaments comercials"
+,"codi_procediment":"O"
+,"num_expedient_definitiu":"L0012\/2025"
+,"data_promulgacio_llei":"2025-12-29T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"codi_expedients_relacionats":"352-00215\/15|352-00216\/15|352-00217\/15|352-00218\/15|352-00219\/15|352-00220\/15|352-00221\/15|352-00222\/15|352-00223\/15|352-00224\/15|352-00225\/15|352-00226\/15|352-00227\/15|352-00228\/15|352-00229\/15|352-00230\/15|352-00231\/15|352-00232\/15|352-00233\/15|352-00234\/15|352-00235\/15|352-00249\/15|352-00250\/15|352-00251\/15|352-00252\/15|352-00253\/15|352-00254\/15|352-00255\/15|352-00256\/15|352-00257\/15|352-00258\/15|352-00259\/15|352-00260\/15"
+,"num_entrada":"15498"
+,"proponents_breu":"Pres. Gralitat. (Govern)"
+}
+]
+}
+
+}

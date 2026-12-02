@@ -1,0 +1,28 @@
+{
+  "meta": {
+     "date": "02122026061453"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00013%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00013\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei d\u0027eliminaci\u00F3 dels privilegis de car\u00E0cter retributiu dels expresidents de la Generalitat i del Parlament"
+,"codi_tipologia":"202"
+,"data_obertura":"2024-11-13T00:00:00Z"
+,"proponents_llarg":"Grup Parlamentari de VOX en Catalu\u00F1a, Maci\u00E1n de Greef Sergio"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Afers Institucionals"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"modificaci\u00F3 de la llei|president del parlament|president d\u0027una instituci\u00F3"
+,"codi_procediment":"O"
+,"num_entrada":"10452"
+,"proponents_breu":"Grup Parlamentari de VOX en Catalu\u00F1a, Sergio Maci\u00E1n de Greef (GP VOX)"
+}
+]
+}
+
+}

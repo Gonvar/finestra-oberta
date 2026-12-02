@@ -1,0 +1,33 @@
+{
+  "meta": {
+     "date": "02122026061502"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00033%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00033\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 16\/2002, de 28 de juny, de protecci\u00F3 contra la contaminaci\u00F3 ac\u00FAstica"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-02-18T00:00:00Z"
+,"proponents_llarg":"Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari del Partit Popular de Catalunya, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra, Grup Parlamentari Comuns"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2025-03-12T00:00:00Z"
+,"descriptors":"contaminaci\u00F3 ac\u00FAstica"
+,"titol_definitiu":"Llei 4\/2025, de 26 de mar\u00E7, de modificaci\u00F3 de la Llei 16\/2002, de protecci\u00F3 contra la contaminaci\u00F3 ac\u00FAstica"
+,"codi_procediment":"L"
+,"num_expedient_definitiu":"L0004\/2025"
+,"data_promulgacio_llei":"2025-03-26T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"num_entrada":"24406"
+,"proponents_breu":"Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari del Partit Popular de Catalunya, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra, Grup Parlamentari Comuns"
+}
+]
+}
+
+}

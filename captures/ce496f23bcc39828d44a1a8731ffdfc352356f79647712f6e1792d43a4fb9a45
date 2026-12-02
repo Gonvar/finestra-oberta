@@ -1,0 +1,35 @@
+{
+  "meta": {
+     "date": "02122026061458"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00023%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00023\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 11\/2014, de 10 d\u0027octubre, per a garantir els drets de lesbianes, gais, bisexuals, transg\u00E8neres i intersexuals i per a erradicar l\u0027homof\u00F2bia, la bif\u00F2bia i la transf\u00F2bia"
+,"codi_tipologia":"202"
+,"data_obertura":"2024-12-16T12:31:57Z"
+,"proponents_llarg":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Planas i Crous M. \u00C0ngels, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Verge Mestre T\u00E0nia, Grup Parlamentari Comuns, Segovia S\u00E1nchez Susanna, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra, Castillejo Medina Maria Pilar"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Igualtat i Feminisme"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2025-12-17T00:00:00Z"
+,"descriptors":"moviment feminista|igualtat de tracte|discriminaci\u00F3 sexual|lluita contra la discriminaci\u00F3|discriminaci\u00F3 basada en l\u0027orientaci\u00F3 sexual|minoria sexual"
+,"titol_definitiu":"Llei 13\/2025, de 29 de desembre, dels drets de les persones LGBTI i l\u0027erradicaci\u00F3 de l\u0027LGBTI-f\u00F2bia"
+,"codi_procediment":"O"
+,"num_expedient_definitiu":"L0013\/2025"
+,"data_promulgacio_llei":"2025-12-29T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"codi_expedients_relacionats":"352-00138\/15|352-00139\/15|352-00140\/15|352-00141\/15|352-00142\/15|352-00143\/15|352-00144\/15|352-00145\/15|352-00146\/15|352-00147\/15|352-00148\/15|352-00149\/15|352-00150\/15|352-00151\/15|352-00152\/15|352-00153\/15|352-00154\/15|352-00155\/15|352-00156\/15|352-00157\/15"
+,"num_entrada":"15920"
+,"proponents_breu":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, M. \u00C0ngels Planas i Crous (GP Junts), Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, T\u00E0nia Verge Mestre (GP ERC), Grup Parlamentari Comuns, Susanna Segovia S\u00E1nchez (GP Comuns), Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra, Maria Pilar Castillejo Medina (GP CUP-DT)"
+}
+]
+}
+
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+     "date": "02122026061432"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00002%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00002\/15"
+,"titol_tramitacio":"Projecte de llei de modificaci\u00F3 del Codi civil de Catalunya en mat\u00E8ria de suports a l\u0027exercici de la capacitat jur\u00EDdica de les persones"
+,"codi_tipologia":"200"
+,"data_obertura":"2024-10-29T18:13:40Z"
+,"proponents_llarg":"Pres. Gralitat. (Govern de la Generalitat)"
+,"entitat_com_tramitadora":"Comissi\u00F3 de Just\u00EDcia i Qualitat Democr\u00E0tica"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2026-07-22T00:00:00Z"
+,"descriptors":"Codi civil|modificaci\u00F3 de la llei|capacitat jur\u00EDdica"
+,"titol_definitiu":"Llei 13\/2026, de 3 d\u0027agost, de modificaci\u00F3 del Codi civil de Catalunya en mat\u00E8ria de suports a l\u0027exercici de la capacitat jur\u00EDdica de les persones"
+,"codi_procediment":"O"
+,"num_expedient_definitiu":"L0013\/2026"
+,"data_promulgacio_llei":"2026-08-03T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"codi_expedients_relacionats":"352-00158\/15|352-00159\/15|352-00160\/15|352-00161\/15|352-00162\/15|352-00163\/15|352-00164\/15|352-00165\/15|352-00166\/15|352-00167\/15|352-00168\/15|352-00169\/15|352-00170\/15|352-00171\/15|352-00172\/15|352-00173\/15|352-00174\/15|352-00175\/15|352-00176\/15|352-00177\/15|352-00178\/15|352-00179\/15|352-00180\/15|352-00181\/15|352-00182\/15|352-00183\/15|352-00184\/15|352-00185\/15|352-00186\/15|352-00187\/15|352-00188\/15|352-00189\/15"
+,"num_entrada":"8204"
+,"proponents_breu":"Pres. Gralitat. (Govern)"
+}
+]
+}
+
+}

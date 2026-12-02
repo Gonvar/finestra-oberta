@@ -1,0 +1,28 @@
+{
+  "meta": {
+     "date": "02122026061506"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00041%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00041\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de supressi\u00F3 del Centre d\u0027Estudis d\u0027Opini\u00F3"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-03-19T16:09:04Z"
+,"proponents_llarg":"Grup Parlamentari de VOX en Catalu\u00F1a, Maci\u00E1n de Greef Sergio"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Afers Institucionals"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"sondeig d\u0027opini\u00F3|control administratiu|administraci\u00F3 regional|informe d\u0027activitat|pol\u00EDtica governamental"
+,"codi_procediment":"O"
+,"num_entrada":"30030"
+,"proponents_breu":"Grup Parlamentari de VOX en Catalu\u00F1a, Sergio Maci\u00E1n de Greef (GP VOX)"
+}
+]
+}
+
+}

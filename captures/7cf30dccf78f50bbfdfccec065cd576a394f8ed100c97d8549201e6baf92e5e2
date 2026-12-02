@@ -1,0 +1,30 @@
+{
+  "meta": {
+     "date": "02122026061520"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00073%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00073\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de mesures per a prohibir l\u0027\u00FAs especulatiu de l\u0027habitatge i el s\u00F2l"
+,"codi_tipologia":"202"
+,"data_obertura":"2026-02-12T15:15:43Z"
+,"proponents_llarg":"Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra, Cornell\u00E0 Detrell Dani, Fern\u00E1ndez Vega Laura, Pellicer Pareja Xavier"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"22"
+,"data_cloenda":"2026-03-03T00:00:00Z"
+,"descriptors":"especulaci\u00F3 immobili\u00E0ria|dret a l\u0027habitatge|urbanisme|propietat immobili\u00E0ria|mercat immobiliari"
+,"titol_definitiu":"Proposici\u00F3 de llei de mesures per a prohibir l\u0027\u00FAs especulatiu de l\u0027habitatge i el s\u00F2l"
+,"codi_procediment":"O"
+,"num_entrada":"78465"
+,"proponents_breu":"Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra, Dani Cornell\u00E0 Detrell (GP CUP-DT), Laura Fern\u00E1ndez Vega (GP CUP-DT), Xavier Pellicer Pareja (GP CUP-DT)"
+}
+]
+}
+
+}

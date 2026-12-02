@@ -1,0 +1,33 @@
+{
+  "meta": {
+     "date": "02122026061519"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00069%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00069\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de protecci\u00F3 de l\u0027agricultura professional directa"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-12-17T00:00:00Z"
+,"proponents_llarg":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari del Partit Popular de Catalunya, Grup Parlamentari Comuns, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2026-11-04T00:00:00Z"
+,"descriptors":"pol\u00EDtica agr\u00E0ria|explotaci\u00F3 agr\u00E0ria|sector primari"
+,"titol_definitiu":"Llei 16\/2026, de 20 de novembre, de protecci\u00F3 de l\u0027agricultura professional directa"
+,"codi_procediment":"L"
+,"num_expedient_definitiu":"L0016\/2026"
+,"data_promulgacio_llei":"2026-11-20T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"num_entrada":"72707"
+,"proponents_breu":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari del Partit Popular de Catalunya, Grup Parlamentari Comuns, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra"
+}
+]
+}
+
+}

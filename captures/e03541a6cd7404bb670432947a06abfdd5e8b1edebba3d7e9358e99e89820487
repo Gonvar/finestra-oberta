@@ -1,0 +1,29 @@
+{
+  "meta": {
+     "date": "02122026061433"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00005%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00005\/15"
+,"titol_tramitacio":"Projecte de llei de mem\u00F2ria democr\u00E0tica de Catalunya"
+,"codi_tipologia":"200"
+,"data_obertura":"2024-12-13T15:36:44Z"
+,"proponents_llarg":"Pres. Gralitat. (Govern de la Generalitat)"
+,"entitat_com_tramitadora":"Comissi\u00F3 de Just\u00EDcia i Qualitat Democr\u00E0tica"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"desaparici\u00F3 de persones|dictadura|guerra civil|pres pol\u00EDtic|refugiat pol\u00EDtic|v\u00EDctima de guerra"
+,"codi_procediment":"O"
+,"codi_expedients_relacionats":"352-00190\/15|352-00191\/15|352-00192\/15|352-00193\/15|352-00194\/15|352-00195\/15|352-00196\/15|352-00197\/15|352-00198\/15|352-00199\/15|352-00200\/15|352-00201\/15|352-00202\/15|352-00203\/15|352-00204\/15|352-00205\/15|352-00206\/15|352-00207\/15"
+,"num_entrada":"15497"
+,"proponents_breu":"Pres. Gralitat. (Govern)"
+}
+]
+}
+
+}

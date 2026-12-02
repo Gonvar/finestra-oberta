@@ -1,7 +1,7 @@
 {
   "font": "CIDO, Cercador d'informació i documentació oficials (Diputació de Barcelona)",
   "url": "https://cido.diba.cat/oposicions",
-  "data_consulta": "2026-12-01",
+  "data_consulta": "2026-12-02",
   "nota": "Els processos de selecció de personal (oposicions, concursos i borses de treball) de les administracions a Catalunya que el CIDO marca amb el termini de presentació obert el dia de la consulta. No són només de les administracions catalanes: n’hi ha de l’Estat i d’altres entitats públiques, i `ambit` diu de quin tipus és cada una, tal com el classifica el CIDO. L’estat el posa el CIDO, i no es compara amb les dates. Els camps són tal com els escriu la font; el que no dona és null. Si un procés no té data de finalització, observacions_termini sol dir per què (per exemple, que és obert permanentment). Van ordenats per la data de finalització, els que no en tenen al final, i després per l’identificador del CIDO.",
   "processos": [
     {
@@ -13027,6 +13027,23 @@
       "url": "https://cido.diba.cat/oposicions/22466718"
     },
     {
+      "id": "22482915",
+      "identificador": "20261112O13",
+      "titol": "Borsa de treball de places de Professor d'indumentària i disseny de personatge",
+      "institucio": "Diputació de Barcelona - Institut del Teatre",
+      "ambit": "Diputacions i els seus ens adscrits",
+      "borsa_treball": true,
+      "tipus_personal": "Laboral temporal",
+      "grup_titulacio": "C1 - Batxillerat, FP 2n grau, cicles formatius grau superior",
+      "sistema_seleccio": "Oposició o prova",
+      "places": 0,
+      "inici": "2026-12-02",
+      "fi": "2026-12-11",
+      "hora_fi": null,
+      "observacions_termini": null,
+      "url": "https://cido.diba.cat/oposicions/22482915"
+    },
+    {
       "id": "22523765",
       "identificador": "20261119O5",
       "titol": "1 plaça d'Arquitecte tècnic",
@@ -17836,6 +17853,40 @@
       "hora_fi": null,
       "observacions_termini": null,
       "url": "https://cido.diba.cat/oposicions/22573223"
+    },
+    {
+      "id": "22586767",
+      "identificador": "20261201O2",
+      "titol": "1 plaça de Cap de la Secció d'Amèrica Llatina i Carib - Servei de Projectes Internacionals i Cooperació al Desenvolupament (Direcció de Relacions Internacionals)",
+      "institucio": "Diputació de Barcelona",
+      "ambit": "Diputacions i els seus ens adscrits",
+      "borsa_treball": false,
+      "tipus_personal": "Funcionari",
+      "grup_titulacio": "A1 - Grau universitari (correspondència amb llicenciatures)",
+      "sistema_seleccio": "Concurs o valoració de mèrits",
+      "places": 1,
+      "inici": "2026-12-02",
+      "fi": "2026-12-23",
+      "hora_fi": null,
+      "observacions_termini": null,
+      "url": "https://cido.diba.cat/oposicions/22586767"
+    },
+    {
+      "id": "22586791",
+      "identificador": "20261201O3",
+      "titol": "1 plaça de Secretari de directiu - Servei de Mercat de Treball (Gerència de Serveis de Promoció Econòmica i Ocupació)",
+      "institucio": "Diputació de Barcelona",
+      "ambit": "Cossos de l'Administració de l'Estat",
+      "borsa_treball": false,
+      "tipus_personal": "Funcionari",
+      "grup_titulacio": "C2 - ESO, graduat escolar, FP 1r grau, cicles formatius grau mitjà",
+      "sistema_seleccio": "Lliure designació",
+      "places": 1,
+      "inici": "2026-12-02",
+      "fi": "2026-12-23",
+      "hora_fi": null,
+      "observacions_termini": null,
+      "url": "https://cido.diba.cat/oposicions/22586791"
     },
     {
       "id": "22586983",

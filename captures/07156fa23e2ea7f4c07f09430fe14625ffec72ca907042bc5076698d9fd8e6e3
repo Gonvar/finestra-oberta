@@ -1,0 +1,26 @@
+{
+  "meta": {
+     "date": "02122026061531"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00096%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00096\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 4\/2006, ferrovi\u00E0ria, amb relaci\u00F3 als operadors del servei de transport de viatgers per ferrocarril de rodalies i regionals"
+,"codi_tipologia":"202"
+,"data_obertura":"2026-11-04T11:36:15Z"
+,"proponents_llarg":"Graupera i Garcia-Mil\u00E0 Jordi, Bosch Soler Mariona, Grau i Ivern Albert, Vives Requena Elisabet, Carracelas Argiz Maria del Pilar"
+,"codi_situacio_expedient":"TR"
+,"codi_procediment":"I"
+,"num_entrada":"115053"
+,"proponents_breu":"Jordi Graupera i Garcia-Mil\u00E0 (CP ILP Fora Renfe de Catalunya), Mariona Bosch Soler (CP ILP Fora Renfe de Catalunya), Albert Grau i Ivern (CP ILP Fora Renfe de Catalunya), Elisabet Vives Requena (CP ILP Fora Renfe de Catalunya), Maria del Pilar Carracelas Argiz (CP ILP Fora Renfe de Catalunya)"
+}
+]
+}
+
+}

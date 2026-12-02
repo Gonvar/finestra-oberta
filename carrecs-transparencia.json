@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Càrrecs i llocs inclosos en les obligacions de transparència (Direcció General de Serveis Digitals i Experiència Ciutadana)",
   "url": "https://analisi.transparenciacatalunya.cat/d/37y5-gzur",
-  "data_dades": "2026-12-01",
+  "data_dades": "2026-12-02",
   "nota": "Els càrrecs i llocs de la Generalitat que han de publicar l’agenda, els obsequis i els viatges, amb qui els ocupa, sense retribució. tipologia és la de la font: «ALT CARREC» o «SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA». Quan la font escriu el text «null», aquí és null.",
   "carrecs": [
     {
@@ -2864,6 +2864,15 @@
       "responsable": "Yolanda Collboni Cuadrado",
       "tractament": "Sra.",
       "carrec": "Assessora en Projectes Transversals",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "22371",
+      "departament": "Departament de la Presidència",
+      "unitat": "Adjunta al Gabinet del Conseller del Departament de la Presidència",
+      "responsable": "Claudia Oliver Mesa",
+      "tractament": "Sra.",
+      "carrec": "Adjunta al Gabinet del Conseller del Departament de la Presidència",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -9023,6 +9032,15 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
+      "codi": "23881",
+      "departament": "Departament d'Educació i Formació Professional",
+      "unitat": "Subdirecció General de Planificació i Programació de l'Oferta Educativa dels Llocs Escolars",
+      "responsable": "Joan Brunet Campeny",
+      "tractament": "Sr.",
+      "carrec": "subdirector general de Planificació i Programació de l'Oferta Educativa dels Llocs Escolars",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
       "codi": "24006",
       "departament": "Departament d'Economia i Finances",
       "unitat": "Coordinador/a de Comptabilitat i Control",
@@ -9353,6 +9371,15 @@
       "responsable": "Rosanna Camps Aragonès",
       "tractament": "Sra.",
       "carrec": "Directora dels Serveis Territorials del Departament de Justícia i Qualitat Democràtica a Tarragona",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "11025",
+      "departament": "Departament de la Presidència",
+      "unitat": "Serveis Territorials d'Administració Local a Lleida",
+      "responsable": "Adriana Costa Mestres",
+      "tractament": "Sra.",
+      "carrec": "Directora dels Serveis Territorials d'Administració Local a Lleida",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -10127,15 +10154,6 @@
       "responsable": "Carles Badenes Escudero",
       "tractament": "Sr.",
       "carrec": "Cap de l'Àrea d'Estudis i Anàlisi",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "22371",
-      "departament": "Departament de la Presidència",
-      "unitat": "Adjunta al Gabinet de la Conseller/a del Departament de la Presidència",
-      "responsable": "Claudia Oliver Mesa",
-      "tractament": "Sra.",
-      "carrec": "Adjunta al Gabinet del Conseller del Departament de la Presidència",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
