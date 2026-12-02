@@ -1,0 +1,29 @@
+{
+  "meta": {
+     "date": "02122026095411"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00044%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00044\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de la comunicaci\u00F3 audiovisual de Catalunya"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-04-02T13:46:36Z"
+,"proponents_llarg":"Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Elena Garcia Joan Ignasi, Sans Guerra Raquel"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Afers Institucionals"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"pol\u00EDtica audiovisual|mitj\u00E0 de comunicaci\u00F3 de masses|pol\u00EDtica de comunicaci\u00F3"
+,"codi_procediment":"O"
+,"codi_expedients_relacionats":"352-02470\/15|352-02471\/15|352-02472\/15|352-02473\/15|352-02474\/15|352-02475\/15|352-02476\/15|352-02477\/15|352-02478\/15|352-02479\/15|352-02480\/15|352-02481\/15|352-02482\/15|352-02483\/15|352-02484\/15|352-02485\/15|352-02486\/15|352-02487\/15|352-02488\/15|352-02489\/15|352-02490\/15|352-02491\/15|352-02492\/15|352-02411\/15|352-02412\/15|352-02413\/15|352-02414\/15|352-02415\/15|352-02416\/15|352-02417\/15|352-02418\/15|352-02419\/15|352-02420\/15|352-02421\/15|352-02422\/15|352-02423\/15|352-02424\/15|352-02425\/15|352-02426\/15|352-02427\/15|352-02428\/15|352-02429\/15|352-02430\/15|352-02431\/15|352-02432\/15|352-02433\/15|352-02434\/15|352-02435\/15|352-02436\/15|352-02437\/15|352-02438\/15|352-02439\/15|352-02440\/15|352-02441\/15|352-02442\/15|352-02443\/15|352-02444\/15|352-02445\/15|352-02446\/15|352-02447\/15|352-02448\/15|352-02449\/15|352-02450\/15|352-02451\/15|352-02452\/15|352-02453\/15|352-02454\/15|352-02455\/15|352-02456\/15|352-02457\/15|352-02458\/15|352-02459\/15|352-02460\/15|352-02461\/15|352-02462\/15|352-02463\/15|352-02464\/15|352-02465\/15|352-02466\/15|352-02467\/15|352-02468\/15|352-02469\/15"
+,"num_entrada":"31962"
+,"proponents_breu":"Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Joan Ignasi Elena Garcia (GP ERC), Raquel Sans Guerra (GP ERC)"
+}
+]
+}
+
+}

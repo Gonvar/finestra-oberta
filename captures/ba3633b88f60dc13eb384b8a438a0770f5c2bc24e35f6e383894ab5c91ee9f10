@@ -1,0 +1,35 @@
+{
+  "meta": {
+     "date": "02122026095409"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00037%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00037\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei del tercer sector"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-03-05T12:47:09Z"
+,"proponents_llarg":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari del Partit Popular de Catalunya, Grup Parlamentari Comuns, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra, R\u00EDos Garc\u00EDa M\u00F3nica, Domingo i Soler Ennatu, Driouech Ben Moussa Najat, Berenguer Messeguer Montserrat, Lozano Montoya N\u00FAria, Castillejo Medina Maria Pilar"
+,"entitat_com_tramitadora":"Comissi\u00F3 de Drets Socials i Inclusi\u00F3"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2026-05-20T00:00:00Z"
+,"descriptors":"pol\u00EDtica social|vida associativa|organitzaci\u00F3 no governamental|societat sense finalitat de lucre|integraci\u00F3 social"
+,"titol_definitiu":"Llei 6\/2026, de 28 de maig, del tercer sector social"
+,"codi_procediment":"O"
+,"num_expedient_definitiu":"L0006\/2026"
+,"data_promulgacio_llei":"2026-05-28T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"codi_expedients_relacionats":"352-00864\/15|352-00865\/15|352-00866\/15|352-00867\/15|352-00868\/15|352-00869\/15|352-00870\/15|352-00871\/15|352-00872\/15|352-00873\/15|352-00874\/15|352-00875\/15|352-00876\/15|352-00877\/15|352-00878\/15|352-00879\/15|352-00880\/15|352-00881\/15|352-00882\/15|352-00883\/15|352-00884\/15|352-00885\/15|352-00886\/15|352-00887\/15|352-00888\/15|352-00889\/15|352-00890\/15|352-00891\/15|352-00892\/15|352-00893\/15|352-00894\/15|352-00895\/15|352-00896\/15|352-00897\/15|352-00898\/15|352-00899\/15|352-00900\/15|352-00901\/15|352-00902\/15|352-00903\/15|352-00904\/15"
+,"num_entrada":"27083"
+,"proponents_breu":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari del Partit Popular de Catalunya, Grup Parlamentari Comuns, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra, M\u00F3nica R\u00EDos Garc\u00EDa (GP PSC-Units), Ennatu Domingo i Soler (GP Junts), Najat Driouech Ben Moussa (GP ERC), Montserrat Berenguer Messeguer (GP PPC), N\u00FAria Lozano Montoya (GP Comuns), Maria Pilar Castillejo Medina (GP CUP-DT)"
+}
+]
+}
+
+}

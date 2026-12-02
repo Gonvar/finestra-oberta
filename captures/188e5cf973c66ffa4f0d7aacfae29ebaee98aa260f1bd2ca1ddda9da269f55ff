@@ -1,0 +1,28 @@
+{
+  "meta": {
+     "date": "02122026095420"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00056%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00056\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei dels usos ling\u00FC\u00EDstics en els projectes educatius de centre"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-07-07T00:00:00Z"
+,"proponents_llarg":"Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra, Cornell\u00E0 Detrell Dani, Castillejo Medina Maria Pilar, Fern\u00E1ndez Vega Laura"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Educaci\u00F3 i Formaci\u00F3 Professional"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"multiling\u00FCisme|pol\u00EDtica ling\u00FC\u00EDstica|pol\u00EDtica educativa"
+,"codi_procediment":"O"
+,"num_entrada":"46566"
+,"proponents_breu":"Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra, Dani Cornell\u00E0 Detrell (GP CUP-DT), Maria Pilar Castillejo Medina (GP CUP-DT), Laura Fern\u00E1ndez Vega (GP CUP-DT)"
+}
+]
+}
+
+}

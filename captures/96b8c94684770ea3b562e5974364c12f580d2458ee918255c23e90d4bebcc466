@@ -1,0 +1,28 @@
+{
+  "meta": {
+     "date": "02122026095359"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00016%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00016\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de conc\u00F2rdia entre espanyols"
+,"codi_tipologia":"202"
+,"data_obertura":"2024-11-26T09:53:02Z"
+,"proponents_llarg":"Maci\u00E1n de Greef Sergio, Villafranca Merc\u00E9 Rafael, Grup Parlamentari de VOX en Catalu\u00F1a"
+,"entitat_com_tramitadora":"Comissi\u00F3 de Just\u00EDcia i Qualitat Democr\u00E0tica"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"desaparici\u00F3 de persones|dictadura|guerra civil|pres pol\u00EDtic|refugiat pol\u00EDtic|v\u00EDctima de guerra"
+,"codi_procediment":"O"
+,"num_entrada":"12405"
+,"proponents_breu":"Sergio Maci\u00E1n de Greef (GP VOX), Rafael Villafranca Merc\u00E9 (GP VOX), Grup Parlamentari de VOX en Catalu\u00F1a"
+}
+]
+}
+
+}

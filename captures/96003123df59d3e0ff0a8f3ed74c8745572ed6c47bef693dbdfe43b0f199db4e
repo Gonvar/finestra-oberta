@@ -1,0 +1,30 @@
+{
+  "meta": {
+     "date": "02122026095430"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00071%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00071\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de regulaci\u00F3 de la prestaci\u00F3 del servei d\u0027inspecci\u00F3 t\u00E8cnica de vehicles"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-12-24T10:43:35Z"
+,"proponents_llarg":"Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Albert i Caballero Jordi, Elena Garcia Joan Ignasi"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"22"
+,"data_cloenda":"2025-12-29T00:00:00Z"
+,"descriptors":"inspecci\u00F3 t\u00E8cnica|reglamentaci\u00F3 del transport|transport per carretera"
+,"titol_definitiu":"Proposici\u00F3 de llei de regulaci\u00F3 de la prestaci\u00F3 del servei d\u0027inspecci\u00F3 t\u00E8cnica de vehicles"
+,"codi_procediment":"O"
+,"num_entrada":"73277"
+,"proponents_breu":"Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Jordi Albert i Caballero (GP ERC), Joan Ignasi Elena Garcia (GP ERC)"
+}
+]
+}
+
+}

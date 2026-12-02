@@ -1,0 +1,28 @@
+{
+  "meta": {
+     "date": "02122026095416"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00051%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00051\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de derogaci\u00F3 de la Llei 16\/2014, de 4 de desembre, d\u0027acci\u00F3 exterior i de relacions amb la Uni\u00F3 Europea"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-05-29T16:03:16Z"
+,"proponents_llarg":"Grup Parlamentari de VOX en Catalu\u00F1a, Maci\u00E1n de Greef Sergio, Tarradas Paneque Alberto"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Uni\u00F3 Europea i Acci\u00F3 Exterior"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"modificaci\u00F3 de la llei|estat|compet\u00E8ncies de l\u0027Executiu|estatut jur\u00EDdic|pol\u00EDtica exterior|relaci\u00F3 diplom\u00E0tica|sobirania nacional"
+,"codi_procediment":"O"
+,"num_entrada":"41247"
+,"proponents_breu":"Grup Parlamentari de VOX en Catalu\u00F1a, Sergio Maci\u00E1n de Greef (GP VOX), Alberto Tarradas Paneque (GP VOX)"
+}
+]
+}
+
+}

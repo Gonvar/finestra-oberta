@@ -2,7 +2,7 @@
   "font": "Parlament de Catalunya: iniciatives legislatives i cercador d’expedients (SIAP)",
   "url": "https://www.parlament.cat/web/activitat-parlamentaria/iniciatives-legislatives/index.html",
   "data_consulta": "2026-12-02",
-  "nota": "Les iniciatives legislatives de la legislatura en curs: els projectes de llei (els presenta el Govern), les proposicions de llei (els grups parlamentaris, els diputats i diputades o òrgans del Parlament) i les iniciatives legislatives populars (ILP, una comissió promotora de ciutadans). `proponents` és el camp `proponents_breu` del SIAP partit per les comes (els diputats i diputades de vegades hi porten la sigla del seu grup), i `grups`, els que comencen per «Grup Parlamentari». Les ILP no porten proponents: són persones sense càrrec públic. `estat` és «llei» quan el SIAP diu que la iniciativa ha acabat en llei, «tancada» quan s’ha tancat d’una altra manera, i «en tràmit» quan no té dia de cloenda. `temes` són els descriptors que el Parlament assigna a l’expedient, si n’hi ha. `cloenda` és el motiu que escriu la llista del Parlament. Una iniciativa presentada per diversos grups surt a cadascun.",
+  "nota": "Les iniciatives legislatives de la legislatura en curs: els projectes de llei (els presenta el Govern), les proposicions de llei (els grups parlamentaris, els diputats i diputades o òrgans del Parlament) i les iniciatives legislatives populars (ILP, una comissió promotora de ciutadans). `proponents` és el camp `proponents_breu` del SIAP partit per les comes (els diputats i diputades de vegades hi porten la sigla del seu grup), i `grups`, els que comencen per «Grup Parlamentari». Les ILP no porten proponents: són persones sense càrrec públic. `estat` és «llei» quan el SIAP diu que la iniciativa ha acabat en llei, «tancada» quan s’ha tancat d’una altra manera, i «en tràmit» quan no té dia de cloenda. `temes` són els descriptors que el Parlament assigna a l’expedient, si n’hi ha. `cloenda` és el motiu que escriu la llista del Parlament. `text_oficial`, només a les ILP, és el PDF del Butlletí Oficial del Parlament on es publica el text de la proposició, amb la pàgina que diuen els tràmits i l’empremta SHA-256 del PDF, o null si encara no s’ha publicat. Una iniciativa presentada per diversos grups surt a cadascun.",
   "legislatura": 15,
   "iniciatives": [
     {
@@ -22,7 +22,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00099/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00099/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00098/15",
@@ -43,7 +44,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00098/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00098/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00097/15",
@@ -62,7 +64,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00097/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00097/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00096/15",
@@ -77,7 +80,12 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00096/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00096/15",
+      "text_oficial": {
+        "url": "https://www.parlament.cat/document/bopc/458022690.pdf",
+        "pagina": 7,
+        "sha256": "4a26c23dd685c33cce5f87137213922fdcf02a03552978fbe451fc019074cfa5"
+      }
     },
     {
       "expedient": "202-00095/15",
@@ -102,7 +110,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00095/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00095/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00094/15",
@@ -125,7 +134,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00094/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00094/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00093/15",
@@ -150,7 +160,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00093/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00093/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00092/15",
@@ -169,7 +180,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00092/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00092/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00091/15",
@@ -194,7 +206,8 @@
       "data_cloenda": "2026-10-27",
       "cloenda": "Retirada",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00091/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00091/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00090/15",
@@ -209,7 +222,12 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00090/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00090/15",
+      "text_oficial": {
+        "url": "https://www.parlament.cat/document/bopc/457361272.pdf",
+        "pagina": 74,
+        "sha256": "b9f3008edf9396d4c0637d5ab10f0578ed18a714ea99738f8393e85024baedfb"
+      }
     },
     {
       "expedient": "200-00031/15",
@@ -230,7 +248,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00031/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00031/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00089/15",
@@ -250,7 +269,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00089/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00089/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00088/15",
@@ -265,7 +285,8 @@
       "data_cloenda": "2026-10-02",
       "cloenda": "Retirada",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00088/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00088/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00087/15",
@@ -304,7 +325,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00087/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00087/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00030/15",
@@ -325,7 +347,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00030/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00030/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00086/15",
@@ -376,7 +399,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00086/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00086/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00029/15",
@@ -397,7 +421,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00029/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00029/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00085/15",
@@ -424,7 +449,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00085/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00085/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00028/15",
@@ -445,7 +471,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00028/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00028/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00084/15",
@@ -465,7 +492,12 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00084/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00084/15",
+      "text_oficial": {
+        "url": "https://www.parlament.cat/document/bopc/451877638.pdf",
+        "pagina": 25,
+        "sha256": "cd876a26dc52573e5dc26a60643fa4f7e65f1d17f33caec05cfeec7f860e9e18"
+      }
     },
     {
       "expedient": "200-00027/15",
@@ -490,7 +522,8 @@
         "titol": "Llei 11/2026, de 9 de juliol, de mesures fiscals, financeres, administratives i del sector públic",
         "data": "2026-07-09"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00027/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00027/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00026/15",
@@ -514,7 +547,8 @@
         "titol": "Llei 10/2026, de 9 de juliol, de pressupostos de la Generalitat de Catalunya per al 2026",
         "data": "2026-07-09"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00026/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00026/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00083/15",
@@ -543,7 +577,8 @@
         "titol": "Llei 15/2026, de 6 de novembre, d'actualització de la legislació amb relació als termes emprats per a referir-se a les persones amb discapacitat",
         "data": "2026-11-06"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00083/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00083/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00082/15",
@@ -572,7 +607,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00082/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00082/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00081/15",
@@ -599,7 +635,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00081/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00081/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00080/15",
@@ -621,7 +658,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00080/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00080/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00079/15",
@@ -662,7 +700,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00079/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00079/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00025/15",
@@ -685,7 +724,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00025/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00025/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00024/15",
@@ -708,7 +748,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00024/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00024/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00078/15",
@@ -734,7 +775,8 @@
       "data_cloenda": "2026-11-24",
       "cloenda": "Retirada",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00078/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00078/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00077/15",
@@ -770,7 +812,8 @@
         "titol": "Llei 9/2026, de 6 de juliol, de reconeixement de l'Institut d'Estudis Catalans com a acadèmia nacional",
         "data": "2026-07-06"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00077/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00077/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00076/15",
@@ -797,7 +840,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00076/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00076/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00075/15",
@@ -824,7 +868,8 @@
       "data_cloenda": "2026-03-17",
       "cloenda": "Retirada",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00075/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00075/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00023/15",
@@ -846,7 +891,8 @@
       "data_cloenda": "2026-03-19",
       "cloenda": "Retirada",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00023/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00023/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00022/15",
@@ -867,7 +913,8 @@
       "data_cloenda": "2026-03-19",
       "cloenda": "Retirada",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00022/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00022/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00074/15",
@@ -890,7 +937,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00074/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00074/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00073/15",
@@ -918,7 +966,8 @@
       "data_cloenda": "2026-03-03",
       "cloenda": "Retirada",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00073/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00073/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00072/15",
@@ -942,7 +991,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00072/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00072/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00021/15",
@@ -964,7 +1014,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00021/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00021/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00020/15",
@@ -986,7 +1037,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00020/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00020/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00071/15",
@@ -1011,7 +1063,8 @@
       "data_cloenda": "2025-12-29",
       "cloenda": "Retirada",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00071/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00071/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00070/15",
@@ -1036,7 +1089,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00070/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00070/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00069/15",
@@ -1072,7 +1126,8 @@
         "titol": "Llei 16/2026, de 20 de novembre, de protecció de l'agricultura professional directa",
         "data": "2026-11-20"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00069/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00069/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00068/15",
@@ -1095,7 +1150,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00068/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00068/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00019/15",
@@ -1120,7 +1176,8 @@
         "titol": "Llei 5/2026, de 20 de maig, de mesures urgents de suport al sector agrari i forestal",
         "data": "2026-05-20"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00019/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00019/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00067/15",
@@ -1153,7 +1210,8 @@
         "titol": "Llei 3/2026, de 12 de març, de modificació del text refós de la Llei municipal i de règim local de Catalunya, amb relació al règim jurídic aplicable a Aran",
         "data": "2026-03-12"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00067/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00067/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00066/15",
@@ -1176,7 +1234,8 @@
       "data_cloenda": "2025-12-09",
       "cloenda": "Disconformitat del Govern",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00066/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00066/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00065/15",
@@ -1202,7 +1261,8 @@
       "data_cloenda": "2026-04-29",
       "cloenda": "Rebuig",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00065/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00065/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00064/15",
@@ -1227,7 +1287,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00064/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00064/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00063/15",
@@ -1249,7 +1310,8 @@
       "data_cloenda": "2026-04-15",
       "cloenda": "Rebuig",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00063/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00063/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00062/15",
@@ -1275,7 +1337,8 @@
         "titol": "Llei 7/2026, de 4 de juny, de modificació de la Llei 4/2006, ferroviària, amb relació al règim sancionador de les conductes que desllueixen o deterioren les infraestructures ferroviàries",
         "data": "2026-06-04"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00062/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00062/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00018/15",
@@ -1297,7 +1360,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00018/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00018/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00061/15",
@@ -1330,7 +1394,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00061/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00061/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00060/15",
@@ -1360,7 +1425,8 @@
         "titol": "Llei 9/2025, de 13 de novembre, de modificació de la Llei 26/2010, de règim jurídic i de procediment de les administracions públiques de Catalunya",
         "data": "2025-11-13"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00060/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00060/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00059/15",
@@ -1379,7 +1445,12 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00059/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00059/15",
+      "text_oficial": {
+        "url": "https://www.parlament.cat/document/bopc/436179983.pdf",
+        "pagina": 84,
+        "sha256": "78f80f3bf0ed03b5a29e5964a87cbc5b78f23e0601a5dcfc84657152f1eeb84b"
+      }
     },
     {
       "expedient": "200-00017/15",
@@ -1401,7 +1472,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00017/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00017/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00058/15",
@@ -1434,7 +1506,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00058/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00058/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00057/15",
@@ -1460,7 +1533,8 @@
       "data_cloenda": "2025-09-30",
       "cloenda": "Retirada",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00057/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00057/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00056/15",
@@ -1486,7 +1560,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00056/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00056/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00055/15",
@@ -1519,7 +1594,8 @@
         "titol": "Llei 14/2026, de 21 d'octubre, de les cambres oficials de comerç, indústria, serveis i navegació i del Consell General de les Cambres Oficials de Comerç, Indústria, Serveis i Navegació de Catalunya",
         "data": "2026-10-21"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00055/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00055/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00054/15",
@@ -1545,7 +1621,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00054/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00054/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00053/15",
@@ -1568,7 +1645,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00053/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00053/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00016/15",
@@ -1590,7 +1668,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00016/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00016/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00052/15",
@@ -1609,7 +1688,12 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00052/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00052/15",
+      "text_oficial": {
+        "url": "https://www.parlament.cat/document/bopc/433336421.pdf",
+        "pagina": 80,
+        "sha256": "d64b8a16b92cf371f899149421e303a46746e022ccaf8161d22ec54375956835"
+      }
     },
     {
       "expedient": "202-00051/15",
@@ -1638,7 +1722,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00051/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00051/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00050/15",
@@ -1672,7 +1757,8 @@
       "data_cloenda": "2026-05-14",
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00050/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00050/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00049/15",
@@ -1695,7 +1781,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00049/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00049/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00048/15",
@@ -1715,7 +1802,12 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00048/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00048/15",
+      "text_oficial": {
+        "url": "https://www.parlament.cat/document/bopc/434433576.pdf",
+        "pagina": 12,
+        "sha256": "df0879511a809982c940ef44429a32fd66341f34ca956fd69b32f711c79ef368"
+      }
     },
     {
       "expedient": "200-00015/15",
@@ -1740,7 +1832,8 @@
         "titol": "Llei 2/2026, de 6 de març, de modificació de l'impost sobre les estades en establiments turístics i de creació de la taxa pel servei de gestió i recaptació del recàrrec municipal de l'impost",
         "data": "2026-03-06"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00015/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00015/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00014/15",
@@ -1762,7 +1855,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00014/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00014/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00047/15",
@@ -1788,7 +1882,8 @@
       "data_cloenda": "2025-11-05",
       "cloenda": "Decaïment",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00047/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00047/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00013/15",
@@ -1813,7 +1908,8 @@
         "titol": "Llei 11/2025, de 29 de desembre, de mesures en matèria d'habitatge i urbanisme",
         "data": "2025-12-29"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00013/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00013/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00046/15",
@@ -1837,7 +1933,8 @@
       "data_cloenda": "2025-07-01",
       "cloenda": "Retirada",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00046/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00046/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00045/15",
@@ -1864,7 +1961,8 @@
         "titol": "Llei 1/2026, de 4 de febrer, de modificació del text únic de la Llei de la funció pública de l'Administració de la Generalitat de Catalunya aprovat pel Decret legislatiu 1/1997",
         "data": "2026-02-04"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00045/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00045/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00044/15",
@@ -1889,7 +1987,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00044/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00044/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00043/15",
@@ -1914,7 +2013,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00043/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00043/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00042/15",
@@ -1936,7 +2036,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00042/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00042/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00041/15",
@@ -1962,7 +2063,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00041/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00041/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00040/15",
@@ -1999,7 +2101,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00040/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00040/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00039/15",
@@ -2024,7 +2127,8 @@
       "data_cloenda": "2025-07-01",
       "cloenda": "Retirada",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00039/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00039/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00038/15",
@@ -2060,7 +2164,8 @@
         "titol": "Llei 12/2026, de 20 de juliol, del Centre Català d'Empresa i Drets Humans",
         "data": "2026-07-20"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00038/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00038/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00037/15",
@@ -2104,7 +2209,8 @@
         "titol": "Llei 6/2026, de 28 de maig, del tercer sector social",
         "data": "2026-05-28"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00037/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00037/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00036/15",
@@ -2143,7 +2249,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00036/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00036/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00012/15",
@@ -2169,7 +2276,8 @@
         "titol": "Llei 7/2025, de 30 de juliol, de canvi d'adscripció comarcal i veguerial del municipi d'Aiguafreda",
         "data": "2025-07-30"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00012/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00012/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00035/15",
@@ -2206,7 +2314,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00035/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00035/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00034/15",
@@ -2227,7 +2336,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00034/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00034/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00033/15",
@@ -2259,7 +2369,8 @@
         "titol": "Llei 4/2025, de 26 de març, de modificació de la Llei 16/2002, de protecció contra la contaminació acústica",
         "data": "2025-03-26"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00033/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00033/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00032/15",
@@ -2298,7 +2409,8 @@
       "data_cloenda": "2026-02-25",
       "cloenda": "Rebuig",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00032/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00032/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00011/15",
@@ -2323,7 +2435,8 @@
         "titol": "Llei 4/2026, d'11 de maig, de l'Institut de la Filmoteca Nacional de Catalunya",
         "data": "2026-05-11"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00011/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00011/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00031/15",
@@ -2346,7 +2459,8 @@
       "data_cloenda": "2025-03-18",
       "cloenda": "Disconformitat del Govern",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00031/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00031/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00010/15",
@@ -2366,7 +2480,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00010/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00010/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00030/15",
@@ -2389,7 +2504,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00030/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00030/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00009/15",
@@ -2410,7 +2526,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00009/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00009/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00029/15",
@@ -2432,7 +2549,8 @@
       "data_cloenda": "2025-05-21",
       "cloenda": "Decaïment",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00029/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00029/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00008/15",
@@ -2454,7 +2572,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00008/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00008/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00028/15",
@@ -2480,7 +2599,8 @@
       "data_cloenda": "2026-05-12",
       "cloenda": "Retirada",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00028/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00028/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00027/15",
@@ -2511,7 +2631,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00027/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00027/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00026/15",
@@ -2547,7 +2668,8 @@
         "titol": "Llei 5/2025, de 26 de març, de modificació de la Llei 21/2003, de foment de la pau",
         "data": "2025-03-26"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00026/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00026/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00025/15",
@@ -2572,7 +2694,8 @@
       "data_cloenda": "2025-04-01",
       "cloenda": "Decaïment",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00025/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00025/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00024/15",
@@ -2598,7 +2721,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00024/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00024/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00007/15",
@@ -2625,7 +2749,8 @@
         "titol": "Llei 3/2025, de 18 de març, de modificació de la Llei 22/1998, de la Carta municipal de Barcelona",
         "data": "2025-03-18"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00007/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00007/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00023/15",
@@ -2666,7 +2791,8 @@
         "titol": "Llei 13/2025, de 29 de desembre, dels drets de les persones LGBTI i l'erradicació de l'LGBTI-fòbia",
         "data": "2025-12-29"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00023/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00023/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00006/15",
@@ -2694,7 +2820,8 @@
         "titol": "Llei 12/2025, de 29 de desembre, de modificació de la Llei 18/2017, de comerç, serveis i fires, i del Decret llei 1/2009, d'ordenació dels equipaments comercials",
         "data": "2025-12-29"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00006/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00006/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00005/15",
@@ -2718,7 +2845,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00005/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00005/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00004/15",
@@ -2744,7 +2872,8 @@
         "titol": "Llei 8/2026, de 2 de juliol, de l'erradicació de l'amiant",
         "data": "2026-07-02"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00004/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00004/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00022/15",
@@ -2762,7 +2891,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00022/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00022/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00021/15",
@@ -2819,7 +2949,8 @@
       "data_cloenda": "2025-02-04",
       "cloenda": "Decaïment",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00021/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00021/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00020/15",
@@ -2843,7 +2974,8 @@
       "data_cloenda": "2025-04-09",
       "cloenda": "Rebuig",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00020/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00020/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00019/15",
@@ -2867,7 +2999,8 @@
       "data_cloenda": "2026-06-30",
       "cloenda": "Rebuig",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00019/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00019/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00018/15",
@@ -2901,7 +3034,8 @@
         "titol": "Llei 6/2025, de 21 de maig, de modificació de la Llei 16/2014, d'acció exterior i de relacions amb la Unió Europea",
         "data": "2025-05-21"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00018/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00018/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00017/15",
@@ -2937,7 +3071,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00017/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00017/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00016/15",
@@ -2965,7 +3100,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00016/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00016/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00015/15",
@@ -2995,7 +3131,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00015/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00015/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00014/15",
@@ -3038,7 +3175,8 @@
         "titol": "Llei 2/2025, de 6 de febrer, de modificació de la Llei 15/1984, del joc, i la Llei 6/2014, de modificació de la Llei 2/1989, del 16 de febrer, sobre centres recreatius turístics, i d'establiment de normes en matèria de tributació, comerç i joc",
         "data": "2025-02-06"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00014/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00014/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00013/15",
@@ -3062,7 +3200,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00013/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00013/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00012/15",
@@ -3088,7 +3227,8 @@
         "titol": "Llei 2/2025, de 6 de febrer, de modificació de la Llei 15/1984, del joc, i la Llei 6/2014, de modificació de la Llei 2/1989, del 16 de febrer, sobre centres recreatius turístics, i d'establiment de normes en matèria de tributació, comerç i joc",
         "data": "2025-02-06"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00012/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00012/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00003/15",
@@ -3112,7 +3252,8 @@
         "titol": "Llei 10/2025, de 26 de novembre, de l'Agència d'Atenció Integrada Social i Sanitària de Catalunya",
         "data": "2025-11-26"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00003/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00003/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00011/15",
@@ -3141,7 +3282,8 @@
         "titol": "Llei 1/2025, de 8 de gener, del Fons Agrari i Ramader",
         "data": "2025-01-08"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00011/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00011/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00002/15",
@@ -3165,7 +3307,8 @@
         "titol": "Llei 13/2026, de 3 d'agost, de modificació del Codi civil de Catalunya en matèria de suports a l'exercici de la capacitat jurídica de les persones",
         "data": "2026-08-03"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00002/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00002/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00010/15",
@@ -3188,7 +3331,8 @@
       "data_cloenda": "2024-10-29",
       "cloenda": "Retirada",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00010/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00010/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00009/15",
@@ -3225,7 +3369,8 @@
       "data_cloenda": "2025-12-03",
       "cloenda": "Rebuig",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00009/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00009/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00008/15",
@@ -3250,7 +3395,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00008/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00008/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00007/15",
@@ -3275,7 +3421,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00007/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00007/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00006/15",
@@ -3298,7 +3445,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00006/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00006/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00005/15",
@@ -3325,7 +3473,8 @@
       "data_cloenda": "2025-04-01",
       "cloenda": "Decaïment",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00005/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00005/15",
+      "text_oficial": null
     },
     {
       "expedient": "200-00001/15",
@@ -3350,7 +3499,8 @@
         "titol": "Llei 8/2025, de 30 de juliol, de l'Estatut de municipis rurals",
         "data": "2025-07-30"
       },
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00001/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00001/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00004/15",
@@ -3391,7 +3541,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00004/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00004/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00003/15",
@@ -3415,7 +3566,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00003/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00003/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00002/15",
@@ -3442,7 +3594,8 @@
       "data_cloenda": null,
       "cloenda": null,
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00002/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00002/15",
+      "text_oficial": null
     },
     {
       "expedient": "202-00001/15",
@@ -3462,7 +3615,12 @@
       "data_cloenda": "2026-03-17",
       "cloenda": "Caducitat",
       "llei": null,
-      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00001/15"
+      "url": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00001/15",
+      "text_oficial": {
+        "url": "https://www.parlament.cat/document/bopc/423005392.pdf",
+        "pagina": 45,
+        "sha256": "e67ae11acca786249a6582e1573686ed88d3340b2d42f5125b7c9ccdd3c8da78"
+      }
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "meta": {
+     "date": "02122026095435"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00082%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00082\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de foment del mecenatge"
+,"codi_tipologia":"202"
+,"data_obertura":"2026-05-11T12:38:01Z"
+,"proponents_llarg":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Economia i Finances"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"mecenatge|patrocini|pol\u00EDtica cultural|ajuda p\u00FAblica|control de les ajudes p\u00FAbliques"
+,"codi_procediment":"O"
+,"codi_expedients_relacionats":"352-02769\/15|352-02770\/15|352-02771\/15|352-02835\/15|352-02836\/15|352-02837\/15|352-02848\/15|352-02849\/15|352-02850\/15|352-02851\/15|352-02852\/15|352-02853\/15|352-02854\/15|352-02855\/15|352-02868\/15|352-02869\/15|352-02870\/15|352-02856\/15|352-02857\/15|352-02858\/15|352-02859\/15|352-02860\/15|352-02861\/15|352-02862\/15|352-02863\/15|352-02864\/15|352-02865\/15|352-02866\/15|352-02867\/15|352-02871\/15|352-02872\/15|352-02873\/15"
+,"num_entrada":"89097"
+,"proponents_breu":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya"
+}
+]
+}
+
+}

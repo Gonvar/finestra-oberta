@@ -1,0 +1,28 @@
+{
+  "meta": {
+     "date": "02122026095408"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00035%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00035\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei per a garantir l\u0027ensenyament pluriling\u00FCe a Catalunya"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-02-20T15:09:39Z"
+,"proponents_llarg":"Grup Parlamentari del Partit Popular de Catalunya, Portaveu (Grup Parlamentari del Partit Popular de Catalunya), Berenguer Messeguer Montserrat, Casanova Dom\u00E8nech M\u00EDriam, Escribano Ram\u00EDrez Cristian, Esteller Ruedas \u00C0ngels, Ferran Navarro Pau, Garc\u00EDa Rodr\u00EDguez Eva, Huguet Tous Pere Llu\u00EDs, Manch\u00F3n Garc\u00EDa Hugo, Pajares Ribas M. Bel\u00E9n, Reyes L\u00F3pez Manuel, Rold\u00E1n Su\u00E1rez Lorena, Veray Cama Jaume, Villagrasa Gil Alberto"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Educaci\u00F3 i Formaci\u00F3 Professional"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"multiling\u00FCisme|pol\u00EDtica ling\u00FC\u00EDstica|pol\u00EDtica educativa"
+,"codi_procediment":"O"
+,"num_entrada":"24822"
+,"proponents_breu":"Grup Parlamentari del Partit Popular de Catalunya, Portaveu (GP PPC), Montserrat Berenguer Messeguer (GP PPC), M\u00EDriam Casanova Dom\u00E8nech (GP PPC), Cristian Escribano Ram\u00EDrez (GP PPC), \u00C0ngels Esteller Ruedas (GP PPC), Pau Ferran Navarro (GP PPC), Eva Garc\u00EDa Rodr\u00EDguez (GP PPC), Pere Llu\u00EDs Huguet Tous (GP PPC), Hugo Manch\u00F3n Garc\u00EDa (GP PPC), M. Bel\u00E9n Pajares Ribas (GP PPC), Manuel Reyes L\u00F3pez (GP PPC), Lorena Rold\u00E1n Su\u00E1rez (GP PPC), Jaume Veray Cama (GP PPC), Alberto Villagrasa Gil (GP PPC)"
+}
+]
+}
+
+}

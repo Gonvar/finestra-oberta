@@ -1,0 +1,30 @@
+{
+  "meta": {
+     "date": "02122026095409"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00039%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00039\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 5\/2008, de 24 d\u0027abril, del dret de les dones a erradicar la viol\u00E8ncia masclista"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-03-06T16:03:15Z"
+,"proponents_llarg":"Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Verge Mestre T\u00E0nia"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"22"
+,"data_cloenda":"2025-07-01T00:00:00Z"
+,"descriptors":"viol\u00E8ncia|viol\u00E8ncia dom\u00E8stica|delicte contra les persones|condici\u00F3 de la dona"
+,"titol_definitiu":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 5\/2008, de 24 d\u0027abril, del dret de les dones a erradicar la viol\u00E8ncia masclista"
+,"codi_procediment":"O"
+,"num_entrada":"27519"
+,"proponents_breu":"Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, T\u00E0nia Verge Mestre (GP ERC)"
+}
+]
+}
+
+}

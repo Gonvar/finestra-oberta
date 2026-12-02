@@ -1,0 +1,28 @@
+{
+  "meta": {
+     "date": "02122026095342"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00016%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00016\/15"
+,"titol_tramitacio":"Projecte de llei pel qual es modifica el Decret llei 6\/2025, pel qual s\u0027adopten mesures urgents en mat\u00E8ria de l\u0027impost sobre les estades en establiments tur\u00EDstics"
+,"codi_tipologia":"200"
+,"data_obertura":"2025-06-18T00:00:00Z"
+,"proponents_llarg":"Ple del Parlament"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Economia i Finances"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"pol\u00EDtica de turisme|infraestructura tur\u00EDstica|urbanisme|reglamentaci\u00F3 urban\u00EDstica"
+,"codi_procediment":"O"
+,"codi_expedients_relacionats":"203-00016\/15|352-01181\/15|352-01182\/15|352-01183\/15|352-01184\/15|352-01185\/15|352-01186\/15|352-01187\/15|352-01188\/15|352-01189\/15|352-01190\/15|352-01191\/15|352-01192\/15|352-01193\/15|352-01194\/15|352-01195\/15|352-01196\/15|352-01197\/15|352-01198\/15|352-01199\/15|352-01200\/15|352-01201\/15|352-01202\/15|352-01203\/15|352-01204\/15|352-01205\/15|352-01206\/15|352-01207\/15|352-01208\/15|352-01209\/15"
+,"proponents_breu":"Ple del Parlament"
+}
+]
+}
+
+}

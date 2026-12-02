@@ -1,0 +1,33 @@
+{
+  "meta": {
+     "date": "02122026095426"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00062%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00062\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 4\/2006, de 31 de mar\u00E7, ferrovi\u00E0ria, per a modificar el r\u00E8gim sancionador de les conductes que desllueixen les infraestructures ferrovi\u00E0ries"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-10-15T00:00:00Z"
+,"proponents_llarg":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2026-05-20T00:00:00Z"
+,"descriptors":"xarxa ferrovi\u00E0ria|transport ferroviari|sanci\u00F3 administrativa"
+,"titol_definitiu":"Llei 7\/2026, de 4 de juny, de modificaci\u00F3 de la Llei 4\/2006, ferrovi\u00E0ria, amb relaci\u00F3 al r\u00E8gim sancionador de les conductes que desllueixen o deterioren les infraestructures ferrovi\u00E0ries"
+,"codi_procediment":"L"
+,"num_expedient_definitiu":"L0007\/2026"
+,"data_promulgacio_llei":"2026-06-04T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"num_entrada":"59622"
+,"proponents_breu":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar"
+}
+]
+}
+
+}

@@ -1,0 +1,29 @@
+{
+  "meta": {
+     "date": "02122026095420"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00058%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00058\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 12\/2015, de cooperatives"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-07-09T12:41:20Z"
+,"proponents_llarg":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari Comuns, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Empresa i Treball"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"cooperativa|modificaci\u00F3 de la llei|tutela administrativa|cooperativa de cr\u00E8dit|reglament administratiu"
+,"codi_procediment":"O"
+,"codi_expedients_relacionats":"352-01521\/15|352-01522\/15|352-01523\/15|352-01524\/15|352-01525\/15|352-01526\/15|352-01527\/15|352-01528\/15|352-01529\/15|352-01530\/15"
+,"num_entrada":"47133"
+,"proponents_breu":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari Comuns, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra"
+}
+]
+}
+
+}

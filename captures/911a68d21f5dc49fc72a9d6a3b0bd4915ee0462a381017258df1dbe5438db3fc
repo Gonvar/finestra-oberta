@@ -1,0 +1,34 @@
+{
+  "meta": {
+     "date": "02122026095435"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00083%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00083\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei d\u0027actualitzaci\u00F3 de la legislaci\u00F3 amb relaci\u00F3 als termes emprats per a referir-se a les persones amb discapacitat"
+,"codi_tipologia":"202"
+,"data_obertura":"2026-05-14T00:00:00Z"
+,"proponents_llarg":"Mateo Sellas Guillem, Padr\u00F3s i Suarez Isaac, Campuzano i Canad\u00E9s Carles, Berenguer Messeguer Montserrat, Lozano Montoya N\u00FAria, Castillejo Medina Maria Pilar"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2026-10-21T00:00:00Z"
+,"descriptors":"discapacitat f\u00EDsic|discapacitat|discapacitat ps\u00EDquic"
+,"titol_definitiu":"Llei 15\/2026, de 6 de novembre, d\u0027actualitzaci\u00F3 de la legislaci\u00F3 amb relaci\u00F3 als termes emprats per a referir-se a les persones amb discapacitat"
+,"codi_procediment":"L"
+,"num_expedient_definitiu":"L0015\/2026"
+,"data_promulgacio_llei":"2026-11-06T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"codi_expedients_relacionats":"202-00050\/15"
+,"num_entrada":"89454"
+,"proponents_breu":"Guillem Mateo Sellas (Pon\u00E8ncia conjunta 202-00050\/15), Isaac Padr\u00F3s i Suarez (Pon\u00E8ncia conjunta 202-00050\/15), Carles Campuzano i Canad\u00E9s (Pon\u00E8ncia conjunta 202-00050\/15), Montserrat Berenguer Messeguer (Pon\u00E8ncia conjunta 202-00050\/15), N\u00FAria Lozano Montoya (Pon\u00E8ncia conjunta 202-00050\/15), Maria Pilar Castillejo Medina (Pon\u00E8ncia conjunta 202-00050\/15)"
+}
+]
+}
+
+}
