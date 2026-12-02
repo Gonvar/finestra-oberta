@@ -7,8 +7,10 @@
 // llistes del web no diuen qui presenta cada iniciativa ni porten les que ja són llei. Per això es
 // llegeixen totes dues: les llistes, per saber fins a quin número arriba la legislatura i amb quin
 // motiu es va tancar cada iniciativa, i l'API, expedient per expedient, per a la resta.
+import { createHash } from 'node:crypto';
 import {
   comprovaCodificacio,
+  getBytes,
   getJson,
   getText,
   pausa,
@@ -36,6 +38,80 @@ const BUITS = 5;
 
 export const urlExpedient = (expedient: string) =>
   `${PARLAMENT}/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:${expedient}`;
+
+/**
+ * Els tràmits d'un expedient en CSV: l'exportació de l'informe «Llistat de tràmits» de la pàgina de
+ * l'expedient. És l'única via per GET als tràmits; l'identificador de l'informe és intern de la
+ * pàgina, i si el Parlament la refà deixarà de respondre amb aquestes columnes i la lectura fallarà.
+ */
+export const urlTramits = (expedient: string) =>
+  `${PARLAMENT}/ext/f?p=siap-cerca:expedient:0:FLOW_EXCEL_OUTPUT_R1808794547515411488_ca:NO::p15_num_expedient:${expedient}`;
+const COLUMNES_TRAMITS =
+  'Tràmit;Data;Observacions;Òrgan;Núm. sessió;Núm. reunió;Publicacions;Publicació';
+/** El tràmit que publica al BOPC el text de la proposició d'una ILP admesa. */
+export const PUBLICACIO_ILP = 'Publicació obertura tram. iniciativa legislativa popular';
+
+/** Les files d'un CSV separat per punts i coma, amb les cometes dobles de l'RFC 4180. */
+export function llegirCsv(csv: string) {
+  const files: string[][] = [];
+  let fila: string[] = [];
+  let camp = '';
+  let cometes = false;
+  for (let i = 0; i < csv.length; i++) {
+    const c = csv[i]!;
+    if (cometes) {
+      if (c === '"' && csv[i + 1] === '"') {
+        camp += '"';
+        i++;
+      } else if (c === '"') cometes = false;
+      else camp += c;
+    } else if (c === '"') cometes = true;
+    else if (c === ';') {
+      fila.push(camp);
+      camp = '';
+    } else if (c === '\n' || c === '\r') {
+      if (c === '\r' && csv[i + 1] === '\n') i++;
+      fila.push(camp);
+      files.push(fila);
+      fila = [];
+      camp = '';
+    } else camp += c;
+  }
+  if (cometes) throw new SourceError('El CSV té unes cometes sense tancar.');
+  if (camp !== '' || fila.length > 0) files.push([...fila, camp]);
+  return files;
+}
+
+/**
+ * El PDF del BOPC on es publica el text d'una ILP, segons els tràmits de l'expedient, o null si encara
+ * no s'ha publicat. L'empremta permet comprovar que un resum és d'aquest text i no d'un altre.
+ */
+export async function textOficial(fetchImpl: Fetch, expedient: string) {
+  // El servidor diu UTF-8, però els bytes són Windows-1252.
+  const csv = new TextDecoder('windows-1252').decode(
+    await getBytes(fetchImpl, urlTramits(expedient)),
+  );
+  const [capcalera, ...files] = llegirCsv(csv);
+  if (capcalera?.join(';') !== COLUMNES_TRAMITS)
+    throw new SourceError(`Els tràmits de ${expedient} no tenen les columnes esperades.`);
+  const publicacions = files.filter((f) => f[0] === PUBLICACIO_ILP);
+  if (publicacions.length === 0) return null;
+  if (publicacions.length > 1)
+    throw new SourceError(
+      `L'expedient ${expedient} té ${publicacions.length} publicacions del text.`,
+    );
+  const enllac = publicacions[0]![6]!.match(
+    /href="(https:\/\/www\.parlament\.cat\/document\/bopc\/\d+\.pdf)(?:#page=(\d+))?"/,
+  );
+  if (enllac === null)
+    throw new SourceError(`La publicació del text de ${expedient} no enllaça cap PDF del BOPC.`);
+  const pdf = await getBytes(fetchImpl, enllac[1]!);
+  return {
+    url: enllac[1]!,
+    pagina: enllac[2] === undefined ? null : Number(enllac[2]),
+    sha256: createHash('sha256').update(pdf).digest('hex'),
+  };
+}
 
 type Llistada = { expedient: string; cloenda: string | null };
 
@@ -207,6 +283,8 @@ export function iniciativa(
         }
       : null,
     url: urlExpedient(exp),
+    // Només a les ILP: el PDF del BOPC amb el text de la proposició (vegeu textOficial).
+    text_oficial: null as Awaited<ReturnType<typeof textOficial>>,
   };
 }
 
@@ -266,7 +344,12 @@ export async function construirIniciatives(fetchImpl: Fetch, avui: string, pausa
         e.codi_tipologia_finalitzacio !== 'LLEI'
       )
         throw new SourceError(`L'expedient ${numero} és tancat i no surt a cap llista.`);
-      iniciatives.push(iniciativa(e, tipus, llistada?.cloenda ?? null));
+      const nova = iniciativa(e, tipus, llistada?.cloenda ?? null);
+      if (tipus === 'ilp') {
+        await pausa(pausaMs);
+        nova.text_oficial = await textOficial(fetchImpl, numero);
+      }
+      iniciatives.push(nova);
     }
   }
   const trobats = new Set(iniciatives.map((i) => i.expedient));
@@ -277,7 +360,7 @@ export async function construirIniciatives(fetchImpl: Fetch, avui: string, pausa
     font: 'Parlament de Catalunya: iniciatives legislatives i cercador d’expedients (SIAP)',
     url: `${INICIATIVES}/index.html`,
     data_consulta: avui,
-    nota: 'Les iniciatives legislatives de la legislatura en curs: els projectes de llei (els presenta el Govern), les proposicions de llei (els grups parlamentaris, els diputats i diputades o òrgans del Parlament) i les iniciatives legislatives populars (ILP, una comissió promotora de ciutadans). `proponents` és el camp `proponents_breu` del SIAP partit per les comes (els diputats i diputades de vegades hi porten la sigla del seu grup), i `grups`, els que comencen per «Grup Parlamentari». Les ILP no porten proponents: són persones sense càrrec públic. `estat` és «llei» quan el SIAP diu que la iniciativa ha acabat en llei, «tancada» quan s’ha tancat d’una altra manera, i «en tràmit» quan no té dia de cloenda. `temes` són els descriptors que el Parlament assigna a l’expedient, si n’hi ha. `cloenda` és el motiu que escriu la llista del Parlament. Una iniciativa presentada per diversos grups surt a cadascun.',
+    nota: 'Les iniciatives legislatives de la legislatura en curs: els projectes de llei (els presenta el Govern), les proposicions de llei (els grups parlamentaris, els diputats i diputades o òrgans del Parlament) i les iniciatives legislatives populars (ILP, una comissió promotora de ciutadans). `proponents` és el camp `proponents_breu` del SIAP partit per les comes (els diputats i diputades de vegades hi porten la sigla del seu grup), i `grups`, els que comencen per «Grup Parlamentari». Les ILP no porten proponents: són persones sense càrrec públic. `estat` és «llei» quan el SIAP diu que la iniciativa ha acabat en llei, «tancada» quan s’ha tancat d’una altra manera, i «en tràmit» quan no té dia de cloenda. `temes` són els descriptors que el Parlament assigna a l’expedient, si n’hi ha. `cloenda` és el motiu que escriu la llista del Parlament. `text_oficial`, només a les ILP, és el PDF del Butlletí Oficial del Parlament on es publica el text de la proposició, amb la pàgina que diuen els tràmits i l’empremta SHA-256 del PDF, o null si encara no s’ha publicat. Una iniciativa presentada per diversos grups surt a cadascun.',
     legislatura,
     iniciatives: iniciatives.sort(
       (a, b) => b.presentada.localeCompare(a.presentada) || b.expedient.localeCompare(a.expedient),

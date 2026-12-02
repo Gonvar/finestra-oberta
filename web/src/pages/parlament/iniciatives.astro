@@ -8,6 +8,7 @@ import '../../styles/subpagines.css';
 import '../../components/serveis/serveis.css';
 import { dia, nombre, parlament } from '../../dades/institucions.ts';
 import { ESTATS, iniciatives, perGrup, qui, sigla } from '../../dades/iniciatives.ts';
+import { nomDelModel, resumIlp } from '../../dades/resums.ts';
 
 const llista = iniciatives?.iniciatives ?? [];
 const quantes = (estat: string) => llista.filter((i) => i.estat === estat).length;
@@ -94,6 +95,30 @@ const senseCap = parlament.grups.filter((g) => !perGrup(llista).some((p) => p.gr
                         : (i.cloenda ?? 'Tancada')}
                   </p>
                   <h3 class="titol-ilp">{i.titol}</h3>
+                  {(() => {
+                    const resum = resumIlp(i.expedient);
+                    return (
+                      resum !== undefined &&
+                      i.text_oficial !== null && (
+                        <div class="resum-ilp">
+                          <p>{resum.text}</p>
+                          <p class="nota-ia">
+                            Resum escrit amb IA ({nomDelModel(resum.model)}) a partir del{' '}
+                            <a
+                              href={
+                                i.text_oficial.pagina === null
+                                  ? i.text_oficial.url
+                                  : `${i.text_oficial.url}#page=${i.text_oficial.pagina}`
+                              }
+                            >
+                              text publicat pel Parlament
+                            </a>
+                            . Pot tenir errors: val el text oficial.
+                          </p>
+                        </div>
+                      )
+                    );
+                  })()}
                   {i.temes.length > 0 && (
                     <ul class="temes" aria-label="Temes">
                       {i.temes.map((t) => (
@@ -228,7 +253,7 @@ const senseCap = parlament.grups.filter((g) => !perGrup(llista).some((p) => p.gr
 
   .ilps {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
     gap: 1rem;
     margin: 1.5rem 0 0;
     padding: 0;
@@ -254,6 +279,20 @@ const senseCap = parlament.grups.filter((g) => !perGrup(llista).some((p) => p.gr
   .estat-ilp.viva {
     background: var(--tint);
     color: var(--color);
+  }
+
+  .resum-ilp {
+    padding: 0.875rem 1rem;
+    border-radius: var(--r-m);
+    background: var(--bg-2);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  .nota-ia {
+    margin-top: 0.5rem;
+    color: var(--ink-3);
+    font-size: 0.8125rem;
   }
 
   .titol-ilp {

@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   construirResums,
+  construirResumsIlp,
   empremta,
+  empremtaIlp,
   entrada,
   INSTRUCCIONS,
   MODEL,
@@ -133,4 +135,75 @@ test("un resum d'una sessió que ja no és a l'activitat no es publica", () => {
     [1],
   );
   assert.deepEqual(sense_resum, []);
+});
+
+const ilp = (expedient: string, pdf: string | null) => ({
+  expedient,
+  titol: 'Proposició de llei de memòria històrica d’exemple',
+  text_oficial:
+    pdf === null
+      ? null
+      : {
+          url: `https://www.parlament.cat/document/bopc/${pdf}.pdf`,
+          pagina: 3,
+          sha256: pdf.repeat(64),
+        },
+});
+
+test('publica el resum d’una ILP si és del mateix PDF i passa les normes', () => {
+  const escrit = (expedient: string, pdf: string, text: string) => ({
+    expedient,
+    generat: '2026-12-02',
+    empremta: empremtaIlp(pdf.repeat(64)),
+    text,
+  });
+  const resultat = construirResumsIlp(
+    [
+      ilp('202-00001/15', 'a'),
+      ilp('202-00002/15', 'b'),
+      ilp('202-00003/15', null),
+      ilp('202-00004/15', 'c'),
+      ilp('202-00005/15', 'd'),
+    ],
+    {
+      resums: [
+        escrit('202-00001/15', 'a', 'La proposta canviaria la llei de memòria històrica.'),
+        // Un resum d'un PDF que el Parlament ha canviat ja no correspon.
+        escrit('202-00002/15', 'x', 'La proposta canviaria una llei.'),
+        escrit('202-00004/15', 'c', 'Una proposta històrica.'),
+      ],
+    },
+  );
+  assert.deepEqual(
+    resultat.resums.map((r) => [r.expedient, r.font]),
+    [['202-00001/15', 'https://www.parlament.cat/document/bopc/a.pdf']],
+  );
+  assert.deepEqual(resultat.sense_resum, [
+    {
+      expedient: '202-00002/15',
+      motiu: 'El resum és d’un text, unes instruccions o un model que ja no són els d’ara.',
+    },
+    { expedient: '202-00003/15', motiu: 'El Parlament no n’ha publicat el text.' },
+    {
+      expedient: '202-00004/15',
+      motiu: 'El resum fa servir una paraula que jutja: «proposta històrica».',
+    },
+    { expedient: '202-00005/15', motiu: 'Encara no té resum.' },
+  ]);
+});
+
+test('un resum d’una ILP de més de 120 paraules no es publica', () => {
+  const resultat = construirResumsIlp([ilp('202-00001/15', 'a')], {
+    resums: [
+      {
+        expedient: '202-00001/15',
+        generat: '2026-12-02',
+        empremta: empremtaIlp('a'.repeat(64)),
+        text: 'paraula '.repeat(121).trim(),
+      },
+    ],
+  });
+  assert.deepEqual(resultat.sense_resum, [
+    { expedient: '202-00001/15', motiu: 'El resum té 121 paraules, i el màxim és 120.' },
+  ]);
 });

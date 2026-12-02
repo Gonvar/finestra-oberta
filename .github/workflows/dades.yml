@@ -137,12 +137,12 @@ jobs:
         with:
           name: dades
           path: nou
-      # Els resums els escriu un model a part i són a fonts/resums-ple.json. Aquest pas només comprova que
+      # Els resums els escriu un model a part i són a fonts/resums-ple.json i fonts/resums-ilp.json. Aquest pas només comprova que
       # corresponen als punts publicats (vegeu src/resums.ts) i no fa cap crida a la xarxa.
-      - name: Publica els resums de les sessions del Ple
+      - name: Publica els resums de les sessions del Ple i de les ILP
         run: |
           codi/.github/codi-de-dades-de-main.sh codi
-          node codi/src/resumeix.ts nou codi/fonts/resums-ple.json
+          node codi/src/resumeix.ts nou codi/fonts/resums-ple.json codi/fonts/resums-ilp.json
       - name: Comprova que són les dades més noves
         env:
           CLAU: ${{ secrets.DADES_CLAU_DESPLEGAMENT }}

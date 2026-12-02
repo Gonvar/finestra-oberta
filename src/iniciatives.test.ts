@@ -3,7 +3,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Fetch } from './comun.ts';
-import { API, construirIniciatives, LLISTES, llegirLlista, urlExpedient } from './iniciatives.ts';
+import { createHash } from 'node:crypto';
+import {
+  API,
+  construirIniciatives,
+  LLISTES,
+  llegirCsv,
+  llegirLlista,
+  PUBLICACIO_ILP,
+  urlExpedient,
+  urlTramits,
+} from './iniciatives.ts';
 
 const element = (expedient: string, cloenda?: string) => `<li>
                 <h2><span>Proposició de llei d'exemple ${expedient}</span></h2>
@@ -29,7 +39,10 @@ const resposta = (expedients: unknown[]) =>
   });
 
 /** Un fetch fals: cada URL té la seva resposta, i un expedient que no hi és torna la llista buida. */
-function font(pagines: Record<string, string>, expedients: Record<string, unknown>[]) {
+function font(
+  pagines: Record<string, string | Uint8Array<ArrayBuffer>>,
+  expedients: Record<string, unknown>[],
+) {
   const demanades: string[] = [];
   const fetchFals: Fetch = async (input) => {
     const url = String(input);
@@ -39,9 +52,9 @@ function font(pagines: Record<string, string>, expedients: Record<string, unknow
       const trobat = expedients.filter((e) => e.num_expedient === num);
       return new Response(resposta(trobat), { headers: { 'content-type': 'application/json' } });
     }
-    const html = pagines[url];
-    if (html === undefined) return new Response('', { status: 404 });
-    return new Response(html, { headers: { 'content-type': 'text/html' } });
+    const cos = pagines[url];
+    if (cos === undefined) return new Response('', { status: 404 });
+    return new Response(cos, { headers: { 'content-type': 'text/html' } });
   };
   return { fetchFals, demanades };
 }
@@ -72,6 +85,25 @@ test('la llista falla si una iniciativa no es pot llegir', () => {
   assert.throws(() => llegirLlista(html, 'u'), /2 iniciatives i se n'han pogut llegir 1/);
 });
 
+/** Els tràmits d'un expedient com els exporta el Parlament: en Windows-1252, encara que digui UTF-8. */
+const tramits = (...files: string[]): Uint8Array<ArrayBuffer> =>
+  Buffer.from(
+    [
+      'Tràmit;Data;Observacions;Òrgan;Núm. sessió;Núm. reunió;Publicacions;Publicació',
+      ...files,
+    ].join('\n'),
+    'latin1',
+  );
+const PDF = 'https://www.parlament.cat/document/bopc/123456.pdf';
+const publicacio = `${PUBLICACIO_ILP};09/11/2026;;;;;"<a href=""${PDF}#page=74"" title=""Veure Butlletí""><span class=""fa""></span></a>";BOPC 625 T`;
+
+test('el CSV dels tràmits es llegeix amb les cometes doblades', () => {
+  assert.deepEqual(llegirCsv('a;"b ""c"";d";\r\ne;;f'), [
+    ['a', 'b "c";d', ''],
+    ['e', '', 'f'],
+  ]);
+});
+
 /** Una legislatura petita: dos projectes (un ja és llei), tres proposicions i una ILP. */
 function legislatura() {
   const pagines = {
@@ -84,6 +116,11 @@ function legislatura() {
       element('202-00031/14', 'Caducitat'),
     ]),
     [LLISTES.ilp]: pagina(1, 1, [element('202-00002/15')]),
+    [urlTramits('202-00002/15')]: tramits(
+      'Obertura de la tramitació iniciativa legislativa popular;03/11/2026;;Mesa del Parlament;142;1;;',
+      publicacio,
+    ),
+    [PDF]: new Uint8Array([1, 2, 3]),
   };
   const expedients = [
     expedient({
@@ -150,6 +187,14 @@ test('llegeix totes les iniciatives de la legislatura, amb qui les presenta i co
   // Les ILP no porten els noms de la comissió promotora.
   assert.deepEqual(ilp!.proponents, []);
   assert.deepEqual(ilp!.temes, ['tema u', 'tema dos']);
+  assert.deepEqual(ilp!.text_oficial, {
+    url: PDF,
+    pagina: 74,
+    sha256: createHash('sha256')
+      .update(new Uint8Array([1, 2, 3]))
+      .digest('hex'),
+  });
+  assert.equal(ambGrups!.text_oficial, null);
   assert.deepEqual(ambGrups!.temes, []);
   assert.deepEqual(llei!.llei, {
     titol: 'Llei 8/2025, de 30 de juliol, d’exemple',
@@ -221,5 +266,23 @@ test('falla si un expedient no té qui el presenta', async () => {
   await assert.rejects(
     construirIniciatives(font(pagines, expedients).fetchFals, '2026-12-01', 0),
     /200-00002\/15 no té proponents_breu/,
+  );
+});
+
+test('una ILP sense el text publicat no en té', async () => {
+  const { pagines, expedients } = legislatura();
+  pagines[urlTramits('202-00002/15')] = tramits(
+    'Obertura de la tramitació iniciativa legislativa popular;03/11/2026;;Mesa del Parlament;142;1;;',
+  );
+  const resultat = await construirIniciatives(font(pagines, expedients).fetchFals, '2026-12-01', 0);
+  assert.equal(resultat.iniciatives.find((i) => i.tipus === 'ilp')!.text_oficial, null);
+});
+
+test('falla si els tràmits no tenen les columnes esperades', async () => {
+  const { pagines, expedients } = legislatura();
+  pagines[urlTramits('202-00002/15')] = Buffer.from('Tràmit;Data\n', 'latin1');
+  await assert.rejects(
+    construirIniciatives(font(pagines, expedients).fetchFals, '2026-12-01', 0),
+    /Els tràmits de 202-00002\/15 no tenen les columnes esperades/,
   );
 });
