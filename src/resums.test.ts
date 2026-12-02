@@ -207,3 +207,13 @@ test('un resum d’una ILP de més de 120 paraules no es publica', () => {
     { expedient: '202-00001/15', motiu: 'El resum té 121 paraules, i el màxim és 120.' },
   ]);
 });
+
+test('unes dades d’iniciatives sense text_oficial no aturen els resums', () => {
+  const { text_oficial: _, ...antiga } = ilp('202-00001/15', 'a');
+  assert.deepEqual(construirResumsIlp([antiga], { resums: [] }).sense_resum, [
+    {
+      expedient: '202-00001/15',
+      motiu: 'Les dades d’iniciatives són d’abans que diguessin on és el text.',
+    },
+  ]);
+});

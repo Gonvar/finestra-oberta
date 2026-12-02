@@ -201,7 +201,11 @@ export const AVIS_ILP =
 export type Ilp = {
   expedient: string;
   titol: string;
-  text_oficial: { url: string; pagina: number | null; sha256: string } | null;
+  /**
+   * No hi és si iniciatives.json és d'abans que en portés: el workflow manté les dades anteriors
+   * quan la font falla, i això no ha d'aturar la publicació de la resta.
+   */
+  text_oficial?: { url: string; pagina: number | null; sha256: string } | null;
 };
 
 /** Un resum d'una ILP tal com es desa a fonts/resums-ilp.json. */
@@ -231,6 +235,13 @@ export function construirResumsIlp(ilps: Ilp[], escrits: EscritsIlp) {
   const sense_resum: SenseResumIlp[] = [];
   for (const ilp of ilps) {
     const escrit = perExpedient.get(ilp.expedient);
+    if (ilp.text_oficial === undefined) {
+      sense_resum.push({
+        expedient: ilp.expedient,
+        motiu: 'Les dades d’iniciatives són d’abans que diguessin on és el text.',
+      });
+      continue;
+    }
     if (ilp.text_oficial === null) {
       sense_resum.push({
         expedient: ilp.expedient,
