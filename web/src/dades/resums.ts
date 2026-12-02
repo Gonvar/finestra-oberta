@@ -1,9 +1,18 @@
 // Els resums de les sessions del Ple escrits per un model d'IA (vegeu docs/resums.md i NEUTRALITAT.md §5).
 import publicats from '../../../dades/resums.json' with { type: 'json' };
-import type { Resums } from '../../../src/resums.ts';
+import type { construirResumsIlp, Resums } from '../../../src/resums.ts';
 import type { Sessio } from './activitat.ts';
 
 export const resums = publicats as Resums;
+
+/**
+ * Els resums de les iniciatives legislatives populars. La web es pot construir amb una versió de les
+ * dades publicada abans que n'hi hagués: aleshores no n'hi ha cap.
+ */
+export const resumsIlp = (publicats as Resums & { ilp?: ReturnType<typeof construirResumsIlp> }).ilp;
+
+export const resumIlp = (expedient: string) =>
+  resumsIlp?.resums.find((r) => r.expedient === expedient);
 
 /**
  * El nom que es mostra del model demanat. NEUTRALITAT.md §5 demana dir quin model ha escrit el resum: un model

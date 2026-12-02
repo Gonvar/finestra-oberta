@@ -317,7 +317,8 @@ Les iniciatives legislatives de la legislatura en curs: les que poden acabar en 
 
 - **Font:** dues del Parlament de Catalunya, amb les condicions del seu [avís legal](https://www.parlament.cat/pcat/serveis-parlament/avis-legal):
   - les llistes d'[iniciatives legislatives](https://www.parlament.cat/web/activitat-parlamentaria/iniciatives-legislatives/index.html) del web: els projectes de llei, les proposicions de llei i les iniciatives legislatives populars (ILP);
-  - l'API del cercador d'expedients (SIAP), `https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=…`, que torna un expedient en JSON.
+  - l'API del cercador d'expedients (SIAP), `https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=…`, que torna un expedient en JSON;
+  - per a les ILP, els tràmits de l'expedient en CSV (l'exportació de l'informe «Llistat de tràmits» de la pàgina de l'expedient, `urlTramits` a [src/iniciatives.ts](../src/iniciatives.ts)) i el PDF del Butlletí Oficial del Parlament de Catalunya (BOPC) on es publica el text de la proposició.
 - **Per què aquestes fonts:** `activitat.json` només diu què es va acordar al Ple, i no qui presenta cada iniciativa ni les que encara no hi han arribat. L'API no fa cerques: només respon per número d'expedient (un altre paràmetre torna un error 400). Les llistes del web no diuen qui presenta cada iniciativa i no porten les que ja són llei, però diuen fins a quin número arriba la legislatura i el motiu de cada cloenda. El conjunt `4zau-4u5s` de Dades obertes s'atura a la legislatura 13.
 - **Com es llegeix:**
   1. La legislatura és la de la primera iniciativa de la llista de projectes de llei.
@@ -332,11 +333,13 @@ Les iniciatives legislatives de la legislatura en curs: les que poden acabar en 
   - `estat`: `llei` si `codi_tipologia_finalitzacio` és `LLEI`, `tancada` si té `data_cloenda` i no és llei, i `en tràmit` si no en té. `data_cloenda` és aquest dia.
   - `cloenda`: el motiu que escriu la llista del web («Retirada», «Rebuig», «Decaïment», «Caducitat», «Disconformitat del Govern»), o `null` si no n'hi ha cap. El SIAP en dona un codi sense la descripció.
   - `llei`: el títol (`titol_definitiu`) i el dia (`data_promulgacio_llei`) de la llei, si n'és.
+  - `text_oficial`: només a les ILP; a les altres iniciatives és `null`. L'`url` del PDF del BOPC que enllaça el tràmit «Publicació obertura tram. iniciativa legislativa popular», la `pagina` que diu l'enllaç i el `sha256` del PDF, o `null` si l'expedient encara no té aquest tràmit. El PDF és el butlletí sencer; la pàgina de l'enllaç de vegades és la de l'acord de la Mesa o del Govern, i el text de la proposició comença una o dues pàgines després. El CSV arriba en Windows-1252, encara que el servidor digui UTF-8, i l'identificador de l'informe és intern de la pàgina: si el Parlament la refà, la lectura fallarà. Els resums de les ILP fets amb IA són a `resums.json` (vegeu [resums.md](resums.md)).
 - **Comprovacions:**
   - Cada pàgina de les llistes ha de dir quantes pàgines té, i s'han de poder llegir totes les iniciatives que hi surten. Les de la legislatura han d'anar abans que les de les altres.
   - Cada expedient de l'API ha de portar el número demanat, la tipologia, el procediment, el títol, `data_obertura`, `proponents_breu` i la situació, i els dies han de ser moments en UTC.
   - Només la situació `TR` pot no tenir dia de cloenda. Una iniciativa en tràmit no pot tenir motiu de cloenda, i una llei n'ha de tenir el títol.
   - Una iniciativa tancada que no és llei ha de sortir a les llistes, i totes les de les llistes han de ser a l'API. Les de la llista d'ILP han de tenir el procediment `I`.
+  - Els tràmits d'una ILP han de tenir les columnes de sempre i com a màxim una publicació del text, i aquesta ha d'enllaçar un PDF del BOPC.
 - **Quan canvia:** quan el Parlament registra una iniciativa o en canvia l'estat.
 - **Si falla:** es mantenen les dades anteriors d'`iniciatives.json` i s'obre una issue. Les altres fonts s'actualitzen igual.
 
