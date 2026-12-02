@@ -5,6 +5,7 @@ import '../styles/pagines-text.css';
 import { seccions, type Data } from '../dades/fonts.ts';
 import { dia } from '../dades/institucions.ts';
 import { REPO } from '../dades/portada.ts';
+import { consultaFonts } from '../dades/publicades.ts';
 import { nomDelModel, resums, resumsIlp } from '../dades/resums.ts';
 
 // La mateixa fórmula que a la resta del web: «Font: …, actualitzades el …».
@@ -77,6 +78,7 @@ const index = [
 
     <section class="seccio prosa" aria-labelledby="quan">
       <h2 id="quan">Cada quant s'actualitza</h2>
+      <p>{consultaFonts}</p>
       <p>
         Cada dia, a primera hora del matí, un programa torna a llegir totes les fonts. Si alguna ha canviat, el web
         es torna a publicar amb les dades noves.

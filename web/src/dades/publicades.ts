@@ -4,6 +4,7 @@
 // genera amb el seu codi.
 import { DADES, signats, versioDe, type Procedencia } from '../mcp/dades.ts';
 import { comprovaEmpremtes } from '../mcp/versio.ts';
+import { quanEsVanConsultar } from './consulta.ts';
 
 const fitxers = import.meta.glob<string>('../../../dades/*.json', {
   query: '?raw',
@@ -38,3 +39,5 @@ const MIDA_MAXIMA = 20 * 1024 * 1024;
 export const publicats = ['procedencia.json', ...signats(procedencia).map((s) => s.fitxer)].filter(
   (fitxer) => Buffer.byteLength(contingut(fitxer)) <= MIDA_MAXIMA,
 );
+
+export const consultaFonts = quanEsVanConsultar(signats(procedencia).map((s) => s.data_consulta));

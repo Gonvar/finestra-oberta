@@ -79,6 +79,13 @@ const llocs = [
 <style>
   /* Portada ----------------------------------------------------------------------------- */
 
+  /* A l'escriptori, més blanc entre seccions: cada una es llegeix sola, com una pantalla. */
+  @media (min-width: 62em) {
+    main {
+      --entre-seccions: 9rem;
+    }
+  }
+
   .portada {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

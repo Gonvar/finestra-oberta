@@ -41,6 +41,26 @@ export const departaments = (persones: { departament: string }[]) =>
 export const regidors = (llista: { ple: unknown[] }[]) =>
   llista.reduce((total, m) => total + m.ple.length, 0);
 
+/**
+ * El nom de qui publica la font, sense el nom del conjunt: «Dades obertes de Catalunya: Relació
+ * d'alts càrrecs…» → «Dades obertes de Catalunya». A les targetes, la font cap en una línia; el nom
+ * sencer és a «D'on surten les dades».
+ */
+export function nomCurt(nom: string): string {
+  const curt = nom.split(/:|,|\s*\(/)[0].trim();
+  if (curt === '') throw new Error(`El nom de la font «${nom}» no té qui la publica al davant.`);
+  return curt;
+}
+
+/**
+ * Els noms de les fonts d'una targeta. Si dues fonts són del mateix organisme, el nom curt seria el
+ * mateix per a dos enllaços diferents: llavors cada una porta el nom sencer.
+ */
+export function nomsDeLesFonts(noms: string[]): string[] {
+  const curts = noms.map(nomCurt);
+  return new Set(curts).size === curts.length ? curts : noms;
+}
+
 export function quanFont(font: FontDatada): string {
   return font.tipus === 'dades'
     ? `actualitzades el ${dia(font.dia)}`

@@ -1,13 +1,18 @@
 ---
 import { grups } from '../dades/navegacio.ts';
+import { consultaFonts } from '../dades/publicades.ts';
+
+// A l'escriptori (des de 62em, com BarraLateral.astro), la barra lateral ja té totes les seccions:
+// el peu només hi deixa «Sobre el web».
+const ultim = grups.length - 1;
 ---
 
 <footer class="peu">
   <div class="contingut">
     <div class="graella">
       {
-        grups.map((g) => (
-          <nav aria-label={g.titol}>
+        grups.map((g, i) => (
+          <nav aria-label={g.titol} class:list={[i !== ultim && 'nomes-estret']}>
             <h2>{g.titol}</h2>
             <ul>
               {g.enllacos.map((e) => (
@@ -20,6 +25,9 @@ import { grups } from '../dades/navegacio.ts';
         ))
       }
     </div>
+    <p class="consulta">
+      {consultaFonts} <a href="/metodologia/#quan">Cada quant s'actualitza</a>
+    </p>
     <p>
       Projecte independent, sense vinculació amb cap administració ni cap partit. Totes les dades surten de
       fonts oficials. Inspirat en <a href="https://github.com/samuelcorsan/reforma-digital">Reforma Digital</a>.
@@ -47,6 +55,23 @@ import { grups } from '../dades/navegacio.ts';
   @media (min-width: 48em) {
     .graella {
       grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    }
+  }
+
+  @media (min-width: 62em) {
+    .nomes-estret {
+      display: none;
+    }
+
+    /* Sola, la llista de «Sobre el web» va en una fila. */
+    .graella {
+      display: block;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1.5rem;
     }
   }
 
@@ -86,5 +111,15 @@ import { grups } from '../dades/navegacio.ts';
 
   p a {
     color: inherit;
+  }
+
+  .consulta {
+    color: var(--ink-2);
+  }
+
+  .consulta + p {
+    margin-top: 0.75rem;
+    padding-top: 0;
+    box-shadow: none;
   }
 </style>
