@@ -1,4 +1,4 @@
-// Regenera govern.json, parlament.json, diputats.json, ajuntaments.json, municipis.json, eleccions-municipals.json, mapa-municipis.json, agenda.json, activitat.json, iniciatives.json, ajuts.json, pressupost.json, contractes.json, adjudicataris.json, oposicions.json, acords-govern.json, alts-carrecs.json, directius.json, personal-eventual.json, carrecs-transparencia.json, partits.json i colors-linies.json des de les fonts oficials, amb la còpia de cada resposta:
+// Regenera govern.json, parlament.json, diputats.json, ajuntaments.json, municipis.json, eleccions-municipals.json, mapa-municipis.json, agenda.json, activitat.json, iniciatives.json, votacions.json, ajuts.json, pressupost.json, contractes.json, adjudicataris.json, oposicions.json, acords-govern.json, alts-carrecs.json, directius.json, personal-eventual.json, carrecs-transparencia.json, partits.json i colors-linies.json des de les fonts oficials, amb la còpia de cada resposta:
 //   node src/dades.ts [carpeta]
 // La carpeta és dades/ si no se'n diu cap altra. Primer ho llegeix i ho comprova tot, i després ho
 // escriu. Si una font no respon, se'n manté el que s'hi va publicar l'última vegada i se'n deixa un
@@ -27,6 +27,7 @@ try {
       'agenda.json': agenda,
       'activitat.json': activitat,
       'iniciatives.json': iniciatives,
+      'votacions.json': votacions,
       'ajuts.json': ajuts,
       'pressupost.json': pressupost,
       'contractes.json': contractes,
@@ -62,6 +63,7 @@ try {
       `Agenda: ${agenda.govern.actes.length} actes del Govern i ${agenda.parlament.actes.length} del Parlament. ` +
       `Activitat: ${activitat.sessions.length} sessions del Ple i ${activitat.normes.normes.length} normes. ` +
       `Iniciatives legislatives: ${iniciatives.iniciatives.length} de la legislatura ${iniciatives.legislatura}. ` +
+      `Votacions: ${votacions.diaris.reduce((n, d) => n + d.votacions.length, 0)} en ${votacions.diaris.length} Diaris de Sessions del Ple. ` +
       `Ajuts: ${ajuts.convocatories.length} convocatòries amb el termini sense acabar (dades del ${ajuts.data_dades}). ` +
       `Pressupost: ${pressupost.despeses.seccions.length} files d’entitat i secció (${pressupost.despeses.mes} ${pressupost.despeses.exercici}) i ` +
       `${pressupost.ingressos.capitols.length} d’entitat i capítol d’ingressos (${pressupost.ingressos.mes} ${pressupost.ingressos.exercici}). ` +

@@ -66,6 +66,17 @@ export const pagines: Pagina[] = [
     },
   },
   {
+    ruta: '/parlament/votacions/',
+    titol: 'Com s’ha votat al Ple · Finestra Oberta',
+    descripcio:
+      'Quants vots a favor, en contra i abstencions ha tingut cada votació del Ple del Parlament.',
+    previsualitzacio: {
+      titol: 'Com s’ha votat al Ple',
+      frase: 'El recompte de cada votació, tal com el recull el Diari de Sessions.',
+      institucio: 'par',
+    },
+  },
+  {
     ruta: '/govern/',
     titol: 'Govern · Finestra Oberta',
     descripcio:

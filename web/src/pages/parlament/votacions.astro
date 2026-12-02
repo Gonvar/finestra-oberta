@@ -1,0 +1,194 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import '../../styles/subpagines.css';
+import { activitat } from '../../dades/activitat.ts';
+import Diari from '../../components/DiariVotacions.astro';
+import { dia, nombre } from '../../dades/institucions.ts';
+import { votacions } from '../../dades/votacions.ts';
+import { ESCONS, perAny, titols } from '../../dades/votacions-vista.ts';
+
+// Els Diaris més nous es veuen oberts; la resta, plegats per any, perquè la pàgina no sigui infinita.
+const OBERTS = 3;
+const diaris = (votacions?.diaris ?? []).filter((d) => d.votacions.length > 0);
+const total = diaris.reduce((n, d) => n + d.votacions.length, 0);
+const assumptes = titols(activitat.sessions.flatMap((s) => s.punts));
+const anteriors = perAny(diaris.slice(OBERTS));
+const ESCONS_TEXT = nombre(ESCONS);
+const anysOberts = new Set(diaris.slice(0, OBERTS).map((d) => d.data.slice(0, 4)));
+---
+
+<Pagina>
+  <main class="contingut" id="principal">
+    <section class="capcalera" aria-labelledby="titol">
+      <p class="avantitol c-par entra">Parlament de Catalunya</p>
+      <h1 id="titol" class="entra" style="--ordre: 1">Com s’ha votat al Ple</h1>
+      <p class="entradeta entra" style="--ordre: 2">
+        Quants vots a favor, en contra i abstencions ha tingut cada votació del Ple, tal com ho diu la presidència.
+      </p>
+      <p class="avis entra" style="--ordre: 3">
+        El Parlament no publica què vota cada persona diputada ni cada grup. Aquí hi ha el total de cada votació.
+      </p>
+      {
+        votacions !== undefined && (
+          <div class="xifres c-par entra" style="--ordre: 4">
+            <div>
+              <p class="valor">{nombre(total)}</p>
+              <p class="que">votacions en aquesta legislatura</p>
+              <p class="font-dada">
+                Font: <a href={votacions.url}>Diari de Sessions del Ple</a>, consultat el {dia(votacions.data_consulta)}
+              </p>
+            </div>
+          </div>
+        )
+      }
+    </section>
+
+    {
+      votacions === undefined ? (
+        <section class="seccio">
+          <p class="nota">Les votacions encara no s’han publicat. Hi seran quan s'actualitzin les dades.</p>
+        </section>
+      ) : (
+        <section class="seccio" aria-labelledby="ple-titol">
+          <h2 class="titol-seccio" id="ple-titol">Votació per votació</h2>
+          <div class="termes">
+            <details class="explica c-par">
+              <summary>Per què una moció té diverses votacions?</summary>
+              <p>
+                Una moció o una proposta es pot votar per parts: cada punt, o cada grup de punts, té el seu recompte. Si
+                es vota sencera, n’hi ha un de sol.
+              </p>
+            </details>
+            <details class="explica c-par">
+              <summary>Què vol dir la barra?</summary>
+              <p>
+                Tota la barra són els {ESCONS_TEXT} escons. El tros fosc són els vots a favor; el gris, els vots en
+                contra; el clar, les abstencions. El que queda buit són les persones que no han votat. Si el Diari
+                no diu els tres nombres, no hi ha barra.
+              </p>
+            </details>
+          </div>
+          <ol class="diaris">
+            {diaris.slice(0, OBERTS).map((d) => (
+              <li>
+                <Diari d={d} assumptes={assumptes} />
+              </li>
+            ))}
+          </ol>
+          {anteriors.map((a) => (
+            <details class="plega any">
+              <summary>
+                {anysOberts.has(a.any) ? 'Altres sessions' : 'Sessions'} del {a.any}
+                <span class="secundari">({nombre(a.diaris.length)})</span>
+                <span class="xebro" aria-hidden="true" />
+              </summary>
+              <ol class="diaris">
+                {a.diaris.map((d) => (
+                  <li>
+                    <Diari d={d} assumptes={assumptes} />
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ))}
+          <p class="font-dada peu">
+            Font: <a href={votacions.url}>Diari de Sessions del Ple</a>, al web del Parlament de Catalunya, consultat
+            el {dia(votacions.data_consulta)}. Les frases són les del Diari: <a href="/parlament/decisions/">què s’ha
+            decidit a cada sessió</a> té el text de cada acord.
+          </p>
+        </section>
+      )
+    }
+  </main>
+</Pagina>
+
+<style>
+  .avis {
+    margin-top: 1.5rem;
+    max-width: 40rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--r-m);
+    background: var(--bg-2);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  .nota {
+    max-width: 40rem;
+    color: var(--ink-2);
+  }
+
+  .termes {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    max-width: 44rem;
+  }
+
+  .diaris {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    max-width: 52rem;
+  }
+
+  .peu {
+    margin-top: 1rem;
+    max-width: 44rem;
+  }
+
+  .plega summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.625rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    color: var(--par);
+  }
+
+  .plega summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .plega summary .secundari {
+    font-weight: 400;
+  }
+
+  .xebro {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-left: 0.25rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--t-bloc) var(--ease-out);
+  }
+
+  .plega[open] > summary .xebro {
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  .any {
+    margin-top: 1rem;
+    padding: 0.25rem 1.25rem;
+    border-radius: var(--r-l);
+    background: var(--bg-2);
+  }
+
+  .any + .any {
+    margin-top: 0.75rem;
+  }
+
+  .any[open] {
+    padding-bottom: 1.25rem;
+  }
+
+  .any .diaris {
+    margin-top: 0.5rem;
+  }
+</style>
