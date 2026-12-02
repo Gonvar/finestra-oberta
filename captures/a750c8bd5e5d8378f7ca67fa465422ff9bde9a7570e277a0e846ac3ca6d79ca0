@@ -1,0 +1,27 @@
+{
+  "meta": {
+     "date": "02122026072844"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00008%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00008\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 5\/2020, de 29 d\u0027abril, de mesures fiscals, financeres, administratives i del sector p\u00FAblic i de creaci\u00F3 de l\u0027impost sobre les instal\u00B7lacions que incideixen en el medi ambient"
+,"codi_tipologia":"202"
+,"data_obertura":"2024-10-18T13:30:24Z"
+,"proponents_llarg":"Grup Parlamentari Comuns, Mijoler Mart\u00EDnez Llu\u00EDs"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"pol\u00EDtica fiscal|pol\u00EDtica financera|protecci\u00F3 del medi ambient|impost ecol\u00F2gic"
+,"codi_procediment":"O"
+,"num_entrada":"6624"
+,"proponents_breu":"Grup Parlamentari Comuns, Llu\u00EDs Mijoler Mart\u00EDnez (GP Comuns)"
+}
+]
+}
+
+}

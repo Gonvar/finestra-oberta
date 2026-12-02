@@ -1,0 +1,34 @@
+{
+  "meta": {
+     "date": "02122026072833"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00019%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00019\/15"
+,"titol_tramitacio":"Projecte de llei de mesures urgents de suport al sector agrari i forestal"
+,"codi_tipologia":"200"
+,"data_obertura":"2025-11-19T00:00:00Z"
+,"proponents_llarg":"Ple del Parlament"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Agricultura, Ramaderia, Pesca i Alimentaci\u00F3"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2026-04-29T00:00:00Z"
+,"descriptors":"sector agrari|pol\u00EDtica agr\u00E0ria|silvicultura|pol\u00EDtica forestal"
+,"titol_definitiu":"Llei 5\/2026, de 20 de maig, de mesures urgents de suport al sector agrari i forestal"
+,"codi_procediment":"O"
+,"num_expedient_definitiu":"L0005\/2026"
+,"data_promulgacio_llei":"2026-05-20T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"codi_expedients_relacionats":"203-00027\/15|352-01531\/15|352-01532\/15|352-01533\/15|352-01534\/15"
+,"proponents_breu":"Ple del Parlament"
+}
+]
+}
+
+}

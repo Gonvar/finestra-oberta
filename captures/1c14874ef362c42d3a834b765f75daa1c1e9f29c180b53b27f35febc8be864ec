@@ -1,0 +1,35 @@
+{
+  "meta": {
+     "date": "02122026072905"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00055%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00055\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de les cambres oficials de comer\u00E7, ind\u00FAstria, serveis i navegaci\u00F3 de Catalunya i del Consell General de les Cambres"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-07-03T00:00:00Z"
+,"proponents_llarg":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari del Partit Popular de Catalunya"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Empresa i Treball"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2026-10-07T00:00:00Z"
+,"descriptors":"empresa|activitat de l\u0027empresa|dret del treball|cambra de comer\u00E7 i d\u0027ind\u00FAstria"
+,"titol_definitiu":"Llei 14\/2026, de 21 d\u0027octubre, de les cambres oficials de comer\u00E7, ind\u00FAstria, serveis i navegaci\u00F3 i del Consell General de les Cambres Oficials de Comer\u00E7, Ind\u00FAstria, Serveis i Navegaci\u00F3 de Catalunya"
+,"codi_procediment":"O"
+,"num_expedient_definitiu":"L0014\/2026"
+,"data_promulgacio_llei":"2026-10-21T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"codi_expedients_relacionats":"352-01437\/15|352-01438\/15|352-01439\/15|352-01440\/15|352-01441\/15|352-01489\/15|352-01479\/15|352-01480\/15|352-01481\/15|352-01482\/15|352-01483\/15|352-01484\/15|352-01485\/15|352-01486\/15|352-01487\/15|352-01488\/15"
+,"num_entrada":"46427"
+,"proponents_breu":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari del Partit Popular de Catalunya"
+}
+]
+}
+
+}

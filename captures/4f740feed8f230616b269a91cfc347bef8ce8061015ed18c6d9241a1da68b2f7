@@ -1,0 +1,29 @@
+{
+  "meta": {
+     "date": "02122026072857"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00036%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00036\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de mesures transit\u00F2ries i urgents per a fer front al sensellarisme i erradicar-lo"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-02-26T12:04:46Z"
+,"proponents_llarg":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari del Partit Popular de Catalunya, Grup Parlamentari Comuns, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra, R\u00EDos Garc\u00EDa M\u00F3nica, Domingo i Soler Ennatu, Driouech Ben Moussa Najat, Berenguer Messeguer Montserrat, Lozano Montoya N\u00FAria, Castillejo Medina Maria Pilar"
+,"entitat_com_tramitadora":"Comissi\u00F3 de Drets Socials i Inclusi\u00F3"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"benestar social|pol\u00EDtica social|necessitat d\u0027habitatge"
+,"codi_procediment":"O"
+,"codi_expedients_relacionats":"352-00621\/15|352-00662\/15|352-00663\/15|352-00664\/15|352-00665\/15|352-00666\/15|352-00667\/15|352-00566\/15|352-00567\/15|352-00568\/15|352-00569\/15|352-00570\/15|352-00571\/15|352-00572\/15|352-00573\/15|352-00574\/15|352-00650\/15|352-00651\/15|352-00652\/15|352-00575\/15|352-00576\/15"
+,"num_entrada":"25925"
+,"proponents_breu":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari del Partit Popular de Catalunya, Grup Parlamentari Comuns, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra, M\u00F3nica R\u00EDos Garc\u00EDa (GP PSC-Units), Ennatu Domingo i Soler (GP Junts), Najat Driouech Ben Moussa (GP ERC), Montserrat Berenguer Messeguer (GP PPC), N\u00FAria Lozano Montoya (GP Comuns), Maria Pilar Castillejo Medina (GP CUP-DT)"
+}
+]
+}
+
+}

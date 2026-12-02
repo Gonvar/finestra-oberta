@@ -1,0 +1,31 @@
+{
+  "meta": {
+     "date": "02122026072850"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00020%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00020\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 18\/2007, de 28 de desembre, del dret a l\u0027habitatge, per tal de regular el lloguer d\u0027habitatges subscrits per temporada i l\u0027arrendament d\u0027habitacions"
+,"codi_tipologia":"202"
+,"data_obertura":"2024-12-02T16:13:28Z"
+,"proponents_llarg":"Grup Parlamentari de Junts"
+,"entitat_com_tramitadora":"Comissi\u00F3 de Territori i Habitatge"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"21"
+,"data_cloenda":"2025-04-09T00:00:00Z"
+,"descriptors":"pol\u00EDtica de turisme|infraestructura tur\u00EDstica|urbanisme|reglamentaci\u00F3 urban\u00EDstica"
+,"titol_definitiu":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 18\/2007, de 28 de desembre, del dret a l\u0027habitatge, per tal de regular el lloguer d\u0027habitatges subscrits per temporada i l\u0027arrendament d\u0027habitacions"
+,"codi_procediment":"O"
+,"num_entrada":"13436"
+,"proponents_breu":"Grup Parlamentari de Junts"
+}
+]
+}
+
+}

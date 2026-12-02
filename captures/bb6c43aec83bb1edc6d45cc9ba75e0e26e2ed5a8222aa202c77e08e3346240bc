@@ -1,0 +1,30 @@
+{
+  "meta": {
+     "date": "02122026072841"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00001%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00001\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 14\/2017, del 20 de juliol, de la renda garantida de ciutadania, i del seu reglament"
+,"codi_tipologia":"202"
+,"data_obertura":"2024-09-19T00:00:00Z"
+,"proponents_llarg":"Gonz\u00E1lez Abad Teresa, Herranz Alarcon Antonio Luis, Jacas Dacosta Jos\u00E9 Luis, Querol Bertran Sergi"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"25"
+,"data_cloenda":"2026-03-17T00:00:00Z"
+,"descriptors":"pobresa|estad\u00EDstica econ\u00F2mica|ajuda p\u00FAblica|garantia de la renda"
+,"titol_definitiu":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 14\/2017, del 20 de juliol, de la renda garantida de ciutadania, i del seu reglament"
+,"codi_procediment":"I"
+,"num_entrada":"4011"
+,"proponents_breu":"Teresa Gonz\u00E1lez Abad (CP ILP Modificaci\u00F3 Renda Garantida), Antonio Luis Herranz Alarcon (CP ILP Modificaci\u00F3 Renda Garantida), Jos\u00E9 Luis Jacas Dacosta (CP ILP Modificaci\u00F3 Renda Garantida), Sergi Querol Bertran (CP ILP Modificaci\u00F3 Renda Garantida)"
+}
+]
+}
+
+}

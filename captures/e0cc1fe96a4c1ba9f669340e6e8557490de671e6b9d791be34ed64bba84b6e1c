@@ -1,0 +1,29 @@
+{
+  "meta": {
+     "date": "02122026072854"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00030%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00030\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de modificaci\u00F3 de la Llei 5\/2006, de 10 de maig, del llibre cinqu\u00E8 del Codi civil de Catalunya, relatiu als drets reals, i de la Llei 18\/2007, de 28 de desembre, del dret a l\u0027habitatge"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-02-06T00:00:00Z"
+,"proponents_llarg":"Grup Parlamentari de Junts"
+,"entitat_com_tramitadora":"Comissi\u00F3 de Just\u00EDcia i Qualitat Democr\u00E0tica"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"urbanisme|reglamentaci\u00F3 urban\u00EDstica|habitatge"
+,"codi_procediment":"O"
+,"codi_expedients_relacionats":"352-01309\/15|352-01310\/15|352-01311\/15|352-01312\/15|352-01313\/15|352-01314\/15|352-01366\/15|352-01367\/15|352-01368\/15|352-01369\/15|352-01370\/15|352-01371\/15|352-01372\/15|352-01373\/15|352-01374\/15|352-01375\/15|352-01376\/15|352-01377\/15|352-01378\/15|352-01379\/15|352-01380\/15|352-01381\/15|352-01382\/15|352-01383\/15|352-01384\/15|352-01385\/15|352-01386\/15|352-01387\/15|352-01388\/15|352-01389\/15|352-01390\/15|352-01391\/15|352-01392\/15|352-01393\/15|352-01394\/15|352-01395\/15|352-01396\/15|352-01397\/15|352-01398\/15|352-01399\/15|352-01400\/15|352-01401\/15|352-01402\/15|352-01403\/15|352-01404\/15|352-01405\/15|352-01406\/15|352-01407\/15|352-01408\/15|352-01409\/15|352-01410\/15|352-01411\/15|352-01412\/15|352-01413\/15|352-01414\/15|352-01415\/15|352-01416\/15|352-01417\/15|352-01418\/15|352-01419\/15|353-00862\/15"
+,"num_entrada":"22619"
+,"proponents_breu":"Grup Parlamentari de Junts"
+}
+]
+}
+
+}

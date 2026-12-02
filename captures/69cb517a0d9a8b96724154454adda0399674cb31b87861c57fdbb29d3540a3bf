@@ -1,0 +1,35 @@
+{
+  "meta": {
+     "date": "02122026072826"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00004%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00004\/15"
+,"titol_tramitacio":"Projecte de llei per a l\u0027erradicaci\u00F3 de l\u0027amiant"
+,"codi_tipologia":"200"
+,"data_obertura":"2024-12-05T14:07:06Z"
+,"proponents_llarg":"Pres. Gralitat. (Govern de la Generalitat)"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Afers Institucionals"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"11"
+,"data_cloenda":"2026-06-17T00:00:00Z"
+,"descriptors":"amiant|malaltia professional|ajuda p\u00FAblica|material de construcci\u00F3|residus perillosos"
+,"titol_definitiu":"Llei 8\/2026, de 2 de juliol, de l\u0027erradicaci\u00F3 de l\u0027amiant"
+,"codi_procediment":"O"
+,"num_expedient_definitiu":"L0008\/2026"
+,"data_promulgacio_llei":"2026-07-02T00:00:00Z"
+,"codi_tipologia_finalitzacio":"LLEI"
+,"codi_expedients_relacionats":"352-00261\/15|352-00262\/15|352-00263\/15|352-00264\/15|352-00265\/15|352-00266\/15|352-00267\/15|352-00268\/15|352-00269\/15|352-00270\/15|352-00271\/15|352-00272\/15|352-00273\/15|352-00274\/15|352-00275\/15|352-00276\/15|352-00277\/15|352-00278\/15|352-00279\/15|352-00280\/15|352-00281\/15|352-00282\/15|352-00283\/15|352-00284\/15|352-00285\/15|352-00297\/15|352-00286\/15|352-00287\/15|352-00288\/15|352-00289\/15|352-00290\/15|352-00291\/15|352-00292\/15|352-00293\/15|352-00294\/15|352-00295\/15|352-00296\/15|352-00298\/15|352-00299\/15|352-00300\/15|352-00301\/15|352-00302\/15|352-00303\/15|352-00304\/15|352-00305\/15|352-00306\/15|352-00307\/15|352-00308\/15|352-00309\/15|352-00310\/15|352-00311\/15|352-00312\/15|352-00313\/15"
+,"num_entrada":"13992"
+,"proponents_breu":"Pres. Gralitat. (Govern)"
+}
+]
+}
+
+}

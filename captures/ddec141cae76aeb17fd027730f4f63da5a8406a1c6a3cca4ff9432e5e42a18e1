@@ -1,0 +1,30 @@
+{
+  "meta": {
+     "date": "02122026072910"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00065%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00065\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei per a garantir la subrogaci\u00F3 del personal en processos d\u0027internalitzaci\u00F3 del Sistema d\u0027Emerg\u00E8ncies M\u00E8diques"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-11-03T00:00:00Z"
+,"proponents_llarg":"Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Albert i Caballero Jordi, Grup Parlamentari Comuns"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"21"
+,"data_cloenda":"2026-04-29T00:00:00Z"
+,"descriptors":"medicina d\u0027urg\u00E8ncia|organitzaci\u00F3 sanit\u00E0ria|contractaci\u00F3 de personal"
+,"titol_definitiu":"Proposici\u00F3 de llei per a garantir la subrogaci\u00F3 del personal en processos d\u0027internalitzaci\u00F3 del Sistema d\u0027Emerg\u00E8ncies M\u00E8diques"
+,"codi_procediment":"L"
+,"num_entrada":"63326"
+,"proponents_breu":"Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Jordi Albert i Caballero (GP ERC), Grup Parlamentari Comuns"
+}
+]
+}
+
+}

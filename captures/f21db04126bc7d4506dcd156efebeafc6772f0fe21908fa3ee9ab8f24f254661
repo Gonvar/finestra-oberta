@@ -1,0 +1,28 @@
+{
+  "meta": {
+     "date": "02122026072838"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=200-00031%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"200-00031\/15"
+,"titol_tramitacio":"Projecte de llei de l\u0027Escola d\u0027Administraci\u00F3 P\u00FAblica de Catalunya"
+,"codi_tipologia":"200"
+,"data_obertura":"2026-10-08T11:21:02Z"
+,"proponents_llarg":"Pres. Gralitat. (Govern de la Generalitat)"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Afers Institucionals"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"organitzaci\u00F3 administrativa|administraci\u00F3 p\u00FAblica|servei p\u00FAblic"
+,"codi_procediment":"O"
+,"num_entrada":"110337"
+,"proponents_breu":"Pres. Gralitat. (Govern)"
+}
+]
+}
+
+}

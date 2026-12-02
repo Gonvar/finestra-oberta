@@ -1,0 +1,30 @@
+{
+  "meta": {
+     "date": "02122026072850"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00021%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00021\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de l\u0027habitatge de Catalunya"
+,"codi_tipologia":"202"
+,"data_obertura":"2024-12-02T00:00:00Z"
+,"proponents_llarg":"Grup Parlamentari de Junts, Castell\u00E0 i Clav\u00E9 Toni, Saldoni i de Tena David, Puigdemont i Casamaj\u00F3 Carles, Ortiz i Mart\u00ED Montse, de Dalmases i Thi\u00F3 Francesc, Sales de la Cruz M\u00F2nica, Canadell i Bruguera Joan, Puig Gordi Llu\u00EDs, Esteve i Pi Merc\u00E8, Toronjo i Nofuentes Judith, Verg\u00E9s i Tejero Salvador, F\u00E0brega i Sabat\u00E9 Jordi, Freixa i Vilardell Gl\u00F2ria, Gir\u00F3 i Ribas Jaume, Calatayud Casals Joaquim, Negre i Estorach Irene, Selva i Huertas Maite, Prat i Sarri Ignasi, Colomines i Companys Agust\u00ED, Nieto i Fumanal Noem\u00ED, Navarro i Descals Anna, Mart\u00EDnez i Juli S\u00F2nia, Padr\u00F3s i Suarez Isaac, Domingo i Soler Ennatu, Rull i Andreu Josep, Munell i Garcia Jordi, Batet i Canadell Albert, Feliu i Moragues Anna, Erra i Sol\u00E0 Anna, Rius i Alcaraz Josep, Bertran i Luengo Jordi, Planas i Crous M. \u00C0ngels, Jov\u00E9 i Monta\u00F1ola Rosa, Renedo i Puig Carme"
+,"codi_situacio_expedient":"CP"
+,"codi_cloenda_politica":"24"
+,"data_cloenda":"2025-02-04T00:00:00Z"
+,"descriptors":"urbanisme|reglamentaci\u00F3 urban\u00EDstica|habitatge"
+,"titol_definitiu":"Proposici\u00F3 de llei de l\u0027habitatge de Catalunya"
+,"codi_procediment":"O"
+,"num_entrada":"13449"
+,"proponents_breu":"Grup Parlamentari de Junts, Toni Castell\u00E0 i Clav\u00E9 (GP Junts), David Saldoni i de Tena (GP Junts), Carles Puigdemont i Casamaj\u00F3 (GP Junts), Montse Ortiz i Mart\u00ED (GP Junts), Francesc de Dalmases i Thi\u00F3 (GP Junts), M\u00F2nica Sales de la Cruz (GP Junts), Joan Canadell i Bruguera (GP Junts), Llu\u00EDs Puig Gordi (GP Junts), Merc\u00E8 Esteve i Pi (GP Junts), Judith Toronjo i Nofuentes (GP Junts), Salvador Verg\u00E9s i Tejero (GP Junts), Jordi F\u00E0brega i Sabat\u00E9 (GP Junts), Gl\u00F2ria Freixa i Vilardell (GP Junts), Jaume Gir\u00F3 i Ribas (GP Junts), Joaquim Calatayud Casals (GP Junts), Irene Negre i Estorach (GP Junts), Maite Selva i Huertas (GP Junts), Ignasi Prat i Sarri (GP Junts), Agust\u00ED Colomines i Companys (GP Junts), Noem\u00ED Nieto i Fumanal (GP Junts), Anna Navarro i Descals (GP Junts), S\u00F2nia Mart\u00EDnez i Juli (GP Junts), Isaac Padr\u00F3s i Suarez (GP Junts), Ennatu Domingo i Soler (GP Junts), Josep Rull i Andreu (GP Junts), Jordi Munell i Garcia (GP Junts), Albert Batet i Canadell (GP Junts), Anna Feliu i Moragues (GP Junts), Anna Erra i Sol\u00E0 (GP Junts), Josep Rius i Alcaraz (GP Junts), Jordi Bertran i Luengo (GP Junts), M. \u00C0ngels Planas i Crous (GP Junts), Rosa Jov\u00E9 i Monta\u00F1ola (GP Junts), Carme Renedo i Puig (GP Junts)"
+}
+]
+}
+
+}

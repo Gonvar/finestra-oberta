@@ -1,0 +1,30 @@
+{
+  "meta": {
+     "date": "02122026072903"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00050%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00050\/15"
+,"titol_tramitacio":"Procediment d\u0027elaboraci\u00F3 d\u0027una proposici\u00F3 de llei d\u0027actualitzaci\u00F3 terminol\u00F2gica de la legislaci\u00F3 en mat\u00E8ria de discapacitat per una pon\u00E8ncia redactora"
+,"codi_tipologia":"202"
+,"data_obertura":"2025-05-26T00:00:00Z"
+,"proponents_llarg":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari del Partit Popular de Catalunya, Grup Parlamentari Comuns, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra"
+,"entitat_com_tramitadora":"Comissi\u00F3 de Drets Socials i Inclusi\u00F3"
+,"codi_situacio_expedient":"CP"
+,"data_cloenda":"2026-05-14T00:00:00Z"
+,"descriptors":"discapacitat f\u00EDsic|autonomia dels discapacitats|pol\u00EDtica social|terminologia"
+,"codi_procediment":"O"
+,"codi_expedients_relacionats":"202-00083\/15"
+,"num_entrada":"40794"
+,"proponents_breu":"Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari de Junts, Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari del Partit Popular de Catalunya, Grup Parlamentari Comuns, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra"
+}
+]
+}
+
+}

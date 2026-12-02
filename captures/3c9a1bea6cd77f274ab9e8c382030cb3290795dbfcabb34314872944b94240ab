@@ -1,0 +1,29 @@
+{
+  "meta": {
+     "date": "02122026072847"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00015%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00015\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei sobre les defensories i sindicatures locals de greuges"
+,"codi_tipologia":"202"
+,"data_obertura":"2024-11-21T12:41:51Z"
+,"proponents_llarg":"Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari de Junts, Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari Comuns, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra"
+,"entitat_com_tramitadora":"Comissi\u00F3 d\u0027Afers Institucionals"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"c\u00E0rrec p\u00FAblic|defensor del poble"
+,"codi_procediment":"O"
+,"codi_expedients_relacionats":"352-00214\/15|352-00236\/15|352-00237\/15|352-00238\/15|352-00239\/15|352-00240\/15|352-00241\/15|352-00242\/15|352-00243\/15|352-00244\/15|352-00245\/15|352-00246\/15|352-00247\/15|352-00248\/15|352-00208\/15|352-00209\/15|352-00210\/15|352-00211\/15|352-00212\/15|352-00213\/15"
+,"num_entrada":"11253"
+,"proponents_breu":"Grup Parlamentari d\u0027Esquerra Republicana de Catalunya, Grup Parlamentari de Junts, Grup Parlamentari Socialistes i Units per Avan\u00E7ar, Grup Parlamentari Comuns, Grup Parlamentari de la Candidatura d\u0027Unitat Popular - Defensem la Terra"
+}
+]
+}
+
+}

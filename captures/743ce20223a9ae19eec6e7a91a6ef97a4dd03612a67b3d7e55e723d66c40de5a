@@ -1,0 +1,27 @@
+{
+  "meta": {
+     "date": "02122026072850"
+     ,"version": "v1"
+}, "links": {
+    "self": "https://www.parlament.cat/api/siapcerca/v1/expedient?num_expedient=202-00022%2F15"
+},
+ "data":
+{
+"expedients":[
+{
+"legislatura":15
+,"num_expedient":"202-00022\/15"
+,"titol_tramitacio":"Proposici\u00F3 de llei de declaraci\u00F3 d\u0027independ\u00E8ncia de Catalunya"
+,"codi_tipologia":"202"
+,"data_obertura":"2024-12-03T00:00:00Z"
+,"proponents_llarg":"Folch Fl\u00F3rez David, Figuls Sierra Francesc, Tenas Sacristan Llu\u00EDs"
+,"codi_situacio_expedient":"TR"
+,"descriptors":"independ\u00E8ncia nacional|declaraci\u00F3 del govern"
+,"codi_procediment":"I"
+,"num_entrada":"13499"
+,"proponents_breu":"David Folch Fl\u00F3rez (CP ILP Declaraci\u00F3 Independ), Francesc Figuls Sierra (CP ILP Declaraci\u00F3 Independ), Llu\u00EDs Tenas Sacristan (CP ILP Declaraci\u00F3 Independ)"
+}
+]
+}
+
+}
