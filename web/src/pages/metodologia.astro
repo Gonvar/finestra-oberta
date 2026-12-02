@@ -6,7 +6,7 @@ import { seccions, type Data } from '../dades/fonts.ts';
 import { dia } from '../dades/institucions.ts';
 import { REPO } from '../dades/portada.ts';
 import { consultaFonts } from '../dades/publicades.ts';
-import { nomDelModel, resums } from '../dades/resums.ts';
+import { nomDelModel, resums, resumsIlp } from '../dades/resums.ts';
 
 // La mateixa fórmula que a la resta del web: «Font: …, actualitzades el …».
 const QUAN: Record<Data['tipus'], string> = {
@@ -140,6 +140,17 @@ const index = [
       </p>
       <p>Aquestes són les instruccions exactes que ha rebut el model:</p>
       <pre class="instruccions">{resums.instruccions}</pre>
+      {
+        resumsIlp !== undefined && (
+          <Fragment>
+            <p>
+              Les iniciatives legislatives populars també tenen un resum del que proposen. L'escriu el mateix model
+              amb el text de la proposició que publica el Butlletí Oficial del Parlament, amb aquestes instruccions:
+            </p>
+            <pre class="instruccions">{resumsIlp.instruccions}</pre>
+          </Fragment>
+        )
+      }
       <p>
         Els resums i les instruccions són a <a
           href={`${REPO}/blob/dades/resums.json`}>resums.json</a

@@ -53,3 +53,13 @@ import("./src/resums.ts").then(async ({ empremta }) => {
 ```
 
 `resums.json` també porta una atestació de GitHub, com `procedencia.json`, que diu quin workflow i quin commit de `main` l'han escrit.
+
+## Els resums de les iniciatives legislatives populars
+
+Cada ILP que ja té el text publicat té també un resum del que proposa, a `ilp` de `resums.json`. Es fan igual que els del Ple, amb aquestes diferències:
+
+- **Què llegeix el model:** el text de la proposició de llei (títol, exposició de motius i articulat) del PDF del BOPC que diu `text_oficial` a `iniciatives.json`, a partir de la pàgina de l'enllaç. No llegeix res més.
+- **Instruccions:** `INSTRUCCIONS_ILP` a [src/resums.ts](../src/resums.ts). Demanen que es digui què canviaria la llei en condicional, que les raons de l'exposició de motius s'atribueixin a la comissió promotora, que no es nomeni cap persona i 120 paraules com a màxim.
+- **On es desen:** [fonts/resums-ilp.json](../fonts/resums-ilp.json), en una pull request, amb la mateixa revisió d'un segon model.
+- **Què es comprova en publicar:** l'empremta, que és el SHA-256 de `JSON.stringify([model, instruccions, sha256 del PDF])`; un sol paràgraf; 120 paraules com a màxim; cap paraula en castellà, i cap paraula de `VALORACIONS` que no surti al títol de la ILP. El workflow no llegeix el PDF, només en compara l'empremta: si el Parlament el canvia, el resum ja no es publica.
+- **Camps de `ilp`:** `avis`, `model`, `instruccions`, `resums` (amb `expedient`, `font`, que és el PDF, `model`, `generat`, `empremta` i `text`) i `sense_resum` (amb `expedient` i `motiu`). Una ILP sense el text publicat surt a `sense_resum`.

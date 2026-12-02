@@ -77,9 +77,9 @@ Qualsevol d'aquests casos **bloqueja la pull request** fins que es corregeix. Si
 
 ## 5. Resums fets amb IA
 
-La web pot mostrar un resum en llenguatge planer de cada sessió del Ple. No és una dada ni una font: és un text que escriu un model d'IA a partir de les dades que ja publica el workflow, i per això té regles pròpies.
+La web pot mostrar un resum en llenguatge planer de cada sessió del Ple i de cada iniciativa legislativa popular (ILP). No és una dada ni una font: és un text que escriu un model d'IA a partir de les dades que ja publica el workflow, i per això té regles pròpies.
 
-- **Només llegeix la font.** El model rep els punts de l'ordre del dia i els acords de la sessió tal com són a `activitat.json` ([`entrada`](src/resums.ts)), i res més: ni cerques, ni altres webs, ni textos escrits a mà.
+- **Només llegeix la font.** El model rep els punts de l'ordre del dia i els acords de la sessió tal com són a `activitat.json` ([`entrada`](src/resums.ts)), o, per a una ILP, el text de la proposició del PDF del Butlletí Oficial del Parlament que diu `iniciatives.json`. Res més: ni cerques, ni altres webs, ni textos escrits a mà.
 - **Els escriu un model, en lots, fora del workflow.** El workflow no crida cap API. Els resums es desen a [fonts/resums-ple.json](fonts/resums-ple.json) en una pull request, i cada lot el verifica una segona passada independent, que compara cada afirmació amb els punts oficials.
 - **Tot és públic.** `resums.json` porta les instruccions exactes que ha rebut el model, el model que l'ha escrit, el dia i l'empremta del que ha llegit, i enllaça els acords de la sessió al web del Parlament. Qualsevol persona pot comprovar que el resum correspon a la sessió publicada.
 - **Es diu que és d'una IA.** Quan la web mostri un resum, ha de dir que l'ha escrit un model d'IA, quin, i enllaçar les instruccions i el text oficial, que és el que val.
