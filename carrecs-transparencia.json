@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Càrrecs i llocs inclosos en les obligacions de transparència (Direcció General de Serveis Digitals i Experiència Ciutadana)",
   "url": "https://analisi.transparenciacatalunya.cat/d/37y5-gzur",
-  "data_dades": "2026-12-02",
+  "data_dades": "2026-12-03",
   "nota": "Els càrrecs i llocs de la Generalitat que han de publicar l’agenda, els obsequis i els viatges, amb qui els ocupa, sense retribució. tipologia és la de la font: «ALT CARREC» o «SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA». Quan la font escriu el text «null», aquí és null.",
   "carrecs": [
     {
@@ -1616,6 +1616,15 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
+      "codi": "24145",
+      "departament": "Departament de la Presidència",
+      "unitat": "Adjunt/a al Gabinet del President",
+      "responsable": "Marta Moreno Luque",
+      "tractament": "Sra.",
+      "carrec": "Adjunta al Gabinet del President",
+      "tipologia": "ALT CARREC"
+    },
+    {
       "codi": "22893",
       "departament": "Departament d'Educació i Formació Professional",
       "unitat": "Àrea de Coordinació dels Serveis Territorials i Entitats Adscrites",
@@ -3038,6 +3047,15 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
+      "codi": "23404",
+      "departament": "Departament de Salut",
+      "unitat": "Direcció Atenció Primària (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
+      "responsable": "Miquel Cirera Perich",
+      "tractament": "Sr.",
+      "carrec": "Director d'Atenció Primària del Consorci Corporació Sanitària Parc Taulí de Sabadell",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
       "codi": "23420",
       "departament": "Departament de Salut",
       "unitat": "Direcció d'Infermeria (Fundació de Gestió Sanitària de l'Hospital de la Santa Creu i Sant Pau)",
@@ -3188,6 +3206,24 @@
       "responsable": "Georgina Ubach Huelin",
       "tractament": "Sra.",
       "carrec": null,
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "24142",
+      "departament": "Departament de Salut",
+      "unitat": "Direcció de Gestió de Pacients (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
+      "responsable": "Marta Hurtado Ortuño",
+      "tractament": "Sra.",
+      "carrec": "Directora de Gestió de Pacients del Consorci Corporació Sanitària Parc Taulí de Sabadell",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "24143",
+      "departament": "Departament de Salut",
+      "unitat": "Direcció Mèdica (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
+      "responsable": "Jordi Gratacós Masmitjà",
+      "tractament": "Sr.",
+      "carrec": "Director Mèdic del Consorci Corporació Sanitària Parc Taulí de Sabadell",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -4559,6 +4595,15 @@
       "tipologia": "ALT CARREC"
     },
     {
+      "codi": "23643",
+      "departament": "Departament de Salut",
+      "unitat": "Direcció de Sistemes d'Informació (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
+      "responsable": "Pedro Guerrero Obis",
+      "tractament": "Sr.",
+      "carrec": "Director de Sistemes d'Informació del Consorci Corporació Sanitària Parc Taulí de Sabadell",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
       "codi": "23653",
       "departament": "Departament de la Presidència",
       "unitat": "Divisió d'Infraestructures Digitals",
@@ -4655,6 +4700,15 @@
       "responsable": "Joan Duran Bofarull",
       "tractament": "Sr.",
       "carrec": "Cap d¿Àrea de Dades",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "24141",
+      "departament": "Departament de Salut",
+      "unitat": "Direcció de Gestió (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
+      "responsable": "Xavier Martín Llonch",
+      "tractament": "Sr.",
+      "carrec": "Director de Gestió del Consorci Corporació Sanitària Parc Taulí de Sabadell",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -6224,6 +6278,15 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
+      "codi": "24144",
+      "departament": "Departament de Salut",
+      "unitat": "Direcció de l'Equip d'Infermeria (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
+      "responsable": "Noemí Obregón Gutiérrez",
+      "tractament": "Sra.",
+      "carrec": "Directora de l'Equip d'Infermeria del Consorci Corporació Sanitària Parc Taulí de Sabadell",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
       "codi": "22878",
       "departament": "Comissió de Garantia del Dret d'Accés a la Informació Pública (GAIP)",
       "unitat": "Membre de la Comissió (GAIP)",
@@ -7508,15 +7571,6 @@
       "responsable": "David Àlvarez Pozo",
       "tractament": "Sr.",
       "carrec": "Director d'Infrastructures i Manteniment del Consorci Sanitari Integral",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "23404",
-      "departament": "Departament de Salut",
-      "unitat": "Direcció EAP Sabadell 4B (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
-      "responsable": "Miquel Cirera Perich",
-      "tractament": "Sr.",
-      "carrec": "Director EAP Sabadell 4B del Consorci Corporació Sanitària Parc Taulí de Sabadell",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -8984,15 +9038,6 @@
       "responsable": "Elena Martínez Vélez",
       "tractament": "Sra.",
       "carrec": "Subdirectora de Programes i Serveis de Dades",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "23643",
-      "departament": "Departament de Salut",
-      "unitat": "Direcció de Sistemes d'Informació (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
-      "responsable": "Pedro Guerrero Obis",
-      "tractament": "Sr.",
-      "carrec": "Director de Sistemes d'Informació",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -11975,15 +12020,6 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
-      "codi": "23408",
-      "departament": "Departament de Salut",
-      "unitat": "Direcció de Recerca i Innovació (Fundació Institut d'Investigació i Innovació Parc Taulí - I3PT)",
-      "responsable": "Xavier Cañas Perea",
-      "tractament": "Sr.",
-      "carrec": "Direcció de Recerca i Innovació de la Fundació Institut d'Investigació i Innovació Parc Taulí I3PT",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
       "codi": "23409",
       "departament": "Departament de Salut",
       "unitat": "Direcció Assistencial (Corporació de Salut del Maresme i la Selva)",
@@ -12059,7 +12095,7 @@
       "codi": "23515",
       "departament": "Departament de Política Lingüística",
       "unitat": "Secretaria General de Política Lingüística",
-      "responsable": "Joan Santanach Suñol",
+      "responsable": "Xavier Quinquillà Durich",
       "tractament": "Sr.",
       "carrec": "Secretari general",
       "tipologia": "ALT CARREC"

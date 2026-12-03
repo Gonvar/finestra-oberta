@@ -1,0 +1,338 @@
+{
+  "id" : "ntc4-rnwr",
+  "name" : "Processos electorals - Vots",
+  "assetType" : "dataset",
+  "attribution" : "Subdirecció General de Processos Electorals i Democràcia Directa",
+  "attributionLink" : "https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
+  "averageRating" : 0,
+  "category" : "Sector Públic",
+  "createdAt" : 1573034432,
+  "description" : "Recompte de vots a candidatures per tot tipus de procés electoral.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 1790,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "SEE_TERMS_OF_USE",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 2582760,
+  "provenance" : "official",
+  "publicationAppendEnabled" : true,
+  "publicationDate" : 1676557332,
+  "publicationGroup" : 1035634,
+  "publicationStage" : "published",
+  "rowIdentifierColumnId" : 23643289,
+  "rowsUpdatedAt" : 1793792223,
+  "rowsUpdatedBy" : "d96r-ezpq",
+  "tableId" : 1747290,
+  "totalTimesRated" : 0,
+  "viewCount" : 6310,
+  "viewLastModified" : 1793792165,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1676632526,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 1294154,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1676632526,
+    "targetAudience" : "public",
+    "workflowId" : 182,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1676632527,
+      "failureCount" : 0,
+      "startedAt" : 1676632526,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a4b5-gx6v",
+      "displayName" : "Dades Obertes Catalunya"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 23643289,
+    "name" : "INDEX_AUTONUMERIC",
+    "dataTypeName" : "text",
+    "description" : "Índex autonumèric identificador de filera",
+    "fieldName" : "index_autonumeric",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 14492924,
+    "format" : { }
+  }, {
+    "id" : 23643290,
+    "name" : "ID_ELECCIO",
+    "dataTypeName" : "text",
+    "description" : "Identificador de l'elecció (Tipus+Any+Seqüencial)",
+    "fieldName" : "id_eleccio",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8104592,
+    "format" : { }
+  }, {
+    "id" : 23643291,
+    "name" : "NOM_ELECCIO",
+    "dataTypeName" : "text",
+    "description" : "Nom del procés electoral",
+    "fieldName" : "nom_eleccio",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8104593,
+    "format" : { }
+  }, {
+    "id" : 23643292,
+    "name" : "ID_NIVELL_TERRITORIAL",
+    "dataTypeName" : "text",
+    "description" : "Identificador del nivell territorial (Municipi, Vegueria, Comarca...)",
+    "fieldName" : "id_nivell_territorial",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8104594,
+    "format" : { }
+  }, {
+    "id" : 23643293,
+    "name" : "NOM_NIVELL_TERRITORIAL",
+    "dataTypeName" : "text",
+    "description" : "Nom del nivell territorial del registre (Municipi, Comarca...)",
+    "fieldName" : "nom_nivell_territorial",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8104595,
+    "format" : { }
+  }, {
+    "id" : 23643294,
+    "name" : "TERRITORI_CODI",
+    "dataTypeName" : "text",
+    "description" : "Codi del territori",
+    "fieldName" : "territori_codi",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8104606,
+    "format" : { }
+  }, {
+    "id" : 23643295,
+    "name" : "TERRITORI_NOM",
+    "dataTypeName" : "text",
+    "description" : "Nom del territori",
+    "fieldName" : "territori_nom",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8104596,
+    "format" : { }
+  }, {
+    "id" : 23643296,
+    "name" : "DISTRICTE",
+    "dataTypeName" : "text",
+    "description" : "Districte electoral",
+    "fieldName" : "districte",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8805775,
+    "format" : { }
+  }, {
+    "id" : 23643297,
+    "name" : "SECCIÓ",
+    "dataTypeName" : "text",
+    "description" : "Secció electoral",
+    "fieldName" : "secci_",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8805774,
+    "format" : { }
+  }, {
+    "id" : 23643298,
+    "name" : "MESA",
+    "dataTypeName" : "text",
+    "description" : "Mesa electoral",
+    "fieldName" : "mesa",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8805773,
+    "format" : { }
+  }, {
+    "id" : 23643299,
+    "name" : "CANDIDATURA_CODI",
+    "dataTypeName" : "text",
+    "description" : "Codi de la candidatura",
+    "fieldName" : "candidatura_codi",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8104607,
+    "format" : { }
+  }, {
+    "id" : 23643300,
+    "name" : "CANDIDATURA_DENOMINACIO",
+    "dataTypeName" : "text",
+    "description" : "Denominació de la candidatura",
+    "fieldName" : "candidatura_denominacio",
+    "position" : 12,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8104600,
+    "format" : { }
+  }, {
+    "id" : 23643301,
+    "name" : "CANDIDATURA_SIGLES",
+    "dataTypeName" : "text",
+    "description" : "Sigles de la candidatura",
+    "fieldName" : "candidatura_sigles",
+    "position" : 13,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8104601,
+    "format" : { }
+  }, {
+    "id" : 23643302,
+    "name" : "CANDIDAT_POSICIO",
+    "dataTypeName" : "text",
+    "description" : "Posició del candidat/a a la llista",
+    "fieldName" : "candidat_posicio",
+    "position" : 14,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8104602,
+    "format" : { }
+  }, {
+    "id" : 23643303,
+    "name" : "AGRUPACIO_CODI",
+    "dataTypeName" : "text",
+    "description" : "Codi de l'agrupació de candidatures",
+    "fieldName" : "agrupacio_codi",
+    "position" : 15,
+    "renderTypeName" : "text",
+    "tableColumnId" : 11140425,
+    "format" : { }
+  }, {
+    "id" : 23643304,
+    "name" : "AGRUPACIO_DENOMINACIO",
+    "dataTypeName" : "text",
+    "description" : "Denominació de l'agrupació de candidatures",
+    "fieldName" : "agrupacio_denominacio",
+    "position" : 16,
+    "renderTypeName" : "text",
+    "tableColumnId" : 11140424,
+    "format" : { }
+  }, {
+    "id" : 23643305,
+    "name" : "AGRUPACIO_SIGLES",
+    "dataTypeName" : "text",
+    "description" : "Sigles de l'agrupació de candidatures",
+    "fieldName" : "agrupacio_sigles",
+    "position" : 17,
+    "renderTypeName" : "text",
+    "tableColumnId" : 11140423,
+    "format" : { }
+  }, {
+    "id" : 23643306,
+    "name" : "VOTS",
+    "dataTypeName" : "number",
+    "description" : "Vots de la candidatura",
+    "fieldName" : "vots",
+    "position" : 18,
+    "renderTypeName" : "number",
+    "tableColumnId" : 8104599,
+    "format" : {
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 23643307,
+    "name" : "ESCONS",
+    "dataTypeName" : "number",
+    "description" : "Escons de la candidatura",
+    "fieldName" : "escons",
+    "position" : 19,
+    "renderTypeName" : "number",
+    "tableColumnId" : 8104605,
+    "format" : {
+      "decimalSeparator" : ",",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 23643308,
+    "name" : "CANDIDATURA_COLOR",
+    "dataTypeName" : "text",
+    "description" : "Color de la candidatura",
+    "fieldName" : "candidatura_color",
+    "position" : 20,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8104603,
+    "format" : { }
+  }, {
+    "id" : 23643309,
+    "name" : "CANDIDATURA_LOGOTIP",
+    "dataTypeName" : "text",
+    "description" : "Logotip de la candidatura",
+    "fieldName" : "candidatura_logotip",
+    "position" : 21,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8104604,
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "See Terms of Use"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Freqüència d'actualització" : {
+        "Freqüència d'actualització" : "Variable"
+      },
+      "Idioma" : {
+        "Idioma" : "Català",
+        "Dataset name (EN)" : "Elections - Votes",
+        "Nombre del conjunto de datos (ES)" : "Procesos electorales - Votos"
+      },
+      "Informació de gènere o sexe" : {
+        "Informació de gènere o sexe" : "No aplicable"
+      },
+      "Dades d'Alt Valor" : {
+        "Categoria" : "No són dades d’alt valor"
+      },
+      "Actors" : {
+        "Departament" : "Justícia i Qualitat Democràtica",
+        "Tipus actor" : "Generalitat de Catalunya"
+      },
+      "Àmbit geogràfic" : {
+        "Informació geogràfica" : "Codi d'element",
+        "Àmbit geogràfic" : "Catalunya"
+      }
+    },
+    "rowIdentifier" : 23643289,
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "a4b5-gx6v",
+    "displayName" : "Dades Obertes Catalunya",
+    "profileImageUrlLarge" : "/api/users/a4b5-gx6v/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/a4b5-gx6v/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/a4b5-gx6v/profile_images/TINY",
+    "screenName" : "Dades Obertes Catalunya",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "a4b5-gx6v",
+    "displayName" : "Dades Obertes Catalunya",
+    "profileImageUrlLarge" : "/api/users/a4b5-gx6v/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/a4b5-gx6v/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/a4b5-gx6v/profile_images/TINY",
+    "screenName" : "Dades Obertes Catalunya",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "tags" : [ "eleccions", "procés electoral", "vot", "ods16_pau justícies i institucions sòlides" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

@@ -2,7 +2,7 @@
   "font": "Dades obertes de Catalunya: Convocatòries del RAISC (Registre de subvencions i ajuts de Catalunya) (Departament d'Economia i Finances)",
   "url": "https://analisi.transparenciacatalunya.cat/d/khxn-nv6a",
   "data_dades": "2026-12-02",
-  "data_consulta": "2026-12-02",
+  "data_consulta": "2026-12-03",
   "nota": "Les convocatòries del RAISC que el dia de la consulta encara no han acabat el termini de presentació de sol·licituds, de totes les administracions. Les que la font no dona amb un final de termini que sigui una data no hi són: finals_no_llegibles en diu els valors i quantes convocatòries en tenen cadascun. Les dates es passen a la forma AAAA-MM-DD; les originals són a inici_font i fi_font, i si la font n’escriu una que no és una data, inici és null. Van ordenades per final de termini i, després, pel codi RAISC. Un camp que la font no dona és null, igual per a totes.",
   "finals_no_llegibles": [
     {
@@ -13047,24 +13047,6 @@
     }
   ],
   "convocatories": [
-    {
-      "codi_raisc": "AJ448-26-016",
-      "codi_bdns": "940735",
-      "titol": "CONVOCATORIA AJUTS INDIVIDUALITZATS A L`ESCOLARITCACIO 2026-2027",
-      "organisme": "Ajuntament de Monistrol de Montserrat",
-      "administracio": "Local / Municipi",
-      "tipus": "Subvenció amb concurrència",
-      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
-      "finalitat": "Educació",
-      "beneficiaris": "Persones físiques que no desenvolupen activitat econòmica",
-      "import_total": 0,
-      "inici": "2026-11-12",
-      "fi": "2026-12-02",
-      "inici_font": "12/11/2026",
-      "fi_font": "02/12/2026",
-      "seu_electronica": null,
-      "bases_reguladores": "https://bop-gestio.diba.cat/anuncis/download-original/4012945/eyJpZE9yZ2FuaXNtZSI6NDU2LCJpZEdydXBQdWJsaWNhY2lvIjo0NTZ9"
-    },
     {
       "codi_raisc": "AJ589-26-015",
       "codi_bdns": "940167",
