@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Càrrecs i llocs inclosos en les obligacions de transparència (Direcció General de Serveis Digitals i Experiència Ciutadana)",
   "url": "https://analisi.transparenciacatalunya.cat/d/37y5-gzur",
-  "data_dades": "2026-12-03",
+  "data_dades": "2026-12-04",
   "nota": "Els càrrecs i llocs de la Generalitat que han de publicar l’agenda, els obsequis i els viatges, amb qui els ocupa, sense retribució. tipologia és la de la font: «ALT CARREC» o «SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA». Quan la font escriu el text «null», aquí és null.",
   "carrecs": [
     {
@@ -1616,6 +1616,15 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
+      "codi": "24141",
+      "departament": "Departament de Salut",
+      "unitat": "Direcció de Gestió (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
+      "responsable": "Xavier Martín Llonch",
+      "tractament": "Sr.",
+      "carrec": "director de Gestió del Consorci Corporació Sanitària Parc Taulí de Sabadell",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
       "codi": "24145",
       "departament": "Departament de la Presidència",
       "unitat": "Adjunt/a al Gabinet del President",
@@ -3209,21 +3218,12 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
-      "codi": "24142",
-      "departament": "Departament de Salut",
-      "unitat": "Direcció de Gestió de Pacients (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
-      "responsable": "Marta Hurtado Ortuño",
-      "tractament": "Sra.",
-      "carrec": "Directora de Gestió de Pacients del Consorci Corporació Sanitària Parc Taulí de Sabadell",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
       "codi": "24143",
       "departament": "Departament de Salut",
       "unitat": "Direcció Mèdica (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
       "responsable": "Jordi Gratacós Masmitjà",
       "tractament": "Sr.",
-      "carrec": "Director Mèdic del Consorci Corporació Sanitària Parc Taulí de Sabadell",
+      "carrec": "director Mèdic del Consorci Corporació Sanitària Parc Taulí de Sabadell",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -4700,15 +4700,6 @@
       "responsable": "Joan Duran Bofarull",
       "tractament": "Sr.",
       "carrec": "Cap d¿Àrea de Dades",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "24141",
-      "departament": "Departament de Salut",
-      "unitat": "Direcció de Gestió (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
-      "responsable": "Xavier Martín Llonch",
-      "tractament": "Sr.",
-      "carrec": "Director de Gestió del Consorci Corporació Sanitària Parc Taulí de Sabadell",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -6283,7 +6274,7 @@
       "unitat": "Direcció de l'Equip d'Infermeria (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
       "responsable": "Noemí Obregón Gutiérrez",
       "tractament": "Sra.",
-      "carrec": "Directora de l'Equip d'Infermeria del Consorci Corporació Sanitària Parc Taulí de Sabadell",
+      "carrec": "directora de l'Equip d'Infermeria del Consorci Corporació Sanitària Parc Taulí de Sabadell",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -8490,6 +8481,15 @@
       "tractament": "Sr.",
       "carrec": "director de l'Àrea de Serveis Corporatius",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "20469",
+      "departament": "Departament de Territori, Habitatge i Transició Ecològica",
+      "unitat": "Direcció de Serveis Centrals (Agència de l'Habitatge de Catalunya)",
+      "responsable": "Joaquim Martí Ribera",
+      "tractament": "Sr.",
+      "carrec": "Director de Serveis Centrals",
+      "tipologia": "ALT CARREC"
     },
     {
       "codi": "20854",
@@ -12215,6 +12215,15 @@
       "responsable": "M. Paz Martií i González",
       "tractament": "Sra.",
       "carrec": "subdirectora general d'Assistència i Assessorament Jurídic (DGP)",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "24142",
+      "departament": "Departament de Salut",
+      "unitat": "Direcció de Gestió de Pacients (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
+      "responsable": "Marta Hurtado Ortuño",
+      "tractament": "Sra.",
+      "carrec": "directora de Gestió de Pacients del Consorci Corporació Sanitària Parc Taulí de Sabadell",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {

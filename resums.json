@@ -508,7 +508,13 @@
       "model": "claude-sonnet-5-5"
     }
   ],
-  "sense_resum": [],
+  "sense_resum": [
+    {
+      "sessio": 57,
+      "empremta": "7ea157d2523f0460038f08431bc89bf83d656322e219deda02b01590c6f16ce5",
+      "motiu": "Encara no té resum."
+    }
+  ],
   "ilp": {
     "avis": "Aquests resums els escriu un model d’IA a partir del text de cada proposició que publica el Butlletí Oficial del Parlament de Catalunya, i es revisen abans de publicar-los. Poden tenir errors: el que val és el text del Parlament, enllaçat a cada resum. `empremta` és el SHA-256 de [model, instruccions, SHA-256 del PDF] (vegeu src/resums.ts).",
     "model": "claude-sonnet-5-5",

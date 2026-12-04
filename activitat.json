@@ -1,10 +1,427 @@
 {
   "font": "Parlament de Catalunya: sessions tingudes i acords del Ple",
   "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/index.html?p_legislatura=15&p_codi=46",
-  "data_consulta": "2026-12-03",
+  "data_consulta": "2026-12-04",
   "nota": "El Parlament no publica qui ha votat què ni l’assistència de cada persona diputada, i el recompte de vots només surt al Diari de Sessions, en PDF. Per això aquí hi ha el resultat de cada punt, però no els vots. `acord` és el text del Parlament; `resultat` només hi és quan l’acord diu que la iniciativa s’aprova, es convalida, es deroga o es rebutja (vegeu RESULTATS a src/activitat.ts). Quan el mateix acord de convalidació surt al punt del decret llei i al del projecte de llei que en neix, només compta al del decret llei. Les normes són les lleis i els decrets llei publicats al DOGC des de la sessió constitutiva de la legislatura.",
   "legislatura": 15,
   "sessions": [
+    {
+      "numero": 57,
+      "caracter": "ordinària",
+      "data": "2026-12-01",
+      "hora": "15:00",
+      "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=57",
+      "punts": [
+        {
+          "ordre": 1,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre els darrers esdeveniments polítics",
+          "expedient": "317-00337/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00337/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 2,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre els darrers esdeveniments polítics",
+          "expedient": "317-00336/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00336/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 3,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre la situació política",
+          "expedient": "317-00335/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00335/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 4,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre la situació política",
+          "expedient": "317-00331/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00331/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 5,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre la situació política",
+          "expedient": "317-00332/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00332/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 6,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre la situació política",
+          "expedient": "317-00333/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00333/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 7,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre la situació política actual",
+          "expedient": "317-00334/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00334/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 8,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre la situació política",
+          "expedient": "317-00330/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00330/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 9,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre la necessitat d'aplicar la prioritat nacional a Catalunya",
+          "expedient": "310-00544/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00544/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 10,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre la projecció de Catalunya com a seu d'esdeveniments esportius",
+          "expedient": "310-00548/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00548/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 11,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre la defensa de la llengua",
+          "expedient": "310-00546/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00546/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 12,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre la situació del servei ferroviari a les comarques gironines",
+          "expedient": "310-00549/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00549/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 13,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre el compromís per a construir equipaments residencials per a la gent gran",
+          "expedient": "310-00550/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00550/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 14,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre el reforç del sector oleícola",
+          "expedient": "310-00541/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00541/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 15,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre l'abordatge de les violències masclistes digitals",
+          "expedient": "310-00542/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00542/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 16,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre les polítiques en l'àmbit de la discapacitat",
+          "expedient": "310-00543/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00543/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 17,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre les transferències internacionals a l'estranger.",
+          "expedient": "310-00547/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00547/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 18,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre la propaganda del Departament de la Presidència",
+          "expedient": "310-00551/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00551/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 19,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre la qualitat dels serveis del Departament d'Interior i Seguretat Pública",
+          "expedient": "310-00552/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00552/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 20,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre la situació dels mitjans de comunicació",
+          "expedient": "310-00553/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00553/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 21,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre el blindatge de les polítiques de lluita contra la violència masclista",
+          "expedient": "310-00545/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00545/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 22,
+          "titol": "Projecte de llei de memòria democràtica de Catalunya",
+          "expedient": "200-00005/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00005/15",
+          "acord": "S'aprova la Llei. Comissió de Justícia i Qualitat Democràtica",
+          "resultat": "aprovat"
+        },
+        {
+          "ordre": 23,
+          "titol": "Projecte de llei del patrimoni cultural immaterial",
+          "expedient": "200-00010/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:200-00010/15",
+          "acord": "S'aprova la Llei. CC",
+          "resultat": "aprovat"
+        },
+        {
+          "ordre": 24,
+          "titol": "Proposició de llei d'atenció pal·liativa pediàtrica integral",
+          "expedient": "202-00053/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00053/15",
+          "acord": "S'aprova la Llei. CS",
+          "resultat": "aprovat"
+        },
+        {
+          "ordre": 25,
+          "titol": "Debat general sobre l'educació i el futur de la joventut",
+          "expedient": "255-00013/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:255-00013/15",
+          "acord": "",
+          "resultat": null
+        },
+        {
+          "ordre": 26,
+          "titol": "Declaració del Parlament de Catalunya amb motiu del Dia Mundial de la Salut Mental",
+          "expedient": "401-00090/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:401-00090/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 27,
+          "titol": "Declaració del Parlament de Catalunya amb motiu del Dia Internacional per a l'Eliminació de la Violència contra les Dones",
+          "expedient": "401-00092/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:401-00092/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 28,
+          "titol": "Interpel·lació al Govern sobre el finançament i l'equitat territorial del transport escolar no obligatori",
+          "expedient": "300-00376/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:300-00376/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 29,
+          "titol": "Interpel·lació al Govern sobre les polítiques del Departament de Justícia i Qualitat Democràtica",
+          "expedient": "300-00377/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:300-00377/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 30,
+          "titol": "Interpel·lació al Govern sobre l'escenari polític i les respostes de futur en clau catalana",
+          "expedient": "300-00378/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:300-00378/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 31,
+          "titol": "Interpel·lació al Govern sobre la gestió del litoral",
+          "expedient": "300-00380/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:300-00380/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 32,
+          "titol": "Interpel·lació al Govern sobre la política en matèria d'habitatge",
+          "expedient": "300-00374/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:300-00374/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 33,
+          "titol": "Interpel·lació al Govern sobre el cost de l'energia a Catalunya",
+          "expedient": "300-00379/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:300-00379/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 34,
+          "titol": "Interpel·lació al Govern sobre el sector vitivinícola",
+          "expedient": "300-00381/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:300-00381/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 35,
+          "titol": "Interpel·lació al Govern sobre la reorganització dels cossos de seguretat",
+          "expedient": "300-00375/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:300-00375/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 36,
+          "titol": "Moció subsegüent a la interpel·lació al Govern sobre l'empobriment de les classes mitjanes",
+          "expedient": "302-00316/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:302-00316/15",
+          "acord": "Es rebutja.",
+          "resultat": "rebutjat"
+        },
+        {
+          "ordre": 37,
+          "titol": "Moció subsegüent a la interpel·lació al Govern sobre la precarietat del treball autònom",
+          "expedient": "302-00317/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:302-00317/15",
+          "acord": "S'aprova la Moció.",
+          "resultat": "aprovat"
+        },
+        {
+          "ordre": 38,
+          "titol": "Moció subsegüent a la interpel·lació al Govern sobre la precarietat del treball autònom",
+          "expedient": "390-00243/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:390-00243/15",
+          "acord": "",
+          "resultat": null
+        },
+        {
+          "ordre": 39,
+          "titol": "Moció subsegüent a la interpel·lació al Govern sobre el desplegament de la Llei 8/2026, de 2 de juliol, de l'erradicació de l'amiant",
+          "expedient": "302-00318/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:302-00318/15",
+          "acord": "S'aprova la Moció.",
+          "resultat": "aprovat"
+        },
+        {
+          "ordre": 40,
+          "titol": "Moció subsegüent a la interpel·lació al Govern sobre el desplegament de la Llei 8/2026, de 2 de juliol, de l'erradicació de l'amiant",
+          "expedient": "390-00244/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:390-00244/15",
+          "acord": "",
+          "resultat": null
+        },
+        {
+          "ordre": 41,
+          "titol": "Moció subsegüent a la interpel·lació al Govern sobre les prioritats polítiques del Departament de Territori, Habitatge i Transició Ecològica al Camp de Tarragona",
+          "expedient": "302-00321/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:302-00321/15",
+          "acord": "S'aprova la Moció.",
+          "resultat": "aprovat"
+        },
+        {
+          "ordre": 42,
+          "titol": "Moció subsegüent a la interpel·lació al Govern sobre les prioritats polítiques del Departament de Territori, Habitatge i Transició Ecològica al Camp de Tarragona",
+          "expedient": "390-00245/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:390-00245/15",
+          "acord": "",
+          "resultat": null
+        },
+        {
+          "ordre": 43,
+          "titol": "Moció subsegüent a la interpel·lació al Govern sobre el cost de la vida i les desigualtats alimentàries",
+          "expedient": "390-00246/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:390-00246/15",
+          "acord": "",
+          "resultat": null
+        },
+        {
+          "ordre": 44,
+          "titol": "Moció subsegüent a la interpel·lació al Govern sobre el cost de la vida i les desigualtats alimentàries",
+          "expedient": "302-00319/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:302-00319/15",
+          "acord": "S'aprova la Moció.",
+          "resultat": "aprovat"
+        },
+        {
+          "ordre": 45,
+          "titol": "Moció subsegüent a la interpel·lació al Govern sobre la necessària desregularització a Catalunya",
+          "expedient": "302-00320/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:302-00320/15",
+          "acord": "Es rebutja.",
+          "resultat": "rebutjat"
+        },
+        {
+          "ordre": 46,
+          "titol": "Moció subsegüent a la interpel·lació al Govern sobre la situació dels professionals de la sanitat",
+          "expedient": "390-00247/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:390-00247/15",
+          "acord": "",
+          "resultat": null
+        },
+        {
+          "ordre": 47,
+          "titol": "Moció subsegüent a la interpel·lació al Govern sobre la situació dels professionals de la sanitat",
+          "expedient": "302-00322/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:302-00322/15",
+          "acord": "S'aprova la Moció.",
+          "resultat": "aprovat"
+        },
+        {
+          "ordre": 48,
+          "titol": "Moció subsegüent a la interpel·lació al Govern sobre la situació de la seguretat a Catalunya",
+          "expedient": "390-00248/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:390-00248/15",
+          "acord": "",
+          "resultat": null
+        },
+        {
+          "ordre": 49,
+          "titol": "Moció subsegüent a la interpel·lació al Govern sobre la situació de la seguretat a Catalunya",
+          "expedient": "302-00323/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:302-00323/15",
+          "acord": "S'aprova la Moció.",
+          "resultat": "aprovat"
+        },
+        {
+          "ordre": 50,
+          "titol": "Declaració del Parlament de Catalunya amb motiu de la commemoració de la fundació del Front d'Alliberament Gai de Catalunya",
+          "expedient": "401-00094/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:401-00094/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 51,
+          "titol": "Declaració del Parlament de Catalunya amb motiu del Dia Mundial de la Infància",
+          "expedient": "401-00095/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:401-00095/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        }
+      ]
+    },
     {
       "numero": 56,
       "caracter": "ordinària",
@@ -19977,8 +20394,17 @@
   "normes": {
     "font": "Dades obertes de Catalunya: Normativa del DOGC i del Portal Jurídic de Catalunya (Entitat Autònoma del Diari Oficial i de Publicacions de la Generalitat de Catalunya (EADOP))",
     "url": "https://analisi.transparenciacatalunya.cat/d/n6hn-rmy7",
-    "data_dades": "2026-12-03",
+    "data_dades": "2026-12-04",
     "normes": [
+      {
+        "titol": "Decret llei 8/2026, d'1 de desembre, de mesures urgents d'aplicació en matèria d'autoritzacions per a l'exercici de l'activitat de lloguer de vehicles amb conductor",
+        "rang": "Decret llei",
+        "data": "2026-12-01",
+        "data_publicacio": "2026-12-04",
+        "dogc": "9809",
+        "vigencia": "Vigent",
+        "url": "https://portaljuridic.gencat.cat/eli/es-ct/dl/2026/12/01/8"
+      },
       {
         "titol": "Decret llei 7/2026, d'1 de desembre, de mesures urgents en l'àmbit de la discapacitat i de la dependència",
         "rang": "Decret llei",

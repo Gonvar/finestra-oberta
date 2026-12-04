@@ -7,7 +7,7 @@
   "agenda": {
     "font": "Dades obertes de Catalunya: Agenda pública amb grups d’interès dels alts càrrecs i personal directiu; subdirectors/es i llocs assimilats de la Generalitat de Catalunya (Direcció General de Govern Obert)",
     "url": "https://analisi.transparenciacatalunya.cat/d/hd8k-y28e",
-    "data_dades": "2026-12-02"
+    "data_dades": "2026-12-03"
   },
   "viatges": {
     "font": "Dades obertes de Catalunya: Viatges a l’estranger dels alts càrrecs i personal directiu de la Generalitat de Catalunya (Direcció General de Govern Obert)",
@@ -222,9 +222,15 @@
         }
       ],
       "agenda": {
-        "darrera_entrada": "2026-11-13",
-        "contactes": 1221,
+        "darrera_entrada": "2026-11-14",
+        "contactes": 1224,
         "darrers": [
+          {
+            "data": "2026-11-14",
+            "grup": "Olis de Santa Bàrbara, SCCL",
+            "activitat": "Acte",
+            "tema": "Visitar la cooperativa Olis Santa Bàrbara i conèixer de primera mà la seva activitat en el sector oleícola, els projectes d’innovació en què participa i els reptes actuals de la producció d’oli d’oliva. "
+          },
           {
             "data": "2026-11-13",
             "grup": "Unió de Pagesos de Catalunya",
@@ -246,12 +252,6 @@
           {
             "data": "2026-11-12",
             "grup": "Moodin Policy, SL",
-            "activitat": "Acte",
-            "tema": "Participació en la jornada de treball sobre la Llei de l'Alimentació de Catalunya. Per primera vegada, Catalunya es dota d’una llei per al conjunt del seu sistema alimentari, una llei pionera.\n"
-          },
-          {
-            "data": "2026-11-12",
-            "grup": "Carrefour Property",
             "activitat": "Acte",
             "tema": "Participació en la jornada de treball sobre la Llei de l'Alimentació de Catalunya. Per primera vegada, Catalunya es dota d’una llei per al conjunt del seu sistema alimentari, una llei pionera.\n"
           }
