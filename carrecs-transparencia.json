@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Càrrecs i llocs inclosos en les obligacions de transparència (Direcció General de Serveis Digitals i Experiència Ciutadana)",
   "url": "https://analisi.transparenciacatalunya.cat/d/37y5-gzur",
-  "data_dades": "2026-12-04",
+  "data_dades": "2026-12-05",
   "nota": "Els càrrecs i llocs de la Generalitat que han de publicar l’agenda, els obsequis i els viatges, amb qui els ocupa, sense retribució. tipologia és la de la font: «ALT CARREC» o «SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA». Quan la font escriu el text «null», aquí és null.",
   "carrecs": [
     {
@@ -3722,15 +3722,6 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
-      "codi": "13338",
-      "departament": "Departament de Justícia i Qualitat Democràtica",
-      "unitat": "Subdirecció General de Reparació i Execució Penal a la Comunitat",
-      "responsable": "Rosa Maria Aragonés de la Cruz (e.f.)",
-      "tractament": "Sra.",
-      "carrec": "subdirectora general de Reparació i Execució Penal a la Comunitat",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
       "codi": "13365",
       "departament": "Departament d'Economia i Finances",
       "unitat": "Subdirecció General de Riscos i Assegurances",
@@ -6734,6 +6725,15 @@
       "responsable": "Gemma Torres Ferrer",
       "tractament": "Sra.",
       "carrec": "Subdirectora General de Programes de Rehabilitació i Sanitat",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "13338",
+      "departament": "Departament de Justícia i Qualitat Democràtica",
+      "unitat": "Subdirecció General de Reparació i Execució Penal a la Comunitat",
+      "responsable": "Rosa Maria Aragonès de la Cruz (e.f.)",
+      "tractament": "Sra.",
+      "carrec": "subdirectora general de Reparació i Execució Penal a la Comunitat",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -10812,6 +10812,15 @@
       "tractament": "Sra.",
       "carrec": "directora general de Relacions Laborals, Treball Autònom, Seguretat i Salut Laboral",
       "tipologia": "ALT CARREC"
+    },
+    {
+      "codi": "4858",
+      "departament": "Departament d'Empresa i Treball",
+      "unitat": "Subdirecció General de Relacions Laborals i Qualitat en el Treball",
+      "responsable": "Albert Hernandez Romanillos",
+      "tractament": "Sr.",
+      "carrec": "subdirector general de Relacions Laborals  i Qualitat en el Treball",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
       "codi": "5115",
