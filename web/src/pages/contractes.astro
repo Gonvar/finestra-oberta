@@ -226,7 +226,7 @@ const deCada100 = (p: number) => (p < 0.005 ? 'Menys d’1' : nombre(Math.round(
               La barra més llarga és la de l'organisme amb més diners. Els noms són tal com els escriu la font.
             </p>
 
-            <BuscaOrganisme organismes={llista} />
+            <BuscaOrganisme organismes={llista.map((o) => ({ ...o, quants: contractesEnText(o.contractes, nombre) }))} />
             <p class="font-dada">
               {filesDeMes} Font: <a href={contractes.url}>Registre públic de contractes</a>, actualitzades el {fins}.
             </p>

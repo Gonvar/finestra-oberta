@@ -1,0 +1,364 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import BuscaOrganisme from '../components/diners/BuscaOrganisme.astro';
+import '../styles/subpagines.css';
+import '../components/diners/diners.css';
+import { dia, eurosRodons, nombre } from '../dades/institucions.ts';
+import { milions } from '../dades/pressupost.ts';
+import { REPO } from '../dades/portada.ts';
+import { alDia, part } from '../dades/contractes.ts';
+import { concessions } from '../dades/subvencions.ts';
+import { concessionsEnText, resum } from '../dades/subvencions-vista.ts';
+
+// El mateix criteri per a tothom: els que han donat o rebut més diners, de més a menys.
+const PRIMERS = 10;
+const DADES = `${REPO}/blob/dades/concessions.json`;
+const amplada = (valor: number) => `width: ${valor * 100}%`;
+
+const r = concessions && resum(concessions.files);
+const fins = concessions && dia(concessions.data_consulta);
+const primersOrganismes = r ? r.organismes.slice(0, PRIMERS) : [];
+const primersBeneficiaris = r ? r.beneficiaris.slice(0, PRIMERS) : [];
+const noComptats = concessions
+  ? [
+      ...(concessions.concessions_posteriors > 0
+        ? [`${concessionsEnText(concessions.concessions_posteriors, nombre)} amb una data posterior ${alDia(fins!)}`]
+        : []),
+      ...(concessions.concessions_sense_data > 0
+        ? [`${concessionsEnText(concessions.concessions_sense_data, nombre)} sense data`]
+        : []),
+    ]
+  : [];
+---
+
+<Pagina>
+  <main class="contingut" id="principal">
+    <section class="capcalera" aria-labelledby="titol">
+      <p class="avantitol c-dad entra">Administracions de Catalunya</p>
+      <h1 id="titol" class="entra" style="--ordre: 1">A qui donen subvencions les administracions</h1>
+      <p class="entradeta entra" style="--ordre: 2">
+        Les administracions donen diners a entitats, empreses i persones per fer una activitat d'interès públic. Aquí
+        hi ha quantes subvencions i ajuts han concedit {concessions ? `el ${concessions.any}` : 'aquest any'} i qui els ha rebut.
+      </p>
+    </section>
+
+    {
+      concessions === undefined || r === undefined ? (
+        <section class="seccio">
+          <p class="entradeta">Aquestes dades encara no s'han publicat. Hi seran a la propera actualització.</p>
+        </section>
+      ) : r.total.concessions === 0 ? (
+        <section class="seccio">
+          <p class="entradeta">
+            La font encara no té cap concessió el {concessions.any}. Dades consultades el {fins}.
+          </p>
+        </section>
+      ) : (
+        <Fragment>
+          <section class="seccio entra" style="--ordre: 3" aria-labelledby="total-titol">
+            <h2 class="visualment-amagat" id="total-titol">
+              Les concessions de l'1 de gener {alDia(fins!)}
+            </h2>
+            <div class="xifres c-dad">
+              <div>
+                <p class="valor">{nombre(r.total.concessions)}</p>
+                <p class="que">subvencions i ajuts concedits de l'1 de gener {alDia(fins!)}</p>
+              </div>
+              <div>
+                <p class="valor">{milions(r.total.import)}</p>
+                <p class="que">d'euros en total</p>
+              </div>
+              <div>
+                <p class="valor">{nombre(r.organismes.length)}</p>
+                <p class="que">organismes que n'han concedit</p>
+              </div>
+            </div>
+            <div class="termes">
+              <details class="explica c-dad">
+                <summary>Què compta com a concessió?</summary>
+                <p>
+                  Cada subvenció, préstec o ajut que una administració dona a algú. Si una entitat en rep tres, en
+                  són tres.
+                </p>
+              </details>
+              <details class="explica c-dad">
+                <summary>Per què no hi surten totes les persones?</summary>
+                <p>
+                  La font no publica el nom de les persones que reben un ajut sense fer cap activitat econòmica, com
+                  una beca. Les compta, però no diu qui són.
+                </p>
+              </details>
+            </div>
+            <p class="font-dada">
+              Font: <a href={concessions.url}>Registre de subvencions i ajuts de Catalunya (RAISC)</a>, consultat el {fins}.
+            </p>
+          </section>
+
+          <section class="seccio" aria-labelledby="qui-dona-titol">
+            <h2 class="titol-seccio" id="qui-dona-titol">Qui les dona</h2>
+            <ul class="ambits">
+              {
+                r.administracions.map((a) => (
+                  <li class="targeta">
+                    <h3 class="titol-bloc">{a.nom}</h3>
+                    <p class="valor" data-compta>
+                      {milions(a.import)}
+                    </p>
+                    <p class="secundari">
+                      d'euros, el {part(a.import / r.total.import)} del total, en{' '}
+                      {concessionsEnText(a.concessions, nombre)}
+                    </p>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="font-dada">Van de més a menys diners. Els noms dels grups són els de la font.</p>
+
+            <h3 class="titol-bloc subtitol">
+              Els {nombre(primersOrganismes.length)} organismes que han concedit més diners
+            </h3>
+            <ol class="primers">
+              {
+                primersOrganismes.map((o) => (
+                  <li>
+                    <p class="nom-organisme">{o.nom}</p>
+                    <p class="secundari">{o.detall}</p>
+                    <span class="barra c-dad" aria-hidden="true">
+                      <span style={amplada(o.import / primersOrganismes[0]!.import)} />
+                    </span>
+                    <p class="xifra">
+                      {milions(o.import)} d'euros <span class="secundari">· {concessionsEnText(o.concessions, nombre)}</span>
+                    </p>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="font-dada">
+              La barra més llarga és la de l'organisme amb més diners. Els noms són tal com els escriu la font.
+            </p>
+
+            <BuscaOrganisme
+              organismes={r.organismes.map((o) => ({
+                nom: o.nom,
+                ambit: o.detall,
+                import: o.import,
+                quants: concessionsEnText(o.concessions, nombre),
+              }))}
+            />
+          </section>
+
+          <section class="seccio" aria-labelledby="qui-rep-titol">
+            <h2 class="titol-seccio" id="qui-rep-titol">Qui les rep</h2>
+            <h3 class="titol-bloc subtitol-primer">
+              Els {nombre(primersBeneficiaris.length)} beneficiaris que han rebut més diners
+            </h3>
+            <ol class="primers">
+              {
+                primersBeneficiaris.map((b) => (
+                  <li>
+                    <p class="nom-organisme">{b.nom}</p>
+                    <span class="barra c-dad" aria-hidden="true">
+                      <span style={amplada(b.import / primersBeneficiaris[0]!.import)} />
+                    </span>
+                    <p class="xifra">
+                      {milions(b.import)} d'euros <span class="secundari">· {concessionsEnText(b.concessions, nombre)}</span>
+                    </p>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="font-dada">
+              La barra més llarga és la del beneficiari amb més diners. Els noms són tal com els escriu la font: una
+              entitat escrita de dues maneres hi surt dues vegades.
+            </p>
+            {
+              r.noPublicables.concessions > 0 && (
+                <div class="targeta no-publicables">
+                  <p class="valor">{nombre(r.noPublicables.concessions)}</p>
+                  <p class="que">
+                    concessions, per {eurosRodons(r.noPublicables.import)}, han anat a persones que la font no
+                    publica. No són a la llista.
+                  </p>
+                </div>
+              )
+            }
+          </section>
+
+          <section class="seccio" aria-labelledby="detall-titol">
+            <h2 class="titol-seccio" id="detall-titol">Totes les xifres</h2>
+            <h3 class="diners-titol-taula" id="taula-administracions">
+              Concessions per administració, de l'1 de gener {alDia(fins!)}
+            </h3>
+            <div class="diners-taula targeta" tabindex="0" role="region" aria-labelledby="taula-administracions">
+              <table aria-labelledby="taula-administracions">
+                <thead>
+                  <tr>
+                    <th scope="col">Administració</th>
+                    <th scope="col">Concessions</th>
+                    <th scope="col">Import</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    r.administracions.map((a) => (
+                      <tr>
+                        <th scope="row">{a.nom}</th>
+                        <td>{nombre(a.concessions)}</td>
+                        <td>{eurosRodons(a.import)}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">Total</th>
+                    <td>{nombre(r.total.concessions)}</td>
+                    <td>{eurosRodons(r.total.import)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <p class="font-dada">
+              Font: <a href={concessions.url}>Registre de subvencions i ajuts de Catalunya (RAISC)</a>, consultat el {fins}.
+            </p>
+
+            <div class="diners-notes">
+              <p>
+                A les <a href={DADES}>dades completes</a> hi ha cada organisme amb tots els seus beneficiaris. Cap
+                concessió no hi surt una per una, i no s'hi publica el NIF de ningú.
+              </p>
+              {noComptats.length > 0 && <p>A la font també hi ha {noComptats.join(' i ')}, que no es compten.</p>}
+              {
+                r.senseBeneficiari.concessions > 0 && (
+                  <p>
+                    La font no diu el beneficiari de {concessionsEnText(r.senseBeneficiari.concessions, nombre)}, per{' '}
+                    {eurosRodons(r.senseBeneficiari.import)}. Es compten als totals, però no a la llista de beneficiaris.
+                  </p>
+                )
+              }
+              <p>Cada concessió, una per una, és a la <a href={concessions.url}>font</a>.</p>
+            </div>
+          </section>
+        </Fragment>
+      )
+    }
+  </main>
+</Pagina>
+
+<style>
+  .xifres .valor {
+    color: var(--dad);
+  }
+
+  .termes {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  @media (min-width: 48em) {
+    .termes {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .seccio > .font-dada {
+    margin-top: 1.25rem;
+  }
+
+  .valor {
+    font-size: clamp(1.875rem, 3.4vw, 2.5rem);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ambits .valor,
+  .no-publicables .valor {
+    color: var(--dad);
+  }
+
+  .barra {
+    display: block;
+  }
+
+  /* Una part que no és zero però és massa petita per veure's té, almenys, un traç. */
+  .barra > span {
+    min-width: 3px;
+  }
+
+  .xifra {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9375rem;
+  }
+
+  .ambits {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 48em) {
+    .ambits {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .ambits .valor {
+    margin-top: 0.75rem;
+  }
+
+  .ambits .secundari {
+    margin-top: 0.375rem;
+  }
+
+  .subtitol {
+    margin-top: 3rem;
+  }
+
+  .subtitol-primer {
+    margin-top: 1.5rem;
+  }
+
+  .primers {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    max-width: 48rem;
+  }
+
+  .primers > li {
+    padding: 1rem 0;
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .nom-organisme {
+    font-weight: 500;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .primers .barra {
+    height: 0.75rem;
+    margin-top: 0.5rem;
+    background: transparent;
+  }
+
+  .primers .xifra {
+    margin-top: 0.375rem;
+  }
+
+  .no-publicables {
+    margin-top: 2rem;
+    max-width: 48rem;
+  }
+
+  .no-publicables .que {
+    margin-top: 0.5rem;
+    color: var(--ink-2);
+  }
+</style>
