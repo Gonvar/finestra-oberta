@@ -21,7 +21,7 @@ import {
 } from './historic.ts';
 
 /** El commit amb què es comproven les fotos d'abans que la foto llegís l'horari de Rodalies. */
-const COMMIT_SENSE_HORARI = '828e28c';
+const COMMIT_SENSE_HORARI = '43d09d6';
 
 // Es compara tal com quedaria escrit: el JSON no guarda els camps sense valor.
 const comJson = (valor: unknown) => JSON.parse(JSON.stringify(valor)) as unknown;

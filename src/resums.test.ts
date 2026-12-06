@@ -4,8 +4,10 @@ import { test } from 'node:test';
 import {
   construirResums,
   construirResumsIlp,
+  construirResumsNormes,
   empremta,
   empremtaIlp,
+  empremtaNorma,
   entrada,
   INSTRUCCIONS,
   MODEL,
@@ -215,5 +217,43 @@ test('unes dades d’iniciatives sense text_oficial no aturen els resums', () =>
       expedient: '202-00001/15',
       motiu: 'Les dades d’iniciatives són d’abans que diguessin on és el text.',
     },
+  ]);
+});
+
+// Normes inventades, amb la forma de les d'activitat.json.
+const norma = (n: number, titol = `Llei ${n}/2026, de 2 de març, de les biblioteques`) => ({
+  titol,
+  url: `https://portaljuridic.gencat.cat/eli/es-ct/l/2026/03/02/${n}`,
+});
+
+test('publica la descripció d’una norma si és de la mateixa norma i passa les normes', () => {
+  const escrit = (n: ReturnType<typeof norma>, text: string, empremtaDe = n) => ({
+    url: n.url,
+    generat: '2026-12-06',
+    empremta: empremtaNorma(empremtaDe),
+    text,
+  });
+  const memoria = norma(1, 'Llei 1/2026, de 2 de març, de la memòria històrica');
+  const resultat = construirResumsNormes([memoria, norma(2), norma(3), norma(4), norma(5)], {
+    resums: [
+      escrit(memoria, 'Crea un arxiu de memòria històrica.'),
+      // Una descripció escrita per a un altre títol ja no correspon a la norma.
+      escrit(norma(2), 'Regula les biblioteques.', norma(2, 'Llei 2/2026, dels museus')),
+      escrit(norma(3), 'Una llei històrica.'),
+      escrit(norma(5), 'paraula '.repeat(61).trim()),
+    ],
+  });
+  assert.deepEqual(
+    resultat.resums.map((r) => [r.url, r.font]),
+    [[memoria.url, `${memoria.url}/dof/cat/xml`]],
+  );
+  assert.deepEqual(resultat.sense_resum, [
+    {
+      url: norma(2).url,
+      motiu: 'La descripció és d’una norma, unes instruccions o un model que ja no són els d’ara.',
+    },
+    { url: norma(3).url, motiu: 'El resum fa servir una paraula que jutja: «llei històrica».' },
+    { url: norma(4).url, motiu: 'Encara no té descripció.' },
+    { url: norma(5).url, motiu: 'El resum té 61 paraules, i el màxim és 60.' },
   ]);
 });
