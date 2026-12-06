@@ -1,0 +1,93 @@
+---
+// Els vots d'un acord del Ple. Un acord votat per parts té una votació per part, i es pleguen perquè
+// una moció en pot tenir més de vint.
+import Recompte from './Recompte.astro';
+import { resultatEnText, resultatsEnText, type Votacio } from '../../dades/votacions-vista.ts';
+
+type Props = { votacions: Votacio[] };
+const { votacions } = Astro.props;
+const resultats = resultatsEnText(votacions);
+---
+
+{
+  votacions.length === 1 ? (
+    <Recompte v={votacions[0]!} />
+  ) : (
+    votacions.length > 1 && (
+      <details class="parts">
+        <summary>
+          Votat en {votacions.length} parts{resultats !== null && `: ${resultats}`}
+          <span class="xebro" aria-hidden="true" />
+        </summary>
+        <ol>
+          {votacions.map((v) => (
+            <li>
+              <p class="que">
+                {v.anunci ?? 'Votació'}
+                {v.resultat !== null && <strong>{resultatEnText(v.resultat)}</strong>}
+              </p>
+              <Recompte v={v} />
+            </li>
+          ))}
+        </ol>
+      </details>
+    )
+  )
+}
+
+<style>
+  summary {
+    min-height: 44px;
+    padding: 0.75rem 0;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+    color: var(--ink-2);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* El xebró gira en obrir: diu que les parts plegades es poden desplegar. */
+  .xebro {
+    display: inline-block;
+    margin-left: 0.5rem;
+    vertical-align: 0.125em;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--t-bloc) var(--ease-out);
+  }
+
+  .parts[open] > summary .xebro {
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  ol {
+    list-style: none;
+    margin: 0 0 0.5rem;
+    padding: 0 0 0 0.875rem;
+    display: grid;
+    gap: 0.75rem;
+    box-shadow: inset 2px 0 0 var(--hair);
+  }
+
+  .que {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    color: var(--ink-2);
+    font-size: 0.875rem;
+  }
+
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

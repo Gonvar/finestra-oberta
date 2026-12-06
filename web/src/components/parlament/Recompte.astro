@@ -1,0 +1,74 @@
+---
+// El recompte d'una votació del Ple, tal com el diu el Diari de Sessions: el text i, si el Diari dona
+// els tres nombres, una barra sobre els 135 escons.
+import { nombre } from '../../dades/institucions.ts';
+import { ESCONS, recompteEnText, type Votacio } from '../../dades/votacions-vista.ts';
+
+type Props = { v: Votacio };
+const { v } = Astro.props;
+// Les tres parts de la barra van en grisos: el text ja diu quina és cada una, i un color podria
+// semblar que en jutja una de bona i una de dolenta.
+const amplada = (n: number) => `width: ${((n / ESCONS) * 100).toFixed(1)}%`;
+---
+
+<div class="recompte">
+  {
+    v.a_favor !== null && v.en_contra !== null && v.abstencions !== null && (
+      <span class="barra-vots" aria-hidden="true">
+        <span class="favor" style={amplada(v.a_favor)} />
+        <span class="contra" style={amplada(v.en_contra)} />
+        <span class="abst" style={amplada(v.abstencions)} />
+      </span>
+    )
+  }
+  <p>
+    {
+      recompteEnText(v, nombre) ??
+        (v.unanimitat ? 'Per unanimitat. El Diari no diu quants vots hi va haver.' : `El Diari diu: «${v.text}»`)
+    }
+  </p>
+</div>
+
+<style>
+  .recompte {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    margin-top: 0.375rem;
+  }
+
+  p {
+    color: var(--ink-2);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Els 135 escons: el tros que queda sense omplir són les persones que no han votat. */
+  .barra-vots {
+    display: flex;
+    gap: 2px;
+    flex: 0 1 12rem;
+    min-width: 8rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--bg-2);
+    overflow: hidden;
+  }
+
+  .barra-vots > span {
+    height: 100%;
+  }
+
+  .favor {
+    background: var(--ink-2);
+  }
+
+  .contra {
+    background: var(--ink-3);
+  }
+
+  .abst {
+    background: var(--hair);
+  }
+</style>

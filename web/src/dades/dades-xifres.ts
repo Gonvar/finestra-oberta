@@ -30,7 +30,7 @@ export const ordre = [
   '/govern/',
   '/govern/carrecs/',
   '/parlament/',
-  '/parlament/decisions/',
+  '/parlament/lleis/',
   '/municipis/',
   '/pressupost/',
   '/contractes/',
@@ -82,7 +82,7 @@ export const xifres: Record<string, Xifra> = {
       { nom: parlament.font, url: parlament.url, tipus: 'consulta', dia: parlament.data_consulta },
     ],
   },
-  '/parlament/decisions/': {
+  '/parlament/lleis/': {
     valor: nombre(lleis.length),
     que: `${lleis.length === 1 ? 'llei del Parlament publicada' : 'lleis del Parlament publicades'} en aquesta legislatura`,
     color: 'par',

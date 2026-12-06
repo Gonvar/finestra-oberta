@@ -7,14 +7,18 @@ import { test } from 'node:test';
 import { gzipSync } from 'node:zlib';
 import { FontNoRespon, SourceError, type Fetch } from './comun.ts';
 import {
+  actualitzaCsv,
+  actualitzaPublicat,
   actualitzaResum,
   afegeixFoto,
   baixa,
+  baixaAmbReintents,
   construeixFoto,
   decodifica,
   diaHora,
   empremta,
   FONTS,
+  INTENTS,
   resumDia,
   type Dia,
   type Font,
@@ -117,7 +121,14 @@ test('compta cada tren un sol cop al dia, amb el retard més gran que se n’ha 
   const r = resumDia(dia);
   assert.equal(r.fotos, 2);
   assert.deepEqual(r.rodalies, {
-    R2N: { trens: 2, amb_retard_de_5_min_o_mes: 2, sense_retard_publicat: 0, cancellats: 1 },
+    R2N: {
+      trens: 2,
+      amb_retard_de_5_min_o_mes: 2,
+      amb_retard_de_15_min_o_mes: 0,
+      amb_retard_de_30_min_o_mes: 0,
+      sense_retard_publicat: 0,
+      cancellats: 1,
+    },
   });
   assert.deepEqual(r.fgc, {
     S1: { trens: 2, fora_d_hora: 1, sense_dada: 0 },
@@ -138,6 +149,8 @@ test('un tren que acaba cancel·lat compta com a cancel·lat, i no també com a 
   assert.deepEqual(r.rodalies.R2N, {
     trens: 0,
     amb_retard_de_5_min_o_mes: 0,
+    amb_retard_de_15_min_o_mes: 0,
+    amb_retard_de_30_min_o_mes: 0,
     sense_retard_publicat: 0,
     cancellats: 1,
   });
@@ -154,6 +167,8 @@ test('un tren sense dada no compta al total, perquè no faci semblar la línia m
   assert.deepEqual(resumDia(afegeixFoto(null, f)).rodalies.R1, {
     trens: 2,
     amb_retard_de_5_min_o_mes: 1,
+    amb_retard_de_15_min_o_mes: 0,
+    amb_retard_de_30_min_o_mes: 0,
     sense_retard_publicat: 2,
     cancellats: 0,
   });
@@ -384,4 +399,142 @@ test('un dia desat abans que hi hagués avisos de Rodalies continua amb la foto 
   assert.deepEqual(dia.fotos, ['2026-11-30T05:01:00Z', '2026-11-30T08:07:00Z']);
   assert.equal(dia.rodalies.R2N!.retards['5126L1R2N'], 600);
   assert.deepEqual(Object.keys(dia.avisos_rodalies), ['AVISO_1']);
+});
+
+test('cada tram de retard de Rodalies inclou els següents, i el límit hi entra', () => {
+  const f = foto(
+    respostes(
+      [
+        viatge('5126L1R1', 299),
+        viatge('5126L2R1', 300),
+        viatge('5126L3R1', 900),
+        viatge('5126L4R1', 1799),
+        viatge('5126L5R1', 2400),
+      ],
+      [],
+    ),
+    '2026-11-23T08:00:00Z',
+  );
+  assert.deepEqual(resumDia(afegeixFoto(null, f)).rodalies.R1, {
+    trens: 5,
+    amb_retard_de_5_min_o_mes: 4,
+    amb_retard_de_15_min_o_mes: 3,
+    amb_retard_de_30_min_o_mes: 1,
+    sense_retard_publicat: 0,
+    cancellats: 0,
+  });
+});
+
+test('«ara» porta els avisos de Rodalies de l’última foto, amb la data de Renfe', () => {
+  const f = foto(
+    respostes(
+      [],
+      [],
+      [],
+      [],
+      [avisRenfe('AVISO_1', [{ routeId: '51T0025R2' }], 'Sin servicio.', '1795000000')],
+    ),
+    '2026-11-30T08:07:00Z',
+  );
+  const { avisos_rodalies } = actualitzaResum(null, afegeixFoto(null, f), f).ara;
+  assert.equal(avisos_rodalies.dades_de, '2026-11-23T07:59:50.000Z');
+  assert.deepEqual(
+    avisos_rodalies.avisos.map((a) => [a.id, a.linies]),
+    [['AVISO_1', ['R2']]],
+  );
+});
+
+test('una font que no respon es torna a provar, i una adreça que ja no hi és, no', async () => {
+  const amb = (estats: number[]) => {
+    let crides = 0;
+    const fetchFals = (async () => {
+      const estat = estats[crides++];
+      if (estat === undefined) throw new TypeError('fetch failed');
+      return new Response('ok', { status: estat });
+    }) as unknown as Fetch;
+    return { fetchFals, crides: () => crides };
+  };
+  // Un 503 abans de la resposta bona.
+  const recupera = amb([503, 200]);
+  assert.equal(
+    new TextDecoder().decode(await baixaAmbReintents(recupera.fetchFals, FONTS.rodalies, {}, 0)),
+    'ok',
+  );
+  assert.equal(recupera.crides(), 2);
+
+  const caiguda = amb([]);
+  await assert.rejects(baixaAmbReintents(caiguda.fetchFals, FONTS.rodalies, {}, 0), FontNoRespon);
+  assert.equal(caiguda.crides(), INTENTS);
+
+  const canviada = amb([404, 200]);
+  await assert.rejects(
+    baixaAmbReintents(canviada.fetchFals, FONTS.rodalies, {}, 0),
+    (e) => e instanceof SourceError && !(e instanceof FontNoRespon),
+  );
+  assert.equal(canviada.crides(), 1);
+});
+
+test('el CSV de cada operador té una fila per dia i línia, i el dia d’avui se substitueix', () => {
+  const a = foto(
+    respostes([viatge('5126L1R1', 600)], [{ id: 'a', lin: 'S1', en_hora: 'True' }]),
+    '2026-11-23T08:00:00Z',
+  );
+  const b = foto(
+    respostes(
+      [viatge('5126L1R1', 2400), viatge('5126L2R2', 0)],
+      [{ id: 'b', lin: 'S1', en_hora: 'False' }],
+    ),
+    '2026-11-23T08:30:00Z',
+  );
+  const ahir = foto(respostes([viatge('5125L9R2', 60)], []), '2026-11-22T08:00:00Z');
+  let rodalies = actualitzaCsv('rodalies', null, resumDia(afegeixFoto(null, a)));
+  // El dia anterior arriba després (quan es refà, per exemple) i queda al davant.
+  rodalies = actualitzaCsv('rodalies', rodalies, resumDia(afegeixFoto(null, ahir)));
+  const dia = afegeixFoto(afegeixFoto(null, a), b);
+  rodalies = actualitzaCsv('rodalies', rodalies, resumDia(dia));
+  assert.equal(
+    rodalies,
+    'dia,fotos,linia,trens,amb_retard_de_5_min_o_mes,amb_retard_de_15_min_o_mes,amb_retard_de_30_min_o_mes,sense_retard_publicat,cancellats\n' +
+      '2026-11-22,1,R2,1,0,0,0,0,0\n' +
+      '2026-11-23,2,R1,1,1,1,1,0,0\n' +
+      '2026-11-23,2,R2,1,0,0,0,0,0\n',
+  );
+  assert.equal(
+    actualitzaCsv('fgc', null, resumDia(dia)),
+    'dia,fotos,linia,trens,fora_d_hora,sense_dada\n2026-11-23,2,S1,2,1,0\n',
+  );
+  assert.throws(
+    () => actualitzaCsv('fgc', 'dia,linia,trens\n', resumDia(dia)),
+    /no té les columnes d'ara/,
+  );
+});
+
+test('el resum i els CSV refets a partir dels dies surten igual que fets foto a foto', () => {
+  const fotos = [
+    foto(respostes([viatge('5125L1R1', 600)], []), '2026-11-22T08:00:00Z'),
+    foto(
+      respostes([viatge('5126L1R1', 0)], [{ id: 'a', lin: 'S1', en_hora: 'True' }]),
+      '2026-11-23T08:00:00Z',
+    ),
+    foto(
+      respostes([viatge('5126L1R1', 960)], [{ id: 'a', lin: 'S1', en_hora: 'False' }]),
+      '2026-11-23T08:30:00Z',
+    ),
+  ] as const;
+  const dies = [
+    afegeixFoto(null, fotos[0]),
+    afegeixFoto(null, fotos[1]),
+    afegeixFoto(afegeixFoto(null, fotos[1]), fotos[2]),
+  ] as const;
+  const res = { resum: null, csv: { rodalies: null, fgc: null } };
+  let pas = actualitzaPublicat(res, [dies[0]], fotos[0]);
+  pas = actualitzaPublicat(pas, [dies[1]], fotos[1]);
+  pas = actualitzaPublicat(pas, [dies[2]], fotos[2]);
+  // Els dies arriben desordenats, com els dona el sistema de fitxers.
+  assert.deepEqual(actualitzaPublicat(res, [dies[2], dies[0]], fotos[2]), pas);
+  assert.deepEqual(
+    pas.resum.dies.map((d) => d.dia),
+    ['2026-11-23', '2026-11-22'],
+  );
+  assert.equal(pas.csv.rodalies.trimEnd().split('\n').length, 3);
 });
