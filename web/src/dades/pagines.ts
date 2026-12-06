@@ -170,6 +170,17 @@ export const pagines: Pagina[] = [
     },
   },
   {
+    ruta: '/subvencions-estat/',
+    titol: 'Subvencions de l’Estat a Catalunya · Finestra Oberta',
+    descripcio:
+      'Quants ajuts han donat els ministeris a Catalunya aquest any, per quants diners i a qui.',
+    previsualitzacio: {
+      titol: 'Quines subvencions dona l’Estat a Catalunya',
+      frase: 'Els ministeris, les convocatòries i les entitats que n’han rebut més.',
+      institucio: 'dad',
+    },
+  },
+  {
     ruta: '/transport/',
     titol: 'Com van els trens · Finestra Oberta',
     descripcio:
@@ -193,7 +204,8 @@ export const pagines: Pagina[] = [
   {
     ruta: '/eleccions/',
     titol: 'Eleccions · Finestra Oberta',
-    descripcio: 'Els resultats a Catalunya de les últimes eleccions al Parlament, al Congrés, al Senat i al Parlament Europeu, i què paga la Generalitat als partits.',
+    descripcio:
+      'Els resultats a Catalunya de les últimes eleccions al Parlament, al Congrés, al Senat i al Parlament Europeu, i què paga la Generalitat als partits.',
     previsualitzacio: {
       titol: 'Resultats de les últimes eleccions',
       frase: 'Parlament, Congrés, Senat i Parlament Europeu, amb dades oficials.',

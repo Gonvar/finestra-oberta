@@ -40,6 +40,7 @@ export const grups: Grup[] = [
     enllacos: [
       { nom: 'Pressupost', href: '/pressupost/', color: 'dad' },
       { nom: 'Contractes', href: '/contractes/', color: 'dad' },
+      { nom: 'Subvencions de l’Estat', href: '/subvencions-estat/', color: 'dad' },
       { nom: 'Totes les dades', href: '/dades/', color: 'dad' },
     ],
   },
