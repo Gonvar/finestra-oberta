@@ -30,8 +30,11 @@ const concessio = (camps: Record<string, unknown>) => ({
   ...camps,
 });
 
-/** Respon les concessions de cada mes, en pàgines de `PAGINA`, i desa les URL demanades. */
-function font(perMes: Record<string, unknown[]>) {
+/**
+ * Respon les concessions de cada mes, en pàgines de `PAGINA`, i desa les URL demanades. El mes
+ * `noAvui` diu una concessió més de les que torna.
+ */
+function font(perMes: Record<string, unknown[]>, noAvui = '') {
   const urls: URL[] = [];
   const fetchImpl: Fetch = async (input) => {
     const url = new URL(String(input));
@@ -41,7 +44,7 @@ function font(perMes: Record<string, unknown[]>) {
     const content = totes.slice(pagina * PAGINA, (pagina + 1) * PAGINA);
     return Response.json({
       content,
-      totalElements: totes.length,
+      totalElements: totes.length + (url.searchParams.get('fechaDesde') === noAvui ? 1 : 0),
       last: (pagina + 1) * PAGINA >= totes.length,
     });
   };
@@ -55,6 +58,8 @@ test('separa el nom de les entitats i no torna el de les persones físiques', ()
   assert.equal(beneficiari('****2163* NOM COGNOM'), null);
   assert.equal(beneficiari('12345678Z NOM COGNOM'), null);
   assert.equal(beneficiari('X1234567L NOM COGNOM'), null);
+  assert.equal(beneficiari('K1234567A NOM COGNOM'), null);
+  assert.equal(beneficiari('M1234567B NOM COGNOM'), null);
   assert.throws(() => beneficiari('B67586024'), /sense NIF i nom/);
 });
 
@@ -141,6 +146,13 @@ test("falla si una concessió surt dues vegades, si no és de l'Estat o si no n'
       AVUI,
     ),
     /importe null/,
+  );
+  await assert.rejects(
+    construirSubvencionsEstat(
+      font({ '01/01/2026': [concessio({})] }, '01/01/2026').fetchImpl,
+      AVUI,
+    ),
+    /diu 2 concessions/,
   );
   await assert.rejects(construirSubvencionsEstat(font({}).fetchImpl, AVUI), /cap concessió/);
 });

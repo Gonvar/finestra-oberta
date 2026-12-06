@@ -1,4 +1,4 @@
-name: Dades del Govern, del Parlament, dels ajuntaments, de l'activitat, les iniciatives i les votacions del Parlament, dels ajuts, del pressupost, dels contractes, de les oposicions, dels acords del Govern, dels alts càrrecs i dels partits
+name: Dades del Govern, del Parlament, dels ajuntaments, de l'activitat, les iniciatives i les votacions del Parlament, dels ajuts, de les subvencions de l'Estat, del pressupost, dels contractes, de les oposicions, dels acords del Govern, dels alts càrrecs i dels partits
 
 # Cada dia torna a llegir les fonts oficials i, si la composició o l'agenda han canviat, la desa a la branca
 # `dades` amb la còpia de cada resposta. Les dades no passen per pull request perquè no les escriu
@@ -192,7 +192,7 @@ jobs:
           git add -A
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore(dades): actualitza el Govern, el Parlament, els ajuntaments, l’agenda, l’activitat, les iniciatives, les votacions i els resums del Parlament, els ajuts, el pressupost, els contractes, les oposicions, els acords del Govern, els alts càrrecs i els partits' \
+          git commit -m 'chore(dades): actualitza el Govern, el Parlament, els ajuntaments, l’agenda, l’activitat, les iniciatives, les votacions i els resums del Parlament, els ajuts, les subvencions de l’Estat, el pressupost, els contractes, les oposicions, els acords del Govern, els alts càrrecs i els partits' \
             -m "Execució: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           git push origin dades
 

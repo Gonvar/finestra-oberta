@@ -25,4 +25,4 @@ L'[avís legal](https://www.infosubvenciones.es/bdnstrans/GE/es/avisolegal) perm
 - No es pot desnaturalitzar el sentit de la informació ni suggerir que la IGAE dona suport a la reutilització.
 - Les dades personals només es poden reutilitzar per controlar l'actuació dels gestors públics, que és la finalitat d'aquest projecte. La publicitat de les concessions a persones físiques es limita a l'any de la concessió i el següent.
 
-Per això les persones físiques no s'hi publiquen amb el nom: la BDNS n'emmascara el NIF (`***1234**`), i només se'n compten les concessions i l'import. De les entitats es publica el nom sense el NIF, com als contractes.
+Per això les persones físiques no s'hi publiquen amb el nom, i només se'n compten les concessions i l'import. El nom només es publica si el NIF és d'una persona jurídica, sense el NIF, com als contractes. La BDNS emmascara el NIF de les persones físiques (`***1234**`), i els NIF que no són d'entitat, com els que comencen per K, L o M, també es compten sense nom.

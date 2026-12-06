@@ -55,16 +55,15 @@ function llegeixConcessio(c: unknown): Concessio {
 }
 
 /**
- * El beneficiari és el NIF i el nom en un sol text: «B67586024 VIPERTRANS ANOIA SL». La BDNS
- * emmascara el NIF de les persones físiques («***3640** NOM», «****2163* NOM»). Un NIF emmascarat, o
- * un DNI o un NIE sencers, són d'una persona física, i el nom no es publica (docs/subvencions-estat.md).
+ * El beneficiari és el NIF i el nom en un sol text: «B67586024 VIPERTRANS ANOIA SL». El nom només es
+ * publica si el NIF és d'una persona jurídica (la lletra inicial dels NIF d'entitat). Els altres,
+ * com els NIF que la BDNS emmascara («***3640** NOM») o els que comencen per K, L o M, poden ser de
+ * persones físiques, i el nom no es publica (docs/subvencions-estat.md).
  */
 export function beneficiari(text: string) {
   const m = /^(\S+)\s+(\S.*?)\s*$/.exec(text);
   if (m === null) throw new SourceError(`Beneficiari sense NIF i nom: ${text}.`);
-  const nif = m[1]!;
-  const fisica = nif.includes('*') || /^(\d{8}|[XYZ]\d{7})[A-Z]$/.test(nif);
-  return fisica ? null : m[2]!;
+  return /^[ABCDEFGHJNPQRSUVW]\d{7}[0-9A-J]$/.test(m[1]!) ? m[2]! : null;
 }
 
 /** El primer i l'últim dia de cada mes de l'any fins avui, en la forma DD/MM/AAAA de l'API. */
@@ -126,12 +125,21 @@ function agrupa<C extends Concessio, T extends Record<string, string>>(
 export async function construirSubvencionsEstat(fetchImpl: Fetch, avui: string) {
   const concessions: Concessio[] = [];
   for (const { des, fins } of mesos(avui)) {
+    let delMes = 0;
     for (let pagina = 0; ; pagina++) {
       const r = await getJson<Resposta>(fetchImpl, consulta(des, fins, pagina));
       if (!Array.isArray(r.content) || typeof r.totalElements !== 'number')
         throw new SourceError('La BDNS ha respost sense la llista de concessions.');
       concessions.push(...r.content.map(llegeixConcessio));
-      if (r.last) break;
+      delMes += r.content.length;
+      if (r.last) {
+        // Si la font registra concessions mentre es llegeix, el total canvia entre pàgines.
+        if (delMes !== r.totalElements)
+          throw new SourceError(
+            `La BDNS diu ${r.totalElements} concessions del ${des} al ${fins} i n'ha tornat ${delMes}.`,
+          );
+        break;
+      }
       if (r.content.length < PAGINA)
         throw new SourceError(`La BDNS ha tornat una pàgina incompleta del ${des} al ${fins}.`);
     }
@@ -165,9 +173,7 @@ export async function construirSubvencionsEstat(fetchImpl: Fetch, avui: string) 
     avis_legal: AVIS_LEGAL,
     data_consulta: avui,
     any,
-    des_de: `${any}-01-01`,
-    fins_a: avui,
-    nota: 'Les concessions de subvencions i ajuts de l’Administració General de l’Estat (tipoAdministracion=C) que la BDNS registra amb Catalunya o una de les seves províncies com a regió, amb data de concessió de l’1 de gener al dia de la consulta. Les de la Generalitat i les dels ens locals no hi són: són al RAISC. Les sumes les fa aquest codi a partir de cada concessió. import és l’import concedit i ajuda_equivalent, el valor de l’ajut que la font en calcula, que és diferent en els préstecs i els avals; tots dos en euros, tal com els dona la font. Els ministeris, els organismes i les convocatòries són els textos de la font. Les persones físiques (NIF emmascarat a la font, o un DNI o un NIE) es compten a persones_fisiques i no se’n publica el nom; de les entitats es publica el nom, sense el NIF, tal com l’escriu la font, sense els espais del final: una entitat escrita de dues maneres surt en dues files. Cada llista va de més a menys import.',
+    nota: 'Les concessions de subvencions i ajuts de l’Administració General de l’Estat (tipoAdministracion=C) que la BDNS registra amb Catalunya o una de les seves províncies com a regió, amb data de concessió de l’1 de gener al dia de la consulta. Les de la Generalitat i les dels ens locals no hi són: són al RAISC. Les sumes les fa aquest codi a partir de cada concessió. import és l’import concedit i ajuda_equivalent, el valor de l’ajut que la font en calcula, que és diferent en els préstecs i els avals; tots dos en euros, tal com els dona la font. Els ministeris, els organismes i les convocatòries són els textos de la font. Els beneficiaris que no tenen un NIF de persona jurídica (la font emmascara el de les persones físiques) es compten a persones_fisiques i no se’n publica el nom; de les entitats es publica el nom, sense el NIF, tal com l’escriu la font, sense els espais del final: una entitat escrita de dues maneres surt en dues files. Cada llista va de més a menys import.',
     total: enEuros(total),
     persones_fisiques: enEuros(fisiques),
     ministeris: agrupa(concessions, (c) => ({ ministeri: c.nivel2 })),
