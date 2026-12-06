@@ -6,7 +6,7 @@ import { seccions, type Data } from '../dades/fonts.ts';
 import { dia } from '../dades/institucions.ts';
 import { REPO } from '../dades/portada.ts';
 import { consultaFonts } from '../dades/publicades.ts';
-import { nomDelModel, resums, resumsIlp } from '../dades/resums.ts';
+import { nomDelModel, resums, resumsIlp, resumsNormes } from '../dades/resums.ts';
 
 // La mateixa fórmula que a la resta del web: «Font: …, actualitzades el …».
 const QUAN: Record<Data['tipus'], string> = {
@@ -148,6 +148,17 @@ const index = [
               amb el text de la proposició que publica el Butlletí Oficial del Parlament, amb aquestes instruccions:
             </p>
             <pre class="instruccions">{resumsIlp.instruccions}</pre>
+          </Fragment>
+        )
+      }
+      {
+        resumsNormes !== undefined && (
+          <Fragment>
+            <p>
+              Les lleis i els decrets llei tenen una descripció curta del que fan. L'escriu el mateix model amb el text
+              de la norma tal com es va publicar al Diari Oficial de la Generalitat, amb aquestes instruccions:
+            </p>
+            <pre class="instruccions">{resumsNormes.instruccions}</pre>
           </Fragment>
         )
       }

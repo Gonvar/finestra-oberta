@@ -1,11 +1,19 @@
 ---
+import VotsAcord from './parlament/VotsAcord.astro';
 import { temes, type Punt, type Resultat, type Sessio } from '../dades/activitat.ts';
-import { dia } from '../dades/institucions.ts';
+import { dia, diaCurt, nombre } from '../dades/institucions.ts';
 import { recompte, resultatEnPlural } from '../dades/parlament-vista.ts';
 import { nomDelModel, resumDe, resums } from '../dades/resums.ts';
+import type { Diari, Votacio } from '../dades/votacions-vista.ts';
 
 type Props = {
-  s: Sessio & { fetes: (Punt & { resultat: Resultat })[]; altres: number };
+  s: Sessio & {
+    fetes: (Punt & { resultat: Resultat; votacions: Votacio[] })[];
+    altres: number;
+    diaris: Diari[];
+    altresVotacions: number;
+    senseDiari: boolean;
+  };
 };
 const { s } = Astro.props;
 // Una sessió sense cap iniciativa aprovada o rebutjada sí que va tractar alguna cosa, com una investidura: se'n diu el tema.
@@ -13,9 +21,6 @@ const tractats = temes(s, 5);
 const mes = s.fetes.length > 0 ? s.altres : tractats.mes;
 const resum = resumDe(s);
 // Totes les sessions mostren les mateixes primeres decisions, en l'ordre de la font; la resta, plegades.
-// Cada barra del recompte és la part de les decisions de la sessió que va acabar amb aquell resultat.
-// Totes van en el mateix gris: el text ja diu quin és, i un color podria semblar que en jutja un de bo
-// i un de dolent.
 const VISIBLES = 3;
 const resultats = recompte(s.fetes);
 ---
@@ -25,20 +30,7 @@ const resultats = recompte(s.fetes);
     <time datetime={s.data}>{dia(s.data)}</time>
     <span class="secundari">Sessió {s.numero}, {s.caracter}</span>
   </h3>
-  {
-    resultats.length > 0 && (
-      <ul class="recompte" aria-label="Resultats">
-        {resultats.map((r) => (
-          <li>
-            <span class="quants">{resultatEnPlural(r)}</span>
-            <span class="barra" aria-hidden="true">
-              <span style={`width: ${((r.quants / s.fetes.length) * 100).toFixed(1)}%`} />
-            </span>
-          </li>
-        ))}
-      </ul>
-    )
-  }
+  {resultats.length > 0 && <p class="resultats">{resultats.map(resultatEnPlural).join(' · ')}</p>}
   {
     s.fetes.length === 0 ? (
       <>
@@ -58,6 +50,7 @@ const resultats = recompte(s.fetes);
               <p class="titol">
                 <a href={p.url_expedient}>{p.titol}</a>
               </p>
+              <VotsAcord votacions={p.votacions} />
             </li>
           ))}
         </ol>
@@ -74,6 +67,7 @@ const resultats = recompte(s.fetes);
                   <p class="titol">
                     <a href={p.url_expedient}>{p.titol}</a>
                   </p>
+                  <VotsAcord votacions={p.votacions} />
                 </li>
               ))}
             </ol>
@@ -87,6 +81,24 @@ const resultats = recompte(s.fetes);
       >Tots els punts, al web del Parlament</a
     >
   </p>
+  {
+    s.diaris.length > 0 && (
+      <p class="secundari diaris">
+        {s.altresVotacions > 0 &&
+          `${nombre(s.altresVotacions)} ${s.altresVotacions === 1 ? 'votació més' : 'votacions més'}. `}
+        Totes les votacions, al Diari de Sessions en PDF:{' '}
+        {s.diaris.map((d, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={d.url}>
+              <time datetime={d.data}>{diaCurt(d.data)}</time>
+            </a>
+          </>
+        ))}
+      </p>
+    )
+  }
+  {s.senseDiari && <p class="secundari diaris">El recompte dels vots encara no s’ha publicat.</p>}
   {
     resum && (
       <details class="resum">
@@ -126,24 +138,8 @@ const resultats = recompte(s.fetes);
     letter-spacing: 0;
   }
 
-  .recompte {
-    list-style: none;
-    margin: 0.875rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: 0.25rem;
-    max-width: 28rem;
-    --color: var(--ink-3);
-  }
-
-  .recompte li {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .quants {
+  .resultats {
+    margin-top: 0.5rem;
     font-size: 0.9375rem;
     color: var(--ink-2);
     font-variant-numeric: tabular-nums;
@@ -194,6 +190,11 @@ const resultats = recompte(s.fetes);
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+
+  .diaris {
+    margin-top: 0.25rem;
+    line-height: 1.7;
   }
 
   details summary {

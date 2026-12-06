@@ -2,8 +2,9 @@ name: Històric del transport públic
 
 # Cada mitja hora fa una foto de com van els trens de Rodalies i d'FGC i dels avisos de Rodalies i de
 # TMB, i la publica a historic.finestraoberta.cat (un bucket R2 de Cloudflare, de lectura pública) amb
-# la còpia comprimida de cada resposta. La foto, el resum del dia i el resum general se signen amb una
-# atestació de GitHub. Vegeu docs/transport.md.
+# la còpia comprimida de cada resposta. La foto, el resum del dia, el resum general i els CSV amb tots
+# els dies se signen amb una atestació de GitHub. No s'esborra res: les còpies i les fotos es guarden
+# per sempre. Vegeu docs/transport.md.
 # Si una font falla o la foto no surt de les còpies, la tasca falla, s'obre una issue (avisa.yml) i el que hi
 # ha publicat es queda com estava. L'excepció és FGC quan no respon: la foto es fa sense FGC i ho diu.
 # El llança el cron del Worker de la web (web/wrangler.jsonc) als minuts 7 i 37 de cada hora: el
@@ -11,6 +12,11 @@ name: Històric del transport públic
 # exemple, perquè el token ha caducat), GitHub no ho sap: l'error només queda als registres del Worker.
 on:
   workflow_dispatch:
+    inputs:
+      refes:
+        description: Refà resum.json i els CSV a partir de tots els dies publicats (dies/)
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -24,7 +30,8 @@ jobs:
     name: Fa la foto i la publica
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    # Una foto tarda menys d'un minut. La següent arriba al cap de mitja hora.
+    # Una foto tarda menys d'un minut, i fins a dos si una font no respon i es torna a provar. Refer
+    # el resum baixa tots els dies, uns 60 kB cadascun.
     timeout-minutes: 10
     # Les claus de TMB i d'R2 són secrets de l'entorn `dades`, que només s'obre per a main. Cada clau
     # només arriba als passos que la necessiten.
@@ -51,16 +58,19 @@ jobs:
           node-version-file: .nvmrc
       # Del bucket i no de l'adreça pública, que passa per la memòria cau de Cloudflare: un resum
       # antic faria perdre les fotos que s'hi han afegit després.
-      - name: Baixa el que hi ha publicat d'avui
+      - name: Baixa el que hi ha publicat
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
+          REFES: ${{ inputs.refes }}
         run: |
-          # Torna 0 si l'ha baixat i 1 si no hi és. Qualsevol altre error atura la tasca.
+          # Torna 0 si l'ha baixat i 1 si no hi és. Qualsevol altre error atura la tasca, també el de
+          # la baixada: dins d'un `||`, `bash -e` no atura res, i una baixada fallida passaria per «no
+          # hi és» i el dia d'avui tornaria a començar amb una sola foto.
           baixa() {
             if sortida=$(aws s3api head-object --bucket "$BUCKET" --key "$1" 2>&1); then
-              aws s3 cp --no-progress "s3://$BUCKET/$1" "foto/entrada/$1"
+              aws s3 cp --no-progress "s3://$BUCKET/$1" "foto/entrada/$1" || exit 1
             elif grep -q 'Not Found\|404' <<< "$sortida"; then
               return 1
             else
@@ -68,15 +78,27 @@ jobs:
               exit 1
             fi
           }
-          baixa "dies/$(TZ=Europe/Madrid date +%F).json" || echo "Encara no hi ha cap foto d'avui."
-          # Sense resum.json, la foto en començaria un de nou només amb avui. Això només pot passar el
-          # primer cop: si ja hi ha dies publicats, és que s'ha perdut, i no es pot tapar.
-          if ! baixa resum.json; then
-            if [ -n "$(aws s3 ls "s3://$BUCKET/dies/")" ]; then
-              echo "::error::No hi ha resum.json, però sí dies publicats. Cal refer-lo a partir de dies/ abans de continuar."
-              exit 1
-            fi
-            echo "És la primera foto: encara no hi ha resum."
+          falta=""
+          if [ "$REFES" != true ]; then
+            for f in resum.json rodalies.csv fgc.csv; do
+              baixa "$f" || falta="$falta $f"
+            done
+          fi
+          if [ "$REFES" != true ] && [ -z "$falta" ]; then
+            baixa "dies/$(TZ=Europe/Madrid date +%F).json" || echo "Encara no hi ha cap foto d'avui."
+            exit 0
+          fi
+          # Si falta el resum o un CSV, o si es demana, es tornen a fer de zero a partir de dies/, que
+          # es guarda per sempre: surt el mateix que s'hauria anat fent foto a foto. Sense això, la foto
+          # en començaria un de nou només amb avui.
+          rm -f foto/entrada/resum.json foto/entrada/rodalies.csv foto/entrada/fgc.csv
+          mkdir -p foto/entrada/dies
+          aws s3 sync --no-progress --only-show-errors "s3://$BUCKET/dies/" foto/entrada/dies/
+          dies=$(find foto/entrada/dies -name '*.json' | wc -l)
+          if [ "$dies" -eq 0 ]; then
+            echo "És la primera foto: encara no hi ha res publicat."
+          else
+            echo "::notice::Es refan resum.json i els CSV a partir dels $dies dies publicats${falta:+ (faltava:$falta)}."
           fi
       - name: Fa la foto
         env:
@@ -101,6 +123,8 @@ jobs:
             foto/sortida/fotos/*/*.json
             foto/sortida/dies/*.json
             foto/sortida/resum.json
+            foto/sortida/rodalies.csv
+            foto/sortida/fgc.csv
       - name: Publica
         working-directory: foto/sortida
         env:
@@ -116,23 +140,9 @@ jobs:
             --content-type application/json --cache-control 'public, max-age=300'
           aws s3 cp --no-progress resum.json "s3://$BUCKET/resum.json" \
             --content-type application/json --cache-control 'public, max-age=300'
-      # Les còpies i les fotos tren a tren es guarden 30 dies; el resum de cada dia, per sempre. Es
-      # mira cada dia que hi ha, i no només el de fa 31 dies, perquè un dia sense cap execució no
-      # deixi còpies per sempre.
-      - name: Esborra les còpies de fa més de 30 dies
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
-        run: |
-          LIMIT=$(TZ=Europe/Madrid date -d '30 days ago' +%F)
-          for carpeta in captures fotos; do
-            aws s3 ls "s3://$BUCKET/$carpeta/" | awk '$1 == "PRE" { print $2 }' | while read -r dia; do
-              dia=${dia%/}
-              if [[ "$dia" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && "$dia" < "$LIMIT" ]]; then
-                aws s3 rm --recursive --only-show-errors "s3://$BUCKET/$carpeta/$dia/"
-              fi
-            done
+          for csv in rodalies.csv fgc.csv; do
+            aws s3 cp --no-progress "$csv" "s3://$BUCKET/$csv" \
+              --content-type 'text/csv; charset=utf-8' --cache-control 'public, max-age=300'
           done
 
   avisa:

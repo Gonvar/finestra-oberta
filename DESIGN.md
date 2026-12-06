@@ -139,7 +139,7 @@ Segueix les skills de moviment de `.claude/skills/` (`review-animations`, `anima
 - **Barres (`.barra`):** les que no són dins d'un `[data-apareix]` creixen una vegada en 700ms quan hi arribes. Les que ja es veuen en carregar la pàgina es queden plenes. Canviar un filtre no les torna a fer créixer.
 - **`.revela`:** una entrada curta (de `translateY(8px)` i opacitat 0, en 300ms), una sola vegada, quan hi arribes. Tornar enrere no la desfà, i el que ja es veu en carregar no es mou.
 - **`data-compta`:** el número compta des de zero fins al valor que ja hi ha escrit, amb el mateix format català. Només compten els números de 10 o més que encara no es veuen. El lector de pantalla llegeix el valor final, i la xifra reserva l'amplada final perquè el text del costat no es mogui.
-- **Lligat al desplaçament** només hi ha els fils que marquen fins on has arribat (`PasAPas`, «Què ha decidit el Parlament»), dins de `@supports (animation-timeline: view())`.
+- **Lligat al desplaçament** només hi ha els fils que marquen fins on has arribat (`PasAPas`, «Què s’ha decidit al Ple»), dins de `@supports (animation-timeline: view())`.
 - **En imprimir**, l'script treu `.moviment` i els números que encara no han comptat tornen al valor final: el paper surt sencer.
 - **Moviment reduït:** desapareixen `.entra` i el fos entre pàgines, `.revela` no s'amaga, i cap transició no s'executa. **Sense JavaScript:** la pàgina és completa i quieta.
 

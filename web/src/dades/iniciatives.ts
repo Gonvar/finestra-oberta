@@ -1,5 +1,5 @@
 // Les iniciatives legislatives de la legislatura, tal com src/iniciatives.ts les desa a
-// dades/iniciatives.json, per a /parlament/iniciatives/. La web es pot construir amb una versió de les
+// dades/iniciatives.json, per a /parlament/lleis/. La web es pot construir amb una versió de les
 // dades publicada abans que existís aquest fitxer: aleshores no n'hi ha, i la pàgina ho diu.
 import type { construirIniciatives, Iniciativa } from '../../../src/iniciatives.ts';
 import { parlament } from './institucions.ts';

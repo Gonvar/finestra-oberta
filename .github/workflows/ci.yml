@@ -119,7 +119,7 @@ jobs:
             node ../src/dades.ts ../dades || [ $? -eq 4 ]
           }
           # Els resums no surten de les fonts sinó de fonts/resums-ple.json (vegeu docs/resums.md).
-          node ../src/resumeix.ts ../dades ../fonts/resums-ple.json ../fonts/resums-ilp.json
+          node ../src/resumeix.ts ../dades ../fonts/resums-ple.json ../fonts/resums-ilp.json ../fonts/resums-normes.json
       - if: steps.toca.outputs.web == 'true'
         run: npm test
       - if: steps.toca.outputs.web == 'true'

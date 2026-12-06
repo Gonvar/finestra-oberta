@@ -1,0 +1,550 @@
+---
+// Tot el camí d'una llei en aquesta legislatura: les que s'han publicat, les que s'han proposat i qui
+// les proposa, i com es fa. Les llistes llargues van plegades, perquè la pàgina no faci més de cent
+// files de llarg.
+import Pagina from '../../layouts/Pagina.astro';
+import Barres from '../../components/serveis/Barres.astro';
+import Explica from '../../components/com-funciona/Explica.astro';
+import ComEsFaUnaLlei from '../../components/parlament/ComEsFaUnaLlei.astro';
+import Norma from '../../components/FilaNorma.astro';
+import '../../styles/subpagines.css';
+import '../../components/serveis/serveis.css';
+import { activitat, decretsLlei, lleis } from '../../dades/activitat.ts';
+import { dia, nombre, parlament } from '../../dades/institucions.ts';
+import { ESTATS, iniciatives, perGrup, qui, sigla } from '../../dades/iniciatives.ts';
+import { inici } from '../../dades/parlament-vista.ts';
+import { nomDelModel, resumIlp } from '../../dades/resums.ts';
+
+const { normes } = activitat;
+// Les lleis més noves es veuen; les anteriors, plegades.
+const NORMES_OBERTES = 6;
+const des = `des del ${dia(inici)}`;
+const plural = (n: number, u: string, m: string) => (n === 1 ? u : m);
+
+// Una versió de les dades publicada abans que existís iniciatives.json no en té, i la pàgina ho diu.
+const llista = iniciatives === undefined ? [] : iniciatives.iniciatives;
+const quantes = (estat: string) => llista.filter((i) => i.estat === estat).length;
+const deTipus = (tipus: string) => llista.filter((i) => i.tipus === tipus).length;
+const grups = perGrup(llista).map((g) => ({
+  nom: sigla(g.grup),
+  secundari: `${nombre(g.lleis)} ${g.lleis === 1 ? 'ja és llei' : 'ja són llei'}`,
+  n: g.presentades,
+  valor: nombre(g.presentades),
+}));
+const ilps = llista.filter((i) => i.tipus === 'ilp');
+const senseGrup = llista.filter((i) => i.tipus === 'proposicio' && i.grups.length === 0).length;
+// Els grups amb escons que no n'han signat cap no surten al gràfic: es diu a sota, perquè no semblin oblidats.
+const senseCap = parlament.grups.filter((g) => !perGrup(llista).some((p) => p.grup === g.nom)).map((g) => g.sigla);
+---
+
+<Pagina>
+  <main class="contingut" id="principal">
+    <section class="capcalera c-par" aria-labelledby="titol">
+      <p class="avantitol entra"><a href="/parlament/">Parlament de Catalunya</a></p>
+      <h1 id="titol" class="entra" style="--ordre: 1">Les lleis del Parlament</h1>
+      <p class="entradeta entra" style="--ordre: 2">
+        Quines lleis s’han publicat en aquesta legislatura, quines s’han proposat i qui les proposa.
+      </p>
+
+      <div class="xifres entra" style="--ordre: 3">
+        {
+          iniciatives !== undefined && (
+            <div>
+              <p class="valor">{nombre(llista.length)}</p>
+              <p class="que">
+                {plural(llista.length, 'llei proposada', 'lleis proposades')} en aquesta legislatura.{' '}
+                {nombre(quantes('en tràmit'))} encara en tràmit.
+              </p>
+              <p class="font-dada">
+                Font: <a href={iniciatives.url}>Parlament de Catalunya</a>, consultades el {
+                  dia(iniciatives.data_consulta)
+                }
+              </p>
+            </div>
+          )
+        }
+        <div>
+          <p class="valor">{nombre(lleis.length)}</p>
+          <p class="que">
+            {plural(lleis.length, 'llei publicada', 'lleis publicades')} al Diari Oficial de la Generalitat (DOGC) {des}.
+            Les aprova el Parlament.
+          </p>
+          <p class="font-dada">
+            Font: <a href={normes.url}>normativa del DOGC</a>, actualitzades el {dia(normes.data_dades)}
+          </p>
+        </div>
+        <div class="c-gov">
+          <p class="valor">{nombre(decretsLlei.length)}</p>
+          <p class="que">
+            {plural(decretsLlei.length, 'decret llei', 'decrets llei')} {des}. Els aprova el Govern quan és urgent, i el
+            Parlament els ha de convalidar o deixen de valer.
+          </p>
+          <p class="font-dada">
+            Font: <a href={normes.url}>normativa del DOGC</a>, actualitzades el {dia(normes.data_dades)}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccio" aria-labelledby="normes-titol">
+      <h2 class="titol-seccio" id="normes-titol">Lleis i decrets llei publicats</h2>
+      {
+        normes.normes.length === 0 ? (
+          <p class="nota">Encara no s’ha publicat cap llei ni cap decret llei en aquesta legislatura.</p>
+        ) : (
+          <div class="targeta normes">
+            <ol class="files">
+              {normes.normes.slice(0, NORMES_OBERTES).map((n) => (
+                <Norma n={n} />
+              ))}
+            </ol>
+            {normes.normes.length > NORMES_OBERTES && (
+              <details class="plega">
+                <summary>
+                  {nombre(normes.normes.length - NORMES_OBERTES)} lleis i decrets llei anteriors
+                  <span class="xebro" aria-hidden="true" />
+                </summary>
+                <ol class="files">
+                  {normes.normes.slice(NORMES_OBERTES).map((n) => (
+                    <Norma n={n} />
+                  ))}
+                </ol>
+              </details>
+            )}
+          </div>
+        )
+      }
+      <p class="font-dada peu">
+        Font: <a href={normes.url}>normativa del DOGC</a>, a Dades obertes de Catalunya, actualitzades el {
+          dia(normes.data_dades)
+        }.
+      </p>
+    </section>
+
+    {
+      iniciatives === undefined ? (
+        <section class="seccio">
+          <p class="nota">Les lleis proposades encara no s’han publicat. Hi seran quan s’actualitzin les dades.</p>
+        </section>
+      ) : (
+        <Fragment>
+          <section class="seccio c-par" aria-labelledby="propostes-titol">
+            <h2 class="titol-seccio" id="propostes-titol">
+              Lleis proposades
+            </h2>
+            <ul class="tipus">
+              <li>
+                <span class="quantes">{nombre(deTipus('projecte'))}</span>
+                <span>
+                  <strong>{plural(deTipus('projecte'), 'projecte de llei', 'projectes de llei')}</strong>, del Govern
+                </span>
+              </li>
+              <li>
+                <span class="quantes">{nombre(deTipus('proposicio'))}</span>
+                <span>
+                  <strong>{plural(deTipus('proposicio'), 'proposició de llei', 'proposicions de llei')}</strong>, dels
+                  grups parlamentaris, els diputats i diputades o la Mesa del Parlament
+                </span>
+              </li>
+              <li>
+                <span class="quantes">{nombre(ilps.length)}</span>
+                <span>
+                  <strong>
+                    {plural(ilps.length, 'iniciativa legislativa popular', 'iniciatives legislatives populars')}
+                  </strong>, de la ciutadania amb signatures
+                </span>
+              </li>
+            </ul>
+            <Explica id="llei" paraula="llei" color="par" />
+            <div class="estats">
+              {ESTATS.map(({ estat, titol }) => {
+                const files = llista.filter((i) => i.estat === estat);
+                return (
+                  <details class="estat">
+                    <summary>
+                      {titol} <span class="quants">{nombre(files.length)}</span>
+                    </summary>
+                    {estat === 'tancada' && (
+                      <p class="motius">
+                        Els motius més habituals: el Ple la rebutja, qui l’ha presentat la retira, o el Govern s’hi oposa
+                        perquè canviaria el pressupost de l’any.
+                      </p>
+                    )}
+                    <ol class="iniciatives">
+                      {files.map((i) => (
+                        <li>
+                          <a href={i.url}>{i.titol}</a>
+                          <span class="detall">
+                            {qui(i)}. Presentada el {dia(i.presentada)}.
+                            {i.llei !== null && ` ${i.llei.titol}.`}
+                            {i.estat === 'tancada' &&
+                              (i.cloenda === null
+                                ? ` Tancada el ${dia(i.data_cloenda!)}.`
+                                : ` ${i.cloenda}, el ${dia(i.data_cloenda!)}.`)}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                );
+              })}
+            </div>
+
+            <div class="grafics-serveis">
+              <Barres
+                id="per-grup"
+                unitat="proposicions de llei"
+                titol="Quantes proposicions de llei ha signat cada grup"
+                descripcio="De més a menys. Una proposició que signen diversos grups compta per a cadascun."
+                files={grups}
+              />
+            </div>
+            <p class="font-dada peu">
+              Font: <a href={iniciatives.url}>Parlament de Catalunya</a>, consultat el {dia(iniciatives.data_consulta)}.
+              {senseGrup > 0 &&
+                ` ${nombre(senseGrup)} ${senseGrup === 1 ? 'proposició la signen' : 'proposicions les signen'} diputats i diputades o la Mesa del Parlament sense el grup, i no compten per a cap grup.`}
+              {senseCap.length > 0 &&
+                ` ${senseCap.join(', ')} no ${senseCap.length === 1 ? 'n’ha' : 'n’han'} signat cap.`}
+            </p>
+          </section>
+
+          <section class="seccio c-par" aria-labelledby="ilp-titol">
+            <h2 class="titol-seccio" id="ilp-titol">
+              Les lleis que proposa la ciutadania
+            </h2>
+            <p class="entradeta">
+              Amb prou signatures, la ciutadania pot proposar una llei: és una iniciativa legislativa popular (ILP). En
+              aquesta legislatura se n’han presentat {nombre(ilps.length)}:{' '}
+              {nombre(ilps.filter((i) => i.estat === 'en tràmit').length)} en tràmit,{' '}
+              {nombre(ilps.filter((i) => i.estat === 'llei').length)} ja són llei i{' '}
+              {nombre(ilps.filter((i) => i.estat === 'tancada').length)} s’han tancat sense llei.
+            </p>
+            <ul class="ilps">
+              {ilps.map((i) => {
+                const resum = resumIlp(i.expedient);
+                return (
+                  <li class="targeta ilp">
+                    <p class={`estat-ilp ${i.estat === 'en tràmit' ? 'viva' : ''}`}>
+                      {i.estat === 'en tràmit'
+                        ? 'En tràmit'
+                        : i.estat === 'llei'
+                          ? 'Ja és llei'
+                          : (i.cloenda ?? 'Tancada')}
+                    </p>
+                    <h3 class="titol-ilp">{i.titol}</h3>
+                    {i.temes.length > 0 && (
+                      <ul class="temes" aria-label="Temes">
+                        {i.temes.map((t) => (
+                          <li>{t}</li>
+                        ))}
+                      </ul>
+                    )}
+                    <p class="dates">
+                      Presentada el {dia(i.presentada)}.
+                      {i.llei !== null && ` ${i.llei.titol}.`}
+                      {i.estat === 'tancada' && ` Tancada el ${dia(i.data_cloenda!)}.`}
+                    </p>
+                    {resum !== undefined && i.text_oficial !== null && (
+                      <details class="resum-ilp">
+                        <summary>
+                          Resum, escrit amb IA
+                          <span class="xebro" aria-hidden="true" />
+                        </summary>
+                        <p>{resum.text}</p>
+                        <p class="nota-ia">
+                          L’ha escrit {nomDelModel(resum.model)}, un model d’IA, a partir del{' '}
+                          <a
+                            href={
+                              i.text_oficial.pagina === null
+                                ? i.text_oficial.url
+                                : `${i.text_oficial.url}#page=${i.text_oficial.pagina}`
+                            }
+                          >
+                            text publicat pel Parlament
+                          </a>
+                          . Pot tenir errors: val el text oficial.{' '}
+                          <a href="/metodologia/#resums">Les instruccions que ha rebut el model</a>
+                        </p>
+                      </details>
+                    )}
+                    <a class="expedient" href={i.url}>
+                      L’expedient al Parlament
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </Fragment>
+      )
+    }
+
+    <section class="seccio" aria-labelledby="llei-titol">
+      <h2 class="titol-seccio" id="llei-titol">Com es fa una llei</h2>
+      <ComEsFaUnaLlei />
+    </section>
+  </main>
+</Pagina>
+
+<style>
+  .nota {
+    margin-top: 1rem;
+    max-width: 40rem;
+    color: var(--ink-2);
+  }
+
+  .peu {
+    margin-top: 1rem;
+    max-width: 44rem;
+  }
+
+  .normes {
+    margin-top: 1.75rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .normes .files {
+    margin-top: 0;
+  }
+
+  /* La fila és de FilaNorma, un altre component: cal :global perquè el selector hi arribi. */
+  .normes .files > :global(li:first-child) {
+    box-shadow: none;
+  }
+
+  .tipus {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    max-width: 40rem;
+    list-style: none;
+  }
+
+  .tipus li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.75rem;
+    color: var(--ink-2);
+  }
+
+  .tipus .quantes {
+    color: var(--color);
+    font-size: 1.5rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .tipus strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* El «Què vol dir…?» és d'un altre component: cal :global perquè el selector hi arribi. */
+  .seccio > :global(.explica) {
+    margin-top: 1.25rem;
+    max-width: 44rem;
+  }
+
+  .estats {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .estat {
+    border-radius: var(--r-m);
+    background: var(--tint, var(--bg-2));
+  }
+
+  .estat > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    padding: 0.625rem 1rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .estat > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .estat > summary::before {
+    content: '+';
+    flex: none;
+    width: 1rem;
+    color: var(--color, var(--ink));
+    font-weight: 650;
+    text-align: center;
+  }
+
+  .estat[open] > summary::before {
+    content: '–';
+  }
+
+  .quants {
+    margin-left: auto;
+    color: var(--ink-3);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .iniciatives {
+    display: grid;
+    gap: 0.875rem;
+    margin: 0;
+    padding: 0 1rem 1rem;
+    list-style: none;
+  }
+
+  .iniciatives a {
+    color: var(--ink);
+    font-size: 0.9375rem;
+  }
+
+  .motius {
+    margin: 0;
+    padding: 0 1rem 0.875rem;
+    color: var(--ink-3);
+    font-size: 0.875rem;
+  }
+
+  .detall {
+    display: block;
+    margin-top: 0.125rem;
+    color: var(--ink-3);
+    font-size: 0.875rem;
+  }
+
+  .grafics-serveis {
+    margin-top: 1.5rem;
+  }
+
+  .seccio > .entradeta {
+    margin-top: 0.875rem;
+  }
+
+  .ilps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ilp {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .estat-ilp {
+    align-self: flex-start;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    background: var(--bg-2);
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .estat-ilp.viva {
+    background: var(--tint);
+    color: var(--color);
+  }
+
+  .titol-ilp {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .temes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .temes li {
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--hair);
+    border-radius: var(--r-s);
+    color: var(--ink-3);
+    font-size: 0.8125rem;
+  }
+
+  .dates {
+    color: var(--ink-3);
+    font-size: 0.875rem;
+  }
+
+  .resum-ilp {
+    padding: 0 1rem;
+    border-radius: var(--r-m);
+    background: var(--bg-2);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  .resum-ilp[open] {
+    padding-bottom: 0.875rem;
+  }
+
+  .resum-ilp > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+    color: var(--color);
+    font-weight: 600;
+  }
+
+  .resum-ilp > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .resum-ilp .xebro {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--t-bloc) var(--ease-out);
+  }
+
+  .resum-ilp[open] > summary .xebro {
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  .nota-ia {
+    margin-top: 0.5rem;
+    color: var(--ink-3);
+    font-size: 0.8125rem;
+  }
+
+  .expedient {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: auto;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+</style>
