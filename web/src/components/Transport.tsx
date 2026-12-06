@@ -404,7 +404,7 @@ export default function Transport({
 }
 
 const ETIQUETES_FGC = ["Fora d'hora"];
-/** Un dia en què una línia no surt a cap foto: no hi ha trens, i no es dibuixa cap columna. */
+/** Un dia en què una línia no surt a cap foto: no se n'ha vist cap tren, i la columna queda buida. */
 const SENSE_TRENS_RODALIES: LiniaRodalies = {
   trens: 0,
   amb_retard_de_5_min_o_mes: 0,
@@ -669,7 +669,7 @@ function Evolucio(props: {
           Tots els mesos
         </label>
       </fieldset>
-      {props.llegenda && <LlegendaTrams />}
+      {props.llegenda && esDibuixa && <LlegendaTrams />}
       {!esDibuixa && (
         <p className="secundari sense-grafic">
           Pocs trens cada {perMesos ? 'mes' : 'dia'}: les xifres són a la taula.
@@ -746,10 +746,11 @@ function Evolucio(props: {
               {files.toReversed().map((f) => (
                 <tr key={f.clau}>
                   <th scope="row">{f.nom}</th>
+                  {/* Sense cap tren vist no hi ha xifres: no són zeros. */}
                   {f.parts.map((n, i) => (
-                    <td key={i}>{xifra(n)}</td>
+                    <td key={i}>{f.total === 0 ? '—' : xifra(n)}</td>
                   ))}
-                  <td>{xifra(f.total)}</td>
+                  <td>{f.total === 0 ? '—' : xifra(f.total)}</td>
                   <td>{f.total < POCS_TRENS ? '—' : f.percent}</td>
                   {f.fotos !== null && <td>{xifra(f.fotos)}</td>}
                 </tr>
