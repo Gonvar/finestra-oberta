@@ -78,7 +78,7 @@ npm run verifica-dades
 
 Cal el codi amb què es van generar, perquè un canvi posterior pot demanar les fonts d'una altra manera. També cal la versió de Node que diu `node` a cada grup de `procedencia.json`: l'ordre alfabètic dels grups, dels departaments i dels municipis depèn de la versió.
 
-**3. La font encara diu el mateix.** Executa `npm run dades -- /tmp/ara` pel teu compte i compara `/tmp/ara/govern.json`, `/tmp/ara/parlament.json`, `/tmp/ara/diputats.json`, `/tmp/ara/ajuntaments.json`, `/tmp/ara/municipis.json`, `/tmp/ara/eleccions-municipals.json`, `/tmp/ara/mapa-municipis.json`, `/tmp/ara/activitat.json`, `/tmp/ara/iniciatives.json`, `/tmp/ara/ajuts.json`, `/tmp/ara/pressupost.json`, `/tmp/ara/contractes.json`, `/tmp/ara/adjudicataris.json`, `/tmp/ara/oposicions.json`, `/tmp/ara/acords-govern.json`, `/tmp/ara/alts-carrecs.json`, `/tmp/ara/directius.json`, `/tmp/ara/personal-eventual.json`, `/tmp/ara/carrecs-transparencia.json`, `/tmp/ara/partits.json` i `/tmp/ara/colors-linies.json` amb els publicats. Si la composició ha canviat des de l'última actualització, la diferència ha de ser la d'aquest canvi. Aquesta comprovació també detecta unes dades antigues tornades a publicar, que passarien les dues primeres.
+**3. La font encara diu el mateix.** Executa `npm run dades -- /tmp/ara` pel teu compte i compara `/tmp/ara/govern.json`, `/tmp/ara/parlament.json`, `/tmp/ara/diputats.json`, `/tmp/ara/ajuntaments.json`, `/tmp/ara/municipis.json`, `/tmp/ara/eleccions-municipals.json`, `/tmp/ara/mapa-municipis.json`, `/tmp/ara/activitat.json`, `/tmp/ara/iniciatives.json`, `/tmp/ara/ajuts.json`, `/tmp/ara/concessions.json`, `/tmp/ara/pressupost.json`, `/tmp/ara/contractes.json`, `/tmp/ara/adjudicataris.json`, `/tmp/ara/oposicions.json`, `/tmp/ara/acords-govern.json`, `/tmp/ara/alts-carrecs.json`, `/tmp/ara/directius.json`, `/tmp/ara/personal-eventual.json`, `/tmp/ara/carrecs-transparencia.json`, `/tmp/ara/partits.json` i `/tmp/ara/colors-linies.json` amb els publicats. Si la composició ha canviat des de l'última actualització, la diferència ha de ser la d'aquest canvi. Aquesta comprovació també detecta unes dades antigues tornades a publicar, que passarien les dues primeres.
 
 ### Què no demostra
 
@@ -357,6 +357,21 @@ Les iniciatives legislatives de la legislatura en curs: les que poden acabar en 
   - Cada convocatòria ha de tenir codi RAISC, i un codi només pot sortir una vegada. L'import ha de ser un nombre.
 - **Cada dia canvia:** com que les convocatòries tanquen i n'obren de noves, `ajuts.json` canvia gairebé cada dia, i la branca `dades` té una actualització signada gairebé cada dia.
 - **Si falla:** com les altres fonts, se'n mantenen les dades anteriors. Si en canvia la forma, a més, s'obre una issue.
+
+## `concessions.json`
+
+- **Font:** les [concessions del RAISC](https://analisi.transparenciacatalunya.cat/d/s9xt-n979) (`s9xt-n979`), el Registre de subvencions i ajuts de Catalunya, del Departament d'Economia i Finances, a Dades obertes de Catalunya, amb la [llicència de dades obertes de la Generalitat](https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/). Recull les subvencions, els préstecs i els ajuts que concedeixen totes les administracions de Catalunya.
+- **Data:** `data_consulta` és el dia de la consulta, que és fins on arriben les concessions. `data_dades` és l'última actualització que declara el conjunt; la font hi té concessions de dies posteriors, i per això no serveix de límit.
+- **Contingut:** les concessions des de l'1 de gener fins al dia de la consulta, comptades i sumades per administració, organisme convocant i beneficiari. Cap concessió no es publica una per una.
+- **Beneficiaris:** la raó social tal com l'escriu la font, sense el NIF. La font no publica les persones físiques que no fan activitat econòmica, que surten totes juntes com a «Benef. no publicable». Les que sí que en fan (autònoms) hi surten amb el nom, com a la font.
+- **Com es llegeix:** l'any té milions de concessions i una sola consulta agrupada passa del temps límit de la font. Es demana mes a mes, la font suma cada mes i el codi suma els mesos, en cèntims perquè no quedin restes de coma flotant.
+- **Comprovacions:**
+  - Cada grup ha de tenir tantes concessions amb import com concessions: si no, la suma i el recompte serien de concessions diferents.
+  - Un grup repetit entre pàgines atura la tasca, perquè voldria dir que en falta un altre.
+  - Els imports han de tenir dos decimals com a molt.
+  - A partir del 15 de gener ha d'haver-hi alguna concessió de l'any.
+  - Les concessions amb una data posterior a la consulta, o sense data, es compten a `concessions_posteriors` i `concessions_sense_data`, perquè no desapareguin sense dir-ho.
+- **Si falla:** si no respon se'n mantenen les dades anteriors, i si en canvia la forma la tasca s'atura.
 
 ## `pressupost.json`
 
