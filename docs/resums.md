@@ -63,3 +63,13 @@ Cada ILP que ja té el text publicat té també un resum del que proposa, a `ilp
 - **On es desen:** [fonts/resums-ilp.json](../fonts/resums-ilp.json), en una pull request, amb la mateixa revisió d'un segon model.
 - **Què es comprova en publicar:** l'empremta, que és el SHA-256 de `JSON.stringify([model, instruccions, sha256 del PDF])`; un sol paràgraf; 120 paraules com a màxim; cap paraula en castellà, i cap paraula de `VALORACIONS` que no surti al títol de la ILP. El workflow no llegeix el PDF, només en compara l'empremta: si el Parlament el canvia, el resum ja no es publica.
 - **Camps de `ilp`:** `avis`, `model`, `instruccions`, `resums` (amb `expedient`, `font`, que és el PDF, `model`, `generat`, `empremta` i `text`) i `sense_resum` (amb `expedient` i `motiu`). Una ILP sense el text publicat surt a `sense_resum`.
+
+## Les descripcions de les lleis i els decrets llei
+
+Cada llei i cada decret llei de `normes` d'`activitat.json` té una descripció curta del que fa, a `normes` de `resums.json`. Es fan igual que els resums de les ILP, amb aquestes diferències:
+
+- **Què llegeix el model:** el títol i el text de la norma tal com es va publicar al DOGC, de la disposició original en XML (`/dof/cat/xml` de l'URI ELI, [`textOriginal`](../src/resums.ts)): el preàmbul i l'articulat, sense les etiquetes HTML. Si el text passa de 20.000 caràcters, només en llegeix els primers 20.000. La disposició original no canvia quan la norma es modifica.
+- **Instruccions:** `INSTRUCCIONS_NORMES` a [src/resums.ts](../src/resums.ts). Demanen que es digui què fa la norma sense repetir-ne el títol, que les raons del preàmbul s'hi atribueixin, que no es nomeni cap persona ni cap partit i 60 paraules com a màxim.
+- **On es desen:** [fonts/resums-normes.json](../fonts/resums-normes.json), en una pull request, amb la mateixa revisió d'un segon model.
+- **Què es comprova en publicar:** l'empremta, que és el SHA-256 de `JSON.stringify([model, instruccions, url, títol])`; un sol paràgraf; 60 paraules com a màxim; cap paraula en castellà, i cap paraula de `VALORACIONS` que no surti al títol de la norma. Una norma nova surt a `sense_resum` fins que se n'escriu la descripció.
+- **Camps de `normes`:** `avis`, `model`, `instruccions`, `resums` (amb `url`, que és l'URI ELI d'`activitat.json`, `font`, que és l'XML que ha llegit el model, `model`, `generat`, `empremta` i `text`) i `sense_resum` (amb `url` i `motiu`).
