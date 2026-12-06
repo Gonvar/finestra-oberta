@@ -35,7 +35,13 @@ import {
   type Resum,
 } from '../dades/transport.ts';
 
-type Historic = { rodalies: FilaCsv<LiniaRodalies>[]; fgc: FilaCsv<LiniaFgc>[] };
+type Historic = {
+  rodalies: FilaCsv<LiniaRodalies>[];
+  fgc: FilaCsv<LiniaFgc>[];
+  /** Quants dies té i quin és el primer, comptant tots dos operadors. */
+  dies: number;
+  primerDia: string;
+};
 type Estat =
   | { tipus: 'carregant' }
   | { tipus: 'error' }
@@ -61,6 +67,10 @@ const deTrens = (n: number) => `${de(n)} ${nomTrens(n)}`;
 const cancellats = (n: number) => `${xifra(n)} ${n === 1 ? 'cancel·lat' : 'cancel·lats'}`;
 const nomAvisos = (n: number) => (n === 1 ? '1 avís' : `${xifra(n)} avisos`);
 
+/** Les línies de l'última foto, en el mateix ordre que les dels dies. */
+const liniesAra = <T,>(linies: Record<string, T>) =>
+  Object.entries(linies).sort(([a], [b]) => ordreLinies(a, b));
+
 async function llegeix(fitxer: string) {
   const r = await fetch(`${HISTORIC}/${fitxer}`, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`${fitxer}: ${r.status}`);
@@ -84,13 +94,21 @@ export default function Transport({
       llegeix('rodalies.csv').then((r) => r.text()),
       llegeix('fgc.csv').then((r) => r.text()),
     ])
-      .then(([resum, rodalies, fgc]) =>
+      .then(([resum, rodalies, fgc]) => {
+        const historic = {
+          rodalies: llegeixCsv<LiniaRodalies>(rodalies),
+          fgc: llegeixCsv<LiniaFgc>(fgc),
+        };
+        const dies = [...new Set([...historic.rodalies, ...historic.fgc].map((f) => f.dia))].sort();
+        const [primerDia] = dies;
+        // El resum sempre té algun dia: uns CSV sense cap fila són uns fitxers trencats.
+        if (primerDia === undefined) throw new Error("L'històric no té cap dia");
         setEstat({
           tipus: 'llest',
           resum,
-          historic: { rodalies: llegeixCsv(rodalies), fgc: llegeixCsv(fgc) },
-        }),
-      )
+          historic: { ...historic, dies: dies.length, primerDia },
+        });
+      })
       .catch(() => setEstat({ tipus: 'error' }));
   }, []);
 
@@ -148,41 +166,35 @@ export default function Transport({
   const avisos = ara.avisos_rodalies.avisos;
   const liniesRodalies =
     periode === 'ara'
-      ? Object.entries(ara.rodalies.linies)
+      ? liniesAra(ara.rodalies.linies)
       : sumaLinies<LiniaRodalies>(dies, 'rodalies');
   const liniesFgc =
     periode === 'ara'
       ? 'linies' in ara.fgc
-        ? Object.entries(ara.fgc.linies)
+        ? liniesAra(ara.fgc.linies)
         : []
       : sumaLinies<LiniaFgc>(dies, 'fgc');
 
-  const puntRodalies = (l: LiniaRodalies) => ({
-    parts: tramsRetard(l),
-    total: l.trens,
-    altres: [l.amb_retard_de_15_min_o_mes, l.amb_retard_de_30_min_o_mes],
-  });
-  const puntFgc = (l: LiniaFgc) => ({ parts: [l.fora_d_hora], total: l.trens, altres: [] });
+  const puntRodalies = (l: LiniaRodalies) => ({ parts: tramsRetard(l), total: l.trens });
+  const puntFgc = (l: LiniaFgc) => ({ parts: [l.fora_d_hora], total: l.trens });
   /** L'evolució de totes les línies (`linia` és null) o d'una de sola, per dies i per mesos. */
   const evolucio = <T extends Record<string, number>>(
     deDia: (d: Dia) => Record<string, T>,
     files: FilaCsv<T>[],
     linia: string | null,
-    punt: (l: T) => { parts: number[]; total: number; altres: number[] },
+    buit: T,
+    punt: (l: T) => { parts: number[]; total: number },
   ) => ({
-    // Un dia sense cap tren de la línia (o de l'operador) no té columna.
-    dies: trentaDies.flatMap((d) => {
+    // Cada dia té la seva columna, encara que la línia no hi tingui cap tren: l'eix és un calendari.
+    dies: trentaDies.map((d) => {
       const linies = Object.entries(deDia(d)).filter(([l]) => linia === null || l === linia);
-      if (linies.length === 0) return [];
-      return [
-        {
-          clau: d.dia,
-          nom: nomDia(d.dia),
-          curt: nomDiaCurt(d.dia),
-          fotos: d.fotos,
-          ...punt(totals(linies)),
-        },
-      ];
+      return {
+        clau: d.dia,
+        nom: nomDia(d.dia),
+        curt: nomDiaCurt(d.dia),
+        fotos: d.fotos,
+        ...punt(linies.length === 0 ? buit : totals(linies)),
+      };
     }),
     mesos: perMesos(files, linia).map((m) => ({
       clau: m.mes,
@@ -194,11 +206,9 @@ export default function Transport({
     fins,
   });
   const evolucioRodalies = (linia: string | null) =>
-    evolucio((d) => d.rodalies, historic.rodalies, linia, puntRodalies);
+    evolucio((d) => d.rodalies, historic.rodalies, linia, SENSE_TRENS_RODALIES, puntRodalies);
   const evolucioFgc = (linia: string | null) =>
-    evolucio((d) => d.fgc, historic.fgc, linia, puntFgc);
-  const totsElsDies = new Set([...historic.rodalies, ...historic.fgc].map((f) => f.dia));
-  const primerDia = [...totsElsDies].sort()[0] as string;
+    evolucio((d) => d.fgc, historic.fgc, linia, SENSE_TRENS_FGC, puntFgc);
 
   return (
     <div className="transport">
@@ -269,58 +279,50 @@ export default function Transport({
               : `Uns altres ${xifra(rod.cancellats)} trens estaven cancel·lats.`}
           {rod.sense_retard_publicat > 0 &&
             ` ${majuscula(deTrens(rod.sense_retard_publicat))} més, Renfe no en publicava el retard.`}
-          {avisos.length > 0 &&
-            ` Renfe tenia ${nomAvisos(avisos.length)} ${avisos.length === 1 ? 'vigent' : 'vigents'}: obre una línia per llegir-los.`}
+          {avisos.length === 0 && ' Renfe no tenia cap avís vigent.'}
         </p>
+        <AvisosRodalies avisos={avisos} distintius={colors.rodalies} />
         <h3 className="titol-bloc">Trens amb 5 minuts o més de retard, per línia</h3>
         <SelectorPeriode {...selector} />
-        <ul className="llegenda-trams">
-          {NOMS_TRAMS.map((nom, i) => (
-            <li key={nom}>
-              <span className={`mostra tram-${i + 1}`} aria-hidden="true" />
-              {nom}
-            </li>
-          ))}
-        </ul>
+        <LlegendaTrams />
         <Linies
           distintius={colors.rodalies}
-          linies={liniesRodalies.map(([linia, l]) => {
-            const seus = avisos.filter((a) => a.linies.includes(linia));
-            return {
-              linia,
-              parts: tramsRetard(l),
-              total: l.trens,
-              nota: [
-                l.cancellats && cancellats(l.cancellats),
-                l.sense_retard_publicat && `${xifra(l.sense_retard_publicat)} sense dada`,
-                seus.length && nomAvisos(seus.length),
-              ]
-                .filter(Boolean)
-                .join(' · '),
-              detall: () => (
-                <>
-                  <dl className="trams-linia">
-                    {NOMS_TRAMS.map((nom, i) => (
-                      <div key={nom}>
-                        <dt>{nom}</dt>
-                        <dd>{deTrensCurt(tramsRetard(l)[i] as number)}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <AvisosRodalies avisos={seus} />
-                  <Evolucio
-                    titol={`La ${linia}`}
-                    etiquetes={ETIQUETES_RODALIES}
-                    {...evolucioRodalies(linia)}
-                  />
-                </>
-              ),
-            };
-          })}
+          linies={liniesRodalies.map(([linia, l]) => ({
+            linia,
+            parts: tramsRetard(l),
+            total: l.trens,
+            nota: [
+              l.cancellats && cancellats(l.cancellats),
+              l.sense_retard_publicat && `${xifra(l.sense_retard_publicat)} sense dada`,
+            ]
+              .filter(Boolean)
+              .join(' · '),
+            detall: () => (
+              <>
+                <dl className="trams-linia">
+                  {NOMS_TRAMS.map((nom, i) => (
+                    <div key={nom}>
+                      <dt>
+                        <span className={`mostra tram-${i + 1}`} aria-hidden="true" />
+                        {nom}
+                      </dt>
+                      <dd>{deTrensCurt(tramsRetard(l)[i] as number)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <Evolucio
+                  titol={`La ${linia}`}
+                  etiquetes={NOMS_TRAMS}
+                  {...evolucioRodalies(linia)}
+                />
+              </>
+            ),
+          }))}
         />
         <Evolucio
           titol="Totes les línies"
-          etiquetes={ETIQUETES_RODALIES}
+          etiquetes={NOMS_TRAMS}
+          llegenda
           {...evolucioRodalies(null)}
         />
       </section>
@@ -375,18 +377,18 @@ export default function Transport({
           Tot l'històric
         </h2>
         <p className="que-llarg">
-          Hi ha {xifra(totsElsDies.size)} dies, des del {nomDiaAny(primerDia)}. Cada foto es desa
-          amb la còpia del que van respondre els operadors, i no se n'esborra cap.
+          Hi ha {xifra(historic.dies)} dies, des del {nomDiaAny(historic.primerDia)}. Cada foto es
+          desa amb la còpia del que van respondre els operadors.
         </p>
         <ul className="baixades">
           <li>
             <a className="boto secundari-boto" href={`${HISTORIC}/rodalies.csv`}>
-              Baixa Rodalies, dia a dia (CSV)
+              Baixa el full de càlcul de Rodalies (CSV)
             </a>
           </li>
           <li>
             <a className="boto secundari-boto" href={`${HISTORIC}/fgc.csv`}>
-              Baixa FGC, dia a dia (CSV)
+              Baixa el full de càlcul d'FGC (CSV)
             </a>
           </li>
         </ul>
@@ -401,8 +403,17 @@ export default function Transport({
   );
 }
 
-const ETIQUETES_RODALIES = ['5 min o més', '15 min o més', '30 min o més'];
 const ETIQUETES_FGC = ["Fora d'hora"];
+/** Un dia en què una línia no surt a cap foto: no hi ha trens, i no es dibuixa cap columna. */
+const SENSE_TRENS_RODALIES: LiniaRodalies = {
+  trens: 0,
+  amb_retard_de_5_min_o_mes: 0,
+  amb_retard_de_15_min_o_mes: 0,
+  amb_retard_de_30_min_o_mes: 0,
+  sense_retard_publicat: 0,
+  cancellats: 0,
+};
+const SENSE_TRENS_FGC: LiniaFgc = { trens: 0, fora_d_hora: 0, sense_dada: 0 };
 
 /** «12 trens», «1 tren». */
 const deTrensCurt = (n: number) => `${xifra(n)} ${nomTrens(n)}`;
@@ -544,22 +555,64 @@ function desDe(iso: string) {
   return moment.startsWith('el ') ? `Des del ${moment.slice(3)}` : `Des de ${moment}`;
 }
 
-/** Els avisos vigents d'una línia de Rodalies, amb el text de Renfe tal com és. */
-function AvisosRodalies({ avisos }: { avisos: AvisRodalies[] }) {
+/**
+ * Els avisos de Renfe de l'última foto, cadascun un sol cop, amb les línies que diu Renfe i el text
+ * tal com arriba. No van dins de cada línia: són d'ara, i les files poden ser de 7 o de 30 dies.
+ */
+function AvisosRodalies({
+  avisos,
+  distintius,
+}: {
+  avisos: AvisRodalies[];
+  distintius: Distintius;
+}) {
   if (avisos.length === 0) return null;
   return (
-    <div className="avisos-linia">
-      <h4>{avisos.length === 1 ? 'Avís vigent de Renfe' : 'Avisos vigents de Renfe'}</h4>
+    <details className="avisos-renfe">
+      <summary>
+        {nomAvisos(avisos.length)} {avisos.length === 1 ? 'vigent' : 'vigents'} de Renfe
+      </summary>
       <ul>
         {avisos.map((a) => (
-          // Renfe sol donar el text en castellà i després en català: es mostra l'últim.
           <li key={a.id}>
-            {a.textos.at(-1)}
-            {a.inici && <span className="secundari"> {desDe(a.inici)}.</span>}
+            <span className="linies-avis">
+              <span className="visualment-amagat">Línies: </span>
+              {a.linies.map((linia) => {
+                const color = distintius[linia];
+                return (
+                  <span
+                    key={linia}
+                    className={color ? 'codi-linia amb-color' : 'codi-linia'}
+                    style={color && { background: color.fons, color: color.text }}
+                  >
+                    {linia}
+                  </span>
+                );
+              })}
+            </span>
+            {/* Renfe sol donar el text en castellà i després en català: es mostra l'últim. */}
+            <p>
+              {a.textos.at(-1)}
+              {a.inici && <span className="secundari"> {desDe(a.inici)}.</span>}
+            </p>
           </li>
         ))}
       </ul>
-    </div>
+    </details>
+  );
+}
+
+/** Quin to és cada tram de retard. */
+function LlegendaTrams() {
+  return (
+    <ul className="llegenda-trams">
+      {NOMS_TRAMS.map((nom, i) => (
+        <li key={nom}>
+          <span className={`mostra tram-${i + 1}`} aria-hidden="true" />
+          {nom}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -572,17 +625,17 @@ type Punt = {
   fotos: number | null;
   parts: number[];
   total: number;
-  /** Les altres columnes de la taula, després de la suma de `parts`. */
-  altres: number[];
 };
 
 /**
  * Com ha anat cada dia dels últims 30 o cada mes de tot l'històric, en columnes, amb la taula de les
- * mateixes xifres. `etiquetes` són els títols de les columnes de la taula: la suma de `parts` i `altres`.
+ * mateixes xifres. `etiquetes` són els noms de les `parts`, per a les columnes de la taula.
  */
 function Evolucio(props: {
   titol: string;
-  etiquetes: string[];
+  etiquetes: readonly string[];
+  /** Amb més d'una part, la llegenda dels tons, si no és ja al costat. */
+  llegenda?: boolean;
   dies: Punt[];
   mesos: Punt[];
   fins: string;
@@ -596,6 +649,10 @@ function Evolucio(props: {
   });
   // Amb poques columnes hi cap el nom de cada una; amb moltes, només el de la primera i el de l'última.
   const totes = files.length <= 8;
+  const primer = files[0] as (typeof files)[number];
+  const ultim = files.at(-1) as (typeof files)[number];
+  // Si cap dia (o cap mes) arriba als trens que calen per dir un percentatge, no hi ha res a dibuixar.
+  const esDibuixa = files.some((f) => f.total >= POCS_TRENS);
   return (
     <figure className="columnes">
       <figcaption className="titol-bloc">
@@ -612,7 +669,19 @@ function Evolucio(props: {
           Tots els mesos
         </label>
       </fieldset>
-      <div className="marc-grafic" aria-hidden="true" ref={apareix} data-apareix>
+      {props.llegenda && <LlegendaTrams />}
+      {!esDibuixa && (
+        <p className="secundari sense-grafic">
+          Pocs trens cada {perMesos ? 'mes' : 'dia'}: les xifres són a la taula.
+        </p>
+      )}
+      <div
+        className="marc-grafic"
+        aria-hidden="true"
+        hidden={!esDibuixa}
+        ref={apareix}
+        data-apareix
+      >
         <div className="grafic">
           <span className="referencia" style={{ bottom: '50%' }}>
             <span>50&nbsp;%</span>
@@ -651,8 +720,8 @@ function Evolucio(props: {
           </p>
         ) : (
           <p className="secundari eix-dates">
-            <span>{files[0]?.curt}</span>
-            <span>{props.fins}</span>
+            <span>{primer.curt}</span>
+            <span>{perMesos ? ultim.curt : props.fins}</span>
           </p>
         )}
       </div>
@@ -669,7 +738,7 @@ function Evolucio(props: {
                   </th>
                 ))}
                 <th scope="col">Trens</th>
-                <th scope="col">Part</th>
+                <th scope="col">Percentatge</th>
                 {!perMesos && <th scope="col">Fotos</th>}
               </tr>
             </thead>
@@ -677,8 +746,7 @@ function Evolucio(props: {
               {files.toReversed().map((f) => (
                 <tr key={f.clau}>
                   <th scope="row">{f.nom}</th>
-                  <td>{xifra(f.part)}</td>
-                  {f.altres.map((n, i) => (
+                  {f.parts.map((n, i) => (
                     <td key={i}>{xifra(n)}</td>
                   ))}
                   <td>{xifra(f.total)}</td>

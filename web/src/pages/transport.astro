@@ -31,9 +31,9 @@ const distintius = (colors: Record<string, string> | undefined) =>
         <div>
           <dt>Una foto cada 10 minuts</dt>
           <dd>
-            Cada 10 minuts llegim quins trens circulen i com van, tal com ho publiquen Renfe i FGC. Un tren
-            compta un sol cop per dia, encara que surti a moltes fotos. Els primers dies la foto era cada mitja
-            hora, i s'hi veuen menys trens i menys retards: les xifres de cada dia diuen quantes fotos té.
+            Llegim quins trens circulen i com van, tal com ho publiquen Renfe i FGC. Un tren compta un sol cop
+            per dia, encara que surti a moltes fotos. Els primers dies la foto era cada mitja hora, i s'hi veuen
+            menys trens i menys retards: les xifres de cada dia diuen quantes fotos té.
           </dd>
         </div>
         <div>
@@ -134,7 +134,7 @@ const distintius = (colors: Record<string, string> | undefined) =>
   /* Els tres trams de retard de Rodalies són tres tons del color de la secció: com més fosc, més
      retard. El text els diu igualment, al detall de cada línia i a la taula. */
   .transport {
-    --tram-1: color-mix(in srgb, var(--ciu) 65%, var(--surface));
+    --tram-1: color-mix(in srgb, var(--ciu) 72%, var(--surface));
     --tram-2: var(--ciu);
     --tram-3: color-mix(in srgb, var(--ciu) 30%, var(--ink));
   }
@@ -408,7 +408,13 @@ const distintius = (colors: Record<string, string> | undefined) =>
   }
 
   .transport .trams-linia dt {
+    display: inline-flex;
+    align-items: center;
     color: var(--ink-2);
+  }
+
+  .transport .trams-linia .mostra {
+    margin-right: 0.5rem;
   }
 
   .transport .trams-linia dt::after {
@@ -421,26 +427,43 @@ const distintius = (colors: Record<string, string> | undefined) =>
     font-variant-numeric: tabular-nums;
   }
 
-  .transport .avisos-linia {
-    margin-top: 1.25rem;
-    max-width: 44rem;
+  /* Els avisos de Renfe, plegats: el resum diu quants n'hi ha, i a dins cada avís porta les seves línies. */
+  .transport .avisos-renfe {
+    margin-top: 1.5rem;
+    max-width: 48rem;
+    border-radius: var(--r-m);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
   }
 
-  .transport .avisos-linia h4 {
+  .transport .avisos-renfe > summary {
+    padding: 0.625rem 1rem;
+    font-weight: 500;
+  }
+
+  .transport .avisos-renfe > ul {
+    list-style: none;
+    display: grid;
+    gap: 1.25rem;
     margin: 0;
-    font-size: 0.9375rem;
-    font-weight: 600;
-  }
-
-  .transport .avisos-linia ul {
-    margin: 0.5rem 0 0;
-    padding-left: 1.125rem;
+    padding: 0.25rem 1rem 1.25rem;
     font-size: 0.9375rem;
     color: var(--ink-2);
   }
 
-  .transport .avisos-linia li + li {
-    margin-top: 0.5rem;
+  .transport .linies-avis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .transport .linies-avis .codi-linia {
+    min-width: 0;
+    font-size: 0.8125rem;
+  }
+
+  .transport .avisos-renfe p {
+    margin: 0.5rem 0 0;
   }
 
   .transport .codi-linia {
@@ -508,6 +531,10 @@ const distintius = (colors: Record<string, string> | undefined) =>
 
   .transport .columnes > .periode {
     display: inline-flex;
+    margin-top: 1rem;
+  }
+
+  .transport .sense-grafic {
     margin-top: 1rem;
   }
 
