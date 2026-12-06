@@ -1,8 +1,8 @@
 // La part de la pàgina del transport que surt de l'històric. Es llegeix al navegador perquè
-// s'actualitza cada mitja hora i la web només es compila un cop al dia.
+// s'actualitza cada 10 minuts i la web només es compila un cop al dia.
 // Cada operador té la seva secció: Rodalies i FGC no fan servir el mateix criteri i no s'han de
 // llegir com si es poguessin comparar.
-import { useEffect, useId, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
 import { interval } from '../dades/agenda.ts';
 import {
   ambArticle,
@@ -10,28 +10,44 @@ import {
   de,
   HISTORIC,
   horaDe,
+  llegeixCsv,
   momentDe,
   nomDia,
+  nomDiaAny,
   nomDiaCurt,
+  nomMes,
+  nomMesCurt,
+  NOMS_TRAMS,
+  ordreLinies,
   percentatge,
+  perMesos,
   POCS_TRENS,
   sumaLinies,
   totals,
+  tramsRetard,
   ultimsDies,
   xifra,
+  type AvisRodalies,
   type Dia,
+  type FilaCsv,
   type LiniaFgc,
   type LiniaRodalies,
   type Resum,
 } from '../dades/transport.ts';
 
-type Estat = { tipus: 'carregant' } | { tipus: 'error' } | { tipus: 'llest'; resum: Resum };
-type Dies = 1 | 7 | 30;
+type Historic = { rodalies: FilaCsv<LiniaRodalies>[]; fgc: FilaCsv<LiniaFgc>[] };
+type Estat =
+  | { tipus: 'carregant' }
+  | { tipus: 'error' }
+  | { tipus: 'llest'; resum: Resum; historic: Historic };
+/** «ara» és l'última foto; un nombre, els últims dies amb fotos. */
+type Periode = 'ara' | 1 | 7 | 30;
 
-const PERIODES: { dies: Dies; nom: string }[] = [
-  { dies: 1, nom: '1 dia' },
-  { dies: 7, nom: '7 dies' },
-  { dies: 30, nom: '30 dies' },
+const PERIODES: { periode: Periode; nom: string }[] = [
+  { periode: 'ara', nom: 'Ara' },
+  { periode: 1, nom: '1 dia' },
+  { periode: 7, nom: '7 dies' },
+  { periode: 30, nom: '30 dies' },
 ];
 
 /** «Avui» només si el dia més recent és avui: si el workflow s'ha aturat, és un altre dia. */
@@ -43,6 +59,13 @@ const nomTrens = (n: number) => (n === 1 ? 'tren' : 'trens');
 /** «de 131 trens», «d’1 tren». */
 const deTrens = (n: number) => `${de(n)} ${nomTrens(n)}`;
 const cancellats = (n: number) => `${xifra(n)} ${n === 1 ? 'cancel·lat' : 'cancel·lats'}`;
+const nomAvisos = (n: number) => (n === 1 ? '1 avís' : `${xifra(n)} avisos`);
+
+async function llegeix(fitxer: string) {
+  const r = await fetch(`${HISTORIC}/${fitxer}`, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`${fitxer}: ${r.status}`);
+  return r;
+}
 
 /** El color oficial d'una línia i el text que s'hi llegeix, per codi de línia. */
 type Distintius = Record<string, { fons: string; text: string }>;
@@ -53,15 +76,21 @@ export default function Transport({
   colors: { rodalies: Distintius; fgc: Distintius };
 }) {
   const [estat, setEstat] = useState<Estat>({ tipus: 'carregant' });
-  const [dies, setDies] = useState<Dies>(7);
+  const [periode, setPeriode] = useState<Periode>(7);
 
   useEffect(() => {
-    fetch(`${HISTORIC}/resum.json`, { cache: 'no-cache' })
-      .then((r) => {
-        if (!r.ok) throw new Error(String(r.status));
-        return r.json() as Promise<Resum>;
-      })
-      .then((resum) => setEstat({ tipus: 'llest', resum }))
+    Promise.all([
+      llegeix('resum.json').then((r) => r.json() as Promise<Resum>),
+      llegeix('rodalies.csv').then((r) => r.text()),
+      llegeix('fgc.csv').then((r) => r.text()),
+    ])
+      .then(([resum, rodalies, fgc]) =>
+        setEstat({
+          tipus: 'llest',
+          resum,
+          historic: { rodalies: llegeixCsv(rodalies), fgc: llegeixCsv(fgc) },
+        }),
+      )
       .catch(() => setEstat({ tipus: 'error' }));
   }, []);
 
@@ -97,12 +126,79 @@ export default function Transport({
     );
 
   const { ara } = estat.resum;
-  const periode = estat.resum.dies.slice(0, dies);
+  const { historic } = estat;
+  const dies = periode === 'ara' ? [] : estat.resum.dies.slice(0, periode);
   const trentaDies = ultimsDies(estat.resum.dies, 30);
+  const darrer = trentaDies.at(-1) as Dia;
+  const fins = `${elDia(darrer.dia)}, fins a les ${horaDe(darrer.darrera)}`;
   const rod = totals(Object.entries(ara.rodalies.linies));
   const fgc = 'linies' in ara.fgc ? totals(Object.entries(ara.fgc.linies)) : null;
-  const selector = { dies, setDies, periode };
   const quan = `${elDia(avui(new Date(ara.consultat)))} a les ${horaDe(ara.consultat)}`;
+  const selector = {
+    periode,
+    setPeriode,
+    nota:
+      periode === 'ara'
+        ? `${quan}.`
+        : dies.length === 1
+          ? `${fins}.`
+          : `${interval((dies.at(-1) as Dia).dia, darrer.dia)}, fins a les ${horaDe(darrer.darrera)}.`,
+  };
+
+  const avisos = ara.avisos_rodalies.avisos;
+  const liniesRodalies =
+    periode === 'ara'
+      ? Object.entries(ara.rodalies.linies)
+      : sumaLinies<LiniaRodalies>(dies, 'rodalies');
+  const liniesFgc =
+    periode === 'ara'
+      ? 'linies' in ara.fgc
+        ? Object.entries(ara.fgc.linies)
+        : []
+      : sumaLinies<LiniaFgc>(dies, 'fgc');
+
+  const puntRodalies = (l: LiniaRodalies) => ({
+    parts: tramsRetard(l),
+    total: l.trens,
+    altres: [l.amb_retard_de_15_min_o_mes, l.amb_retard_de_30_min_o_mes],
+  });
+  const puntFgc = (l: LiniaFgc) => ({ parts: [l.fora_d_hora], total: l.trens, altres: [] });
+  /** L'evolució de totes les línies (`linia` és null) o d'una de sola, per dies i per mesos. */
+  const evolucio = <T extends Record<string, number>>(
+    deDia: (d: Dia) => Record<string, T>,
+    files: FilaCsv<T>[],
+    linia: string | null,
+    punt: (l: T) => { parts: number[]; total: number; altres: number[] },
+  ) => ({
+    // Un dia sense cap tren de la línia (o de l'operador) no té columna.
+    dies: trentaDies.flatMap((d) => {
+      const linies = Object.entries(deDia(d)).filter(([l]) => linia === null || l === linia);
+      if (linies.length === 0) return [];
+      return [
+        {
+          clau: d.dia,
+          nom: nomDia(d.dia),
+          curt: nomDiaCurt(d.dia),
+          fotos: d.fotos,
+          ...punt(totals(linies)),
+        },
+      ];
+    }),
+    mesos: perMesos(files, linia).map((m) => ({
+      clau: m.mes,
+      nom: `${nomMes(m.mes)} (${m.dies === 1 ? '1 dia' : `${m.dies} dies`})`,
+      curt: nomMesCurt(m.mes),
+      fotos: null,
+      ...punt(m.xifres),
+    })),
+    fins,
+  });
+  const evolucioRodalies = (linia: string | null) =>
+    evolucio((d) => d.rodalies, historic.rodalies, linia, puntRodalies);
+  const evolucioFgc = (linia: string | null) =>
+    evolucio((d) => d.fgc, historic.fgc, linia, puntFgc);
+  const totsElsDies = new Set([...historic.rodalies, ...historic.fgc].map((f) => f.dia));
+  const primerDia = [...totsElsDies].sort()[0] as string;
 
   return (
     <div className="transport">
@@ -173,31 +269,59 @@ export default function Transport({
               : `Uns altres ${xifra(rod.cancellats)} trens estaven cancel·lats.`}
           {rod.sense_retard_publicat > 0 &&
             ` ${majuscula(deTrens(rod.sense_retard_publicat))} més, Renfe no en publicava el retard.`}
+          {avisos.length > 0 &&
+            ` Renfe tenia ${nomAvisos(avisos.length)} ${avisos.length === 1 ? 'vigent' : 'vigents'}: obre una línia per llegir-los.`}
         </p>
         <h3 className="titol-bloc">Trens amb 5 minuts o més de retard, per línia</h3>
-        <Periode {...selector} />
+        <SelectorPeriode {...selector} />
+        <ul className="llegenda-trams">
+          {NOMS_TRAMS.map((nom, i) => (
+            <li key={nom}>
+              <span className={`mostra tram-${i + 1}`} aria-hidden="true" />
+              {nom}
+            </li>
+          ))}
+        </ul>
         <Linies
           distintius={colors.rodalies}
-          linies={sumaLinies<LiniaRodalies>(periode, 'rodalies').map(([linia, l]) => ({
-            linia,
-            part: l.amb_retard_de_5_min_o_mes,
-            total: l.trens,
-            nota: [
-              l.cancellats && cancellats(l.cancellats),
-              l.sense_retard_publicat && `${xifra(l.sense_retard_publicat)} sense dada`,
-            ]
-              .filter(Boolean)
-              .join(' · '),
-          }))}
+          linies={liniesRodalies.map(([linia, l]) => {
+            const seus = avisos.filter((a) => a.linies.includes(linia));
+            return {
+              linia,
+              parts: tramsRetard(l),
+              total: l.trens,
+              nota: [
+                l.cancellats && cancellats(l.cancellats),
+                l.sense_retard_publicat && `${xifra(l.sense_retard_publicat)} sense dada`,
+                seus.length && nomAvisos(seus.length),
+              ]
+                .filter(Boolean)
+                .join(' · '),
+              detall: () => (
+                <>
+                  <dl className="trams-linia">
+                    {NOMS_TRAMS.map((nom, i) => (
+                      <div key={nom}>
+                        <dt>{nom}</dt>
+                        <dd>{deTrensCurt(tramsRetard(l)[i] as number)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <AvisosRodalies avisos={seus} />
+                  <Evolucio
+                    titol={`La ${linia}`}
+                    etiquetes={ETIQUETES_RODALIES}
+                    {...evolucioRodalies(linia)}
+                  />
+                </>
+              ),
+            };
+          })}
         />
-        <Columnes
-          titol="Dia a dia"
-          etiqueta="Amb 5 min o més"
-          dies={trentaDies}
-          xifra={(d) => {
-            const t = totals(Object.entries(d.rodalies));
-            return [t.amb_retard_de_5_min_o_mes, t.trens];
-          }}
+        <Evolucio
+          titol="Totes les línies"
+          etiquetes={ETIQUETES_RODALIES}
+          {...evolucioRodalies(null)}
         />
       </section>
 
@@ -217,25 +341,20 @@ export default function Transport({
           </p>
         )}
         <h3 className="titol-bloc">Trens que no han anat en hora, per línia</h3>
-        <Periode {...selector} />
+        <SelectorPeriode {...selector} />
         <Linies
           distintius={colors.fgc}
-          linies={sumaLinies<LiniaFgc>(periode, 'fgc').map(([linia, l]) => ({
+          linies={liniesFgc.map(([linia, l]) => ({
             linia,
-            part: l.fora_d_hora,
+            parts: [l.fora_d_hora],
             total: l.trens,
             nota: l.sense_dada ? `${xifra(l.sense_dada)} sense dada` : '',
+            detall: () => (
+              <Evolucio titol={`La ${linia}`} etiquetes={ETIQUETES_FGC} {...evolucioFgc(linia)} />
+            ),
           }))}
         />
-        <Columnes
-          titol="Dia a dia"
-          etiqueta="Fora d'hora"
-          dies={trentaDies}
-          xifra={(d) => {
-            const t = totals(Object.entries(d.fgc));
-            return [t.fora_d_hora, t.trens];
-          }}
-        />
+        <Evolucio titol="Totes les línies" etiquetes={ETIQUETES_FGC} {...evolucioFgc(null)} />
       </section>
 
       <section className="seccio" aria-labelledby="tmb-titol">
@@ -250,9 +369,43 @@ export default function Transport({
         </p>
         <AvisosMetro avisos={ara.tmb.metro} />
       </section>
+
+      <section className="seccio" aria-labelledby="historic-titol">
+        <h2 className="titol-seccio" id="historic-titol">
+          Tot l'històric
+        </h2>
+        <p className="que-llarg">
+          Hi ha {xifra(totsElsDies.size)} dies, des del {nomDiaAny(primerDia)}. Cada foto es desa
+          amb la còpia del que van respondre els operadors, i no se n'esborra cap.
+        </p>
+        <ul className="baixades">
+          <li>
+            <a className="boto secundari-boto" href={`${HISTORIC}/rodalies.csv`}>
+              Baixa Rodalies, dia a dia (CSV)
+            </a>
+          </li>
+          <li>
+            <a className="boto secundari-boto" href={`${HISTORIC}/fgc.csv`}>
+              Baixa FGC, dia a dia (CSV)
+            </a>
+          </li>
+        </ul>
+        <p className="secundari comprova">
+          <a href="https://github.com/Gonvar/finestra-oberta/blob/main/docs/transport.md#històric-i-pàgina-com-van-els-trens">
+            On són les fotos i com comprovar que les xifres no s'han tocat
+          </a>
+          .
+        </p>
+      </section>
     </div>
   );
 }
+
+const ETIQUETES_RODALIES = ['5 min o més', '15 min o més', '30 min o més'];
+const ETIQUETES_FGC = ["Fora d'hora"];
+
+/** «12 trens», «1 tren». */
+const deTrensCurt = (n: number) => `${xifra(n)} ${nomTrens(n)}`;
 
 /** La part sobre el total, com a barra. És un complement de la xifra, que ja es llegeix al costat. */
 function Proporcio({ part, total }: { part: number; total: number }) {
@@ -283,129 +436,254 @@ function apareix(el: HTMLElement | null): void | (() => void) {
   return () => observa.disconnect();
 }
 
-function Periode(props: { dies: Dies; setDies: (d: Dies) => void; periode: Dia[] }) {
+function SelectorPeriode(props: {
+  periode: Periode;
+  setPeriode: (p: Periode) => void;
+  nota: string;
+}) {
   const nom = useId();
-  const primer = props.periode.at(-1);
-  const darrer = props.periode[0];
   return (
     <div className="periode-fila">
       <fieldset className="periode">
         <legend className="visualment-amagat">Període</legend>
         {PERIODES.map((p) => (
-          <label key={p.dies}>
+          <label key={p.periode}>
             <input
               type="radio"
               name={nom}
-              checked={props.dies === p.dies}
-              onChange={() => props.setDies(p.dies)}
+              checked={props.periode === p.periode}
+              onChange={() => props.setPeriode(p.periode)}
             />
             {p.nom}
           </label>
         ))}
       </fieldset>
-      {primer && darrer && (
-        <p className="secundari">
-          {primer === darrer
-            ? `${elDia(primer.dia)}, fins a les ${horaDe(primer.darrera)}.`
-            : `${interval(primer.dia, darrer.dia)}, fins a les ${horaDe(darrer.darrera)}.`}
-        </p>
-      )}
+      <p className="secundari">{props.nota}</p>
     </div>
   );
 }
 
-type Fila = { linia: string; part: number; total: number; nota: string };
+/** `parts` són els trossos de la barra, que no se solapen: sumats, són els trens amb retard. */
+type Fila = {
+  linia: string;
+  parts: number[];
+  total: number;
+  nota: string;
+  /** El que s'ensenya en obrir la fila. Es calcula llavors, no per a totes les línies alhora. */
+  detall: () => ReactNode;
+};
 
-/** Una fila per línia: el codi, la barra i la xifra. Amb pocs trens, només la xifra. */
+/** La barra d'una proporció. Amb més d'una part, cada una va amb el to del seu tram. */
+function Barra({ parts, total }: { parts: number[]; total: number }) {
+  return (
+    <span className={parts.length > 1 ? 'barra trams c-ciu' : 'barra c-ciu'} aria-hidden="true">
+      {parts.map(
+        (part, i) =>
+          part > 0 && (
+            <span
+              key={i}
+              className={parts.length > 1 ? `tram-${i + 1}` : undefined}
+              style={{ width: `${(part / total) * 100}%` }}
+            />
+          ),
+      )}
+    </span>
+  );
+}
+
+/**
+ * Una fila per línia: el codi, la barra i la xifra. Amb pocs trens, només la xifra. Cada fila s'obre
+ * i ensenya el detall de la línia.
+ */
 function Linies({ linies, distintius }: { linies: Fila[]; distintius: Distintius }) {
+  if (linies.length === 0) return null;
   return (
     <ol className="linies" ref={apareix} data-apareix>
-      {linies.map(({ linia, part, total, nota }, i) => {
-        const pocs = total < POCS_TRENS;
-        const color = distintius[linia];
-        return (
-          <li key={linia} style={{ '--i': i } as CSSProperties}>
-            <span
-              className={color ? 'codi-linia amb-color' : 'codi-linia'}
-              style={color && { background: color.fons, color: color.text }}
-            >
-              <span className="visualment-amagat">Línia </span>
-              {linia}
-            </span>
-            {pocs ? (
-              <span className="pocs">Pocs trens</span>
-            ) : (
-              <span className="barra c-ciu" aria-hidden="true">
-                <span style={{ width: `${(part / total) * 100}%` }} />
-              </span>
-            )}
-            <span className="xifra">
-              {!pocs && <strong>{percentatge(part, total)}</strong>}
-              <span>
-                {xifra(part)} {deTrens(total)}
-              </span>
-              {nota && <span className="nota-linia">{nota}</span>}
-            </span>
-          </li>
-        );
-      })}
+      {linies.map((fila, i) => (
+        <FilaLinia key={fila.linia} fila={fila} color={distintius[fila.linia]} ordre={i} />
+      ))}
     </ol>
   );
 }
 
-function Columnes(props: {
+function FilaLinia(props: { fila: Fila; color: Distintius[string] | undefined; ordre: number }) {
+  const { linia, parts, total, nota, detall } = props.fila;
+  const { color } = props;
+  const [oberta, setOberta] = useState(false);
+  const pocs = total < POCS_TRENS;
+  const part = parts.reduce((a, b) => a + b, 0);
+  return (
+    <li style={{ '--i': props.ordre } as CSSProperties}>
+      <details onToggle={(e) => setOberta(e.currentTarget.open)}>
+        <summary>
+          <span
+            className={color ? 'codi-linia amb-color' : 'codi-linia'}
+            style={color && { background: color.fons, color: color.text }}
+          >
+            <span className="visualment-amagat">Línia </span>
+            {linia}
+          </span>
+          {pocs ? <span className="pocs">Pocs trens</span> : <Barra parts={parts} total={total} />}
+          <span className="xifra">
+            {!pocs && <strong>{percentatge(part, total)}</strong>}
+            <span>
+              {xifra(part)} {deTrens(total)}
+            </span>
+            {nota && <span className="nota-linia">{nota}</span>}
+          </span>
+        </summary>
+        {oberta && <div className="detall-linia">{detall()}</div>}
+      </details>
+    </li>
+  );
+}
+
+/** «Des del 6 de desembre a les 12.52», «Des de l’11 de novembre a les 12.20». */
+function desDe(iso: string) {
+  const moment = momentDe(iso);
+  return moment.startsWith('el ') ? `Des del ${moment.slice(3)}` : `Des de ${moment}`;
+}
+
+/** Els avisos vigents d'una línia de Rodalies, amb el text de Renfe tal com és. */
+function AvisosRodalies({ avisos }: { avisos: AvisRodalies[] }) {
+  if (avisos.length === 0) return null;
+  return (
+    <div className="avisos-linia">
+      <h4>{avisos.length === 1 ? 'Avís vigent de Renfe' : 'Avisos vigents de Renfe'}</h4>
+      <ul>
+        {avisos.map((a) => (
+          // Renfe sol donar el text en castellà i després en català: es mostra l'últim.
+          <li key={a.id}>
+            {a.textos.at(-1)}
+            {a.inici && <span className="secundari"> {desDe(a.inici)}.</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Un dia o un mes: els trossos de la columna, que no se solapen, i les xifres de la taula. */
+type Punt = {
+  clau: string;
+  nom: string;
+  curt: string;
+  /** Les fotos d'un dia: amb menys fotos es veuen menys trens. D'un mes no es diuen. */
+  fotos: number | null;
+  parts: number[];
+  total: number;
+  /** Les altres columnes de la taula, després de la suma de `parts`. */
+  altres: number[];
+};
+
+/**
+ * Com ha anat cada dia dels últims 30 o cada mes de tot l'històric, en columnes, amb la taula de les
+ * mateixes xifres. `etiquetes` són els títols de les columnes de la taula: la suma de `parts` i `altres`.
+ */
+function Evolucio(props: {
   titol: string;
-  etiqueta: string;
-  dies: Dia[];
-  xifra: (d: Dia) => [number, number];
+  etiquetes: string[];
+  dies: Punt[];
+  mesos: Punt[];
+  fins: string;
 }) {
-  const files = props.dies.map((d) => {
-    const [part, total] = props.xifra(d);
-    return { d, part, total, p: percentatge(part, total) };
+  const nom = useId();
+  const [perMesos, setPerMesos] = useState(false);
+  const punts = perMesos ? props.mesos : props.dies;
+  const files = punts.map((p) => {
+    const part = p.parts.reduce((a, b) => a + b, 0);
+    return { ...p, part, percent: percentatge(part, p.total) };
   });
-  const darrer = files.at(-1);
+  // Amb poques columnes hi cap el nom de cada una; amb moltes, només el de la primera i el de l'última.
+  const totes = files.length <= 8;
   return (
     <figure className="columnes">
-      <figcaption className="titol-bloc">{props.titol}</figcaption>
+      <figcaption className="titol-bloc">
+        {props.titol}, {perMesos ? 'mes a mes' : 'dia a dia'}
+      </figcaption>
+      <fieldset className="periode">
+        <legend className="visualment-amagat">Agrupa</legend>
+        <label>
+          <input type="radio" name={nom} checked={!perMesos} onChange={() => setPerMesos(false)} />
+          30 dies
+        </label>
+        <label>
+          <input type="radio" name={nom} checked={perMesos} onChange={() => setPerMesos(true)} />
+          Tots els mesos
+        </label>
+      </fieldset>
       <div className="marc-grafic" aria-hidden="true" ref={apareix} data-apareix>
         <div className="grafic">
           <span className="referencia" style={{ bottom: '50%' }}>
             <span>50&nbsp;%</span>
           </span>
-          <div className="eix">
-            {files.map(({ d, part, total }, i) => (
-              <span key={d.dia} className="columna" style={{ '--i': i } as CSSProperties}>
+          <div className={totes ? 'eix poques' : 'eix'}>
+            {files.map(({ clau, parts, part, total }, i) => (
+              <span key={clau} className="columna" style={{ '--i': i } as CSSProperties}>
                 {total >= POCS_TRENS && (
-                  <span className="ple" style={{ height: `${(part / total) * 100}%` }} />
+                  <span className="ple" style={{ height: `${(part / total) * 100}%` }}>
+                    {/* Un dia amb trens i cap amb retard deixa un fil, perquè no sembli un dia sense dades. */}
+                    {part === 0 ? (
+                      <span />
+                    ) : (
+                      parts.map(
+                        (tram, t) =>
+                          tram > 0 && (
+                            <span
+                              key={t}
+                              className={parts.length > 1 ? `tram-${t + 1}` : undefined}
+                              style={{ flexGrow: tram }}
+                            />
+                          ),
+                      )
+                    )}
+                  </span>
                 )}
               </span>
             ))}
           </div>
         </div>
-        <p className="secundari eix-dates">
-          <span>{files[0] && nomDiaCurt(files[0].d.dia)}</span>
-          <span>{darrer && `${elDia(darrer.d.dia)}, fins a les ${horaDe(darrer.d.darrera)}`}</span>
-        </p>
+        {totes ? (
+          <p className="secundari eix-noms">
+            {files.map((f) => (
+              <span key={f.clau}>{f.curt}</span>
+            ))}
+          </p>
+        ) : (
+          <p className="secundari eix-dates">
+            <span>{files[0]?.curt}</span>
+            <span>{props.fins}</span>
+          </p>
+        )}
       </div>
       <details className="xifres-dia">
-        <summary>Les xifres de cada dia</summary>
+        <summary>{perMesos ? 'Les xifres de cada mes' : 'Les xifres de cada dia'}</summary>
         <div className="taula">
           <table>
             <thead>
               <tr>
-                <th scope="col">Dia</th>
-                <th scope="col">{props.etiqueta}</th>
+                <th scope="col">{perMesos ? 'Mes' : 'Dia'}</th>
+                {props.etiquetes.map((e) => (
+                  <th key={e} scope="col">
+                    {e}
+                  </th>
+                ))}
                 <th scope="col">Trens</th>
                 <th scope="col">Part</th>
+                {!perMesos && <th scope="col">Fotos</th>}
               </tr>
             </thead>
             <tbody>
-              {[...files].reverse().map(({ d, part, total, p }) => (
-                <tr key={d.dia}>
-                  <th scope="row">{nomDia(d.dia)}</th>
-                  <td>{xifra(part)}</td>
-                  <td>{xifra(total)}</td>
-                  <td>{total < POCS_TRENS ? '—' : p}</td>
+              {files.toReversed().map((f) => (
+                <tr key={f.clau}>
+                  <th scope="row">{f.nom}</th>
+                  <td>{xifra(f.part)}</td>
+                  {f.altres.map((n, i) => (
+                    <td key={i}>{xifra(n)}</td>
+                  ))}
+                  <td>{xifra(f.total)}</td>
+                  <td>{f.total < POCS_TRENS ? '—' : f.percent}</td>
+                  {f.fotos !== null && <td>{xifra(f.fotos)}</td>}
                 </tr>
               ))}
             </tbody>

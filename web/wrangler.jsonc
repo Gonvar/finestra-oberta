@@ -24,7 +24,7 @@
   // La foto del transport als minuts 7 i 37 de cada hora, i les dades cada dia a les 5 (UTC): el Worker
   // llança els workflows de WORKFLOWS a src/worker.ts. Necessita el secret GITHUB_TOKEN (wrangler
   // secret put GITHUB_TOKEN).
-  "triggers": { "crons": ["7,37 * * * *", "0 5 * * *"] },
+  "triggers": { "crons": ["7,17,27,37,47,57 * * * *", "0 5 * * *"] },
   // Workers Builds publica cada branca i cada pull request com a previsualització amb `wrangler preview`.
   "previews": {},
   // Cada previsualització té una adreça de workers.dev per veure-la abans de fusionar.
