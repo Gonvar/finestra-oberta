@@ -1,10 +1,10 @@
 {
   "font": "Dades obertes de Catalunya: Composició dels plens d’ajuntaments, consells comarcals i diputacions provincials (Secretaria de Governs Locals i de Relacions amb l'Aran)",
   "url": "https://analisi.transparenciacatalunya.cat/d/nm3n-3vbj",
-  "data_dades": "2026-12-04",
+  "data_dades": "2026-12-05",
   "font_municipis": "Dades obertes de Catalunya: Dades generals dels ens locals de Catalunya (Secretaria de Governs Locals i de Relacions amb l'Aran)",
   "url_municipis": "https://analisi.transparenciacatalunya.cat/d/6nei-4b44",
-  "data_municipis": "2026-12-04",
+  "data_municipis": "2026-12-05",
   "nota": "Qui forma cada ple, amb el càrrec, l’àrea i el partit, surt de la composició dels plens. El nom del municipi, la comarca, la província, els habitants, la web i l’alcalde o l’alcaldessa (`alcalde`, amb la data de la fila, `data_actualitzacio`) surten del registre d’ens locals (Municat). Les dues fonts no sempre diuen el mateix: `coincideix_amb_ple` diu si el nom del registre és el de qui té un càrrec d’alcalde al ple, i és null si ningú del ple no en té. Els noms, els càrrecs i els partits es publiquen tal com els escriu cada font. `sense_persona` marca un nom que és l’estat del seient («PENDENT», «VACANT»). `habitants` és el cens que dona el registre d’ens locals per a l’any `any_habitants`, i pot no coincidir amb la població de l’Idescat (`f171` de municipis.json) encara que sigui del mateix any: són dues fonts i cada una publica la seva xifra. Un camp que la font no dona és null, igual per a tothom.",
   "municipis": [
     {
@@ -11344,7 +11344,7 @@
           "nom": "MONICA FABRA MIRALLES",
           "sense_persona": false,
           "carrec": "Alcaldessa Presidenta",
-          "area": "Seguretat i Nucli Antic",
+          "area": "Urbanisme i Obres, Barris, Comerç, Mercats i Fires, Turisme i Acció Exterior, Transformació Digital",
           "partit": "SU-CP",
           "ordre": 1,
           "data_nomenament": "2026-11-20"
@@ -11359,37 +11359,37 @@
           "data_nomenament": "2023-06-17"
         },
         {
-          "nom": null,
+          "nom": "JUAN ANTONIO PASCUAL DOMENECH",
           "sense_persona": false,
-          "carrec": "2a Tinent d'Alcalde",
-          "area": "Urbanisme i Obres, Barris, Comerç, Mercats i Fires, Turisme i Acció Exterior, Transformació Digital",
+          "carrec": "2n Tinent d'Alcalde",
+          "area": "Serveis Generals, Hisenda, Esports, Entorn i Jardins, Indústria, Empresa i Emprenedoria, Ocupació",
           "partit": "SU-CP",
           "ordre": 3,
           "data_nomenament": "2023-06-17"
         },
         {
-          "nom": "JUAN ANTONIO PASCUAL DOMENECH",
+          "nom": "JORDI TORRENT OLLE",
           "sense_persona": false,
           "carrec": "3r Tinent d'Alcalde",
-          "area": "Serveis Generals, Hisenda, Esports, Entorn i Jardins, Indústria, Empresa i Emprenedoria, Ocupació",
+          "area": "Serveis Municipals i Equipaments, Festes, Mobilitat, Sostenibilitat, Medi Natural i Acció Climàtica",
           "partit": "SU-CP",
           "ordre": 4,
           "data_nomenament": "2023-06-17"
         },
         {
-          "nom": "JORDI TORRENT OLLE",
+          "nom": "ELISABET ITARTE BELLES",
           "sense_persona": false,
-          "carrec": "4t Tinent d'Alcalde",
-          "area": "Serveis Municipals i Equipaments, Festes, Mobilitat, Sostenibilitat, Medi Natural i Acció Climàtica",
+          "carrec": "4a Tinent d'Alcalde",
+          "area": "Joventut i Infància, Salut, Igualtat i Ciutadania, Civisme i Neteja",
           "partit": "SU-CP",
           "ordre": 5,
           "data_nomenament": "2023-06-17"
         },
         {
-          "nom": "ELISABET ITARTE BELLES",
+          "nom": "NÚRIA VENTURA BRUSCA",
           "sense_persona": false,
           "carrec": "Regidora",
-          "area": "Joventut i Infància, Salut, Igualtat i Ciutadania, Civisme i Neteja",
+          "area": null,
           "partit": "SU-CP",
           "ordre": 6,
           "data_nomenament": "2023-06-17"
@@ -32943,13 +32943,13 @@
           "data_nomenament": "2023-12-15"
         },
         {
-          "nom": "JORDI ERNEST GESTI GARCIA",
+          "nom": "LIDIA SUBIRATS SUBIRATS",
           "sense_persona": false,
-          "carrec": "Regidor",
+          "carrec": "Regidora",
           "area": "Mobilitat, Ensenyament, Formació i Ocupació, Esports",
           "partit": "CM",
           "ordre": 4,
-          "data_nomenament": "2023-11-30"
+          "data_nomenament": "2026-09-24"
         },
         {
           "nom": "VALENTÍ GARCIA I COSTA",

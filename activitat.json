@@ -1,7 +1,7 @@
 {
   "font": "Parlament de Catalunya: sessions tingudes i acords del Ple",
   "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/index.html?p_legislatura=15&p_codi=46",
-  "data_consulta": "2026-12-05",
+  "data_consulta": "2026-12-06",
   "nota": "El Parlament no publica qui ha votat què ni l’assistència de cada persona diputada, i el recompte de vots només surt al Diari de Sessions, en PDF. Per això aquí hi ha el resultat de cada punt, però no els vots. `acord` és el text del Parlament; `resultat` només hi és quan l’acord diu que la iniciativa s’aprova, es convalida, es deroga o es rebutja (vegeu RESULTATS a src/activitat.ts). Quan el mateix acord de convalidació surt al punt del decret llei i al del projecte de llei que en neix, només compta al del decret llei. Les normes són les lleis i els decrets llei publicats al DOGC des de la sessió constitutiva de la legislatura.",
   "legislatura": 15,
   "sessions": [
@@ -20394,7 +20394,7 @@
   "normes": {
     "font": "Dades obertes de Catalunya: Normativa del DOGC i del Portal Jurídic de Catalunya (Entitat Autònoma del Diari Oficial i de Publicacions de la Generalitat de Catalunya (EADOP))",
     "url": "https://analisi.transparenciacatalunya.cat/d/n6hn-rmy7",
-    "data_dades": "2026-12-05",
+    "data_dades": "2026-12-06",
     "normes": [
       {
         "titol": "Decret llei 8/2026, d'1 de desembre, de mesures urgents d'aplicació en matèria d'autoritzacions per a l'exercici de l'activitat de lloguer de vehicles amb conductor",

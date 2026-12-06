@@ -1,25 +1,25 @@
 {
   "grups": {
     "govern": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
         "govern.json": "5687b7cd314f840fc46d5c43fb362c3fa814413d0715b63314ed4540b9732c2c",
-        "transparencia.json": "6144a778e4cab044ffd37c73706f5933bca35e30125d25735b668d9114110dbf"
+        "transparencia.json": "16ca7f0d1d8cfb71e4a3fd6a732fce76e0bf386a56b49a05c629ae45f46b4aa2"
       },
       "captures": [
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/x9au-abcn.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/x9au-abcn.json",
-          "consultat": "2026-12-05T05:01:36.203Z",
+          "consultat": "2026-12-06T05:01:31.929Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "ab88cb7930badeaf89971b7f4fc1852c2c1d8ae72d870c7ddf02fedf90723e8c"
+          "sha256": "5d4d741f155db34ad5e0a62b954f24becd566137aab916726d89669383385649"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/x9au-abcn.json?$limit=5000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/x9au-abcn.json?$limit=5000",
-          "consultat": "2026-12-05T05:01:36.402Z",
+          "consultat": "2026-12-06T05:01:32.161Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "3a140d5668b04ec4f8942d6988948c215c05dc11ca7af996fe5c8077de3c0709"
@@ -27,15 +27,15 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/7chp-hkce.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/7chp-hkce.json",
-          "consultat": "2026-12-05T05:01:36.539Z",
+          "consultat": "2026-12-06T05:01:32.259Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "04e5c62c6dea05f4a50c9cc0d65a7ea9709229680fc9d31726fed6d9a6011b7d"
+          "sha256": "24631f0e3e2061d3d913a2a0c833e5bbcd7fe01f3b1506e79eedcdecba1383f4"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/7chp-hkce.json?%24select=nom&%24group=nom&%24limit=5000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/7chp-hkce.json?%24select=nom&%24group=nom&%24limit=5000",
-          "consultat": "2026-12-05T05:01:36.760Z",
+          "consultat": "2026-12-06T05:01:32.459Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "945de49445097a8c67a7e28c1cf7519b397a651495c3259a3d61fb00412f20e3"
@@ -43,31 +43,31 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/vdss-2ppz.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/vdss-2ppz.json",
-          "consultat": "2026-12-05T05:01:37.002Z",
+          "consultat": "2026-12-06T05:01:32.666Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "16f334988bc4461890e4d78ba0371cf93da408802a5da3aa47c58cc0a8a93821"
+          "sha256": "e3caf0517ec7aefbd288a1890e35d106d6bc77453aa8fc142201639561de35df"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/hd8k-y28e.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/hd8k-y28e.json",
-          "consultat": "2026-12-05T05:01:37.165Z",
+          "consultat": "2026-12-06T05:01:32.784Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "90f1bd3cfc785a8449b5d11dcb73a29f39cbeff145030bad5bfb838bdfde7d3e"
+          "sha256": "dfca288f41f6e1fc430ba85ed5447aa402bbf2310c7a4e6468fa971d3afc40e1"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/5kte-hque.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/5kte-hque.json",
-          "consultat": "2026-12-05T05:01:37.295Z",
+          "consultat": "2026-12-06T05:01:32.896Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "52f00632f5293820e08a7fd10226ce47e132a3c8490527620d0915493deb062b"
+          "sha256": "b136230f3106b62e8320d508aadd0bc35ab7899598a5ef02bd2fff7107c233ce"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/vdss-2ppz.json?%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/vdss-2ppz.json?%24limit=50000",
-          "consultat": "2026-12-05T05:01:37.605Z",
+          "consultat": "2026-12-06T05:01:33.775Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "18e463dfe542f9284988c11266cfe523188c7356b34c5a5627e3dfd20ab6cfb2"
@@ -75,15 +75,15 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/hd8k-y28e.json?%24select=data%2Cgrup_d_inter_s%2Cactivitat%2Ctema%2Cnom_i_cognoms%2Cc_rrec&%24where=data+%3E%3D+%272024-08-10%27&%24order=data+DESC&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/hd8k-y28e.json?%24select=data%2Cgrup_d_inter_s%2Cactivitat%2Ctema%2Cnom_i_cognoms%2Cc_rrec&%24where=data+%3E%3D+%272024-08-10%27&%24order=data+DESC&%24limit=50000",
-          "consultat": "2026-12-05T05:01:41.559Z",
+          "consultat": "2026-12-06T05:01:42.570Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
-          "sha256": "488980688ff37974c9b6911bcc3566e2067a0f7993c5675eec6564724c1784a9"
+          "sha256": "f62b9b16c56a06fdd24af2cc9ca41a857a6f0d0ff1ba06a3b711472b85b1c9dc"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/5kte-hque.json?%24select=nom_i_cognoms%2Cc_rrec%2Cinici_viatge%2Cfi_viatge%2Cdestinaci%2Cmotiu%2Ctotal_despeses&%24where=inici_viatge+%3E%3D+%272024-08-10%27&%24order=inici_viatge+DESC&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/5kte-hque.json?%24select=nom_i_cognoms%2Cc_rrec%2Cinici_viatge%2Cfi_viatge%2Cdestinaci%2Cmotiu%2Ctotal_despeses&%24where=inici_viatge+%3E%3D+%272024-08-10%27&%24order=inici_viatge+DESC&%24limit=50000",
-          "consultat": "2026-12-05T05:01:42.289Z",
+          "consultat": "2026-12-06T05:01:43.028Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "49caf7742433a6993a514d99ba16f1815722395b6bd2ded6bcb59e4443c3fddd"
@@ -6578,173 +6578,173 @@
       }
     },
     "agenda": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
-        "agenda.json": "acde71ba73c7e9eecbc2ae77186f9320080458f46e6a17443db318e1f34c2a82"
+        "agenda.json": "42f262a666e758914deadcfac2493312c2f210e50b575725c39fb311354cbe6f"
       },
       "captures": [
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/wf87-e34n.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/wf87-e34n.json",
-          "consultat": "2026-12-05T05:03:50.289Z",
+          "consultat": "2026-12-06T05:03:12.289Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "db6a0e7d0b243c0a915187b773aa7c5ee6ca1dbedaf0c5112bfa6f48b831bcee"
+          "sha256": "0a94050b63158413c8cb6a3eae0324fb62d837271ada317b2dcc8a892c58031a"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/wf87-e34n.json?%24where=data_acte+%3E%3D+%272026-11-01%27+AND+data_acte+%3C%3D+%272027-01-31%27+AND+autoritat+in+%28%27President%27%2C%27Consellers%27%2C%27Portaveu+del+Govern%27%29&%24order=data_acte%2Chora_acte%2Cid&%24limit=5000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/wf87-e34n.json?%24where=data_acte+%3E%3D+%272026-11-01%27+AND+data_acte+%3C%3D+%272027-01-31%27+AND+autoritat+in+%28%27President%27%2C%27Consellers%27%2C%27Portaveu+del+Govern%27%29&%24order=data_acte%2Chora_acte%2Cid&%24limit=5000",
-          "consultat": "2026-12-05T05:03:50.959Z",
+          "consultat": "2026-12-06T05:03:13.123Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
-          "sha256": "7802e1a495dd2f49e3916af41b5207cb498172bada6bf36130063b85b7e5628a"
+          "sha256": "a8c9c87b74a8b1d56549ab21846e32be942ba98232d071f418bf00b2fb100011"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01112026",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01112026",
-          "consultat": "2026-12-05T05:03:51.487Z",
+          "consultat": "2026-12-06T05:03:14.287Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "557781339c21e3d959df04d8030a871131b27793b66bf26bd248117763f2e7f3"
+          "sha256": "38e601abefbb3b307140f89ba60e76c5d1057c636facc832ec56e62157c23031"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=ACTE_INSTITUCIONAL&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01112026",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=ACTE_INSTITUCIONAL&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01112026",
-          "consultat": "2026-12-05T05:03:52.152Z",
+          "consultat": "2026-12-06T05:03:14.921Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "abb26f5c5e4891e9949a8e85a0cedb9059736a7637a5c199e2e9907b0ec694b9"
+          "sha256": "609f4a90b3deebbe960cc401adee263966cb582767b7ed1296ccff12db90e71d"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=CONFERENCIA_PREMSA&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01112026",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=CONFERENCIA_PREMSA&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01112026",
-          "consultat": "2026-12-05T05:03:52.776Z",
+          "consultat": "2026-12-06T05:03:15.537Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "90253190adb747e17a080e0883ddb152aef78379113b1a1aa10e25bbc695e92e"
+          "sha256": "dee2f4170e9ea96a30233b15e8ff86b65a5d22d5507581de44a71ede1c3942d2"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=REUNIO&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01112026",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=REUNIO&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01112026",
-          "consultat": "2026-12-05T05:03:53.317Z",
+          "consultat": "2026-12-06T05:03:16.063Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "80f12c8ad8e5c832f9a8a9bcdf9096bb452767486763b8feb00e8db024416f34"
+          "sha256": "7cf65d70e01b3fa89bbb7a81113c330da9fd1383b9c03b34529f9871f76d3693"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=SESSIO&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01112026",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=SESSIO&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01112026",
-          "consultat": "2026-12-05T05:03:54.028Z",
+          "consultat": "2026-12-06T05:03:16.754Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "9c822a24e92792932d05cdc66d3b257cc639f02bcf51866d3300ad924582755b"
+          "sha256": "b745525936df16307bf2eb75afc52f2a1660e4f6f41310ec473295832cba3629"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01122026",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01122026",
-          "consultat": "2026-12-05T05:03:54.703Z",
+          "consultat": "2026-12-06T05:03:17.420Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "44dd4ba7033e15330b5224528d70036c6aa8cb2c97a957b11ae06918ac865f61"
+          "sha256": "3b8c7b1176775e0c5354d044d7dc60f296f5d5a35971579604afdefa128abf54"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=ACTE_INSTITUCIONAL&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01122026",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=ACTE_INSTITUCIONAL&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01122026",
-          "consultat": "2026-12-05T05:03:55.316Z",
+          "consultat": "2026-12-06T05:03:17.999Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "994ddf9dd4ecf969708c567f137b7b99d8b578e05b377306642f902458ed2094"
+          "sha256": "05dc3b2166a9369a071c142858e850b42cab40451c5f81529a8a76119b230665"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=CONFERENCIA_PREMSA&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01122026",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=CONFERENCIA_PREMSA&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01122026",
-          "consultat": "2026-12-05T05:03:55.925Z",
+          "consultat": "2026-12-06T05:03:18.574Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "69f71ee02fb22acaac0c7fa0fc1cae2461856d3e69c91ed54ec96a7d60284a97"
+          "sha256": "e43f948849201b0d0cb38138534e201f40e17fec3dd7e101752da7c1a23b2ffe"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=REUNIO&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01122026",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=REUNIO&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01122026",
-          "consultat": "2026-12-05T05:03:56.466Z",
+          "consultat": "2026-12-06T05:03:19.094Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "eaf803605375224dd0d5ff9600616b5a099e0ee9d26a9959f60cad4995f8e4ec"
+          "sha256": "2a23ca8c71bed1cca0bb6ff35d74b407f0b1bc24f77e1edb7053246cc8223058"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=SESSIO&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01122026",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=SESSIO&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01122026",
-          "consultat": "2026-12-05T05:03:57.127Z",
+          "consultat": "2026-12-06T05:03:19.738Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "6c6d9c2d03e279db42b483b881cadaa5b5877f8cd21539e18da96da0ac9211d6"
+          "sha256": "24fe13287d6dbda79626dd2c58d5b0341fffef0d209091bcf9e5bbb546ad554d"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01012027",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01012027",
-          "consultat": "2026-12-05T05:03:57.656Z",
+          "consultat": "2026-12-06T05:03:20.264Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "85d57b5d4b76a5a79b73ad93633da830fcb1e1437d712d6ab5f8a68480a1a441"
+          "sha256": "edeaa9c40bfbbabcbf2b5dc82d12388040b93368e37f7cc809abe5bc6f929e36"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=ACTE_INSTITUCIONAL&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01012027",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=ACTE_INSTITUCIONAL&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01012027",
-          "consultat": "2026-12-05T05:03:58.195Z",
+          "consultat": "2026-12-06T05:03:20.778Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "212806f373513085b76b390248cc59835cfce16ee90427f7e526eb30b13217d6"
+          "sha256": "1cfe04ae408ba69567be182640d348e745bc07229f1237b5aaa054d7293f65eb"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=CONFERENCIA_PREMSA&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01012027",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=CONFERENCIA_PREMSA&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01012027",
-          "consultat": "2026-12-05T05:03:58.717Z",
+          "consultat": "2026-12-06T05:03:21.294Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "6743fc73d59e2548aeb93f9f9211d5b13dc4ffd152bd9bd31861f63aca1969a3"
+          "sha256": "3f5c8423b79c825feffd878ca9ff375b54931c21ca5aefd8e2341cd7c057d405"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=REUNIO&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01012027",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=REUNIO&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01012027",
-          "consultat": "2026-12-05T05:03:59.243Z",
+          "consultat": "2026-12-06T05:03:21.807Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "29e6af948e3b26eae58ffd904909141640e2264ac7018550b5f4d514930f7395"
+          "sha256": "e61b0e83b05165ec4794f4476afca50475503c9593f450524b6817ff6513e622"
         },
         {
           "url": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=SESSIO&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01012027",
           "url_resposta": "https://www.parlament.cat/web/actualitat/agenda/index.html?p_categoria=SESSIO&p_hr=AGENDA&p_organ=&p_mode=M&p_data=01012027",
-          "consultat": "2026-12-05T05:03:59.770Z",
+          "consultat": "2026-12-06T05:03:22.324Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "87136d49c913cb3aba02b34a024a3d86a8c73537987b9097ea1250069061cbe1"
+          "sha256": "6742bb52642dc05d1e2492d97cb34e97525a0616eac95e883ec187059f57c693"
         }
       ],
       "fallada": null
     },
     "municipis": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
-        "ajuntaments.json": "da14c46fd064bda4dd3bc2aeba311fc94c1264bffe8fd607a91e20cbd35fb363",
+        "ajuntaments.json": "1995e9e044ca823da7f254193289dad552c31135fccc3dea2a90c91a2fd0b707",
         "municipis.json": "0d87380057121203f5677d2e551b48196a5938e80a61f6792b06e3008e2d8e91",
-        "eleccions-municipals.json": "ed227b0e5991d0e6addbec4366e765b6f12e44455372d69a7121cfe37cd9eefe",
-        "mapa-municipis.json": "70a1fabfa0b27cde360b4d640b045432d6dd8b544973c45aecf156c6a375478e"
+        "eleccions-municipals.json": "6a5d9eb344959ae4a6c695ed0505a6bf0fd3961f032495810cfcd838b0db217d",
+        "mapa-municipis.json": "9d8f0f083554687bc3d6ecc446eb99c70da3035f2c9918bfaacff993b32a8f31"
       },
       "captures": [
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/6nei-4b44.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/6nei-4b44.json",
-          "consultat": "2026-12-05T05:04:00.462Z",
+          "consultat": "2026-12-06T05:03:22.856Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "d2aa71a1bc5730feeee4e4f1a570ff2c878c5102cca664b91ae5d664a4379c52"
+          "sha256": "ac259578c3d08ea145e2900551a3650237b4a91d434f74e0671589863d070b08"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/6nei-4b44.json?%24select=codi_ens%2C+nom_complert%2C+comarca%2C+provincia%2C+cens%2C+any_cens%2C+web%2C+president%2C+carrec_president%2C+partitpol%2C+data_actualitzacio&%24where=nomtipus+%3D+%27Municipis%27&%24order=codi_ens&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/6nei-4b44.json?%24select=codi_ens%2C+nom_complert%2C+comarca%2C+provincia%2C+cens%2C+any_cens%2C+web%2C+president%2C+carrec_president%2C+partitpol%2C+data_actualitzacio&%24where=nomtipus+%3D+%27Municipis%27&%24order=codi_ens&%24limit=50000",
-          "consultat": "2026-12-05T05:04:01.186Z",
+          "consultat": "2026-12-06T05:03:23.973Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "0602e42a5a907b41e59496fb23e0502388c46c7d1f83a6f499cacbfe90a3b068"
@@ -6752,23 +6752,23 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/nm3n-3vbj.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/nm3n-3vbj.json",
-          "consultat": "2026-12-05T05:04:01.312Z",
+          "consultat": "2026-12-06T05:03:24.088Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "473c783c418b585e1229d5fb6800f4d3c17cd2eda4dc764d77fd88924682f573"
+          "sha256": "1f7012f5403c98c8c163b9af7d67fc1b2073b540b6f7641c0b8ba682dff49839"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/nm3n-3vbj.json?%24select=codi_10%2C+nom_ens%2C+nom%2C+carrec%2C+area%2C+partit_politic%2C+ordre%2C+data_nomenament&%24where=codi_tipus_ens+%3D+%272%27&%24order=codi_10%2C+ordre&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/nm3n-3vbj.json?%24select=codi_10%2C+nom_ens%2C+nom%2C+carrec%2C+area%2C+partit_politic%2C+ordre%2C+data_nomenament&%24where=codi_tipus_ens+%3D+%272%27&%24order=codi_10%2C+ordre&%24limit=50000",
-          "consultat": "2026-12-05T05:04:02.719Z",
+          "consultat": "2026-12-06T05:03:24.644Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
-          "sha256": "b77edde0e8c21c35d36598dd069964ef6a0f7b8b0c8dab842c319960a2aad06c"
+          "sha256": "937cf94d89a5e0ead2102eb66c4ddff94d99c1dcd9e7e14dc1222c4382224850"
         },
         {
           "url": "https://api.idescat.cat/emex/v1/dades.json?i=f171%2Cf184%2Cf263%2Cf73%2Cf74&tipus=mun&lang=ca",
           "url_resposta": "https://api.idescat.cat/emex/v1/dades.json?i=f171%2Cf184%2Cf263%2Cf73%2Cf74&tipus=mun&lang=ca",
-          "consultat": "2026-12-05T05:04:03.288Z",
+          "consultat": "2026-12-06T05:03:25.228Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "6170f7e1d88d5e6dd5b4eb4d6cbcaa3fb98810f2f7eea9930e08938a4114b149"
@@ -6776,7 +6776,7 @@
         {
           "url": "https://api.idescat.cat/emex/v1/dades.json?i=f92%2Cf96%2Cf242%2Cf10%2Cf385&tipus=mun&lang=ca",
           "url_resposta": "https://api.idescat.cat/emex/v1/dades.json?i=f92%2Cf96%2Cf242%2Cf10%2Cf385&tipus=mun&lang=ca",
-          "consultat": "2026-12-05T05:04:03.893Z",
+          "consultat": "2026-12-06T05:03:25.547Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "7c70df9b9d042d94b9a237515063148f3b232593de34aefe1f243c1e48e56872"
@@ -6784,7 +6784,7 @@
         {
           "url": "https://api.idescat.cat/emex/v1/dades.json?i=f149%2Cf254&tipus=mun&lang=ca",
           "url_resposta": "https://api.idescat.cat/emex/v1/dades.json?i=f149%2Cf254&tipus=mun&lang=ca",
-          "consultat": "2026-12-05T05:04:04.284Z",
+          "consultat": "2026-12-06T05:03:25.908Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "fac49d85a5a5f940c142f28725908c737778876df4f7daed6ba6566a0890b648"
@@ -6792,15 +6792,15 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/vq27-2ky2.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/vq27-2ky2.json",
-          "consultat": "2026-12-05T05:04:04.434Z",
+          "consultat": "2026-12-06T05:03:26.010Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "4c1102c5d1f4971484ca65c0f5de04a528aa925f6453ecb1928cdceff543d0d7"
+          "sha256": "3cf5f3cf95b5e35ed968cbb8e9af76d9ec533db993b3b5b66b7aa1355f2c56b1"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/vq27-2ky2.json?%24select=distinct+any_eleccio&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/vq27-2ky2.json?%24select=distinct+any_eleccio&%24limit=50000",
-          "consultat": "2026-12-05T05:04:04.661Z",
+          "consultat": "2026-12-06T05:03:26.338Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "937cc84e750c6d5295704286cb3aa5cb6a8d6ee9d0013e9a313ccc93e277b985"
@@ -6808,7 +6808,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/vq27-2ky2.json?%24select=codi_ens%2C+municipi%2C+sigles_candidatura%2C+vots%2C+vots_1%2C+regidors&%24where=any_eleccio+%3D+%272023%27&%24order=codi_ens&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/vq27-2ky2.json?%24select=codi_ens%2C+municipi%2C+sigles_candidatura%2C+vots%2C+vots_1%2C+regidors&%24where=any_eleccio+%3D+%272023%27&%24order=codi_ens&%24limit=50000",
-          "consultat": "2026-12-05T05:04:05.219Z",
+          "consultat": "2026-12-06T05:03:27.040Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "97b6600cae19187139906c0c03fea996c1f55b51fc10f288318f250bdeb8b612"
@@ -6816,7 +6816,7 @@
         {
           "url": "https://geoserveis.icgc.cat/servei/catalunya/divisions-administratives/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=divisions_administratives_wfs%3Adivisions_administratives_municipis_1000000&outputFormat=GEOJSON&srsName=EPSG%3A4326",
           "url_resposta": "https://geoserveis.icgc.cat/servei/catalunya/divisions-administratives/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=divisions_administratives_wfs%3Adivisions_administratives_municipis_1000000&outputFormat=GEOJSON&srsName=EPSG%3A4326",
-          "consultat": "2026-12-05T05:04:08.262Z",
+          "consultat": "2026-12-06T05:03:30.076Z",
           "estat": 200,
           "tipus": "application/json;charset=UTF-8",
           "sha256": "0893db9fbe5002d090c127ab8c7241521b483c269f8bb32569fadf7962b98d6b"
@@ -6825,40 +6825,40 @@
       "fallada": null
     },
     "activitat": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
-        "activitat.json": "e749a6e6397bc12ad891324334dc22fa614aa217b99ab52b0f40bd466d10fea2"
+        "activitat.json": "e05021ae227a4a5590fc9731492fa8a6f5c75be4ac36117c0fc6531778fa6012"
       },
       "captures": [
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/index.html",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/index.html",
-          "consultat": "2026-12-05T05:04:09.005Z",
+          "consultat": "2026-12-06T05:03:31.300Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "0c3717c3e6f723d8fa673a6abecee73e2217d68063417aea432ab51d77b05086"
+          "sha256": "03fd8d3ea51ae64c88e905577b176c1cc45ec0deb608c471be4c1a5c27557669"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/XV-legislatura/index.html",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/XV-legislatura/index.html",
-          "consultat": "2026-12-05T05:04:12.674Z",
+          "consultat": "2026-12-06T05:03:32.483Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "aaf078057bb76e89dd2c93cf70b31cb0fc120c760eb840edcf64d978937ef88b"
+          "sha256": "0922c5c54da890015c629393c99c1035aafd439e5f47e94343bcdc5051369951"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/index.html?p_legislatura=15&p_codi=46",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/index.html?p_legislatura=15&p_codi=46",
-          "consultat": "2026-12-05T05:04:13.148Z",
+          "consultat": "2026-12-06T05:03:32.715Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "2b1e26f2396925365d2286036fdaf2c9b154fe5f1b27c49a84c7bb12112b3ef3"
+          "sha256": "1f5e3fba2d882f532d6d6545b68be26d3bbfb164b5f904a84dff1ec614c8bf6a"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/index.html?p_legislatura=15&p_codi=46&p_pagina=2",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/index.html?p_legislatura=15&p_codi=46&p_pagina=2",
-          "consultat": "2026-12-05T05:04:18.784Z",
+          "consultat": "2026-12-06T05:03:33.144Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
           "sha256": "1d91b1bc1d93174a887e8e4033635799800eeae2c2817f64aa461a4e6dee22d6"
@@ -6866,7 +6866,7 @@
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/index.html?p_legislatura=15&p_codi=46&p_pagina=3",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/index.html?p_legislatura=15&p_codi=46&p_pagina=3",
-          "consultat": "2026-12-05T05:04:24.071Z",
+          "consultat": "2026-12-06T05:03:33.577Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
           "sha256": "f8a18b9ecd412c36c53d4b6093510cd21d84c5b29ad9bafa7dc2f4065330c440"
@@ -6874,479 +6874,479 @@
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=57",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=57",
-          "consultat": "2026-12-05T05:04:30.371Z",
+          "consultat": "2026-12-06T05:03:39.369Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "64adad26258b95708df665732ca8b50e8d359340af3ce84f20f97477fa23e272"
+          "sha256": "c9f381784fb75a83c188865c43e99436d28dac607c0d245682e0fbd8a32f8b1c"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=56",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=56",
-          "consultat": "2026-12-05T05:04:36.294Z",
+          "consultat": "2026-12-06T05:03:44.998Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "64c216c531d4d016bff0001ee57650269657a355021c99d95d46307c93ec8298"
+          "sha256": "996efe911e67c25ba6024bd4c9c7d3af31e89bdfe7d3529618b8384e013ea959"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=55",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=55",
-          "consultat": "2026-12-05T05:04:42.084Z",
+          "consultat": "2026-12-06T05:03:50.610Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "ead1cef7e35dbd0b1d07c5f3751e124db2ae5463f7f649bb1bd429d676f8096c"
+          "sha256": "7483526983e3945b37ce7140b694f1e5613f9e4ee736e409d035c31c0a4fb119"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=54",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=54",
-          "consultat": "2026-12-05T05:04:47.706Z",
+          "consultat": "2026-12-06T05:03:56.209Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "26f39da0dfa51d72133055a59ba9c9e63ba021e3dd3f6916e01777bece0cf7a6"
+          "sha256": "ac84e00fe5e9084d90256addcd39710bfeb2459487ee0ff0b393ed123b1033fd"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=53",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=53",
-          "consultat": "2026-12-05T05:04:53.783Z",
+          "consultat": "2026-12-06T05:04:02.013Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "f14952979bafa45712a351945e06594c4bc6337506abfa815e2a8e1683061a3e"
+          "sha256": "76f649ebf38f81fe1ebf0e4601439466600ee894a063f10bc56bdaeb84ba5ed9"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=52",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=52",
-          "consultat": "2026-12-05T05:04:59.643Z",
+          "consultat": "2026-12-06T05:04:07.989Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "b1c1fd0e7032163b0e83b616cefc6ef3848b290fbc7644e55bc4c7f10f53e709"
+          "sha256": "5d899ecb6ea8cd814d83062cca1daa8979c0b12e7a9548ef959dc9ad8f97e324"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=51",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=51",
-          "consultat": "2026-12-05T05:05:05.447Z",
+          "consultat": "2026-12-06T05:04:14.041Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "7b6c24fccb484265e232c8a7a8c8e77b0d9389d21ea12cd6a54b0ffe994ed70f"
+          "sha256": "27b6eeea52c0f01a27f74744bec26745ab2da001535b7f2542855537029cfa02"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=50",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=50",
-          "consultat": "2026-12-05T05:05:11.229Z",
+          "consultat": "2026-12-06T05:04:19.564Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "3af2dd2ac9618c3d769d2c43ba937400ed030809eae4db1b5aa8576044340dfc"
+          "sha256": "07076ccc6f70fae6185047ae77b8a1adff4179adea828074742ca553a3034491"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=49",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=49",
-          "consultat": "2026-12-05T05:05:17.199Z",
+          "consultat": "2026-12-06T05:04:25.778Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "e883eeee751ec75e91674e443b0acca9257d966eafa551ba32688444f57cf8aa"
+          "sha256": "73b2d5df48606d2ca152f83fe1ca916e23e3393d8f4ba62f90448a72949d1f3e"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=48",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=48",
-          "consultat": "2026-12-05T05:05:23.225Z",
+          "consultat": "2026-12-06T05:04:31.633Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "9f22b7cb0b8ef59266df37b1825585ae5ae93a878a6488b339ee93faec7fdb4b"
+          "sha256": "fa457f6405430f5b83942fe1e090bf4322434cd5e922ebf265f194292c162e56"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=47",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=47",
-          "consultat": "2026-12-05T05:05:29.311Z",
+          "consultat": "2026-12-06T05:04:37.262Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "e5a82abd61827fd99f60f41678d66292aa3a1635e99488bf0736054a6fc0d54c"
+          "sha256": "872478c4a37e262aace4ffdce5483d3d551abf0f9226d087533031501a626929"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=46",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=46",
-          "consultat": "2026-12-05T05:05:35.382Z",
+          "consultat": "2026-12-06T05:04:43.246Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "f47a158840b4fef3d366d9e3df23ed935ae73c5980d99188e488b4870259d7ca"
+          "sha256": "57ce238d6e265dbd8ef91de967b1b48806f8c5963454a517804c69f40fe8e0bc"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=45",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=45",
-          "consultat": "2026-12-05T05:05:41.699Z",
+          "consultat": "2026-12-06T05:04:48.842Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "6597cbd75b0c32d70a005ee73aed9c75d692bc4f27b15f209020ca7c0467fe41"
+          "sha256": "3e97dc4ce29905c996cf4da43f27789809637336439e75b491ef161091ae276a"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=44",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=44",
-          "consultat": "2026-12-05T05:05:47.822Z",
+          "consultat": "2026-12-06T05:04:54.729Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "57fd36ecae2095e99832023fe9c689d5745f75eee0f14ad0a2585d62bd87640a"
+          "sha256": "681793f883c83d277e0529b13fc104ca6f46688dff457aa6c88a5f6e36462ff3"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=43",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=43",
-          "consultat": "2026-12-05T05:05:53.873Z",
+          "consultat": "2026-12-06T05:05:00.818Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "34481788a302be0438798a627089b0d5f04fd7513825daa9daaea7995cf7a9fd"
+          "sha256": "f684d0a393311ea347ecc26cbbb3a1d5f34d0ce5d61da7733749403c10c094f6"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=42",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=42",
-          "consultat": "2026-12-05T05:06:00.013Z",
+          "consultat": "2026-12-06T05:05:06.656Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "592a64bf13203f3cfb2a0bff3a693a74e5fd92a03583bc4a5797e05b80965854"
+          "sha256": "29b4b34f2553e445f9b60ed7b03dfe02c22d946ae62d13a1386d1913ed45b844"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=41",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=41",
-          "consultat": "2026-12-05T05:06:06.162Z",
+          "consultat": "2026-12-06T05:05:12.119Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "559528adc40cbf02a0ff8c16eb3d906d1ed87e786dd1c149f18c0fe73aa9631b"
+          "sha256": "8873c77d5ef55bdf365ae154d0eeff2e72228802522f2a13a34cedd17cf460b3"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=40",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=40",
-          "consultat": "2026-12-05T05:06:12.291Z",
+          "consultat": "2026-12-06T05:05:17.764Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "946288c24e3782947c228efb9cfb3a64686951a4893be615e3acea2e452b000d"
+          "sha256": "eb6a5512e1e2ef545ddaf4245dd1a91d534af24e02683285b5da18319462bda5"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=39",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=39",
-          "consultat": "2026-12-05T05:06:18.222Z",
+          "consultat": "2026-12-06T05:05:23.555Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "d92d1f80148ae2c77d00e6f7b7c65fee25ed2920641661036e8125cf71ea9d87"
+          "sha256": "aa167fcaff3968e7420d828d6fb26f70fba56579b24f4209083c692f843e9595"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=38",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=38",
-          "consultat": "2026-12-05T05:06:24.249Z",
+          "consultat": "2026-12-06T05:05:29.653Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "36b0f1e6c1fa45750cf55476c05f0b33590dda57f4de8d8d80e8d0d024a64c23"
+          "sha256": "517ced21070917bd9c052d58e576c43091db2588eb762aed97081a30fc6002c8"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=37",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=37",
-          "consultat": "2026-12-05T05:06:30.207Z",
+          "consultat": "2026-12-06T05:05:35.757Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "f14bf1e1978d9a40d0c25491daebb7b40d1320248aa07a7f01066f499d1124eb"
+          "sha256": "6849fc548bac4458c22398d11d69b8c6cbec2988757c16861f93b319f189b634"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=36",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=36",
-          "consultat": "2026-12-05T05:06:36.023Z",
+          "consultat": "2026-12-06T05:05:41.540Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "4725b67a74901a497a31fc8cc0f208e4280310322b5b9330baf81080dd8872a2"
+          "sha256": "dd66ff80010a06dea2038cf5b7d3fc6fb91c1d0b03064eb82324ce3917d6045b"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=35",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=35",
-          "consultat": "2026-12-05T05:06:41.598Z",
+          "consultat": "2026-12-06T05:05:47.823Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "842177295099ade580789b3f5ac2cbb35aaf7a0c05c04da26d603b71c33a2ce2"
+          "sha256": "29bb3838c015b8eb05b5794de9984de178a1f4ae73143c42140ece2d7c324672"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=34",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=34",
-          "consultat": "2026-12-05T05:06:47.418Z",
+          "consultat": "2026-12-06T05:05:53.954Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "86cd926e01284865028ef46bf4903b783d213ab8d7e8c5c431f9e6dd2c743f7e"
+          "sha256": "dd99e1746a68953cf1fed245352ac05b0a3d3d0679998e4c7daeeada90dbd995"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=33",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=33",
-          "consultat": "2026-12-05T05:06:53.039Z",
+          "consultat": "2026-12-06T05:06:00.098Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "ffd6c49f5c7d8e651421b3dbe51e8e2058a58f7b05d42a7a28aefd58a757b0ad"
+          "sha256": "a46f03d2e43eb47088052d147e228987b29a0b5dd54ab7b091c6029ec40ae64f"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=32",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=32",
-          "consultat": "2026-12-05T05:06:58.631Z",
+          "consultat": "2026-12-06T05:06:06.519Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "d6ed3b22af876bec0e5433c19db87147f19aa462af9d83d732ba48507ffd65bb"
+          "sha256": "4b002bc994091d8b6319faecf3145f6acb1bd14713f0f7f51bbff51c14a0a720"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=31",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=31",
-          "consultat": "2026-12-05T05:07:04.504Z",
+          "consultat": "2026-12-06T05:06:12.294Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "8fe3da0c55efec449e7ab5fcfb69f234c13a416eaa131b6b5039d7c6e83e3454"
+          "sha256": "b2bab68797b46a19f89ffba9ea47dae5ce804c23f6dd2c9232719d2becc04018"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=30",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=30",
-          "consultat": "2026-12-05T05:07:10.319Z",
+          "consultat": "2026-12-06T05:06:18.317Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "eca3fec3f24c0aa35a29420a5a267c2b0df14d1c399809fd4c02b2ee04fa2bcf"
+          "sha256": "cefd703ddf8d194a8a7c038a9a48ec9071023b7a0d5a0c860a084076749513f8"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=29",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=29",
-          "consultat": "2026-12-05T05:07:15.990Z",
+          "consultat": "2026-12-06T05:06:23.757Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "c58d845cdf46af7bc46b263237d024869ea841c42808f0d6b828c6ff874214b4"
+          "sha256": "619a48d13ca16fdf3d8569decc6c8c49c921ec6afa5bd4aa55b0b32fd867f225"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=28",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=28",
-          "consultat": "2026-12-05T05:07:21.947Z",
+          "consultat": "2026-12-06T05:06:29.518Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "6f0665a2d44c4e5420f799d9b14b533c2b97978608958dbab12d719286713349"
+          "sha256": "7ff3581df8134735f0ca1d9d4d32557b51a42dc52db03b5f6ae38a9a3e71da29"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=27",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=27",
-          "consultat": "2026-12-05T05:07:28.201Z",
+          "consultat": "2026-12-06T05:06:35.239Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "e380ccf0e22ddc9abe409c4e101a781a0475de3d9b5db93331025b5fe5d9aa1d"
+          "sha256": "1030a94e1d7f21cd1fa9b8d6ff3f0112007ec9ca44969641069cd9aa7acf40a3"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=26",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=26",
-          "consultat": "2026-12-05T05:07:33.994Z",
+          "consultat": "2026-12-06T05:06:40.880Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "4b6ff35fea416ccae762c11ef4458ec3acd4cbac29cf038d2755f85a173719a0"
+          "sha256": "8257211c13acd375ad14ced0bcaa392a2451f3fa74ee4e53011208f377d1320b"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=25",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=25",
-          "consultat": "2026-12-05T05:07:39.885Z",
+          "consultat": "2026-12-06T05:06:46.670Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "6829ef90c4231a7441cde81640ef87170e0832c90721a2086db58d9c4db2642a"
+          "sha256": "dae4d8cfee351af521972fbb7a6fbc0bbae4f56a49952cd167c7525fae729fb2"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=24",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=24",
-          "consultat": "2026-12-05T05:07:45.882Z",
+          "consultat": "2026-12-06T05:06:52.279Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "b23f2b3b2ee80f016cff78926843751556202722535b0038b419cd95c1cfb99c"
+          "sha256": "70841ddd0885cbe6806a7a75420a432ab52522178b21a05393e4b743e03239e7"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=23",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=23",
-          "consultat": "2026-12-05T05:07:51.673Z",
+          "consultat": "2026-12-06T05:06:57.958Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "9e057e411e4d40d61b3f53bf71df71bac0515510712cbc128e49d2f720d6cf04"
+          "sha256": "1de9586f9bdbab6c446d1d2a51acb01ea08ca2b5819f200fa4e1dae7425f8cf6"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=22",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=22",
-          "consultat": "2026-12-05T05:07:57.425Z",
+          "consultat": "2026-12-06T05:07:03.938Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "3e0f181d9ee813ff9a0fa59253a2e2137c77a9b349747c54d13a50b11799e89a"
+          "sha256": "55d1cf4ced63ef0ea75a7cbc7231ef7e6965f22cc77b4b9d32a297eaa7cb2cd2"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=21",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=21",
-          "consultat": "2026-12-05T05:08:03.037Z",
+          "consultat": "2026-12-06T05:07:09.666Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "d443546643e38b400d812d447b98e2d3a616401d530a3fb8af733d9ea963b7ee"
+          "sha256": "9e762e3f6470bce9b5a66502e8f1e4d5b49df8cb7be096cbef07fc186b6fa03d"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=20",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=20",
-          "consultat": "2026-12-05T05:08:08.828Z",
+          "consultat": "2026-12-06T05:07:15.397Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "f3e60ba83601218db15d2ff442816fe9a025cf8656c923c63bbed5fc276bbbd6"
+          "sha256": "d21ca49a5cc7d45a1520e14b132eaf8055ce8635e6eaf174032314555589640e"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=19",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=19",
-          "consultat": "2026-12-05T05:08:14.645Z",
+          "consultat": "2026-12-06T05:07:20.934Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "b99f2da609d21849249bd9dbc2475e21401ef271ec6116909e6661ca4ee5a1ea"
+          "sha256": "cbeb7d14f944f72426906fc44e5213c3e5b7d1ab3d787bb655c2a366f538231a"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=18",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=18",
-          "consultat": "2026-12-05T05:08:20.231Z",
+          "consultat": "2026-12-06T05:07:26.638Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "033eaf6fa49277ad46f7e9b655649c6bc2676c1dc3d6feac83a112edb8318962"
+          "sha256": "fa86b0f7029d2fc7e358e288ede881cc75ae07bd0a489a6cb042b94775b369b7"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=17",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=17",
-          "consultat": "2026-12-05T05:08:26.075Z",
+          "consultat": "2026-12-06T05:07:32.431Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "58af8c3849d32812329408b5c7c7c7a6ad0484ee344a53198451019adcacdafa"
+          "sha256": "1f72faa28d4e78cf1a59c9a6804b3bcbac922dc6a006970923045bb84e45d539"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=16",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=16",
-          "consultat": "2026-12-05T05:08:31.724Z",
+          "consultat": "2026-12-06T05:07:38.157Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "503daac5ff2ba698059dc1946aa48d152b8d48d72e351926df024e919e4e59c0"
+          "sha256": "0e5a6905875b255a42c19e06b8348089686b2b4e850c9dc8019237dfc4c408e2"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=15",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=15",
-          "consultat": "2026-12-05T05:08:37.644Z",
+          "consultat": "2026-12-06T05:07:44.091Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "c934e439144fef5233745b8312e1620c57dc9913c6e7f3313f1cdb7c519a18c9"
+          "sha256": "5c1adcfe66c79bb475e37d67a21ed6f9666e183d1280af593d33650e6e0786f7"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=15&p_pagina=2",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=15&p_pagina=2",
-          "consultat": "2026-12-05T05:08:43.315Z",
+          "consultat": "2026-12-06T05:07:50.000Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "615d29d40cfe0622755d172f778c3a0a99663d25612dd38966200df09fb0649e"
+          "sha256": "4b5429be8de75e62ec19863afef71f5a481e80e23d1cd6e9bbf6195e44016961"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=14",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=14",
-          "consultat": "2026-12-05T05:08:49.126Z",
+          "consultat": "2026-12-06T05:07:55.606Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "b76b421f8d96b044cec887eed54d5eff9c9ea6fce4eb15b3bf52e9267e66d2e1"
+          "sha256": "2dadff9d3e1b3c5a35dbaa6c0669854cfee1d803c0ddb15c79c58907aa73aea1"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=13",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=13",
-          "consultat": "2026-12-05T05:08:54.606Z",
+          "consultat": "2026-12-06T05:08:01.805Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "3e3b1cec19441e4106bee5a35502cc8f35b4d46905b8e2f67004827bbf250d78"
+          "sha256": "0d441d680e6814918c527afcce4545553968b97ad90bdd42b23a897598c8bc24"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=12",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=12",
-          "consultat": "2026-12-05T05:09:00.385Z",
+          "consultat": "2026-12-06T05:08:07.302Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "08e75260394305b3ce1c9a17b288eac071042f2eb1fcccc51cd7da97404a7f0e"
+          "sha256": "18d3668692348d7434af84829cdabcf02c349fa9dd511d6a112f789d78c7cffd"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=11",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=11",
-          "consultat": "2026-12-05T05:09:06.233Z",
+          "consultat": "2026-12-06T05:08:12.936Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "67f90d7c92ba2a1b3da1bbaa33a7f74858edfc165e7307206500012b59b4f065"
+          "sha256": "728b311da392bc9d82d0c40662be4d661e1c19ce6b40e86c047bfe2dfbf91657"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=10",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=10",
-          "consultat": "2026-12-05T05:09:11.584Z",
+          "consultat": "2026-12-06T05:08:18.575Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "a914c037937a09fadc6d8b2873a174cbc7cc2284c0147f64080992dfcdf50dcb"
+          "sha256": "db4c972e4815b7620d49923471e5fcee1dad27326c5db5e97b31cdd4621a8985"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=9",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=9",
-          "consultat": "2026-12-05T05:09:16.930Z",
+          "consultat": "2026-12-06T05:08:24.137Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "d4e06aaec493c66adb2ba5314e65bc687e233defbc95e0a391c210ee4611e8dc"
+          "sha256": "3f475532e6c0b209a08a2c033fdc6df7f2e037f96b781708fb365cedbcd6ddfc"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=8",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=8",
-          "consultat": "2026-12-05T05:09:22.508Z",
+          "consultat": "2026-12-06T05:08:29.792Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "db53117ce56e6afceb1aaffe2f163b72b488973bac7b8de82bb6f631e37c5b2b"
+          "sha256": "ce733cb71f7dad027cb76f1d113d69ee7dbd5e349b8584ed56bef7648fd197cc"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=7",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=7",
-          "consultat": "2026-12-05T05:09:28.371Z",
+          "consultat": "2026-12-06T05:08:35.288Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "ca2613603483d17cc1806f8e09b844ae36190fa064afc8d10adfaf71866a8075"
+          "sha256": "4e09be4f210dd07e498ae02e9fddae6de037ea9349b5b3fdd10b75997174e13e"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=6",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=6",
-          "consultat": "2026-12-05T05:09:34.055Z",
+          "consultat": "2026-12-06T05:08:40.851Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "2f8bfcebbb81f006c0a86d4a75d6caf9e59f96911e347e2e46c8f917c9374131"
+          "sha256": "a6a1f954f798f9bd38b73c7053e82ee313261231863bfca0144f6978b4230a88"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=5",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=5",
-          "consultat": "2026-12-05T05:09:39.769Z",
+          "consultat": "2026-12-06T05:08:46.634Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "e713ff70f94af57644b7aaf479c3e7580009e40968ed1af080340f44fd0c1b49"
+          "sha256": "e8c5bb477ce5690decaa2ee0a6dc4c64a0233a9cc9dc94605b256846b62ee4bf"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=4",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=4",
-          "consultat": "2026-12-05T05:09:45.098Z",
+          "consultat": "2026-12-06T05:08:52.634Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "7a475b78017756eaaaacf3ff9d7c2fa827a1c72ab4c8afa9d00313c2b791f66b"
+          "sha256": "be3300efaac1350103052b04b3a244d9deb67b83e8bd6322db61ef2fc68a94b1"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=3",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=3",
-          "consultat": "2026-12-05T05:09:50.573Z",
+          "consultat": "2026-12-06T05:08:58.501Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "db06a6bb3647cc5b879bf4e0db718610bb68f66f6b67ed9a6d66f3169d6dd428"
+          "sha256": "1daee29509f72f38483def4a363ac562a41f39d9ef860cdca2d44bfd00644226"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=2",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=2",
-          "consultat": "2026-12-05T05:09:56.000Z",
+          "consultat": "2026-12-06T05:09:04.415Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "717c6858b23c707c73c8033dbe60bde6cd297d3ca610d7f616950e773a46df60"
+          "sha256": "d68d079ee66ed85b2d1a82927f740837aeadfbffb3d601105d90627c688da871"
         },
         {
           "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=1",
           "url_resposta": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=1",
-          "consultat": "2026-12-05T05:10:01.624Z",
+          "consultat": "2026-12-06T05:09:09.804Z",
           "estat": 200,
           "tipus": "text/html; charset=UTF-8",
-          "sha256": "2d94295be23b60134a16d753260035026dd0cd4d07a118c11480b28cde8786c7"
+          "sha256": "52c4cbeaacfb2a228f12c0fa56f902d5135d39a6de81a6cc989d6a5f860241f0"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/n6hn-rmy7.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/n6hn-rmy7.json",
-          "consultat": "2026-12-05T05:10:02.377Z",
+          "consultat": "2026-12-06T05:09:10.291Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "4aba070a7aa31ee4da2601b54a1d1fb43eaf629813d8de974748f253b6866c51"
+          "sha256": "8ab9684e6c8cb89ff106b5f28e87dc5a239c6d818c5426cf0d3519c56b275651"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/n6hn-rmy7.json?%24select=t_tol_de_la_norma%2Crang_de_norma%2Cdata_del_document%2Cdata_de_publicaci_del_diari%2Cn_mero_de_diari%2Cvig_ncia_de_la_norma%2Curl_ltima_versi_format_html&%24where=rang_de_norma+in+%28%27Llei%27%2C%27Decret+llei%27%29+AND+data_de_publicaci_del_diari+%3E%3D+%272024-06-10%27&%24order=data_de_publicaci_del_diari+DESC%2C+n_mero_de_control+DESC&%24limit=1000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/n6hn-rmy7.json?%24select=t_tol_de_la_norma%2Crang_de_norma%2Cdata_del_document%2Cdata_de_publicaci_del_diari%2Cn_mero_de_diari%2Cvig_ncia_de_la_norma%2Curl_ltima_versi_format_html&%24where=rang_de_norma+in+%28%27Llei%27%2C%27Decret+llei%27%29+AND+data_de_publicaci_del_diari+%3E%3D+%272024-06-10%27&%24order=data_de_publicaci_del_diari+DESC%2C+n_mero_de_control+DESC&%24limit=1000",
-          "consultat": "2026-12-05T05:10:02.619Z",
+          "consultat": "2026-12-06T05:09:10.417Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "b4d5c87ffc2887380ab1fcc660e2cf0edca81bf4e701cfb39d38a557e8259a2b"
@@ -9679,43 +9679,46 @@
           "sha256": "2a066e45930bae3a4078f8c391f4125a614a110296bce1ae121c74fd1a6cbb0e"
         }
       ],
-      "fallada": null
+      "fallada": {
+        "data": "2026-12-06",
+        "missatge": "La font no respon. Torna-ho a provar més tard."
+      }
     },
     "ajuts": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
-        "ajuts.json": "ee7932e05fe349f31ea6f37ad0d23c3a85219a7895f589c66cb992a633e155f0"
+        "ajuts.json": "b19d048f97135e9134b2c540672f6b8cfe2136b7a5da10c7e5098b3283652d9f"
       },
       "captures": [
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/khxn-nv6a.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/khxn-nv6a.json",
-          "consultat": "2026-12-05T05:13:28.139Z",
+          "consultat": "2026-12-06T05:14:19.765Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "ff1f95cb07fec0aa14240516fa5264793e28a937fc6df2a36ccbac33e00ef792"
+          "sha256": "10019d9a74897b548091dd29969f44cd62333fba5b35dfa79739bbc5003339a2"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/khxn-nv6a.json?%24select=data_fi_presentaci_sol%2C+count%28*%29+as+n&%24group=data_fi_presentaci_sol&%24order=data_fi_presentaci_sol&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/khxn-nv6a.json?%24select=data_fi_presentaci_sol%2C+count%28*%29+as+n&%24group=data_fi_presentaci_sol&%24order=data_fi_presentaci_sol&%24limit=50000",
-          "consultat": "2026-12-05T05:13:29.301Z",
+          "consultat": "2026-12-06T05:14:20.086Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
-          "sha256": "b8b4ed57372c6aa32503399a492168b96ef94501cd46b0802de915d785d8c978"
+          "sha256": "76934cd778c2098de56668e6e5ed01b1df67c0451b123de6d85647869eefa1ba"
         },
         {
-          "url": "https://analisi.transparenciacatalunya.cat/resource/khxn-nv6a.json?%24select=codi_raisc%2C+codi_bdns%2C+t_tol_convocat_ria_catal%2C+entitat_oo_aa_o_departament_1%2C+administraci_%2C+tipus_de_convocat_ria%2C+tipus_d_instument_ajut%2C+finalitat_publica%2C+tipus_de_beneficiaris%2C+import_total_convocat_ria%2C+data_inici_presentaci_sol%2C+data_fi_presentaci_sol%2C+seu_electr_nica%2C+url_catala_bases_reg&%24where=data_fi_presentaci_sol+in+%28%2701%2F01%2F2027%27%2C+%2701%2F03%2F2027%27%2C+%2701%2F04%2F2027%27%2C+%2701%2F09%2F2027%27%2C+%2702%2F03%2F2027%27%2C+%2703%2F07%2F2029%27%2C+%2703%2F09%2F2027%27%2C+%2705%2F01%2F2027%27%2C+%2705%2F02%2F2027%27%2C+%2705%2F06%2F2027%27%2C+%2705%2F11%2F2027%27%2C+%2705%2F12%2F2026%27%2C+%2706%2F01%2F2027%27%2C+%2707%2F01%2F2027%27%2C+%2707%2F07%2F2029%27%2C+%2707%2F10%2F2027%27%2C+%2707%2F12%2F2026%27%2C+%2708%2F01%2F2027%27%2C+%2708%2F12%2F2026%27%2C+%2709%2F12%2F2026%27%2C+%2710%2F01%2F2027%27%2C+%2710%2F03%2F2027%27%2C+%2710%2F12%2F2026%27%2C+%2710%2F12%2F2027%27%2C+%2711%2F12%2F2026%27%2C+%2712%2F01%2F2027%27%2C+%2712%2F02%2F2027%27%2C+%2712%2F03%2F2027%27%2C+%2712%2F11%2F2027%27%2C+%2713%2F02%2F2027%27%2C+%2713%2F06%2F2029%27%2C+%2713%2F12%2F2026%27%2C+%2714%2F08%2F2027%27%2C+%2714%2F12%2F2026%27%2C+%2715%2F01%2F2027%27%2C+%2715%2F02%2F2027%27%2C+%2715%2F04%2F2027%27%2C+%2715%2F05%2F2027%27%2C+%2715%2F06%2F2027%27%2C+%2715%2F10%2F2027%27%2C+%2715%2F11%2F2027%27%2C+%2715%2F12%2F2026%27%2C+%2716%2F05%2F2027%27%2C+%2716%2F12%2F2026%27%2C+%2717%2F06%2F2027%27%2C+%2717%2F10%2F2029%27%2C+%2717%2F12%2F2026%27%2C+%2718%2F01%2F2027%27%2C+%2718%2F06%2F2027%27%2C+%2718%2F11%2F2027%27%2C+%2718%2F12%2F2026%27%2C+%2718%2F12%2F2029%27%2C+%2719%2F02%2F2027%27%2C+%2719%2F03%2F2027%27%2C+%2719%2F12%2F2026%27%2C+%2720%2F01%2F2027%27%2C+%2720%2F07%2F2027%27%2C+%2720%2F12%2F2026%27%2C+%2721%2F06%2F2027%27%2C+%2721%2F12%2F2026%27%2C+%2722%2F01%2F2027%27%2C+%2722%2F06%2F2027%27%2C+%2722%2F11%2F2027%27%2C+%2722%2F12%2F2026%27%2C+%2723%2F01%2F2027%27%2C+%2723%2F12%2F2026%27%2C+%2724%2F02%2F2028%27%2C+%2724%2F12%2F2026%27%2C+%2725%2F03%2F2028%27%2C+%2726%2F01%2F2027%27%2C+%2726%2F02%2F2027%27%2C+%2727%2F02%2F2027%27%2C+%2728%2F01%2F2027%27%2C+%2728%2F02%2F2027%27%2C+%2728%2F05%2F2027%27%2C+%2728%2F10%2F2027%27%2C+%2728%2F10%2F2028%27%2C+%2728%2F12%2F2026%27%2C+%2729%2F01%2F2027%27%2C+%2729%2F07%2F2027%27%2C+%2729%2F12%2F2026%27%2C+%2730%2F04%2F2027%27%2C+%2730%2F06%2F2027%27%2C+%2730%2F09%2F2027%27%2C+%2730%2F09%2F2028%27%2C+%2730%2F11%2F2027%27%2C+%2730%2F11%2F2028%27%2C+%2730%2F12%2F2026%27%2C+%2730%2F12%2F2027%27%2C+%2731%2F01%2F2027%27%2C+%2731%2F01%2F2028%27%2C+%2731%2F03%2F2027%27%2C+%2731%2F05%2F2027%27%2C+%2731%2F07%2F2027%27%2C+%2731%2F08%2F2027%27%2C+%2731%2F10%2F2027%27%2C+%2731%2F12%2F2026%27%2C+%2731%2F12%2F2027%27%2C+%2731%2F12%2F2028%27%2C+%2731%2F12%2F2029%27%29&%24order=codi_raisc&%24limit=50000",
-          "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/khxn-nv6a.json?%24select=codi_raisc%2C+codi_bdns%2C+t_tol_convocat_ria_catal%2C+entitat_oo_aa_o_departament_1%2C+administraci_%2C+tipus_de_convocat_ria%2C+tipus_d_instument_ajut%2C+finalitat_publica%2C+tipus_de_beneficiaris%2C+import_total_convocat_ria%2C+data_inici_presentaci_sol%2C+data_fi_presentaci_sol%2C+seu_electr_nica%2C+url_catala_bases_reg&%24where=data_fi_presentaci_sol+in+%28%2701%2F01%2F2027%27%2C+%2701%2F03%2F2027%27%2C+%2701%2F04%2F2027%27%2C+%2701%2F09%2F2027%27%2C+%2702%2F03%2F2027%27%2C+%2703%2F07%2F2029%27%2C+%2703%2F09%2F2027%27%2C+%2705%2F01%2F2027%27%2C+%2705%2F02%2F2027%27%2C+%2705%2F06%2F2027%27%2C+%2705%2F11%2F2027%27%2C+%2705%2F12%2F2026%27%2C+%2706%2F01%2F2027%27%2C+%2707%2F01%2F2027%27%2C+%2707%2F07%2F2029%27%2C+%2707%2F10%2F2027%27%2C+%2707%2F12%2F2026%27%2C+%2708%2F01%2F2027%27%2C+%2708%2F12%2F2026%27%2C+%2709%2F12%2F2026%27%2C+%2710%2F01%2F2027%27%2C+%2710%2F03%2F2027%27%2C+%2710%2F12%2F2026%27%2C+%2710%2F12%2F2027%27%2C+%2711%2F12%2F2026%27%2C+%2712%2F01%2F2027%27%2C+%2712%2F02%2F2027%27%2C+%2712%2F03%2F2027%27%2C+%2712%2F11%2F2027%27%2C+%2713%2F02%2F2027%27%2C+%2713%2F06%2F2029%27%2C+%2713%2F12%2F2026%27%2C+%2714%2F08%2F2027%27%2C+%2714%2F12%2F2026%27%2C+%2715%2F01%2F2027%27%2C+%2715%2F02%2F2027%27%2C+%2715%2F04%2F2027%27%2C+%2715%2F05%2F2027%27%2C+%2715%2F06%2F2027%27%2C+%2715%2F10%2F2027%27%2C+%2715%2F11%2F2027%27%2C+%2715%2F12%2F2026%27%2C+%2716%2F05%2F2027%27%2C+%2716%2F12%2F2026%27%2C+%2717%2F06%2F2027%27%2C+%2717%2F10%2F2029%27%2C+%2717%2F12%2F2026%27%2C+%2718%2F01%2F2027%27%2C+%2718%2F06%2F2027%27%2C+%2718%2F11%2F2027%27%2C+%2718%2F12%2F2026%27%2C+%2718%2F12%2F2029%27%2C+%2719%2F02%2F2027%27%2C+%2719%2F03%2F2027%27%2C+%2719%2F12%2F2026%27%2C+%2720%2F01%2F2027%27%2C+%2720%2F07%2F2027%27%2C+%2720%2F12%2F2026%27%2C+%2721%2F06%2F2027%27%2C+%2721%2F12%2F2026%27%2C+%2722%2F01%2F2027%27%2C+%2722%2F06%2F2027%27%2C+%2722%2F11%2F2027%27%2C+%2722%2F12%2F2026%27%2C+%2723%2F01%2F2027%27%2C+%2723%2F12%2F2026%27%2C+%2724%2F02%2F2028%27%2C+%2724%2F12%2F2026%27%2C+%2725%2F03%2F2028%27%2C+%2726%2F01%2F2027%27%2C+%2726%2F02%2F2027%27%2C+%2727%2F02%2F2027%27%2C+%2728%2F01%2F2027%27%2C+%2728%2F02%2F2027%27%2C+%2728%2F05%2F2027%27%2C+%2728%2F10%2F2027%27%2C+%2728%2F10%2F2028%27%2C+%2728%2F12%2F2026%27%2C+%2729%2F01%2F2027%27%2C+%2729%2F07%2F2027%27%2C+%2729%2F12%2F2026%27%2C+%2730%2F04%2F2027%27%2C+%2730%2F06%2F2027%27%2C+%2730%2F09%2F2027%27%2C+%2730%2F09%2F2028%27%2C+%2730%2F11%2F2027%27%2C+%2730%2F11%2F2028%27%2C+%2730%2F12%2F2026%27%2C+%2730%2F12%2F2027%27%2C+%2731%2F01%2F2027%27%2C+%2731%2F01%2F2028%27%2C+%2731%2F03%2F2027%27%2C+%2731%2F05%2F2027%27%2C+%2731%2F07%2F2027%27%2C+%2731%2F08%2F2027%27%2C+%2731%2F10%2F2027%27%2C+%2731%2F12%2F2026%27%2C+%2731%2F12%2F2027%27%2C+%2731%2F12%2F2028%27%2C+%2731%2F12%2F2029%27%29&%24order=codi_raisc&%24limit=50000",
-          "consultat": "2026-12-05T05:13:31.232Z",
+          "url": "https://analisi.transparenciacatalunya.cat/resource/khxn-nv6a.json?%24select=codi_raisc%2C+codi_bdns%2C+t_tol_convocat_ria_catal%2C+entitat_oo_aa_o_departament_1%2C+administraci_%2C+tipus_de_convocat_ria%2C+tipus_d_instument_ajut%2C+finalitat_publica%2C+tipus_de_beneficiaris%2C+import_total_convocat_ria%2C+data_inici_presentaci_sol%2C+data_fi_presentaci_sol%2C+seu_electr_nica%2C+url_catala_bases_reg&%24where=data_fi_presentaci_sol+in+%28%2701%2F01%2F2027%27%2C+%2701%2F02%2F2027%27%2C+%2701%2F03%2F2027%27%2C+%2701%2F04%2F2027%27%2C+%2701%2F09%2F2027%27%2C+%2702%2F03%2F2027%27%2C+%2703%2F07%2F2029%27%2C+%2703%2F09%2F2027%27%2C+%2705%2F01%2F2027%27%2C+%2705%2F02%2F2027%27%2C+%2705%2F06%2F2027%27%2C+%2705%2F11%2F2027%27%2C+%2706%2F01%2F2027%27%2C+%2707%2F01%2F2027%27%2C+%2707%2F07%2F2029%27%2C+%2707%2F10%2F2027%27%2C+%2707%2F12%2F2026%27%2C+%2708%2F01%2F2027%27%2C+%2708%2F12%2F2026%27%2C+%2709%2F12%2F2026%27%2C+%2710%2F01%2F2027%27%2C+%2710%2F03%2F2027%27%2C+%2710%2F12%2F2026%27%2C+%2710%2F12%2F2027%27%2C+%2711%2F12%2F2026%27%2C+%2712%2F01%2F2027%27%2C+%2712%2F02%2F2027%27%2C+%2712%2F03%2F2027%27%2C+%2712%2F11%2F2027%27%2C+%2713%2F02%2F2027%27%2C+%2713%2F06%2F2029%27%2C+%2713%2F12%2F2026%27%2C+%2714%2F08%2F2027%27%2C+%2714%2F12%2F2026%27%2C+%2715%2F01%2F2027%27%2C+%2715%2F02%2F2027%27%2C+%2715%2F04%2F2027%27%2C+%2715%2F05%2F2027%27%2C+%2715%2F06%2F2027%27%2C+%2715%2F10%2F2027%27%2C+%2715%2F11%2F2027%27%2C+%2715%2F12%2F2026%27%2C+%2716%2F05%2F2027%27%2C+%2716%2F12%2F2026%27%2C+%2717%2F06%2F2027%27%2C+%2717%2F10%2F2029%27%2C+%2717%2F12%2F2026%27%2C+%2718%2F01%2F2027%27%2C+%2718%2F06%2F2027%27%2C+%2718%2F11%2F2027%27%2C+%2718%2F12%2F2026%27%2C+%2718%2F12%2F2029%27%2C+%2719%2F02%2F2027%27%2C+%2719%2F03%2F2027%27%2C+%2719%2F12%2F2026%27%2C+%2720%2F01%2F2027%27%2C+%2720%2F07%2F2027%27%2C+%2720%2F12%2F2026%27%2C+%2721%2F06%2F2027%27%2C+%2721%2F12%2F2026%27%2C+%2722%2F01%2F2027%27%2C+%2722%2F06%2F2027%27%2C+%2722%2F11%2F2027%27%2C+%2722%2F12%2F2026%27%2C+%2723%2F01%2F2027%27%2C+%2723%2F12%2F2026%27%2C+%2724%2F02%2F2028%27%2C+%2724%2F12%2F2026%27%2C+%2725%2F03%2F2028%27%2C+%2726%2F01%2F2027%27%2C+%2726%2F02%2F2027%27%2C+%2727%2F02%2F2027%27%2C+%2728%2F01%2F2027%27%2C+%2728%2F02%2F2027%27%2C+%2728%2F05%2F2027%27%2C+%2728%2F10%2F2027%27%2C+%2728%2F10%2F2028%27%2C+%2728%2F12%2F2026%27%2C+%2729%2F01%2F2027%27%2C+%2729%2F07%2F2027%27%2C+%2729%2F12%2F2026%27%2C+%2730%2F04%2F2027%27%2C+%2730%2F06%2F2027%27%2C+%2730%2F09%2F2027%27%2C+%2730%2F09%2F2028%27%2C+%2730%2F11%2F2027%27%2C+%2730%2F11%2F2028%27%2C+%2730%2F12%2F2026%27%2C+%2730%2F12%2F2027%27%2C+%2731%2F01%2F2027%27%2C+%2731%2F01%2F2028%27%2C+%2731%2F03%2F2027%27%2C+%2731%2F05%2F2027%27%2C+%2731%2F07%2F2027%27%2C+%2731%2F08%2F2027%27%2C+%2731%2F10%2F2027%27%2C+%2731%2F12%2F2026%27%2C+%2731%2F12%2F2027%27%2C+%2731%2F12%2F2028%27%2C+%2731%2F12%2F2029%27%29&%24order=codi_raisc&%24limit=50000",
+          "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/khxn-nv6a.json?%24select=codi_raisc%2C+codi_bdns%2C+t_tol_convocat_ria_catal%2C+entitat_oo_aa_o_departament_1%2C+administraci_%2C+tipus_de_convocat_ria%2C+tipus_d_instument_ajut%2C+finalitat_publica%2C+tipus_de_beneficiaris%2C+import_total_convocat_ria%2C+data_inici_presentaci_sol%2C+data_fi_presentaci_sol%2C+seu_electr_nica%2C+url_catala_bases_reg&%24where=data_fi_presentaci_sol+in+%28%2701%2F01%2F2027%27%2C+%2701%2F02%2F2027%27%2C+%2701%2F03%2F2027%27%2C+%2701%2F04%2F2027%27%2C+%2701%2F09%2F2027%27%2C+%2702%2F03%2F2027%27%2C+%2703%2F07%2F2029%27%2C+%2703%2F09%2F2027%27%2C+%2705%2F01%2F2027%27%2C+%2705%2F02%2F2027%27%2C+%2705%2F06%2F2027%27%2C+%2705%2F11%2F2027%27%2C+%2706%2F01%2F2027%27%2C+%2707%2F01%2F2027%27%2C+%2707%2F07%2F2029%27%2C+%2707%2F10%2F2027%27%2C+%2707%2F12%2F2026%27%2C+%2708%2F01%2F2027%27%2C+%2708%2F12%2F2026%27%2C+%2709%2F12%2F2026%27%2C+%2710%2F01%2F2027%27%2C+%2710%2F03%2F2027%27%2C+%2710%2F12%2F2026%27%2C+%2710%2F12%2F2027%27%2C+%2711%2F12%2F2026%27%2C+%2712%2F01%2F2027%27%2C+%2712%2F02%2F2027%27%2C+%2712%2F03%2F2027%27%2C+%2712%2F11%2F2027%27%2C+%2713%2F02%2F2027%27%2C+%2713%2F06%2F2029%27%2C+%2713%2F12%2F2026%27%2C+%2714%2F08%2F2027%27%2C+%2714%2F12%2F2026%27%2C+%2715%2F01%2F2027%27%2C+%2715%2F02%2F2027%27%2C+%2715%2F04%2F2027%27%2C+%2715%2F05%2F2027%27%2C+%2715%2F06%2F2027%27%2C+%2715%2F10%2F2027%27%2C+%2715%2F11%2F2027%27%2C+%2715%2F12%2F2026%27%2C+%2716%2F05%2F2027%27%2C+%2716%2F12%2F2026%27%2C+%2717%2F06%2F2027%27%2C+%2717%2F10%2F2029%27%2C+%2717%2F12%2F2026%27%2C+%2718%2F01%2F2027%27%2C+%2718%2F06%2F2027%27%2C+%2718%2F11%2F2027%27%2C+%2718%2F12%2F2026%27%2C+%2718%2F12%2F2029%27%2C+%2719%2F02%2F2027%27%2C+%2719%2F03%2F2027%27%2C+%2719%2F12%2F2026%27%2C+%2720%2F01%2F2027%27%2C+%2720%2F07%2F2027%27%2C+%2720%2F12%2F2026%27%2C+%2721%2F06%2F2027%27%2C+%2721%2F12%2F2026%27%2C+%2722%2F01%2F2027%27%2C+%2722%2F06%2F2027%27%2C+%2722%2F11%2F2027%27%2C+%2722%2F12%2F2026%27%2C+%2723%2F01%2F2027%27%2C+%2723%2F12%2F2026%27%2C+%2724%2F02%2F2028%27%2C+%2724%2F12%2F2026%27%2C+%2725%2F03%2F2028%27%2C+%2726%2F01%2F2027%27%2C+%2726%2F02%2F2027%27%2C+%2727%2F02%2F2027%27%2C+%2728%2F01%2F2027%27%2C+%2728%2F02%2F2027%27%2C+%2728%2F05%2F2027%27%2C+%2728%2F10%2F2027%27%2C+%2728%2F10%2F2028%27%2C+%2728%2F12%2F2026%27%2C+%2729%2F01%2F2027%27%2C+%2729%2F07%2F2027%27%2C+%2729%2F12%2F2026%27%2C+%2730%2F04%2F2027%27%2C+%2730%2F06%2F2027%27%2C+%2730%2F09%2F2027%27%2C+%2730%2F09%2F2028%27%2C+%2730%2F11%2F2027%27%2C+%2730%2F11%2F2028%27%2C+%2730%2F12%2F2026%27%2C+%2730%2F12%2F2027%27%2C+%2731%2F01%2F2027%27%2C+%2731%2F01%2F2028%27%2C+%2731%2F03%2F2027%27%2C+%2731%2F05%2F2027%27%2C+%2731%2F07%2F2027%27%2C+%2731%2F08%2F2027%27%2C+%2731%2F10%2F2027%27%2C+%2731%2F12%2F2026%27%2C+%2731%2F12%2F2027%27%2C+%2731%2F12%2F2028%27%2C+%2731%2F12%2F2029%27%29&%24order=codi_raisc&%24limit=50000",
+          "consultat": "2026-12-06T05:14:21.017Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
-          "sha256": "90327adb4ccc2efc94d62ef406a88b0aa67d6c79f97d9e164aee648352c68e73"
+          "sha256": "4ca2fc160fa0b9d901aa6c22d53dfbaff838e5a41856426699635c45805e6451"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/khxn-nv6a.json?%24select=codi_raisc%2C+codi_bdns%2C+t_tol_convocat_ria_catal%2C+entitat_oo_aa_o_departament_1%2C+administraci_%2C+tipus_de_convocat_ria%2C+tipus_d_instument_ajut%2C+finalitat_publica%2C+tipus_de_beneficiaris%2C+import_total_convocat_ria%2C+data_inici_presentaci_sol%2C+data_fi_presentaci_sol%2C+seu_electr_nica%2C+url_catala_bases_reg&%24where=data_fi_presentaci_sol+in+%28%2731%2F12%2F2032%27%2C+%2731%2F12%2F2033%27%29&%24order=codi_raisc&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/khxn-nv6a.json?%24select=codi_raisc%2C+codi_bdns%2C+t_tol_convocat_ria_catal%2C+entitat_oo_aa_o_departament_1%2C+administraci_%2C+tipus_de_convocat_ria%2C+tipus_d_instument_ajut%2C+finalitat_publica%2C+tipus_de_beneficiaris%2C+import_total_convocat_ria%2C+data_inici_presentaci_sol%2C+data_fi_presentaci_sol%2C+seu_electr_nica%2C+url_catala_bases_reg&%24where=data_fi_presentaci_sol+in+%28%2731%2F12%2F2032%27%2C+%2731%2F12%2F2033%27%29&%24order=codi_raisc&%24limit=50000",
-          "consultat": "2026-12-05T05:13:31.459Z",
+          "consultat": "2026-12-06T05:14:21.202Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "c7487c7dbfe742f70100d631768c06847f558d2a642b8c924b52b8106b5f8385"
@@ -9724,7 +9727,7 @@
       "fallada": null
     },
     "pressupost": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
         "pressupost.json": "66c5384c0c4672653a1fa62502317fa410f307ff4c157a8c9a230cc05f24f9bb"
@@ -9733,15 +9736,15 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/ajns-4mi7.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/ajns-4mi7.json",
-          "consultat": "2026-12-05T05:13:31.630Z",
+          "consultat": "2026-12-06T05:14:21.391Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "0b1be46d87774a9410e0a9a37bd4da49b3158d0c0a62ef52334e7534e1387465"
+          "sha256": "3bc1d3f7010c0d28fbbdda1e4291fff65583a8bd105ebbd0432f9d1d686b7539"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/ajns-4mi7.json?%24select=exercici%2C+mes&%24where=exercici+IS+NOT+NULL+AND+mes+IS+NOT+NULL&%24group=exercici%2C+mes&%24order=exercici+DESC%2C+mes+DESC&%24limit=1",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/ajns-4mi7.json?%24select=exercici%2C+mes&%24where=exercici+IS+NOT+NULL+AND+mes+IS+NOT+NULL&%24group=exercici%2C+mes&%24order=exercici+DESC%2C+mes+DESC&%24limit=1",
-          "consultat": "2026-12-05T05:13:34.115Z",
+          "consultat": "2026-12-06T05:14:23.845Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "ad6358c49b44ce30595c3878559bdd283e4de36b4af3aad3b6d498c8bd6f9348"
@@ -9749,7 +9752,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/ajns-4mi7.json?%24select=entitat_codi%2C+entitat%2C+ordre_protocol_secci%2C+secci_codi%2C+secci%2C+sum%28cr_dits_inicials%29+as+inicial%2C+sum%28pressupost_definitiu%29+as+definitiu%2C+sum%28obligacions_reconegudes%29+as+reconegut%2C+sum%28obligacions_pagades%29+as+pagat&%24where=exercici+%3D+2026+and+mes+%3D+%2710+Octubre%27&%24group=entitat_codi%2C+entitat%2C+ordre_protocol_secci%2C+secci_codi%2C+secci&%24order=entitat_codi%2C+secci_codi&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/ajns-4mi7.json?%24select=entitat_codi%2C+entitat%2C+ordre_protocol_secci%2C+secci_codi%2C+secci%2C+sum%28cr_dits_inicials%29+as+inicial%2C+sum%28pressupost_definitiu%29+as+definitiu%2C+sum%28obligacions_reconegudes%29+as+reconegut%2C+sum%28obligacions_pagades%29+as+pagat&%24where=exercici+%3D+2026+and+mes+%3D+%2710+Octubre%27&%24group=entitat_codi%2C+entitat%2C+ordre_protocol_secci%2C+secci_codi%2C+secci&%24order=entitat_codi%2C+secci_codi&%24limit=50000",
-          "consultat": "2026-12-05T05:13:34.386Z",
+          "consultat": "2026-12-06T05:14:24.122Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "55601ec4609ada1bb3394efd4681a49b3a362463d27dee8accf7c4713d2cfa7e"
@@ -9757,15 +9760,15 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/42am-vra2.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/42am-vra2.json",
-          "consultat": "2026-12-05T05:13:34.611Z",
+          "consultat": "2026-12-06T05:14:24.255Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "410661216b646556aa84bb91bd7dfca53b752dff21a575f7704cbb21c9d9f3de"
+          "sha256": "192f24619c2c42ed7766d6cbe4ae9ce54b7e98bda69382267c02430e611ee2bd"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/42am-vra2.json?%24select=exercici%2C+mes&%24where=exercici+IS+NOT+NULL+AND+mes+IS+NOT+NULL&%24group=exercici%2C+mes&%24order=exercici+DESC%2C+mes+DESC&%24limit=1",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/42am-vra2.json?%24select=exercici%2C+mes&%24where=exercici+IS+NOT+NULL+AND+mes+IS+NOT+NULL&%24group=exercici%2C+mes&%24order=exercici+DESC%2C+mes+DESC&%24limit=1",
-          "consultat": "2026-12-05T05:13:35.817Z",
+          "consultat": "2026-12-06T05:14:25.425Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "ad6358c49b44ce30595c3878559bdd283e4de36b4af3aad3b6d498c8bd6f9348"
@@ -9773,7 +9776,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/42am-vra2.json?%24select=entitat_codi%2C+entitat%2C+cap_tol_codi%2C+cap_tol%2C+sum%28previsions_pressupost_ries%29+as+inicial%2C+sum%28previsions_finals%29+as+finals%2C+sum%28drets_reconeguts_nets%29+as+reconegut%2C+sum%28recaptaci_neta%29+as+recaptat&%24where=exercici+%3D+2026+and+mes+%3D+%2710+Octubre%27&%24group=entitat_codi%2C+entitat%2C+cap_tol_codi%2C+cap_tol&%24order=entitat_codi%2C+cap_tol_codi&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/42am-vra2.json?%24select=entitat_codi%2C+entitat%2C+cap_tol_codi%2C+cap_tol%2C+sum%28previsions_pressupost_ries%29+as+inicial%2C+sum%28previsions_finals%29+as+finals%2C+sum%28drets_reconeguts_nets%29+as+reconegut%2C+sum%28recaptaci_neta%29+as+recaptat&%24where=exercici+%3D+2026+and+mes+%3D+%2710+Octubre%27&%24group=entitat_codi%2C+entitat%2C+cap_tol_codi%2C+cap_tol&%24order=entitat_codi%2C+cap_tol_codi&%24limit=50000",
-          "consultat": "2026-12-05T05:13:36.192Z",
+          "consultat": "2026-12-06T05:14:25.809Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "afb2d60e6ba785fd95715a76b96c24927e45299e1a653bb085f75fb0582791c3"
@@ -9782,7 +9785,7 @@
       "fallada": null
     },
     "contractes": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
         "contractes.json": "62c638330f425b81e02629577f5457673902c347ec853d0f60da59e1e4d51ba1",
@@ -9792,15 +9795,15 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/hb6v-jcbf.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/hb6v-jcbf.json",
-          "consultat": "2026-12-05T05:13:36.339Z",
+          "consultat": "2026-12-06T05:14:25.961Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "16ffddd13421d70d0b97f8c44d4a4d286eda03d4f93a8335f85565998925946d"
+          "sha256": "ca19b923c72ffcd39db7b2e2120c7422cf5e0ced294ceef88e553fa7144ed58a"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=situaci_contractual%2C+subjecte_ambit%2C+count%28*%29+as+inscripcions&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27&%24group=situaci_contractual%2C+subjecte_ambit&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=situaci_contractual%2C+subjecte_ambit%2C+count%28*%29+as+inscripcions&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27&%24group=situaci_contractual%2C+subjecte_ambit&%24limit=50000",
-          "consultat": "2026-12-05T05:13:38.378Z",
+          "consultat": "2026-12-06T05:14:28.393Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "b874c8d286cc07dc9c33bda33d2089c4d5eb4507ae0977f450db59023225b1cd"
@@ -9808,7 +9811,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio%2C+count%28*%29+as+inscripcions%2C+count%28import_adjudicacio%29+as+amb_import%2C+sum%28import_adjudicacio%29+as+import&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27+and+subjecte_ambit+%3D+%27Departaments+i+Sector+P%C3%BAblic+de+la+Generalitat+de+Catalunya%27&%24group=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio&%24order=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio&%24offset=0&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio%2C+count%28*%29+as+inscripcions%2C+count%28import_adjudicacio%29+as+amb_import%2C+sum%28import_adjudicacio%29+as+import&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27+and+subjecte_ambit+%3D+%27Departaments+i+Sector+P%C3%BAblic+de+la+Generalitat+de+Catalunya%27&%24group=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio&%24order=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio&%24offset=0&%24limit=50000",
-          "consultat": "2026-12-05T05:13:39.385Z",
+          "consultat": "2026-12-06T05:14:29.277Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "5847659530fa40dd869e662afada160d66ddaacbff9477ffc134ab4ccc2a4e18"
@@ -9816,7 +9819,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio%2C+count%28*%29+as+inscripcions%2C+count%28import_adjudicacio%29+as+amb_import%2C+sum%28import_adjudicacio%29+as+import&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27+and+subjecte_ambit+%3D+%27Entitats+de+l%27%27Administraci%C3%B3+Local%27&%24group=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio&%24order=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio&%24offset=0&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio%2C+count%28*%29+as+inscripcions%2C+count%28import_adjudicacio%29+as+amb_import%2C+sum%28import_adjudicacio%29+as+import&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27+and+subjecte_ambit+%3D+%27Entitats+de+l%27%27Administraci%C3%B3+Local%27&%24group=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio&%24order=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio&%24offset=0&%24limit=50000",
-          "consultat": "2026-12-05T05:13:58.577Z",
+          "consultat": "2026-12-06T05:14:38.471Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "2bc7f6c53dc1a15bcc2379ad04a1d7aaa68a06b0e59ee1edc4aa51f1a36fd432"
@@ -9824,7 +9827,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio%2C+count%28*%29+as+inscripcions%2C+count%28import_adjudicacio%29+as+amb_import%2C+sum%28import_adjudicacio%29+as+import&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27+and+subjecte_ambit+%3D+%27Universitats%27&%24group=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio&%24order=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio&%24offset=0&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio%2C+count%28*%29+as+inscripcions%2C+count%28import_adjudicacio%29+as+amb_import%2C+sum%28import_adjudicacio%29+as+import&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27+and+subjecte_ambit+%3D+%27Universitats%27&%24group=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio&%24order=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+procediment_adjudicacio&%24offset=0&%24limit=50000",
-          "consultat": "2026-12-05T05:13:59.863Z",
+          "consultat": "2026-12-06T05:14:39.470Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "9e297bde8d7db9cea0d8b6b8d30df36bbfb267c55b8a8cd3565c9e9600bd3386"
@@ -9832,7 +9835,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari%2C+count%28*%29+as+inscripcions%2C+count%28import_adjudicacio%29+as+amb_import%2C+sum%28import_adjudicacio%29+as+import&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27+and+subjecte_ambit+%3D+%27Departaments+i+Sector+P%C3%BAblic+de+la+Generalitat+de+Catalunya%27&%24group=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24order=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24offset=0&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari%2C+count%28*%29+as+inscripcions%2C+count%28import_adjudicacio%29+as+amb_import%2C+sum%28import_adjudicacio%29+as+import&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27+and+subjecte_ambit+%3D+%27Departaments+i+Sector+P%C3%BAblic+de+la+Generalitat+de+Catalunya%27&%24group=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24order=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24offset=0&%24limit=50000",
-          "consultat": "2026-12-05T05:14:04.340Z",
+          "consultat": "2026-12-06T05:14:40.827Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "ca82962053f9ea0dd0ae3166bdd9a73658b0f11137fd4284516645de75d2be54"
@@ -9840,7 +9843,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari%2C+count%28*%29+as+inscripcions%2C+count%28import_adjudicacio%29+as+amb_import%2C+sum%28import_adjudicacio%29+as+import&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27+and+subjecte_ambit+%3D+%27Entitats+de+l%27%27Administraci%C3%B3+Local%27&%24group=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24order=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24offset=0&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari%2C+count%28*%29+as+inscripcions%2C+count%28import_adjudicacio%29+as+amb_import%2C+sum%28import_adjudicacio%29+as+import&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27+and+subjecte_ambit+%3D+%27Entitats+de+l%27%27Administraci%C3%B3+Local%27&%24group=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24order=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24offset=0&%24limit=50000",
-          "consultat": "2026-12-05T05:14:28.517Z",
+          "consultat": "2026-12-06T05:14:44.757Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "638e7166a86d6cbcad32c6b3a69fdae2cce15d998a7faec50adc42752e39edb2"
@@ -9848,7 +9851,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari%2C+count%28*%29+as+inscripcions%2C+count%28import_adjudicacio%29+as+amb_import%2C+sum%28import_adjudicacio%29+as+import&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27+and+subjecte_ambit+%3D+%27Entitats+de+l%27%27Administraci%C3%B3+Local%27&%24group=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24order=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24offset=50000&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari%2C+count%28*%29+as+inscripcions%2C+count%28import_adjudicacio%29+as+amb_import%2C+sum%28import_adjudicacio%29+as+import&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27+and+subjecte_ambit+%3D+%27Entitats+de+l%27%27Administraci%C3%B3+Local%27&%24group=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24order=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24offset=50000&%24limit=50000",
-          "consultat": "2026-12-05T05:14:30.638Z",
+          "consultat": "2026-12-06T05:14:46.629Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "97de01744be490d00e4c09d5feb30740600d6a87cfc62174f79cb4a13cc436f1"
@@ -9856,7 +9859,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari%2C+count%28*%29+as+inscripcions%2C+count%28import_adjudicacio%29+as+amb_import%2C+sum%28import_adjudicacio%29+as+import&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27+and+subjecte_ambit+%3D+%27Universitats%27&%24group=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24order=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24offset=0&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari%2C+count%28*%29+as+inscripcions%2C+count%28import_adjudicacio%29+as+amb_import%2C+sum%28import_adjudicacio%29+as+import&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-01-01%27+and+data_adjudicacio+%3C+%272026-12-03%27+and+subjecte_ambit+%3D+%27Universitats%27&%24group=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24order=subjecte_ambit%2C+id_agrupacio_organisme%2C+agrupacio_organisme%2C+adjudicatari&%24offset=0&%24limit=50000",
-          "consultat": "2026-12-05T05:14:32.148Z",
+          "consultat": "2026-12-06T05:14:48.260Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "7a3a90a4069d7b5b077f43cedc5067ae5eaa019b53e2aefbe85970c7b4b841e5"
@@ -9864,7 +9867,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=count%28*%29+as+inscripcions&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-12-03%27&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=count%28*%29+as+inscripcions&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+%3E%3D+%272026-12-03%27&%24limit=50000",
-          "consultat": "2026-12-05T05:14:32.373Z",
+          "consultat": "2026-12-06T05:14:48.478Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "12b56fc2355925f99188b1c9aee83c7e08c1ec829542c134690399d0aeba8386"
@@ -9872,7 +9875,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=count%28*%29+as+inscripcions&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+IS+NULL&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24select=count%28*%29+as+inscripcions&%24where=situaci_contractual+in+%28%27adjudicaci%C3%B3%27%2C+%27menor%27%29+and+data_adjudicacio+IS+NULL&%24limit=50000",
-          "consultat": "2026-12-05T05:14:32.585Z",
+          "consultat": "2026-12-06T05:14:48.640Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "9c6db56fa53f6bcab465b7edc3d10e48f538465cbae6a0cf6ab0da4fa7336bea"
@@ -9881,16 +9884,16 @@
       "fallada": null
     },
     "oposicions": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
-        "oposicions.json": "515ca4edc37456d6426f5ca0cf3e22c137245e7b3fedeb60b955b640764429c8"
+        "oposicions.json": "1172e4c12cf46fc59885ce2ecd96176740248356545b9ee688f988f69121fa29"
       },
       "captures": [
         {
           "url": "https://api.diba.cat/dadesobertes/cido/v1/oposicions?filter%5BidEstat%5D=3&sort=id&page%5Blimit%5D=2000&page%5Boffset%5D=0",
           "url_resposta": "https://api.diba.cat/dadesobertes/cido/v1/oposicions?filter%5BidEstat%5D=3&sort=id&page%5Blimit%5D=2000&page%5Boffset%5D=0",
-          "consultat": "2026-12-05T05:14:38.219Z",
+          "consultat": "2026-12-06T05:14:53.997Z",
           "estat": 200,
           "tipus": "application/vnd.api+json;charset=utf-8",
           "sha256": "1a586cbce4573157000a3013db6f26d4923e20ec97f07fc6ea4fe0d91465f75e"
@@ -9899,7 +9902,7 @@
       "fallada": null
     },
     "acords": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
         "acords-govern.json": "c63ff904bc5d2cdbe4ce0e73895ecb12a91ed84fb5266846a8bd84ca874331d5"
@@ -9908,23 +9911,23 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/ub8p-uqwj.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/ub8p-uqwj.json",
-          "consultat": "2026-12-05T05:14:38.799Z",
+          "consultat": "2026-12-06T05:14:54.427Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "8579196da1928c81dbe4f092a44d443a1a91315be470e1492127586dba3c59ee"
+          "sha256": "4e112d64832003cfaf4b1f2cf8606f097cf38c7604296d62396667fc16f66b4b"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/vdss-2ppz.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/vdss-2ppz.json",
-          "consultat": "2026-12-05T05:14:39.002Z",
+          "consultat": "2026-12-06T05:14:54.614Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "16f334988bc4461890e4d78ba0371cf93da408802a5da3aa47c58cc0a8a93821"
+          "sha256": "e3caf0517ec7aefbd288a1890e35d106d6bc77453aa8fc142201639561de35df"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/vdss-2ppz.json?%24select=carrec%2C+data_nomenament&%24where=carrec+in+%28%27President+de+la+Generalitat+de+Catalunya%27%2C+%27Presidenta+de+la+Generalitat+de+Catalunya%27%29+and+situaci_carrec+%3D+%27Actiu%27&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/vdss-2ppz.json?%24select=carrec%2C+data_nomenament&%24where=carrec+in+%28%27President+de+la+Generalitat+de+Catalunya%27%2C+%27Presidenta+de+la+Generalitat+de+Catalunya%27%29+and+situaci_carrec+%3D+%27Actiu%27&%24limit=50000",
-          "consultat": "2026-12-05T05:14:39.140Z",
+          "consultat": "2026-12-06T05:14:54.780Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "7876f123a57df6e695d9022fb33c5e8f10f38610ce42e90ebcf6a03392b0d87e"
@@ -9932,7 +9935,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/ub8p-uqwj.json?%24select=codi%2C+titol%2C+departament%2C+any%2C+datasessio%2C+tipus_document%2C+document1%2C+document2%2C+document3%2C+document4%2C+document5%2C+%3Acreated_at%2C+%3Aupdated_at&%24where=datasessio+%3E%3D+%272024-08-10%27&%24order=datasessio+DESC%2C+codi&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/ub8p-uqwj.json?%24select=codi%2C+titol%2C+departament%2C+any%2C+datasessio%2C+tipus_document%2C+document1%2C+document2%2C+document3%2C+document4%2C+document5%2C+%3Acreated_at%2C+%3Aupdated_at&%24where=datasessio+%3E%3D+%272024-08-10%27&%24order=datasessio+DESC%2C+codi&%24limit=50000",
-          "consultat": "2026-12-05T05:14:39.945Z",
+          "consultat": "2026-12-06T05:14:55.673Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "34b8e36c8bfbbebc010bd20224e675b8d04737fa5086b11ae6dfb86be85f2a69"
@@ -9941,7 +9944,7 @@
       "fallada": null
     },
     "carrecs": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
         "alts-carrecs.json": "e661d1cae6f2e63ac0c2086c26bc36000c3ab4f9c0abed3dcb9606e2919f9532"
@@ -9950,15 +9953,15 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/x9au-abcn.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/x9au-abcn.json",
-          "consultat": "2026-12-05T05:14:40.132Z",
+          "consultat": "2026-12-06T05:14:55.876Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "ab88cb7930badeaf89971b7f4fc1852c2c1d8ae72d870c7ddf02fedf90723e8c"
+          "sha256": "5d4d741f155db34ad5e0a62b954f24becd566137aab916726d89669383385649"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/x9au-abcn.json?%24select=cognoms_nom%2C+sexe%2C+denominacio_lloc%2C+departament%2C+retribucio_anual_prevista&%24order=%3Aid&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/x9au-abcn.json?%24select=cognoms_nom%2C+sexe%2C+denominacio_lloc%2C+departament%2C+retribucio_anual_prevista&%24order=%3Aid&%24limit=50000",
-          "consultat": "2026-12-05T05:14:40.322Z",
+          "consultat": "2026-12-06T05:14:56.159Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "3a140d5668b04ec4f8942d6988948c215c05dc11ca7af996fe5c8077de3c0709"
@@ -9967,7 +9970,7 @@
       "fallada": null
     },
     "directius": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
         "directius.json": "73285fb86fe58c6673bd5091b7bfef4a487264c9d679bb5f83034a3dc3b1c1fe"
@@ -9976,15 +9979,15 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/62n8-i8x7.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/62n8-i8x7.json",
-          "consultat": "2026-12-05T05:14:40.449Z",
+          "consultat": "2026-12-06T05:14:56.268Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "f97fe6b651938ca0cefe645fb075c35cd59743219ed21e263a9451debd059b29"
+          "sha256": "1e69b0046d537bdb009c4a47bd751a4c8eca7950834592456b3b7c17f4b9d780"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/62n8-i8x7.json?%24select=cognoms_i_nom%2C+denominaci_del_lloc%2C+entitat%2C+departament%2C+retribuci_fixa_anual_prevista%2C+lloc_del_c_rrec_acumulat%2C+data_d_actualitzaci_&%24order=%3Aid&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/62n8-i8x7.json?%24select=cognoms_i_nom%2C+denominaci_del_lloc%2C+entitat%2C+departament%2C+retribuci_fixa_anual_prevista%2C+lloc_del_c_rrec_acumulat%2C+data_d_actualitzaci_&%24order=%3Aid&%24limit=50000",
-          "consultat": "2026-12-05T05:14:40.704Z",
+          "consultat": "2026-12-06T05:14:56.443Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "f9c418579ca3074025d213d166775899b753bbae347908e436c3666ab7f44337"
@@ -9993,7 +9996,7 @@
       "fallada": null
     },
     "eventuals": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
         "personal-eventual.json": "fdeea2dc52fb4321b4786e60f9f5d7a55fa333fbbe6a356c1bda560fce31ab4f"
@@ -10002,15 +10005,15 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/pgq8-2pgt.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/pgq8-2pgt.json",
-          "consultat": "2026-12-05T05:14:40.812Z",
+          "consultat": "2026-12-06T05:14:56.550Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "7d7c9e66a829b95fa39e16b124cc45d0c7db455a64080e1da6efa73fed2ec84c"
+          "sha256": "3e935b2562a850cca43259e0cd68148093d12d6815d11e13168f37d80b478ea4"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/pgq8-2pgt.json?%24select=any%2C+departament%2C+unitat_directiva%2C+codi%2C+nom_lloc%2C+condicio%2C+grup%2C+nivell%2C+complement_espec_fic&%24order=%3Aid&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/pgq8-2pgt.json?%24select=any%2C+departament%2C+unitat_directiva%2C+codi%2C+nom_lloc%2C+condicio%2C+grup%2C+nivell%2C+complement_espec_fic&%24order=%3Aid&%24limit=50000",
-          "consultat": "2026-12-05T05:14:41.094Z",
+          "consultat": "2026-12-06T05:14:56.720Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "5ed5197f77105b230385a25d4e3ee79238f3d861d766f1327a9654a143978b4a"
@@ -10019,24 +10022,24 @@
       "fallada": null
     },
     "obligacions": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
-        "carrecs-transparencia.json": "10be2e54f29a7677b8e5f85d9c33f27e87d6badcba4ccfb82ac06ed1271ae159"
+        "carrecs-transparencia.json": "fc72ac63f5772ec230993e5f5974bbc736d59b9373e87e9ef43b9a3991c61ddb"
       },
       "captures": [
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/37y5-gzur.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/37y5-gzur.json",
-          "consultat": "2026-12-05T05:14:41.238Z",
+          "consultat": "2026-12-06T05:14:56.842Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "0cf2c5857a28e735c33a9a974c91ab74eb672388b808f13c99d0ac2b8a704d77"
+          "sha256": "4fe3bb925a101a50fc4784f4317f852641efe8a802d7fff164e5e75ae365dcff"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/37y5-gzur.json?%24select=codi_d_informaci%2C+dep%2C+nom%2C+resp%2C+tractament_responsable%2C+carrec%2C+tipologia&%24order=%3Aid&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/37y5-gzur.json?%24select=codi_d_informaci%2C+dep%2C+nom%2C+resp%2C+tractament_responsable%2C+carrec%2C+tipologia&%24order=%3Aid&%24limit=50000",
-          "consultat": "2026-12-05T05:14:41.461Z",
+          "consultat": "2026-12-06T05:14:57.227Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "e974ff77d69549d8ef3ac49c8235272bac5232fb4c45afd33b99d3e0e4170dad"
@@ -10045,7 +10048,7 @@
       "fallada": null
     },
     "partits": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
         "partits.json": "749b5661a64ab2d390541103f37bd1154a0646d9101854dc48df31db5f742884"
@@ -10054,23 +10057,23 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/ntc4-rnwr.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/ntc4-rnwr.json",
-          "consultat": "2026-12-05T05:14:41.591Z",
+          "consultat": "2026-12-06T05:14:57.358Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "ce31105a556d3ee67fed405add59c7c82a7109efb34ebf02ea6866ee7843b7ee"
+          "sha256": "828970c68aa637e0acf19a0e1bf695f1894d18eeb0cd9b46abb4ece3e9222691"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/api/views/hqna-p2bx.json",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/api/views/hqna-p2bx.json",
-          "consultat": "2026-12-05T05:14:41.723Z",
+          "consultat": "2026-12-06T05:14:57.472Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
-          "sha256": "4dee1467d3cd0fd6a49f27406fd130d60cf47bb38a189fb8b1779de3a2f5c7f3"
+          "sha256": "d8db9bd3c1624617ed7f9c0376674b513c600c24d9b5c9a63199124ca5e26626"
         },
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/tgns-3xuy.json?%24select=id_eleccio%2C+codi_tipus_eleccio%2C+nom_eleccio%2C+data_eleccio&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/tgns-3xuy.json?%24select=id_eleccio%2C+codi_tipus_eleccio%2C+nom_eleccio%2C+data_eleccio&%24limit=50000",
-          "consultat": "2026-12-05T05:14:41.979Z",
+          "consultat": "2026-12-06T05:14:57.684Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "d6a8b1cb5e6866b5307811fcffee22e25cb37f38435fb1c2f8f31cf616db58bb"
@@ -10078,7 +10081,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/ntc4-rnwr.json?%24select=distinct+id_eleccio&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/ntc4-rnwr.json?%24select=distinct+id_eleccio&%24limit=50000",
-          "consultat": "2026-12-05T05:14:44.773Z",
+          "consultat": "2026-12-06T05:15:00.420Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "5311f30a1310891854b6d326bee4f8ebbd70537389f17b6c82ee7ff7bd6e758c"
@@ -10086,7 +10089,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/ntc4-rnwr.json?%24select=territori_codi%2C+candidatura_codi%2C+candidatura_sigles%2C+candidatura_denominacio%2C+candidatura_color%2C+vots%2C+escons&%24where=id_eleccio+%3D+%27A20241%27+and+id_nivell_territorial+%3D+%27CA%27&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/ntc4-rnwr.json?%24select=territori_codi%2C+candidatura_codi%2C+candidatura_sigles%2C+candidatura_denominacio%2C+candidatura_color%2C+vots%2C+escons&%24where=id_eleccio+%3D+%27A20241%27+and+id_nivell_territorial+%3D+%27CA%27&%24limit=50000",
-          "consultat": "2026-12-05T05:14:45.165Z",
+          "consultat": "2026-12-06T05:15:00.747Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "a5670ebaf4815d5d26f3dd36b245760f62dfc11464f921725626c1883a70d6d2"
@@ -10094,7 +10097,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/ntc4-rnwr.json?%24select=territori_codi%2C+candidatura_codi%2C+candidatura_sigles%2C+candidatura_denominacio%2C+candidatura_color%2C+vots%2C+escons&%24where=id_eleccio+%3D+%27G20231%27+and+id_nivell_territorial+%3D+%27CA%27&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/ntc4-rnwr.json?%24select=territori_codi%2C+candidatura_codi%2C+candidatura_sigles%2C+candidatura_denominacio%2C+candidatura_color%2C+vots%2C+escons&%24where=id_eleccio+%3D+%27G20231%27+and+id_nivell_territorial+%3D+%27CA%27&%24limit=50000",
-          "consultat": "2026-12-05T05:14:45.411Z",
+          "consultat": "2026-12-06T05:15:00.998Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "7af34dfeb126a3236d9d2f2400ae48804bf0b849eba5741585d14b4a5cf95b15"
@@ -10102,7 +10105,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/ntc4-rnwr.json?%24select=territori_codi%2C+candidatura_codi%2C+candidatura_sigles%2C+candidatura_denominacio%2C+candidatura_color%2C+escons&%24where=id_eleccio+%3D+%27S20231%27+and+id_nivell_territorial+%3D+%27CA%27&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/ntc4-rnwr.json?%24select=territori_codi%2C+candidatura_codi%2C+candidatura_sigles%2C+candidatura_denominacio%2C+candidatura_color%2C+escons&%24where=id_eleccio+%3D+%27S20231%27+and+id_nivell_territorial+%3D+%27CA%27&%24limit=50000",
-          "consultat": "2026-12-05T05:14:45.550Z",
+          "consultat": "2026-12-06T05:15:01.196Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "23522179682b3e7faae2b7044a3bb0e250f69eb8f09e6b331bf3dd804b3541ca"
@@ -10110,7 +10113,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/ntc4-rnwr.json?%24select=territori_codi%2C+candidatura_codi%2C+candidatura_sigles%2C+candidatura_denominacio%2C+candidatura_color%2C+vots&%24where=id_eleccio+%3D+%27E20241%27+and+id_nivell_territorial+%3D+%27CA%27&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/ntc4-rnwr.json?%24select=territori_codi%2C+candidatura_codi%2C+candidatura_sigles%2C+candidatura_denominacio%2C+candidatura_color%2C+vots&%24where=id_eleccio+%3D+%27E20241%27+and+id_nivell_territorial+%3D+%27CA%27&%24limit=50000",
-          "consultat": "2026-12-05T05:14:45.704Z",
+          "consultat": "2026-12-06T05:15:01.343Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "e1fd213040036e31ec720dcc6a3e038b46b02b112183429887dd16aaa88b89a5"
@@ -10118,7 +10121,7 @@
         {
           "url": "https://analisi.transparenciacatalunya.cat/resource/hqna-p2bx.json?%24select=any%2C+tipus%2C+proc_s_electoral%2C+formaci_pol_tica%2C+subvenci_total&%24limit=50000",
           "url_resposta": "https://analisi.transparenciacatalunya.cat/resource/hqna-p2bx.json?%24select=any%2C+tipus%2C+proc_s_electoral%2C+formaci_pol_tica%2C+subvenci_total&%24limit=50000",
-          "consultat": "2026-12-05T05:14:45.986Z",
+          "consultat": "2026-12-06T05:15:01.578Z",
           "estat": 200,
           "tipus": "application/json;charset=utf-8",
           "sha256": "cfbcbe4342aefa203536c9a6c0a24fdb71515189e3f11ad5f49d92aa640f82e3"
@@ -10127,7 +10130,7 @@
       "fallada": null
     },
     "linies": {
-      "data_consulta": "2026-12-05",
+      "data_consulta": "2026-12-06",
       "node": "v24.22.3",
       "fitxers": {
         "colors-linies.json": "35a884464d796e8cea7431693a82f19ffcbf3a5d100b2d77bd59bdc46ee7e453"
@@ -10136,15 +10139,15 @@
         {
           "url": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
           "url_resposta": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
-          "consultat": "2026-12-05T05:15:00.384Z",
+          "consultat": "2026-12-06T05:15:14.250Z",
           "estat": 200,
           "tipus": "application/zip",
-          "sha256": "bc8a6179bdbee209f5bd38676e55340c1653c3be21e53387c3d0819b998845a5"
+          "sha256": "b30f774d927ecc4e0801b69d83d1fa7816b7d7e9693371cf39bc6bfc5c8a01d5"
         },
         {
           "url": "https://dadesobertes.fgc.cat/api/explore/v2.1/catalog/datasets/gtfs_routes/exports/json?select=route_short_name%2Croute_color",
           "url_resposta": "https://dadesobertes.fgc.cat/api/explore/v2.1/catalog/datasets/gtfs_routes/exports/json?select=route_short_name%2Croute_color",
-          "consultat": "2026-12-05T05:15:01.219Z",
+          "consultat": "2026-12-06T05:15:15.034Z",
           "estat": 200,
           "tipus": "application/json; charset=utf-8",
           "sha256": "563d9b0c46a36ff4ad3c0f39316e5ceab5e3a9227ce8ef0893fc2cfaa25e5f7b"
