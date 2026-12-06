@@ -1,17 +1,19 @@
 // Fa una foto del transport públic i posa al dia el resum del dia i el resum general:
 //   node src/foto-transport.ts <carpeta>
-// A <carpeta>/entrada hi ha d'haver el que ja s'ha publicat d'avui (dies/<dia>.json i resum.json),
-// si n'hi ha. Escriu a <carpeta>/sortida el que s'ha de publicar, amb la còpia comprimida de cada
-// resposta. Si una font falla, surt amb un error i no escriu res, tret que sigui FGC que no respon:
-// llavors la foto es fa sense FGC i ho diu.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+// A <carpeta>/entrada hi ha d'haver el que ja s'ha publicat: dies/<dia>.json d'avui, resum.json,
+// rodalies.csv i fgc.csv, si n'hi ha. Escriu a <carpeta>/sortida el que s'ha de publicar, amb la còpia
+// comprimida de cada resposta. Si una font falla, surt amb un error i no escriu res, tret que sigui
+// FGC que no respon: llavors la foto es fa sense FGC i ho diu.
+// Per refer el resum i els CSV, a <carpeta>/entrada/dies hi ha d'haver tots els dies publicats, i ni
+// el resum ni els CSV: es tornen a fer de zero a partir dels dies.
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { FontNoRespon, SourceError } from './comun.ts';
 import {
-  actualitzaResum,
+  actualitzaPublicat,
   afegeixFoto,
-  baixa,
+  baixaAmbReintents,
   construeixFoto,
   decodifica,
   empremta,
@@ -32,13 +34,27 @@ if (!carpeta) {
 }
 
 /** Un fitxer que pot no existir encara: el primer dia, o la primera foto del dia. */
-async function llegeixSiHiEs<T>(fitxer: string): Promise<T | null> {
+async function llegeixSiHiEs(fitxer: string): Promise<string | null> {
   try {
-    return JSON.parse(await readFile(fitxer, 'utf8')) as T;
+    return await readFile(fitxer, 'utf8');
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
     throw error;
   }
+}
+
+/** Els dies que hi ha a l'entrada: només el d'avui, o tots quan es refà el resum. */
+async function llegeixDies(carpeta: string): Promise<DiaDesat[]> {
+  let noms: string[];
+  try {
+    noms = await readdir(carpeta);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
+    throw error;
+  }
+  return Promise.all(
+    noms.map(async (n) => JSON.parse(await readFile(join(carpeta, n), 'utf8')) as DiaDesat),
+  );
 }
 
 const escriu = async (fitxer: string, contingut: string | Uint8Array) => {
@@ -50,7 +66,7 @@ try {
   const consultat = new Date().toISOString();
   const tmb = clauTmb();
   const totes = Object.keys(FONTS) as Font[];
-  const baixaFont = (f: Font) => baixa(fetch, FONTS[f], f.startsWith('tmb') ? tmb : {});
+  const baixaFont = (f: Font) => baixaAmbReintents(fetch, FONTS[f], f.startsWith('tmb') ? tmb : {});
   const esFgc = (f: Font) => (FONTS_FGC as readonly Font[]).includes(f);
   const [altres, deFgc] = await Promise.all([
     Promise.all(totes.filter((f) => !esFgc(f)).map(async (f) => [f, await baixaFont(f)] as const)),
@@ -84,23 +100,40 @@ try {
   const foto: Foto = { ...sense, captures };
 
   const entrada = join(carpeta, 'entrada');
-  const diaAnterior = await llegeixSiHiEs<DiaDesat>(join(entrada, 'dies', `${dia}.json`));
-  const resumAnterior = await llegeixSiHiEs<Resum>(join(entrada, 'resum.json'));
-  const diaNou = afegeixFoto(diaAnterior, foto);
-  const resum = actualitzaResum(resumAnterior, diaNou, foto);
+  const desats = await llegeixDies(join(entrada, 'dies'));
+  const diaNou = afegeixFoto(desats.find((d) => d.dia === dia) ?? null, foto);
+  const resumDesat = await llegeixSiHiEs(join(entrada, 'resum.json'));
+  // Normalment a l'entrada només hi ha el dia d'avui. Quan es refà, hi són tots, sense resum ni CSV.
+  const altresDies = desats.filter((d) => d.dia !== dia);
+  const { resum, csv } = actualitzaPublicat(
+    {
+      resum: resumDesat === null ? null : (JSON.parse(resumDesat) as Resum),
+      csv: {
+        rodalies: await llegeixSiHiEs(join(entrada, 'rodalies.csv')),
+        fgc: await llegeixSiHiEs(join(entrada, 'fgc.csv')),
+      },
+    },
+    [diaNou, ...altresDies],
+    foto,
+  );
 
   const sortida = join(carpeta, 'sortida');
   for (const c of captures) await escriu(join(sortida, c.fitxer), gzipSync(cos(c.font)));
   await escriu(join(sortida, 'fotos', `${prefix}.json`), JSON.stringify(foto));
   await escriu(join(sortida, 'dies', `${dia}.json`), JSON.stringify(diaNou));
   await escriu(join(sortida, 'resum.json'), JSON.stringify(resum));
+  await escriu(join(sortida, 'rodalies.csv'), csv.rodalies);
+  await escriu(join(sortida, 'fgc.csv'), csv.fgc);
   const linies = Object.values(foto.rodalies.linies);
   console.log(
     `Foto del ${dia} a les ${hora}: ${linies.reduce((n, l) => n + Object.keys(l.retards).length, 0)} trens de Rodalies, ` +
       ('linies' in foto.fgc
         ? `${Object.values(foto.fgc.linies).reduce((n, l) => n + Object.keys(l).length, 0)} d'FGC i `
         : "cap d'FGC, que no ha respost, i ") +
-      `${foto.avisos_rodalies.avisos.length} avisos de Rodalies i ${foto.tmb.metro.length + foto.tmb.bus.length} de TMB. El dia en porta ${diaNou.fotos.length}.`,
+      `${foto.avisos_rodalies.avisos.length} avisos de Rodalies i ${foto.tmb.metro.length + foto.tmb.bus.length} de TMB. El dia en porta ${diaNou.fotos.length}.` +
+      (altresDies.length > 0
+        ? ` El resum i els CSV s'han refet amb ${altresDies.length + 1} dies.`
+        : ''),
   );
 } catch (error) {
   if (!(error instanceof SourceError)) throw error;

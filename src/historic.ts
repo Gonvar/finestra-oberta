@@ -178,6 +178,31 @@ export async function baixa(fetchImpl: Fetch, url: string, params: Record<string
   return new Uint8Array(await resposta.arrayBuffer());
 }
 
+/** Quants cops es demana una resposta abans de donar la font per caiguda, i la pausa entre intents. */
+export const INTENTS = 3;
+export const PAUSA_MS = 10_000;
+
+/**
+ * Com `baixa`, però torna a provar quan la font no respon. Renfe deixa de respondre uns segons
+ * diverses vegades al dia, i sense reintents cada cop es perdia la foto sencera. Només es torna a
+ * provar el que `baixa` dona per «no respon»: una adreça que ja no hi és falla al primer intent.
+ */
+export async function baixaAmbReintents(
+  fetchImpl: Fetch,
+  url: string,
+  params: Record<string, string> = {},
+  pausaMs = PAUSA_MS,
+) {
+  for (let intent = 1; ; intent++) {
+    try {
+      return await baixa(fetchImpl, url, params);
+    } catch (error) {
+      if (!(error instanceof FontNoRespon) || intent === INTENTS) throw error;
+      await new Promise((resol) => setTimeout(resol, pausaMs));
+    }
+  }
+}
+
 // --- El dia ---
 
 /**
@@ -288,6 +313,9 @@ function liniaRodalies(l: { retards: Record<string, number | null>; cancellats: 
   return {
     trens: coneguts.length,
     amb_retard_de_5_min_o_mes: compta(coneguts, (r) => r >= LLINDAR_RETARD_S),
+    // Cada tram inclou els següents: un tren amb 40 minuts de retard compta a tots tres.
+    amb_retard_de_15_min_o_mes: compta(coneguts, (r) => r >= 15 * 60),
+    amb_retard_de_30_min_o_mes: compta(coneguts, (r) => r >= 30 * 60),
     sense_retard_publicat: retards.length - coneguts.length,
     cancellats: l.cancellats.length,
   };
@@ -305,7 +333,7 @@ function liniaFgc(trens: Record<string, boolean | null>) {
 }
 
 /** Quants trens s'han vist un dia per línia, i quants han anat amb retard, comptats un sol cop. */
-export function resumDia(d: Dia) {
+export function resumDia(d: DiaDesat) {
   const xarxes = (xarxa: 'metro' | 'bus') => {
     const perL: Record<string, number> = {};
     for (const a of Object.values(d.tmb))
@@ -332,6 +360,7 @@ export function resumFoto(f: Foto) {
       'linies' in f.fgc
         ? { dades_de: f.fgc.dades_de, linies: perLinia(f.fgc.linies, liniaFgc) }
         : f.fgc,
+    avisos_rodalies: f.avisos_rodalies,
     tmb: f.tmb,
   };
 }
@@ -342,13 +371,85 @@ export type Resum = {
   dies: ReturnType<typeof resumDia>[];
 };
 
-/** La web en mostra com a molt 30 dies; els anteriors són a dies/, que es guarda per sempre. */
+/** La web en mostra com a molt 30 dies; tots són als CSV i a dies/, que es guarden per sempre. */
 export const DIES_RESUM = 30;
 
 /** El resum dels últims dies, amb el d'avui posat al dia. Van del més recent al més antic. */
-export function actualitzaResum(anterior: Resum | null, dia: Dia, foto: Foto): Resum {
+export function actualitzaResum(anterior: Resum | null, dia: DiaDesat, foto: Foto): Resum {
   const dies = (anterior?.dies ?? []).filter((d) => d.dia !== dia.dia);
   dies.push(resumDia(dia));
   dies.sort((a, b) => b.dia.localeCompare(a.dia));
   return { actualitzat: foto.consultat, ara: resumFoto(foto), dies: dies.slice(0, DIES_RESUM) };
+}
+
+// --- L'històric complet, per baixar ---
+
+/**
+ * Un CSV per operador amb tots els dies, línia a línia: el resum de la web només en té 30. Rodalies
+ * i FGC van separats perquè no compten el mateix i no s'han de llegir com si es poguessin comparar.
+ */
+export const COLUMNES_CSV = {
+  rodalies: [
+    'trens',
+    'amb_retard_de_5_min_o_mes',
+    'amb_retard_de_15_min_o_mes',
+    'amb_retard_de_30_min_o_mes',
+    'sense_retard_publicat',
+    'cancellats',
+  ],
+  fgc: ['trens', 'fora_d_hora', 'sense_dada'],
+} as const;
+export type Operador = keyof typeof COLUMNES_CSV;
+
+const capcaleraCsv = (operador: Operador) =>
+  ['dia', 'fotos', 'linia', ...COLUMNES_CSV[operador]].join(',');
+
+/**
+ * El CSV d'un operador amb les files del dia posades al dia. Les dels altres dies es deixen tal com
+ * són. Les files van del dia més antic al més recent. `fotos` és a cada fila perquè un dia amb poques
+ * fotos té menys trens vistos, i qui llegeix una sola fila ho ha de poder saber.
+ */
+export function actualitzaCsv(
+  operador: Operador,
+  anterior: string | null,
+  dia: ReturnType<typeof resumDia>,
+) {
+  const capcalera = capcaleraCsv(operador);
+  const [primera, ...files] = (anterior ?? capcalera).trimEnd().split('\n');
+  // Un CSV amb unes altres columnes és d'un altre format: afegir-hi files el deixaria a mitges.
+  if (primera !== capcalera)
+    throw new SourceError(
+      `${operador}.csv no té les columnes d'ara. Cal refer-lo a partir de dies/.`,
+    );
+  const linies: Record<string, Record<string, number>> = dia[operador];
+  const noves = Object.entries(linies).map(([linia, xifres]) =>
+    [dia.dia, dia.fotos, linia, ...COLUMNES_CSV[operador].map((c) => xifres[c])].join(','),
+  );
+  const totes = [...files.filter((f) => !f.startsWith(`${dia.dia},`)), ...noves];
+  // L'ordenació és estable: dins de cada dia, les línies queden en l'ordre del resum.
+  totes.sort((a, b) => a.slice(0, 10).localeCompare(b.slice(0, 10)));
+  return [capcalera, ...totes].join('\n') + '\n';
+}
+
+/** El que llegeix la web i el que es pot baixar: el resum dels últims dies i un CSV per operador. */
+export type Publicat = { resum: Resum; csv: Record<Operador, string> };
+
+/**
+ * El resum i els CSV amb aquests dies posats al dia, del més antic al més recent. A cada foto només
+ * hi ha el dia d'avui. Per refer-los de zero (sense resum ni CSV anteriors) hi van tots els dies publicats: surt
+ * el mateix que s'hauria anat fent foto a foto, perquè es fa amb les mateixes funcions.
+ */
+export function actualitzaPublicat(
+  anterior: { resum: Resum | null; csv: Record<Operador, string | null> },
+  dies: [DiaDesat, ...DiaDesat[]],
+  foto: Foto,
+): Publicat {
+  let { resum } = anterior;
+  const csv = { ...anterior.csv };
+  for (const d of [...dies].sort((a, b) => a.dia.localeCompare(b.dia))) {
+    resum = actualitzaResum(resum, d, foto);
+    for (const o of Object.keys(COLUMNES_CSV) as Operador[])
+      csv[o] = actualitzaCsv(o, csv[o], resumDia(d));
+  }
+  return { resum, csv } as Publicat;
 }
