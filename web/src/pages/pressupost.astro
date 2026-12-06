@@ -228,6 +228,10 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
       <h2 class="titol-seccio" id="detall-titol">Totes les xifres</h2>
       <dl class="paraules">
         <div>
+          <dt>Inicial</dt>
+          <dd>El que la secció tenia per gastar l'1 de gener. La font en diu «crèdits inicials».</dd>
+        </div>
+        <div>
           <dt>Pressupost</dt>
           <dd>El que la secció pot gastar el {despeses.exercici}, amb els canvis fets des de l'1 de gener.</dd>
         </div>
@@ -259,6 +263,7 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
           <thead>
             <tr>
               <th scope="col">Secció</th>
+              <th scope="col">Inicial</th>
               <th scope="col">Pressupost</th>
               <th scope="col">Gastat</th>
               <th scope="col">Pagat</th>
@@ -269,6 +274,7 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
               seccions.map((s) => (
                 <tr>
                   <th scope="row">{s.seccio}</th>
+                  <td>{eurosRodons(s.credit_inicial)}</td>
                   <td>{eurosRodons(s.pressupost_definitiu)}</td>
                   <td>{eurosRodons(s.obligacions_reconegudes)}</td>
                   <td>{eurosRodons(s.obligacions_pagades)}</td>
@@ -279,6 +285,7 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
           <tfoot>
             <tr>
               <th scope="row">Total</th>
+              <td>{eurosRodons(inicial)}</td>
               <td>{eurosRodons(d.total)}</td>
               <td>{eurosRodons(d.gastat)}</td>
               <td>{eurosRodons(d.pagat)}</td>
@@ -341,6 +348,9 @@ const URL_ENTENDRE = 'https://web.gencat.cat/ca/generalitat/accio-govern/pressup
           Aquí només hi ha la Generalitat. Té {nombre(altresEntitats)} entitats més amb pressupost propi, com hospitals
           o agències, que són a les dades de la font. No se sumen, perquè els diners que passen d'una a una altra hi
           sortirien dues vegades.
+        </p>
+        <p>
+          El pressupost de cada ajuntament és a la fitxa del seu municipi, a <a href="/municipis/">Municipis</a>.
         </p>
       </div>
     </section>
