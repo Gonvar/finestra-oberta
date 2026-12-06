@@ -2,7 +2,7 @@
 // La plantilla Pagina.astro i les imatges de /previsualitzacions surten d'aquesta llista, i una
 // pàgina que no hi és no es pot construir.
 import type { Previsualitzacio } from '../previsualitzacio/pinta.ts';
-import { decretsLlei, lleis } from './activitat.ts';
+import { activitat, decretsLlei, lleis } from './activitat.ts';
 import { alts, directius } from './carrecs.ts';
 import { perfils, presentacio } from './diputats.ts';
 import { govern, membres, nombre, parlament, slug } from './institucions.ts';
@@ -45,34 +45,24 @@ export const pagines: Pagina[] = [
     },
   },
   {
-    ruta: '/parlament/decisions/',
-    titol: 'Què ha decidit el Parlament · Finestra Oberta',
-    descripcio: 'Com es fa una llei, i què s’ha aprovat i què s’ha rebutjat a cada sessió del Ple.',
+    ruta: '/parlament/ple/',
+    titol: 'Què s’ha decidit al Ple · Finestra Oberta',
+    descripcio:
+      'Què s’ha aprovat i què s’ha rebutjat a cada sessió del Ple del Parlament, i amb quants vots.',
     previsualitzacio: {
-      titol: 'Què ha decidit el Parlament',
-      frase: `${lleis.length} ${lleis.length === 1 ? 'llei' : 'lleis'} del Parlament i ${decretsLlei.length} ${decretsLlei.length === 1 ? 'decret llei' : 'decrets llei'} del Govern en aquesta legislatura.`,
+      titol: 'Què s’ha decidit al Ple',
+      frase: `${nombre(activitat.sessions.length)} ${activitat.sessions.length === 1 ? 'sessió' : 'sessions'} del Ple en aquesta legislatura: què s’hi ha aprovat i amb quants vots.`,
       institucio: 'par',
     },
   },
   {
-    ruta: '/parlament/iniciatives/',
-    titol: 'Lleis proposades al Parlament · Finestra Oberta',
+    ruta: '/parlament/lleis/',
+    titol: 'Les lleis del Parlament · Finestra Oberta',
     descripcio:
-      'Les lleis que proposen el Govern, els grups parlamentaris i la ciutadania en aquesta legislatura, i en quin punt són.',
+      'Les lleis i els decrets llei publicats en aquesta legislatura, les lleis proposades, qui les proposa i com es fa una llei.',
     previsualitzacio: {
-      titol: 'Quines lleis s’han proposat al Parlament',
-      frase: 'Qui les proposa i en quin punt són, amb dades del Parlament de Catalunya.',
-      institucio: 'par',
-    },
-  },
-  {
-    ruta: '/parlament/votacions/',
-    titol: 'Com s’ha votat al Ple · Finestra Oberta',
-    descripcio:
-      'Quants vots a favor, en contra i abstencions ha tingut cada votació del Ple del Parlament.',
-    previsualitzacio: {
-      titol: 'Com s’ha votat al Ple',
-      frase: 'El recompte de cada votació, tal com el recull el Diari de Sessions.',
+      titol: 'Les lleis del Parlament',
+      frase: `${lleis.length} ${lleis.length === 1 ? 'llei del Parlament' : 'lleis del Parlament'} i ${decretsLlei.length} ${decretsLlei.length === 1 ? 'decret llei' : 'decrets llei'} del Govern en aquesta legislatura.`,
       institucio: 'par',
     },
   },
@@ -193,7 +183,8 @@ export const pagines: Pagina[] = [
   {
     ruta: '/eleccions/',
     titol: 'Eleccions · Finestra Oberta',
-    descripcio: 'Els resultats a Catalunya de les últimes eleccions al Parlament, al Congrés, al Senat i al Parlament Europeu, i què paga la Generalitat als partits.',
+    descripcio:
+      'Els resultats a Catalunya de les últimes eleccions al Parlament, al Congrés, al Senat i al Parlament Europeu, i què paga la Generalitat als partits.',
     previsualitzacio: {
       titol: 'Resultats de les últimes eleccions',
       frase: 'Parlament, Congrés, Senat i Parlament Europeu, amb dades oficials.',
