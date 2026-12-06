@@ -158,6 +158,7 @@ export const preguntes: { text: string; href: string; color: Color }[] = [
   { text: 'Quines lleis proposa cada grup?', href: '/parlament/lleis/', color: 'par' },
   { text: 'Com van anar les últimes eleccions?', href: '/eleccions/', color: 'par' },
   { text: 'On van els diners?', href: '/pressupost/', color: 'dad' },
+  { text: 'A qui donen subvencions les administracions?', href: '/subvencions/', color: 'dad' },
   { text: 'Quins ajuts hi ha oberts?', href: '/ajuts/', color: 'ciu' },
   { text: 'Hi ha oposicions obertes?', href: '/feina-publica/', color: 'ciu' },
 ];
@@ -177,6 +178,7 @@ export const cercables = {
     { nom: 'Eleccions', href: '/eleccions/' },
     { nom: 'Pressupost de la Generalitat', href: '/pressupost/' },
     { nom: 'Contractes públics', href: '/contractes/' },
+    { nom: 'Subvencions concedides', href: '/subvencions/' },
     { nom: 'Ajuts oberts', href: '/ajuts/' },
     { nom: 'Feina pública', href: '/feina-publica/' },
     { nom: 'Agenda', href: '/agenda/' },

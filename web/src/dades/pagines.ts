@@ -160,6 +160,17 @@ export const pagines: Pagina[] = [
     },
   },
   {
+    ruta: '/subvencions/',
+    titol: 'A qui donen subvencions les administracions · Finestra Oberta',
+    descripcio:
+      'Quantes subvencions i ajuts han concedit aquest any les administracions de Catalunya, per quants diners i qui els ha rebut.',
+    previsualitzacio: {
+      titol: 'A qui donen subvencions les administracions',
+      frase: 'Les subvencions i els ajuts concedits aquest any, i qui els ha rebut.',
+      institucio: 'dad',
+    },
+  },
+  {
     ruta: '/transport/',
     titol: 'Com van els trens · Finestra Oberta',
     descripcio:
