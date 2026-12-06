@@ -97,7 +97,7 @@ jobs:
           # Una font que deixa de respondre, o que hi torna, també és un canvi: procedencia.json ho diu,
           # encara que els JSON siguin els mateixos.
           FALLADES='[.grups | to_entries[] | [.key, .value.fallada]]'
-          if [ "$BONES" = true ] && git diff --cached --quiet -I '"data_consulta"' -- govern.json transparencia.json parlament.json diputats.json ajuntaments.json activitat.json iniciatives.json votacions.json ajuts.json pressupost.json municipis.json eleccions-municipals.json mapa-municipis.json contractes.json adjudicataris.json oposicions.json acords-govern.json alts-carrecs.json directius.json personal-eventual.json carrecs-transparencia.json partits.json colors-linies.json \
+          if [ "$BONES" = true ] && git diff --cached --quiet -I '"data_consulta"' -- govern.json transparencia.json parlament.json diputats.json ajuntaments.json activitat.json iniciatives.json votacions.json ajuts.json subvencions-estat.json pressupost.json municipis.json eleccions-municipals.json mapa-municipis.json contractes.json adjudicataris.json oposicions.json acords-govern.json alts-carrecs.json directius.json personal-eventual.json carrecs-transparencia.json partits.json colors-linies.json \
             && git diff --cached --quiet -- agenda.json \
             && [ "$(git show HEAD:procedencia.json | jq -c "$FALLADES")" = "$(jq -c "$FALLADES" procedencia.json)" ]; then
             echo "Ni la composició ni l'agenda han canviat."
