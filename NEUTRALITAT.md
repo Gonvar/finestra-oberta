@@ -27,7 +27,7 @@ Un domini inclou els seus subdominis: `api.idescat.cat` entra amb `idescat.cat`.
 
 `fgc.cat`, `renfe.com` i `tmb.cat` són els operadors públics de transport: FGC és de la Generalitat, Renfe de l'Estat i TMB de l'Àrea Metropolitana de Barcelona. Només ells publiquen l'estat del servei en temps real (retards, avisos i propers trens), que no és a cap de les altres fonts. Vegeu [docs/transport.md](docs/transport.md).
 
-`infosubvenciones.es` és el Sistema Nacional de Publicitat de Subvencions i Ajuts Públics, on la Intervenció General de l'Administració de l'Estat (Ministeri d'Hisenda) publica la Base de Dades Nacional de Subvencions (BDNS). Hi ha les concessions de totes les administracions, també les de l'Estat. El RAISC, de `transparenciacatalunya.cat`, només té les de la Generalitat i els ens locals catalans, i per això d'aquesta font només se'n llegeixen les de l'Administració de l'Estat. L'[avís legal](https://www.infosubvenciones.es/bdnstrans/GE/es/avisolegal) en permet la reutilització citant-ne l'origen.
+`infosubvenciones.es` és el Sistema Nacional de Publicitat de Subvencions i Ajuts Públics, on la Intervenció General de l'Administració de l'Estat (Ministeri d'Hisenda) publica la Base de Dades Nacional de Subvencions (BDNS). Hi ha les concessions de totes les administracions, també les de l'Estat. El RAISC, de `transparenciacatalunya.cat`, només té les de la Generalitat i els ens locals catalans, i per això d'aquesta font només se'n llegeixen les que l'API marca com a concedides per l'Administració de l'Estat (`tipoAdministracion=C`). Vegeu [docs/subvencions-estat.md](docs/subvencions-estat.md).
 
 **Per afegir una font**, la pull request ha de:
 
