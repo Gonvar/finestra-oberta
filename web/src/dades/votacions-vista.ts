@@ -86,9 +86,14 @@ export function ambVotacions<
     const votacions = ambVots.flatMap((d) => d.votacions);
     return {
       ...s,
-      fetes: s.fetes.map((f) => ({
+      // Si dos acords de la sessió comparteixen expedient, els vots van només al primer: repetits a
+      // tots dos, semblaria que s'ha votat el doble.
+      fetes: s.fetes.map((f, i) => ({
         ...f,
-        votacions: votacions.filter((v) => v.expedient === f.expedient),
+        votacions:
+          s.fetes.findIndex((g) => g.expedient === f.expedient) === i
+            ? votacions.filter((v) => v.expedient === f.expedient)
+            : [],
       })),
       diaris: ambVots,
       altresVotacions: ambVots.reduce(

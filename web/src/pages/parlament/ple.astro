@@ -113,21 +113,27 @@ const anysOberts = new Set(sessions.slice(0, OBERTES).map((s) => s.data.slice(0,
           <summary>Què volen dir «constitutiva», «ordinària», «específica» i «extraordinària»?</summary>
           <p>{terme('sessio').definicio}</p>
         </details>
-        <details class="explica c-par">
-          <summary>Què vol dir «votat en parts»?</summary>
-          <p>
-            Una moció o una llei es pot votar per parts: cada punt, o cada grup de punts, té el seu recompte. Si es vota
-            sencera, n’hi ha un de sol.
-          </p>
-        </details>
-        <details class="explica c-par">
-          <summary>Què vol dir la barra?</summary>
-          <p>
-            Tota la barra són els {nombre(ESCONS)} escons. El tros fosc són els vots a favor; el gris, els vots en contra;
-            el clar, les abstencions. El que queda buit són les persones que no han votat. Si el Diari no diu els tres
-            nombres, no hi ha barra.
-          </p>
-        </details>
+        {
+          votacions !== undefined && (
+            <Fragment>
+              <details class="explica c-par">
+                <summary>Què vol dir «votat en parts»?</summary>
+                <p>
+                  Una moció o una llei es pot votar per parts: cada punt, o cada grup de punts, té el seu recompte. Si es vota
+                  sencera, n’hi ha un de sol.
+                </p>
+              </details>
+              <details class="explica c-par">
+                <summary>Què vol dir la barra?</summary>
+                <p>
+                  Tota la barra són els {nombre(ESCONS)} escons. El tros fosc són els vots a favor; el gris, els vots en contra;
+                  el clar, les abstencions. El que queda buit són les persones que no han votat. Si el Diari no diu els tres
+                  nombres, no hi ha barra.
+                </p>
+              </details>
+            </Fragment>
+          )
+        }
       </div>
 
       <ol class="linia" aria-label="Sessions del Ple, de la més nova a la més antiga">

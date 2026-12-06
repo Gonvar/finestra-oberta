@@ -22,7 +22,10 @@ const amplada = (n: number) => `width: ${((n / ESCONS) * 100).toFixed(1)}%`;
     )
   }
   <p>
-    {v.unanimitat ? 'Per unanimitat' : (recompteEnText(v, nombre) ?? `El Diari diu: «${v.text}»`)}
+    {
+      recompteEnText(v, nombre) ??
+        (v.unanimitat ? 'Per unanimitat. El Diari no diu quants vots hi va haver.' : `El Diari diu: «${v.text}»`)
+    }
   </p>
 </div>
 

@@ -45,10 +45,7 @@ const diari = (data: string, sessions: string[], expedients: string[]) => ({
 test('cada acord té les votacions del seu expedient als Diaris de la mateixa sessió, en ordre', () => {
   const [s] = ambVotacions(
     [sessio(7, '2026-03-03', ['m-1', 'm-2', 'l-1'])],
-    [
-      diari('2026-03-05', ['7.3'], ['m-2', 'm-2', 'r-1']),
-      diari('2026-03-04', ['7.2'], ['m-1']),
-    ],
+    [diari('2026-03-05', ['7.3'], ['m-2', 'm-2', 'r-1']), diari('2026-03-04', ['7.2'], ['m-1'])],
   );
   assert.deepEqual(
     s!.fetes.map((f) => [f.expedient, f.votacions.length]),
@@ -101,4 +98,15 @@ test('una sessió posterior a l’últim Diari encara no en té, i una sense vot
   assert.deepEqual(sensevots!.diaris, []);
   // Sense cap Diari publicat, no es pot dir que en falti cap.
   assert.equal(ambVotacions([sessio(9, '2026-06-02', ['a'])], [])[0]!.senseDiari, false);
+});
+
+test('dos acords amb el mateix expedient no repeteixen els vots', () => {
+  const [s] = ambVotacions(
+    [sessio(7, '2026-03-03', ['l-1', 'l-1'])],
+    [diari('2026-03-04', ['7.2'], ['l-1', 'l-1'])],
+  );
+  assert.deepEqual(
+    s!.fetes.map((f) => f.votacions.length),
+    [2, 0],
+  );
 });

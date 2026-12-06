@@ -51,7 +51,7 @@ export const pagines: Pagina[] = [
       'Què s’ha aprovat i què s’ha rebutjat a cada sessió del Ple del Parlament, i amb quants vots.',
     previsualitzacio: {
       titol: 'Què s’ha decidit al Ple',
-      frase: `${nombre(activitat.sessions.length)} sessions del Ple en aquesta legislatura: què s’hi ha aprovat i amb quants vots.`,
+      frase: `${nombre(activitat.sessions.length)} ${activitat.sessions.length === 1 ? 'sessió' : 'sessions'} del Ple en aquesta legislatura: què s’hi ha aprovat i amb quants vots.`,
       institucio: 'par',
     },
   },
@@ -183,7 +183,8 @@ export const pagines: Pagina[] = [
   {
     ruta: '/eleccions/',
     titol: 'Eleccions · Finestra Oberta',
-    descripcio: 'Els resultats a Catalunya de les últimes eleccions al Parlament, al Congrés, al Senat i al Parlament Europeu, i què paga la Generalitat als partits.',
+    descripcio:
+      'Els resultats a Catalunya de les últimes eleccions al Parlament, al Congrés, al Senat i al Parlament Europeu, i què paga la Generalitat als partits.',
     previsualitzacio: {
       titol: 'Resultats de les últimes eleccions',
       frase: 'Parlament, Congrés, Senat i Parlament Europeu, amb dades oficials.',
