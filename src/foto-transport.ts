@@ -82,16 +82,15 @@ try {
     ),
     // Sense l'horari, la foto falla com quan Rodalies no respon: la següent ho torna a provar.
     horariDesat === null
-      ? getBytes(fetch, GTFS_RENFE).then(
-          (zip) => ({
+      ? getBytes(fetch, GTFS_RENFE)
+          .then((zip) => ({
             gtfs: zip,
             bytesHorari: Buffer.from(JSON.stringify(horariRodalies(zip, consultat, fitxerGtfs))),
-          }),
-          (error: unknown) => {
+          }))
+          .catch((error: unknown) => {
             if (!(error instanceof SourceError)) throw error;
             throw new SourceError(`L'horari de Rodalies (${GTFS_RENFE}): ${error.message}`);
-          },
-        )
+          })
       : { gtfs: null, bytesHorari: horariDesat },
   ]);
   const fgcNoHaRespost = typeof deFgc === 'string' ? deFgc : null;

@@ -223,8 +223,9 @@ export type Horari = {
 };
 
 /**
- * Les files d'un fitxer del GTFS de Renfe, només amb les columnes que es demanen. Renfe omple els camps
- * amb espais fins a una amplada fixa, i cap camp no porta comes.
+ * Les files de Rodalies d'un fitxer del GTFS de Renfe, només amb les columnes que es demanen: la
+ * primera ha de començar pel nucli. Renfe omple els camps amb espais fins a una amplada fixa, i cap camp
+ * no porta comes.
  */
 function* filesGtfs<const C extends readonly string[]>(zip: Uint8Array, nom: string, columnes: C) {
   const linies = decodifica(fitxerZip(zip, nom), `${nom} del GTFS de Renfe`).matchAll(/[^\r\n]+/g);
@@ -239,6 +240,10 @@ function* filesGtfs<const C extends readonly string[]>(zip: Uint8Array, nom: str
   for (const [fila] of linies) {
     if (fila.trim() === '') continue;
     const valors = fila.split(',');
+    // El GTFS és de tot l'Estat, i el servei, la ruta i el viatge comencen pel nucli. Només es
+    // comproven les files de Rodalies: una fila estranya d'un altre nucli no ha de deixar el dia sense
+    // fotos.
+    if (valors[index[0]!]?.trim().slice(0, 2) !== NUCLI_RODALIES) continue;
     if (valors.length !== camps.length)
       throw new SourceError(
         `Una fila del ${nom} del GTFS de Renfe no té ${camps.length} camps: ${fila}`,
