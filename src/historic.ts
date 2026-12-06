@@ -435,21 +435,21 @@ export function actualitzaCsv(
 export type Publicat = { resum: Resum; csv: Record<Operador, string> };
 
 /**
- * El resum i els CSV amb aquests dies posats al dia, del més antic al més recent. A cada foto només
- * hi ha el dia d'avui. Per refer-los de zero (sense resum ni CSV anteriors) hi van tots els dies publicats: surt
- * el mateix que s'hauria anat fent foto a foto, perquè es fa amb les mateixes funcions.
+ * El resum i els CSV amb aquests dies posats al dia. A cada foto només hi ha el dia d'avui. Per
+ * refer-los de zero (sense resum ni CSV anteriors) hi van tots els dies publicats, en qualsevol
+ * ordre: surt el mateix que s'hauria anat fent foto a foto, perquè es fa amb les mateixes funcions.
  */
 export function actualitzaPublicat(
   anterior: { resum: Resum | null; csv: Record<Operador, string | null> },
-  dies: [DiaDesat, ...DiaDesat[]],
+  [primer, ...resta]: [DiaDesat, ...DiaDesat[]],
   foto: Foto,
 ): Publicat {
-  let { resum } = anterior;
-  const csv = { ...anterior.csv };
-  for (const d of [...dies].sort((a, b) => a.dia.localeCompare(b.dia))) {
-    resum = actualitzaResum(resum, d, foto);
-    for (const o of Object.keys(COLUMNES_CSV) as Operador[])
-      csv[o] = actualitzaCsv(o, csv[o], resumDia(d));
-  }
-  return { resum, csv } as Publicat;
+  const afegeix = (p: typeof anterior, d: DiaDesat): Publicat => ({
+    resum: actualitzaResum(p.resum, d, foto),
+    csv: {
+      rodalies: actualitzaCsv('rodalies', p.csv.rodalies, resumDia(d)),
+      fgc: actualitzaCsv('fgc', p.csv.fgc, resumDia(d)),
+    },
+  });
+  return resta.reduce(afegeix, afegeix(anterior, primer));
 }

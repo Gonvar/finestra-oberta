@@ -30,7 +30,8 @@ jobs:
     name: Fa la foto i la publica
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    # Una foto tarda menys d'un minut. La següent arriba al cap de mitja hora.
+    # Una foto tarda menys d'un minut, i fins a dos si una font no respon i es torna a provar. Refer
+    # el resum baixa tots els dies, uns 60 kB cadascun.
     timeout-minutes: 10
     # Les claus de TMB i d'R2 són secrets de l'entorn `dades`, que només s'obre per a main. Cada clau
     # només arriba als passos que la necessiten.
@@ -64,10 +65,12 @@ jobs:
           AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
           REFES: ${{ inputs.refes }}
         run: |
-          # Torna 0 si l'ha baixat i 1 si no hi és. Qualsevol altre error atura la tasca.
+          # Torna 0 si l'ha baixat i 1 si no hi és. Qualsevol altre error atura la tasca, també el de
+          # la baixada: dins d'un `||`, `bash -e` no atura res, i una baixada fallida passaria per «no
+          # hi és» i el dia d'avui tornaria a començar amb una sola foto.
           baixa() {
             if sortida=$(aws s3api head-object --bucket "$BUCKET" --key "$1" 2>&1); then
-              aws s3 cp --no-progress "s3://$BUCKET/$1" "foto/entrada/$1"
+              aws s3 cp --no-progress "s3://$BUCKET/$1" "foto/entrada/$1" || exit 1
             elif grep -q 'Not Found\|404' <<< "$sortida"; then
               return 1
             else

@@ -63,7 +63,6 @@ const escriu = async (fitxer: string, contingut: string | Uint8Array) => {
 };
 
 try {
-  const consultat = new Date().toISOString();
   const tmb = clauTmb();
   const totes = Object.keys(FONTS) as Font[];
   const baixaFont = (f: Font) => baixaAmbReintents(fetch, FONTS[f], f.startsWith('tmb') ? tmb : {});
@@ -79,6 +78,9 @@ try {
       },
     ),
   ]);
+  // L'hora de la foto és la de quan han arribat totes les respostes: amb els reintents, pot passar
+  // més d'un minut des que es demana la primera.
+  const consultat = new Date().toISOString();
   const fgcNoHaRespost = typeof deFgc === 'string' ? deFgc : null;
   if (fgcNoHaRespost !== null) console.log(`::warning::La foto es fa sense FGC: ${fgcNoHaRespost}`);
   const cossos = Object.fromEntries([
@@ -131,7 +133,7 @@ try {
         ? `${Object.values(foto.fgc.linies).reduce((n, l) => n + Object.keys(l).length, 0)} d'FGC i `
         : "cap d'FGC, que no ha respost, i ") +
       `${foto.avisos_rodalies.avisos.length} avisos de Rodalies i ${foto.tmb.metro.length + foto.tmb.bus.length} de TMB. El dia en porta ${diaNou.fotos.length}.` +
-      (altresDies.length > 0
+      (resumDesat === null && altresDies.length > 0
         ? ` El resum i els CSV s'han refet amb ${altresDies.length + 1} dies.`
         : ''),
   );
