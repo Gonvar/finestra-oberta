@@ -1,6 +1,7 @@
 ---
 import Pagina from '../../layouts/Pagina.astro';
 import '../../styles/subpagines.css';
+import '../../components/diners/diners.css';
 import Ple from '../../components/municipis/Ple.astro';
 import Resultats from '../../components/municipis/Resultats.astro';
 import { dia, eurosRodons, nombre, slug } from '../../dades/institucions.ts';
@@ -18,6 +19,9 @@ import {
   type Municipi,
 } from '../../dades/municipis.ts';
 import { alcaldia } from '../../dades/municipis-vista.ts';
+import { liquidacioDe, pressupostMunicipal } from '../../dades/pressupost-municipal.ts';
+import { despesaMunicipal, QUE_ES } from '../../dades/pressupost-municipal-vista.ts';
+import { percentatge as part } from '../../dades/pressupost.ts';
 
 export function getStaticPaths() {
   return municipis.map((municipi) => ({ params: { municipi: slug(municipi.nom) }, props: { municipi } }));
@@ -70,6 +74,11 @@ const alcalde = alcaldia(ple);
 // L'alcaldia segons el registre d'ens locals. És null mentre la branca dades no la publiqui.
 const registre = m.alcalde;
 const fontIdescat = `${indicadors.url}?id=${m.codi}`;
+const liquidacio = liquidacioDe(m.codi);
+const diners = liquidacio === undefined ? null : despesaMunicipal(liquidacio);
+// Els habitants del registre són d'un altre any que la liquidació: per això la xifra és aproximada.
+const perHabitant = diners === null || m.habitants === null ? null : diners.gastat / m.habitants;
+const ple100 = (proporcio: number) => `width: ${Math.min(proporcio, 1) * 100}%`;
 ---
 
 <Pagina>
@@ -257,6 +266,110 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
         Font: <a href={fontIdescat}>Idescat, El municipi en xifres</a>.
       </p>
     </section>
+
+    {
+      pressupostMunicipal !== undefined && (
+    <section class="seccio" aria-labelledby="pressupost-titol">
+      <h2 class="titol-seccio" id="pressupost-titol">Els diners de l'ajuntament</h2>
+      {
+        liquidacio === undefined ? (
+          <p class="entradeta">
+            L'ajuntament no ha presentat la liquidació del pressupost del {pressupostMunicipal.exercicis[1]} ni del{' '}
+            {pressupostMunicipal.exercicis[0]}.
+          </p>
+        ) : diners === null ? (
+          <p class="entradeta">
+            A la liquidació del {liquidacio.exercici}, el pressupost o la despesa d'aquest ajuntament són zero, i no se'n
+            pot mostrar el repartiment.
+          </p>
+        ) : (
+          <>
+            <p class="entradeta">
+              El {liquidacio.exercici}, l'ajuntament tenia {eurosRodons(diners.pressupost)} per gastar i en va gastar{' '}
+              {eurosRodons(diners.gastat)}, el {part(diners.partGastada)}.
+              {perHabitant !== null && ` Són uns ${eurosRodons(perHabitant)} per habitant.`}
+            </p>
+            <div class="barra gran c-mun" aria-hidden="true">
+              <span style={ple100(diners.partGastada)} />
+            </div>
+
+            <h3 class="titol-bloc subtitol">De cada 100 € que va gastar</h3>
+            <ol class="politiques c-mun">
+              {diners.politiques.map((p) => (
+                <li>
+                  <p class="linia">
+                    <span class="nom-politica">{p.nom}</span>
+                    <span class="part">{p.quadres === 0 ? 'Menys d’1 €' : `${p.quadres} €`}</span>
+                  </p>
+                  {p.clau in QUE_ES && <p class="secundari">{QUE_ES[p.clau]}</p>}
+                  <div class="barra" aria-hidden="true">
+                    <span style={ple100(p.euros / diners.gastat)} />
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <details class="persones">
+              <summary>Totes les xifres</summary>
+              <div class="diners-taula targeta" tabindex="0" role="region" aria-labelledby="taula-pressupost">
+                <table>
+                  <caption id="taula-pressupost">
+                    Despeses de l'ajuntament el {liquidacio.exercici}, per política, en euros
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Política</th>
+                      <th scope="col">Pressupost</th>
+                      <th scope="col">Gastat</th>
+                      <th scope="col">Pagat</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {liquidacio.politiques.map((p) => (
+                      <tr>
+                        <th scope="row">{p.politica}</th>
+                        <td>{eurosRodons(p.credits_definitius)}</td>
+                        <td>{eurosRodons(p.obligacions_reconegudes)}</td>
+                        <td>{eurosRodons(p.pagaments)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th scope="row">Total</th>
+                      <td>{eurosRodons(diners.pressupost)}</td>
+                      <td>{eurosRodons(diners.gastat)}</td>
+                      <td>{eurosRodons(diners.pagat)}</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+              <dl class="paraules">
+                <div>
+                  <dt>Pressupost</dt>
+                  <dd>El que tenia per gastar a final d'any, amb els canvis fets durant l'any.</dd>
+                </div>
+                <div>
+                  <dt>Gastat</dt>
+                  <dd>El que es va comprometre a pagar. La font en diu «obligacions reconegudes».</dd>
+                </div>
+                <div>
+                  <dt>Pagat</dt>
+                  <dd>La part del que va gastar que ja havia pagat a final d'any.</dd>
+                </div>
+              </dl>
+            </details>
+          </>
+        )
+      }
+      <p class="font-dada">
+        Font: <a href={pressupostMunicipal.url}>liquidació del pressupost</a>, Consorci AOC, actualitzada el{' '}
+        {dia(pressupostMunicipal.data_dades)}.
+        {perHabitant !== null && ` Els habitants són els del registre d'ens locals del ${m.any_habitants}.`}
+      </p>
+    </section>
+      )
+    }
 
     <p class="seccio altres">
       <a class="boto c-mun" href="/municipis/">Busca un altre municipi</a>
@@ -504,5 +617,80 @@ const fontIdescat = `${indicadors.url}?id=${m.codi}`;
   .altres {
     display: flex;
     justify-content: center;
+  }
+  .barra.gran {
+    height: 1.25rem;
+    margin-top: 1.25rem;
+    max-width: 40rem;
+    background: var(--mun-tint);
+    box-shadow: inset 0 0 0 1.5px var(--mun);
+  }
+
+  .subtitol {
+    margin-top: 2.5rem;
+  }
+
+  .politiques {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    column-gap: 3rem;
+  }
+
+  @media (min-width: 52em) {
+    .politiques {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .politiques > li {
+    padding: 0.875rem 0;
+    box-shadow: inset 0 -1px 0 var(--hair);
+  }
+
+  .politiques .linia {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-weight: 500;
+  }
+
+  .politiques .part {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .politiques .barra {
+    margin-top: 0.5rem;
+    background: var(--mun-tint);
+  }
+
+  .diners-taula caption {
+    text-align: left;
+    font-weight: 600;
+    padding-bottom: 0.75rem;
+  }
+
+  .paraules {
+    display: grid;
+    gap: 1rem 2.5rem;
+    margin: 1.5rem 0 0;
+  }
+
+  @media (min-width: 48em) {
+    .paraules {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .paraules dt {
+    font-weight: 600;
+  }
+
+  .paraules dd {
+    margin: 0.25rem 0 0;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
   }
 </style>

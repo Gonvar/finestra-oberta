@@ -1,6 +1,6 @@
 // El recompte de cada votació del Ple, tal com src/votacions.ts el desa a dades/votacions.json, per a
-// /parlament/votacions/. La web es pot construir amb una versió de les dades publicada abans que
-// existís aquest fitxer: aleshores no n'hi ha, i la pàgina ho diu.
+// /parlament/ple/. La web es pot construir amb una versió de les dades publicada abans que
+// existís aquest fitxer: aleshores no n'hi ha, i els acords surten sense vots.
 import type { construirVotacions } from '../../../src/votacions.ts';
 
 export type Votacions = Awaited<ReturnType<typeof construirVotacions>>;

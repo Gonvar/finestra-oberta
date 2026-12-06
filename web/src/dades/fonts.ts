@@ -82,8 +82,8 @@ export const seccions: Seccio[] = [
     ],
   },
   {
-    titol: 'Què ha decidit el Parlament',
-    ruta: '/parlament/decisions/',
+    titol: 'Què s’ha decidit al Ple',
+    ruta: '/parlament/ple/',
     fonts: [
       {
         que: 'Les sessions del Ple i què s’hi va acordar',
@@ -91,8 +91,14 @@ export const seccions: Seccio[] = [
         url: activitat.url,
         data: { tipus: 'consulta', dia: activitat.data_consulta },
       },
+    ],
+  },
+  {
+    titol: 'Les lleis del Parlament',
+    ruta: '/parlament/lleis/',
+    fonts: [
       {
-        que: 'Les lleis i els decrets llei',
+        que: 'Les lleis i els decrets llei publicats',
         nom: activitat.normes.font,
         url: activitat.normes.url,
         data: { tipus: 'dades', dia: activitat.normes.data_dades },
