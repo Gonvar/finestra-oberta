@@ -1,6 +1,7 @@
 // Una xifra de cada pàgina amb dades, per a la pàgina /dades/. Totes surten dels fitxers de dades/
 // i porten la font i la data, com a la portada: una xifra sense totes dues no es publica.
-// Els trens no hi són: l'històric es llegeix al navegador, i la pàgina /dades/ ho fa igual.
+// Els trens no hi són: l'històric es llegeix al navegador, i la pàgina /dades/ ho fa igual. La de les
+// subvencions l'afegeix GraellaDades.astro des de subvencions.ts, perquè concessions.json pot no ser-hi.
 import agenda from '../../../dades/agenda.json' with { type: 'json' };
 import ajuts from '../../../dades/ajuts.json' with { type: 'json' };
 import oposicions from '../../../dades/oposicions.json' with { type: 'json' };
@@ -33,6 +34,7 @@ export const ordre = [
   '/municipis/',
   '/pressupost/',
   '/contractes/',
+  '/subvencions/',
   '/ajuts/',
   '/feina-publica/',
   '/transport/',

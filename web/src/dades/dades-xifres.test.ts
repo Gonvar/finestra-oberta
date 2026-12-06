@@ -9,10 +9,10 @@ test('cada xifra és d’una pàgina que existeix', () => {
   for (const ruta of ordre) assert.ok(rutes.has(ruta), ruta);
 });
 
-test('totes les xifres surten a la pàgina, i només els trens no en porten de fixa', () => {
+test('totes les xifres surten a la pàgina, i només les subvencions i els trens no en porten de fixa', () => {
   assert.deepEqual(
     ordre.filter((r) => !(r in xifres)),
-    ['/transport/'],
+    ['/subvencions/', '/transport/'],
   );
   for (const ruta of Object.keys(xifres)) assert.ok(ordre.includes(ruta), ruta);
 });

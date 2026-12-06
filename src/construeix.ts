@@ -17,6 +17,7 @@ import {
 } from './carrecs.ts';
 import { construirColorsLinies } from './colors-linies.ts';
 import type { Fetch } from './comun.ts';
+import { construirConcessions } from './concessions.ts';
 import { construirContractes } from './contractes.ts';
 import { construirDiputats } from './diputats.ts';
 import { construirEleccionsMunicipals } from './eleccions.ts';
@@ -82,6 +83,9 @@ export const FONTS = {
   }),
   ajuts: async (fetchImpl: Fetch, avui: string) => ({
     'ajuts.json': await construirAjuts(fetchImpl, avui),
+  }),
+  concessions: async (fetchImpl: Fetch, avui: string) => ({
+    'concessions.json': await construirConcessions(fetchImpl, avui),
   }),
   'subvencions-estat': async (fetchImpl: Fetch, avui: string) => ({
     'subvencions-estat.json': await construirSubvencionsEstat(fetchImpl, avui),
