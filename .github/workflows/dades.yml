@@ -217,7 +217,7 @@ jobs:
 
   # Publica a dades.finestraoberta.cat (el bucket R2 `finestra-oberta-dades`) la versió que hi ha a la
   # branca `dades`, perquè la web i /mcp la puguin llegir sense la branca. Cada versió va a
-  # versions/<id>/, que el bucket no deixa sobreescriure ni esborrar en 120 dies, i actual.json, que
+  # versions/<id>/, que el bucket no deixa sobreescriure ni esborrar mai, i actual.json, que
   # s'escriu l'últim, diu quina és la vigent. Vegeu docs/dades-publicades.md.
   # Llegeix la branca i no l'artefacte: així el mateix camí publica una versió nova, carrega la primera
   # si encara no n'hi ha cap i, si R2 falla, es pot tornar a llançar sol. Per això també s'executa els
@@ -400,6 +400,58 @@ jobs:
             echo "::error::versions/$VERSIO/procedencia.json té l'empremta $PUBLICAT, i la branca $ESPERAT."
             exit 1
           fi
+      # versions.json és la llista de totes les versions, de la més antiga a la més nova, perquè
+      # qualsevol persona pugui trobar les dades d'un dia sense saber-ne l'hora exacta. La vigent hi
+      # entra quan actual.json ja hi apunta, és a dir, quan s'ha pujat sencera. Cada execució també
+      # repassa les carpetes de versions/, perquè una versió que no s'hi va afegir (la primera vegada,
+      # o si aquest pas va fallar) no en quedi fora per sempre.
+      - name: Afegeix la versió a la llista
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_DADES_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_DADES_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
+        run: |
+          set -o pipefail
+          # Una clau d'R2 no té espais: si n'hi ha, són d'haver-la enganxada al secret amb un salt de línia.
+          export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID//[[:space:]]/}" AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY//[[:space:]]/}"
+          if sortida=$(aws s3api get-object --bucket "$BUCKET" --key versions.json llista.json 2>&1); then
+            CONDICIO=(--if-match "$(jq -r .ETag <<< "$sortida")")
+          elif grep -q 'NoSuchKey' <<< "$sortida"; then
+            echo '{"versions": []}' > llista.json
+            CONDICIO=(--if-none-match '*')
+          else
+            echo "$sortida" >&2
+            exit 1
+          fi
+          aws s3api list-objects-v2 --bucket "$BUCKET" --prefix versions/ --delimiter / \
+            --query 'CommonPrefixes[].Prefix' --output json > carpetes.json
+          # Una carpeta que no és a la llista pot ser d'una pujada que va fallar a mitges. Una carpeta
+          # posterior a la vigent no s'ha publicat. Una amb un altre nom no l'ha escrit aquest job.
+          NOVES=()
+          for v in $(jq -r --slurpfile llista llista.json --arg vigent "$VERSIO" '.[]
+              | ltrimstr("versions/") | rtrimstr("/")
+              | select(test("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$") and . < $vigent)
+              | select(. as $v | $llista[0].versions | index($v) | not)' carpetes.json); do
+            if sortida=$(aws s3api head-object --bucket "$BUCKET" --key "versions/$v/procedencia.json" 2>&1); then
+              NOVES+=("$v")
+            elif grep -q 'Not Found\|404' <<< "$sortida"; then
+              echo "::warning::versions/$v no té procedencia.json: no entra a la llista."
+            else
+              echo "$sortida" >&2
+              exit 1
+            fi
+          done
+          # Amb --args, el que ve després són textos i no fitxers: llista.json ha d'anar abans.
+          jq --arg vigent "$VERSIO" '{versions: (.versions + $ARGS.positional + [$vigent] | unique)}' \
+            llista.json --args "${NOVES[@]}" > nova.json
+          jq -e --arg vigent "$VERSIO" '.versions | type == "array" and index($vigent) != null' nova.json > /dev/null
+          if [ "${CONDICIO[0]}" = --if-match ] && jq -e --slurpfile nova nova.json '. == $nova[0]' llista.json > /dev/null; then
+            echo "La llista ja té la versió $VERSIO i totes les anteriors."
+            exit 0
+          fi
+          aws s3api put-object --bucket "$BUCKET" --key versions.json --body nova.json \
+            --content-type 'application/json; charset=utf-8' --cache-control 'public, max-age=60' \
+            "${CONDICIO[@]}" > /dev/null
 
   avisa:
     name: Avís
