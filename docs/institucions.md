@@ -40,7 +40,7 @@ A `dades.finestraoberta.cat` passa el mateix:
 - Només hi escriu el job «Publica a R2», amb un token de Cloudflare limitat al bucket `finestra-oberta-dades`. Les claus són secrets de l'entorn `dades`, i només les reben els passos que pugen.
 - El job també comprova que el codi de les dades i dels trossos no ha canviat a `main`.
 - Cap Worker no hi té accés amb un binding, que una previsualització d'una branca podria fer servir per escriure-hi.
-- Una versió de `versions/` no es pot sobreescriure ni esborrar durant 120 dies, tampoc amb el token. `actual.json` només s'escriu si ningú no l'ha canviat des que el job l'ha llegit.
+- Una versió de `versions/` no es pot sobreescriure ni esborrar mai, tampoc amb el token. `actual.json` només s'escriu si ningú no l'ha canviat des que el job l'ha llegit.
 - Qui administra el compte de Cloudflare pot treure aquest bloqueig o canviar `actual.json` a mà. Un punter canviat a mà no té atestació, i cada versió es pot comparar amb la branca.
 
 ## Com comprovar que les dades són de la font
