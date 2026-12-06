@@ -1,10 +1,12 @@
-// Respostes sintètiques amb la forma de les de Renfe, FGC i TMB del 23/11/2026.
+// Respostes sintètiques amb la forma de les de Renfe, FGC i TMB del 23/11/2026, i un GTFS sintètic
+// amb la forma del de Renfe del 6/12/2026.
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { gzipSync } from 'node:zlib';
+import { deflateRawSync, gzipSync } from 'node:zlib';
+import { GTFS_RENFE } from './colors-linies.ts';
 import { FontNoRespon, SourceError, type Fetch } from './comun.ts';
 import {
   actualitzaResum,
@@ -15,12 +17,16 @@ import {
   diaHora,
   empremta,
   FONTS,
+  horariRodalies,
   resumDia,
+  resumFoto,
+  sortidesRodalies,
   type Dia,
   type Font,
   type Foto,
+  type Horari,
 } from './historic.ts';
-import { verificaFoto } from './verifica-foto.ts';
+import { verificaFoto, verificaHorari } from './verifica-foto.ts';
 
 const viatge = (tripId: string, delay?: number, scheduleRelationship = 'SCHEDULED') => ({
   id: tripId,
@@ -49,10 +55,76 @@ function respostes(
   };
 }
 
-const foto = (r: Record<Font, string>, consultat: string): Foto => ({
-  ...construeixFoto(r, consultat, null),
+/** L'horari del dia de la consulta, amb la sortida dels viatges que es donen. */
+const horari = (consultat: string, sortides: Record<string, string> = {}): Horari => {
+  const { dia } = diaHora(new Date(consultat));
+  return {
+    dia,
+    consultat: `${dia}T00:07:00Z`,
+    url: GTFS_RENFE,
+    sha256: '0'.repeat(64),
+    fitxer: `captures/${dia}/010700-rodalies-horari.zip`,
+    sortides,
+  };
+};
+
+const construeix = (
+  r: Partial<Record<Font, string>>,
+  consultat: string,
+  fgcNoHaRespost: string | null = null,
+  sortides: Record<string, string> = {},
+) => construeixFoto(r, horari(consultat, sortides), consultat, fgcNoHaRespost);
+
+/** Una foto per a les proves que no en llegeixen les còpies. */
+const senseCopies = (f: ReturnType<typeof construeixFoto>): Foto => ({
+  ...f,
   captures: [],
+  horari_rodalies: { fitxer: `horaris/${f.dia}.json`, sha256: '0'.repeat(64) },
 });
+
+const foto = (r: Record<Font, string>, consultat: string, sortides: Record<string, string> = {}) =>
+  senseCopies(construeix(r, consultat, null, sortides));
+
+/** Desa l'horari com el workflow i en torna el fitxer i l'empremta que en diu la foto. */
+async function desaHorari(carpeta: string, h: Horari) {
+  const bytes = Buffer.from(JSON.stringify(h));
+  const fitxer = `horaris/${h.dia}.json`;
+  await mkdir(join(carpeta, 'horaris'), { recursive: true });
+  await writeFile(join(carpeta, fitxer), bytes);
+  return { fitxer, sha256: empremta(bytes) };
+}
+
+/** Un ZIP mínim amb uns quants fitxers comprimits amb deflate. */
+function zip(fitxers: Record<string, string>) {
+  const locals: Buffer[] = [];
+  const centrals: Buffer[] = [];
+  let posicio = 0;
+  for (const [nom, text] of Object.entries(fitxers)) {
+    const dades = deflateRawSync(Buffer.from(text));
+    const n = Buffer.from(nom);
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50, 0);
+    local.writeUInt16LE(8, 8);
+    local.writeUInt32LE(dades.length, 18);
+    local.writeUInt16LE(n.length, 26);
+    const central = Buffer.alloc(46);
+    central.writeUInt32LE(0x02014b50, 0);
+    central.writeUInt16LE(8, 10);
+    central.writeUInt32LE(dades.length, 20);
+    central.writeUInt16LE(n.length, 28);
+    central.writeUInt32LE(posicio, 42);
+    locals.push(local, n, dades);
+    centrals.push(central, n);
+    posicio += 30 + n.length + dades.length;
+  }
+  const mida = centrals.reduce((t, b) => t + b.length, 0);
+  const fi = Buffer.alloc(22);
+  fi.writeUInt32LE(0x06054b50, 0);
+  fi.writeUInt16LE(Object.keys(fitxers).length, 10);
+  fi.writeUInt32LE(mida, 12);
+  fi.writeUInt32LE(posicio, 16);
+  return new Uint8Array(Buffer.concat([...locals, ...centrals, fi]));
+}
 
 const avisRenfe = (id: string, entitats: object[], text: string, start?: string) => ({
   id,
@@ -206,12 +278,13 @@ test('una foto es pot tornar a fer amb les còpies, i una còpia tocada es detec
     },
   ];
   const r = respostes(
-    [viatge('5126L1R2N', 120)],
+    [viatge('5126L1R2N', 120), viatge('5126L2R2N', 0)],
     [{ id: 'a', lin: 'S1', en_hora: 'True' }],
     [],
     bus,
     [avisRenfe('AVISO_1', [{ routeId: '51T0030R7' }], 'Obras.', '1795000000')],
   );
+  const h = horari('2026-11-23T08:00:00Z', { '5126L2R2N': '2026-11-23T08:40:00.000Z' });
   const fonts = Object.keys(FONTS) as Font[];
   const captures = fonts.map((font) => ({
     font,
@@ -222,9 +295,29 @@ test('una foto es pot tornar a fer amb les còpies, i una còpia tocada es detec
   await mkdir(join(carpeta, 'captures'));
   for (const c of captures)
     await writeFile(join(carpeta, c.fitxer), gzipSync(Buffer.from(r[c.font])));
-  const f = { ...construeixFoto(r, '2026-11-23T08:00:00Z', null), captures };
+  const f: Foto = {
+    ...construeixFoto(r, h, '2026-11-23T08:00:00Z', null),
+    captures,
+    horari_rodalies: await desaHorari(carpeta, h),
+  };
+  assert.deepEqual(f.rodalies.per_sortir, ['5126L2R2N']);
   await writeFile(join(carpeta, 'foto.json'), JSON.stringify(f));
   await verificaFoto(carpeta, 'foto.json');
+
+  // Una foto d'abans de l'horari es comprova amb el codi d'aquell moment, i ho diu.
+  const { horari_rodalies: _, ...antiga } = f;
+  await writeFile(join(carpeta, 'antiga.json'), JSON.stringify(antiga));
+  await assert.rejects(verificaFoto(carpeta, 'antiga.json'), /amb el commit 828e28c/);
+
+  // Amb un altre horari, la foto no té l'empremta; si se'n canvia també l'empremta, no surt igual.
+  const altreHorari = { ...h, sortides: {} };
+  await writeFile(join(carpeta, 'altre.json'), JSON.stringify(altreHorari));
+  const ambAltre = { ...f, horari_rodalies: { ...f.horari_rodalies, fitxer: 'altre.json' } };
+  await writeFile(join(carpeta, 'amb-altre.json'), JSON.stringify(ambAltre));
+  await assert.rejects(verificaFoto(carpeta, 'amb-altre.json'), /no té l'empremta/);
+  ambAltre.horari_rodalies.sha256 = empremta(Buffer.from(JSON.stringify(altreHorari)));
+  await writeFile(join(carpeta, 'amb-altre.json'), JSON.stringify(ambAltre));
+  await assert.rejects(verificaFoto(carpeta, 'amb-altre.json'), /no surt de les seves còpies/);
 
   const retocada = structuredClone(f);
   retocada.rodalies.linies.R2N!.retards['5126L1R2N'] = 0;
@@ -248,7 +341,7 @@ test('una resposta que no és UTF-8 és un error, no un caràcter canviat', () =
 test('de nit, sense cap tren de Rodalies, el feed arriba sense entity i la foto es fa igual', () => {
   const r = respostes([], []);
   r.rodalies = JSON.stringify({ header: { timestamp: '1795420800' } });
-  assert.deepEqual(construeixFoto(r, '2026-11-29T00:07:00Z', null).rodalies.linies, {});
+  assert.deepEqual(construeix(r, '2026-11-29T00:07:00Z').rodalies.linies, {});
 });
 
 test('si FGC no ha respost, la foto es fa igual, ho diu i es pot tornar a fer', async () => {
@@ -256,18 +349,19 @@ test('si FGC no ha respost, la foto es fa igual, ho diu i es pot tornar a fer', 
   const { fgc, 'fgc-metadades': _, ...sense } = totes;
   const r: Partial<Record<Font, string>> = sense;
   const error = `${FONTS.fgc} no respon.`;
-  const f: Foto = { ...construeixFoto(r, '2026-11-26T01:07:00Z', error), captures: [] };
+  const f = construeix(r, '2026-11-26T01:07:00Z', error);
   assert.deepEqual(f.fgc, { no_ha_respost: error });
   assert.equal(f.rodalies.linies.R2N!.retards['5126L1R2N'], 600);
 
   // El dia no perd els trens d'FGC de les fotos d'abans, i el resum diu que ara FGC no respon.
   const abans = afegeixFoto(null, foto(totes, '2026-11-26T00:37:00Z'));
-  const dia = afegeixFoto(abans, f);
+  const ara = senseCopies(f);
+  const dia = afegeixFoto(abans, ara);
   assert.deepEqual(dia.fgc, abans.fgc);
-  assert.deepEqual(actualitzaResum(null, dia, f).ara.fgc, { no_ha_respost: error });
+  assert.deepEqual(actualitzaResum(null, dia, ara).ara.fgc, { no_ha_respost: error });
 
   assert.throws(
-    () => construeixFoto({ ...r, fgc }, '2026-11-26T01:07:00Z', error),
+    () => construeix({ ...r, fgc }, '2026-11-26T01:07:00Z', error),
     /en té la resposta/,
   );
 
@@ -282,7 +376,8 @@ test('si FGC no ha respost, la foto es fa igual, ho diu i es pot tornar a fer', 
   }));
   for (const c of captures)
     await writeFile(join(carpeta, c.fitxer), gzipSync(Buffer.from(r[c.font]!)));
-  await writeFile(join(carpeta, 'foto.json'), JSON.stringify({ ...f, captures }));
+  const horari_rodalies = await desaHorari(carpeta, horari('2026-11-26T01:07:00Z'));
+  await writeFile(join(carpeta, 'foto.json'), JSON.stringify({ ...f, captures, horari_rodalies }));
   await verificaFoto(carpeta, 'foto.json');
 });
 
@@ -320,7 +415,7 @@ test('desa els avisos de Rodalies de cada foto, ajuntats per id, i deixa fora el
       avisRenfe('INFO_3', [{ stopId: '71801' }], 'Ascensor fuera de servicio.'),
     ],
   );
-  assert.deepEqual(construeixFoto(r, '2026-11-30T08:07:00Z', null).avisos_rodalies, {
+  assert.deepEqual(construeix(r, '2026-11-30T08:07:00Z').avisos_rodalies, {
     dades_de: '2026-11-23T07:59:50.000Z',
     avisos: [
       {
@@ -342,18 +437,18 @@ test('un avís de Rodalies amb una ruta que no s’entén atura la foto, no desa
     [],
     [avisRenfe('AVISO_9', [{ routeId: '51T0025R2-BIS' }], 'Obras.')],
   );
-  assert.throws(() => construeixFoto(r, '2026-11-30T08:07:00Z', null), /51T0025R2-BIS/);
+  assert.throws(() => construeix(r, '2026-11-30T08:07:00Z'), /51T0025R2-BIS/);
 });
 
 test('sense la resposta dels avisos de Renfe no hi ha foto', () => {
   const { 'rodalies-avisos': _, ...r } = respostes([], []);
-  assert.throws(() => construeixFoto(r, '2026-11-30T08:07:00Z', null), /rodalies-avisos/);
+  assert.throws(() => construeix(r, '2026-11-30T08:07:00Z'), /rodalies-avisos/);
 });
 
 test('de nit, el feed d’avisos de Renfe pot arribar sense entity i la foto es fa igual', () => {
   const r = respostes([], []);
   r['rodalies-avisos'] = JSON.stringify({ header: { timestamp: '1795420800' } });
-  assert.deepEqual(construeixFoto(r, '2026-11-30T00:07:00Z', null).avisos_rodalies.avisos, []);
+  assert.deepEqual(construeix(r, '2026-11-30T00:07:00Z').avisos_rodalies.avisos, []);
 });
 
 test('el dia guarda cada avís de Rodalies amb la primera i l’última foto on surt', () => {
@@ -384,4 +479,111 @@ test('un dia desat abans que hi hagués avisos de Rodalies continua amb la foto 
   assert.deepEqual(dia.fotos, ['2026-11-30T05:01:00Z', '2026-11-30T08:07:00Z']);
   assert.equal(dia.rodalies.R2N!.retards['5126L1R2N'], 600);
   assert.deepEqual(Object.keys(dia.avisos_rodalies), ['AVISO_1']);
+});
+
+// --- L'horari de Rodalies ---
+
+// Els camps omplerts amb espais, com al GTFS de Renfe del 6/12/2026, que era diumenge.
+const GTFS = {
+  'calendar.txt': [
+    'service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date',
+    '5139D     ,0,0,0,0,0,0,1,20261206,20270104',
+    '5140L     ,1,0,0,0,0,0,0,20261206,20270104',
+    '1039D     ,0,0,0,0,0,0,1,20261206,20270104',
+  ].join('\r\n'),
+  'trips.txt': [
+    'route_id,service_id,trip_id,trip_headsign,wheelchair_accessible,block_id,shape_id',
+    '51T0001R1   ,5139D,5139D25601R1     ,Destí,1,,',
+    '51T0003R2N  ,5139D,5139D28801R2N    ,Destí,1,,',
+    // Un viatge sense parades, com n'hi havia un el 6/12/2026.
+    '51T0001R1   ,5139D,5139D25999R1     ,Destí,1,,',
+    '51T0001R1   ,5140L,5140L25601R1     ,Destí,1,,',
+    '10T0001C1   ,1039D,1039D10001C1     ,Destí,1,,',
+  ].join('\r\n'),
+  'stop_times.txt': [
+    'trip_id,arrival_time,departure_time,stop_id,stop_sequence',
+    '5139D25601R1     , 6:10:00, 6:11:00,71802,2',
+    '5139D25601R1     , 5:47:00, 5:48:00,71801,1',
+    '5139D28801R2N    ,24:09:00,24:10:00,71801,1',
+    '5139D28801R2N    ,25:02:00,25:02:00,71802,2',
+    '5140L25601R1     , 5:47:00, 5:48:00,71801,1',
+    '1039D10001C1     , 7:00:00, 7:00:00,10001,1',
+  ].join('\r\n'),
+};
+
+test('treu del GTFS la sortida de l’origen de cada viatge de Rodalies del dia, també de després de mitjanit', () => {
+  assert.deepEqual(sortidesRodalies(zip(GTFS), '2026-12-06'), {
+    '5139D25601R1': '2026-12-06T04:48:00.000Z',
+    '5139D28801R2N': '2026-12-06T23:10:00.000Z',
+  });
+});
+
+test('un dia sense horari és un error, no un horari buit', () => {
+  // calendar.txt comença el dia que Renfe publica el GTFS.
+  assert.throws(
+    () => sortidesRodalies(zip(GTFS), '2026-12-05'),
+    /no té cap viatge de Rodalies el 2026-12-05/,
+  );
+  const r = respostes([viatge('5139D25601R1', 0)], []);
+  assert.throws(
+    () => construeixFoto(r, horari('2026-12-05T10:00:00Z'), '2026-12-06T04:37:00Z', null),
+    /L'horari de Rodalies és del 2026-12-05, i la foto, del 2026-12-06/,
+  );
+  const senseColumnes = { ...GTFS, 'stop_times.txt': '5139D25601R1,5:47:00' };
+  assert.throws(() => sortidesRodalies(zip(senseColumnes), '2026-12-06'), /columnes/);
+});
+
+test('l’horari es pot tornar a treure de la còpia del GTFS, i un horari tocat es detecta', async () => {
+  const carpeta = await mkdtemp(join(tmpdir(), 'horari-'));
+  const z = zip(GTFS);
+  const h = horariRodalies(
+    z,
+    '2026-12-06T05:07:00Z',
+    'captures/2026-12-06/060700-rodalies-horari.zip',
+  );
+  assert.equal(h.dia, '2026-12-06');
+  assert.equal(h.sha256, empremta(z));
+  await mkdir(join(carpeta, 'captures/2026-12-06'), { recursive: true });
+  await writeFile(join(carpeta, h.fitxer), z);
+  const { fitxer } = await desaHorari(carpeta, h);
+  await verificaHorari(carpeta, fitxer);
+
+  await writeFile(join(carpeta, fitxer), JSON.stringify({ ...h, sortides: {} }));
+  await assert.rejects(verificaHorari(carpeta, fitxer), /no surt de la seva còpia del GTFS/);
+
+  await writeFile(join(carpeta, h.fitxer), zip({ ...GTFS, 'calendar.txt': '' }));
+  await assert.rejects(verificaHorari(carpeta, fitxer), /no té l'empremta/);
+});
+
+test('un tren que encara no ha sortit no compta, i quan ja circula, sí', () => {
+  const sortides = {
+    '5139D25601R1': '2026-12-06T04:48:00.000Z',
+    '5139D26101R2N': '2026-12-06T05:20:00.000Z',
+  };
+  const trens = (retard: number) => [
+    viatge('5139D25601R1', retard),
+    // Un tren cancel·lat compta com a cancel·lat encara que no hagi de sortir fins més tard.
+    viatge('5139D26101R2N', undefined, 'CANCELED'),
+    // Els que no són a l'horari del dia compten com a trens en circulació.
+    viatge('SPECIAL_51_91025R2', 600),
+    viatge('5138S28801R1', 0),
+  ];
+  const abans = foto(respostes(trens(0), []), '2026-12-06T04:37:00Z', sortides);
+  assert.deepEqual(abans.rodalies.per_sortir, ['5139D25601R1']);
+  assert.deepEqual(resumFoto(abans).rodalies.linies, {
+    R1: { trens: 1, amb_retard_de_5_min_o_mes: 0, sense_retard_publicat: 0, cancellats: 0 },
+    R2: { trens: 1, amb_retard_de_5_min_o_mes: 1, sense_retard_publicat: 0, cancellats: 0 },
+    R2N: { trens: 0, amb_retard_de_5_min_o_mes: 0, sense_retard_publicat: 0, cancellats: 1 },
+  });
+  const diaAbans = afegeixFoto(null, abans);
+  assert.deepEqual(Object.keys(diaAbans.rodalies.R1!.retards), ['5138S28801R1']);
+
+  const despres = foto(respostes(trens(420), []), '2026-12-06T05:07:00Z', sortides);
+  assert.deepEqual(despres.rodalies.per_sortir, []);
+  assert.deepEqual(resumDia(afegeixFoto(diaAbans, despres)).rodalies.R1, {
+    trens: 2,
+    amb_retard_de_5_min_o_mes: 1,
+    sense_retard_publicat: 0,
+    cancellats: 0,
+  });
 });

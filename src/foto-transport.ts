@@ -1,26 +1,31 @@
 // Fa una foto del transport públic i posa al dia el resum del dia i el resum general:
 //   node src/foto-transport.ts <carpeta>
-// A <carpeta>/entrada hi ha d'haver el que ja s'ha publicat d'avui (dies/<dia>.json i resum.json),
-// si n'hi ha. Escriu a <carpeta>/sortida el que s'ha de publicar, amb la còpia comprimida de cada
-// resposta. Si una font falla, surt amb un error i no escriu res, tret que sigui FGC que no respon:
-// llavors la foto es fa sense FGC i ho diu.
+// A <carpeta>/entrada hi ha d'haver el que ja s'ha publicat d'avui (dies/<dia>.json, horaris/<dia>.json
+// i resum.json), si n'hi ha. Escriu a <carpeta>/sortida el que s'ha de publicar, amb la còpia
+// comprimida de cada resposta, i l'horari de Rodalies del dia, amb la còpia del GTFS si l'ha baixat ara.
+// Si una font falla, surt amb un error i no escriu res, tret que sigui FGC que no respon: llavors la foto
+// es fa sense FGC i ho diu.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { FontNoRespon, SourceError } from './comun.ts';
+import { GTFS_RENFE } from './colors-linies.ts';
+import { FontNoRespon, getBytes, SourceError } from './comun.ts';
 import {
   actualitzaResum,
   afegeixFoto,
   baixa,
   construeixFoto,
   decodifica,
+  diaHora,
   empremta,
   FONTS,
   FONTS_FGC,
+  horariRodalies,
   type Captura,
   type DiaDesat,
   type Font,
   type Foto,
+  type Horari,
   type Resum,
 } from './historic.ts';
 import { clauTmb } from './operadors.ts';
@@ -32,13 +37,18 @@ if (!carpeta) {
 }
 
 /** Un fitxer que pot no existir encara: el primer dia, o la primera foto del dia. */
-async function llegeixSiHiEs<T>(fitxer: string): Promise<T | null> {
+async function bytesSiHiEs(fitxer: string) {
   try {
-    return JSON.parse(await readFile(fitxer, 'utf8')) as T;
+    return await readFile(fitxer);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
     throw error;
   }
+}
+
+async function llegeixSiHiEs<T>(fitxer: string): Promise<T | null> {
+  const bytes = await bytesSiHiEs(fitxer);
+  return bytes === null ? null : (JSON.parse(bytes.toString('utf8')) as T);
 }
 
 const escriu = async (fitxer: string, contingut: string | Uint8Array) => {
@@ -48,11 +58,19 @@ const escriu = async (fitxer: string, contingut: string | Uint8Array) => {
 
 try {
   const consultat = new Date().toISOString();
+  const { dia, hora, instant } = diaHora(new Date(consultat));
+  const prefix = `${dia}/${instant}`;
+  const entrada = join(carpeta, 'entrada');
+  const fitxerHorari = `horaris/${dia}.json`;
+  const fitxerGtfs = `captures/${prefix}-rodalies-horari.zip`;
+  // L'horari es fa a la primera foto del dia. Les altres el llegeixen del bucket i no tornen a baixar
+  // el GTFS, que fa uns 16 MB.
+  const horariDesat = await bytesSiHiEs(join(entrada, fitxerHorari));
   const tmb = clauTmb();
   const totes = Object.keys(FONTS) as Font[];
   const baixaFont = (f: Font) => baixa(fetch, FONTS[f], f.startsWith('tmb') ? tmb : {});
   const esFgc = (f: Font) => (FONTS_FGC as readonly Font[]).includes(f);
-  const [altres, deFgc] = await Promise.all([
+  const [altres, deFgc, { gtfs, bytesHorari }] = await Promise.all([
     Promise.all(totes.filter((f) => !esFgc(f)).map(async (f) => [f, await baixaFont(f)] as const)),
     // Només es perdona que FGC no respongui o digui que ara no pot (429 o 5xx). Un altre estat, com
     // un 404 per una adreça canviada, o una resposta que no s'entén, continua aturant la foto.
@@ -62,6 +80,19 @@ try {
         return error.message;
       },
     ),
+    // Sense l'horari, la foto falla com quan Rodalies no respon: la següent ho torna a provar.
+    horariDesat === null
+      ? getBytes(fetch, GTFS_RENFE).then(
+          (zip) => ({
+            gtfs: zip,
+            bytesHorari: Buffer.from(JSON.stringify(horariRodalies(zip, consultat, fitxerGtfs))),
+          }),
+          (error: unknown) => {
+            if (!(error instanceof SourceError)) throw error;
+            throw new SourceError(`L'horari de Rodalies (${GTFS_RENFE}): ${error.message}`);
+          },
+        )
+      : { gtfs: null, bytesHorari: horariDesat },
   ]);
   const fgcNoHaRespost = typeof deFgc === 'string' ? deFgc : null;
   if (fgcNoHaRespost !== null) console.log(`::warning::La foto es fa sense FGC: ${fgcNoHaRespost}`);
@@ -72,18 +103,20 @@ try {
   const fonts = totes.filter((f) => cossos[f] !== undefined);
   const cos = (f: Font) => cossos[f] as Uint8Array;
   const respostes = Object.fromEntries(fonts.map((f) => [f, decodifica(cos(f), f)]));
-  const sense = construeixFoto(respostes, consultat, fgcNoHaRespost);
-  const { dia, hora, instant } = sense;
-  const prefix = `${dia}/${instant}`;
+  const horari = JSON.parse(decodifica(bytesHorari, fitxerHorari)) as Horari;
+  const sense = construeixFoto(respostes, horari, consultat, fgcNoHaRespost);
   const captures: Captura[] = fonts.map((font) => ({
     font,
     url: FONTS[font],
     sha256: empremta(cos(font)),
     fitxer: `captures/${prefix}-${font}.json.gz`,
   }));
-  const foto: Foto = { ...sense, captures };
+  const foto: Foto = {
+    ...sense,
+    captures,
+    horari_rodalies: { fitxer: fitxerHorari, sha256: empremta(bytesHorari) },
+  };
 
-  const entrada = join(carpeta, 'entrada');
   const diaAnterior = await llegeixSiHiEs<DiaDesat>(join(entrada, 'dies', `${dia}.json`));
   const resumAnterior = await llegeixSiHiEs<Resum>(join(entrada, 'resum.json'));
   const diaNou = afegeixFoto(diaAnterior, foto);
@@ -91,12 +124,17 @@ try {
 
   const sortida = join(carpeta, 'sortida');
   for (const c of captures) await escriu(join(sortida, c.fitxer), gzipSync(cos(c.font)));
+  // El ZIP ja va comprimit. L'horari es torna a escriure cada cop, tal com és al bucket, perquè la
+  // sortida tingui tot el que cal per comprovar la foto.
+  if (gtfs !== null) await escriu(join(sortida, fitxerGtfs), gtfs);
+  await escriu(join(sortida, fitxerHorari), bytesHorari);
   await escriu(join(sortida, 'fotos', `${prefix}.json`), JSON.stringify(foto));
   await escriu(join(sortida, 'dies', `${dia}.json`), JSON.stringify(diaNou));
   await escriu(join(sortida, 'resum.json'), JSON.stringify(resum));
   const linies = Object.values(foto.rodalies.linies);
   console.log(
-    `Foto del ${dia} a les ${hora}: ${linies.reduce((n, l) => n + Object.keys(l.retards).length, 0)} trens de Rodalies, ` +
+    `Foto del ${dia} a les ${hora}: ${linies.reduce((n, l) => n + Object.keys(l.retards).length, 0)} trens de Rodalies ` +
+      `(${foto.rodalies.per_sortir.length} més per sortir, segons l'horari ${gtfs === null ? 'desat' : 'baixat ara'}), ` +
       ('linies' in foto.fgc
         ? `${Object.values(foto.fgc.linies).reduce((n, l) => n + Object.keys(l).length, 0)} d'FGC i `
         : "cap d'FGC, que no ha respost, i ") +

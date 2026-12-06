@@ -10,6 +10,7 @@ import {
   de,
   HISTORIC,
   horaDe,
+  LINIES_FGC_CURTES,
   momentDe,
   nomDia,
   nomDiaCurt,
@@ -224,7 +225,12 @@ export default function Transport({
             linia,
             part: l.fora_d_hora,
             total: l.trens,
-            nota: l.sense_dada ? `${xifra(l.sense_dada)} sense dada` : '',
+            nota: [
+              LINIES_FGC_CURTES.includes(linia) && 'no hi surten tots els trens',
+              l.sense_dada && `${xifra(l.sense_dada)} sense dada`,
+            ]
+              .filter(Boolean)
+              .join(' · '),
           }))}
         />
         <Columnes

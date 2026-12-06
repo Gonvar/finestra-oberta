@@ -2,10 +2,11 @@
 import Pagina from '../layouts/Pagina.astro';
 import Transport from '../components/Transport.tsx';
 import '../styles/subpagines.css';
-import { HISTORIC, POCS_TRENS } from '../dades/transport.ts';
+import { HISTORIC, LINIES_FGC_CURTES, POCS_TRENS } from '../dades/transport.ts';
 import { colorsLinies } from '../dades/colors-linies.ts';
 import { textSobre } from '../dades/distintius.ts';
 
+const liniesCurtes = new Intl.ListFormat('ca').format(LINIES_FGC_CURTES.map((l) => `la ${l}`));
 const distintius = (colors: Record<string, string> | undefined) =>
   Object.fromEntries(Object.entries(colors ?? {}).map(([l, fons]) => [l, { fons, text: textSobre(fons) }]));
 ---
@@ -32,7 +33,8 @@ const distintius = (colors: Record<string, string> | undefined) =>
           <dt>Una foto cada mitja hora</dt>
           <dd>
             Cada mitja hora llegim quins trens circulen i com van, tal com ho publiquen Renfe i FGC. Un tren
-            compta un sol cop per dia, encara que surti a moltes fotos.
+            compta un sol cop per dia, encara que surti a moltes fotos. Els trens de {liniesCurtes} d'FGC fan trajectes
+            de pocs minuts, i les fotos només en veuen una part.
           </dd>
         </div>
         <div>
