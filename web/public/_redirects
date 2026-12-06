@@ -1,0 +1,9 @@
+# Les adreces antigues de les pàgines del Parlament que es van ajuntar, amb un 301: el navegador hi
+# conserva l'àncora (#…) de l'enllaç antic. Cada adreça hi és amb la barra final i sense, perquè
+# Cloudflare només afegeix la barra a les adreces que tenen un fitxer.
+/parlament/decisions/ /parlament/ple/ 301
+/parlament/decisions /parlament/ple/ 301
+/parlament/votacions/ /parlament/ple/ 301
+/parlament/votacions /parlament/ple/ 301
+/parlament/iniciatives/ /parlament/lleis/ 301
+/parlament/iniciatives /parlament/lleis/ 301

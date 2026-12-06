@@ -24,7 +24,7 @@ test('cada pàgina del web és a la navegació, no només al peu', () => {
 
 test('enllacActual: marca la secció de la pàgina, i la més concreta si n’hi ha dues', () => {
   assert.equal(enllacActual('/parlament/'), '/parlament/');
-  assert.equal(enllacActual('/parlament/decisions/'), '/parlament/decisions/');
+  assert.equal(enllacActual('/parlament/ple/'), '/parlament/ple/');
   assert.equal(enllacActual('/parlament/una-diputada/'), '/parlament/');
   assert.equal(enllacActual('/municipis/girona/'), '/municipis/');
   assert.equal(enllacActual('/'), undefined);
