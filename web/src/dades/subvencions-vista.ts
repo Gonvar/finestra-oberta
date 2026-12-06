@@ -41,6 +41,9 @@ export function resum(files: Fila[]) {
   const noPublicables = { concessions: 0, import: 0 };
   const senseBeneficiari = { concessions: 0, import: 0 };
   for (const f of files) {
+    // Escrit d'una altra manera, aquest grup de persones entraria a la llista com si fos un beneficiari.
+    if (f.beneficiari !== null && f.beneficiari !== NO_PUBLICABLE && /no publicable/i.test(f.beneficiari))
+      throw new Error(`concessions.json té un beneficiari que no es pot distingir: ${f.beneficiari}.`);
     total.concessions += f.concessions;
     total.import += f.import;
     const apart =
@@ -54,6 +57,8 @@ export function resum(files: Fila[]) {
       apart.import += f.import;
     }
   }
+  if (total.concessions > 0 && total.import <= 0)
+    throw new Error('concessions.json té concessions però cap import: les parts no tindrien sentit.');
   return {
     total,
     noPublicables,

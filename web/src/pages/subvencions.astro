@@ -37,8 +37,8 @@ const noComptats = concessions
       <p class="avantitol c-dad entra">Administracions de Catalunya</p>
       <h1 id="titol" class="entra" style="--ordre: 1">A qui donen subvencions les administracions</h1>
       <p class="entradeta entra" style="--ordre: 2">
-        Les administracions donen diners a entitats, empreses i persones per fer una activitat d'interès públic. Aquí
-        hi ha quantes subvencions i ajuts han concedit {concessions ? `el ${concessions.any}` : 'aquest any'} i qui els ha rebut.
+        Les administracions donen diners a entitats, empreses i persones amb subvencions i ajuts. Aquí hi ha quants
+        n'han concedit {concessions ? `el ${concessions.any}` : 'aquest any'} i qui els ha rebut.
       </p>
     </section>
 
@@ -84,8 +84,8 @@ const noComptats = concessions
               <details class="explica c-dad">
                 <summary>Per què no hi surten totes les persones?</summary>
                 <p>
-                  La font no publica el nom de les persones que reben un ajut sense fer cap activitat econòmica, com
-                  una beca. Les compta, però no diu qui són.
+                  La font no publica el nom de les persones que reben un ajut sense fer cap activitat econòmica. Les
+                  compta, però no diu qui són.
                 </p>
               </details>
             </div>
@@ -112,7 +112,7 @@ const noComptats = concessions
                 ))
               }
             </ul>
-            <p class="font-dada">Van de més a menys diners. Els noms dels grups són els de la font.</p>
+            <p class="font-dada">Els noms són els de la font.</p>
 
             <h3 class="titol-bloc subtitol">
               Els {nombre(primersOrganismes.length)} organismes que han concedit més diners
@@ -133,9 +133,6 @@ const noComptats = concessions
                 ))
               }
             </ol>
-            <p class="font-dada">
-              La barra més llarga és la de l'organisme amb més diners. Els noms són tal com els escriu la font.
-            </p>
 
             <BuscaOrganisme
               organismes={r.organismes.map((o) => ({
@@ -168,8 +165,7 @@ const noComptats = concessions
               }
             </ol>
             <p class="font-dada">
-              La barra més llarga és la del beneficiari amb més diners. Els noms són tal com els escriu la font: una
-              entitat escrita de dues maneres hi surt dues vegades.
+              Els noms són tal com els escriu la font: una entitat escrita de dues maneres hi surt dues vegades.
             </p>
             {
               r.noPublicables.concessions > 0 && (
@@ -236,7 +232,6 @@ const noComptats = concessions
                   </p>
                 )
               }
-              <p>Cada concessió, una per una, és a la <a href={concessions.url}>font</a>.</p>
             </div>
           </section>
         </Fragment>

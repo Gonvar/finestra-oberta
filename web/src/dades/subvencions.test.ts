@@ -61,6 +61,10 @@ test('les persones que la font no publica i les files sense beneficiari es compt
   assert.ok(!r.beneficiaris.some((b) => b.nom === NO_PUBLICABLE));
 });
 
+test('un «no publicable» escrit d’una altra manera atura el build', () => {
+  assert.throws(() => resum([fila('L', 'O', 'BENEF. NO PUBLICABLE', 1, 10)]), /no es pot distingir/);
+});
+
 test('si empaten, van per ordre alfabètic', () => {
   const r = resum([fila('L', 'O', 'Bé', 1, 10), fila('L', 'O', 'Àlia', 1, 10)]);
   assert.deepEqual(

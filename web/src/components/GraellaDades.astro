@@ -54,7 +54,8 @@ const visualitzacions = ordre.map((ruta) => {
               </p>
             </>
           )}
-          {x === undefined && (
+          {x === undefined && ruta !== '/transport/' && <p class="que">{frase}</p>}
+          {x === undefined && ruta === '/transport/' && (
             <>
               {/* Els trens: la xifra la posa el navegador quan llegeix l'històric. Si no hi arriba, queda la frase. */}
               <p class="valor" data-trens-valor hidden />
