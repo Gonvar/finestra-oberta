@@ -1,11 +1,10 @@
 ---
-// Tots els organismes que han adjudicat contractes, amb un camp per trobar-ne un pel nom. Sense
-// script la llista surt sencera; el camp només la filtra.
-import type { Organisme } from '../../dades/diners-vista.ts';
+// Tots els organismes que han adjudicat contractes o concedit ajuts, amb un camp per trobar-ne un pel
+// nom. Sense script la llista surt sencera; el camp només la filtra.
 import { eurosRodons, nombre } from '../../dades/institucions.ts';
-import { contractesEnText } from '../../dades/contractes.ts';
 
-type Props = { organismes: Organisme[] };
+/** `quants` és el recompte ja escrit: «12 contractes», «3 concessions». */
+type Props = { organismes: { nom: string; ambit: string; import: number; quants: string }[] };
 const { organismes } = Astro.props;
 // Sense accents ni majúscules, perquè «ajuntament de lleida» trobi «Ajuntament de Lleida» i «LLEIDA».
 const pla = (text: string) =>
@@ -34,7 +33,7 @@ const pla = (text: string) =>
           <p class="secundari">{o.ambit}</p>
           <p class="xifres-organisme">
             <span>{eurosRodons(o.import)}</span>
-            <span class="secundari">{contractesEnText(o.contractes, nombre)}</span>
+            <span class="secundari">{o.quants}</span>
           </p>
         </li>
       ))

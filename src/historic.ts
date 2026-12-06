@@ -1,9 +1,10 @@
 // L'històric del transport públic: cada 10 minuts, una foto de com van els trens de Rodalies i
 // d'FGC i dels avisos de Rodalies i de TMB, feta a partir de les respostes dels operadors, que es desen tal com
-// van arribar. De les fotos d'un dia en surt el resum del dia, que és el que mostra la web.
-// Vegeu docs/transport.md.
+// van arribar, i de l'horari de Rodalies del dia. De les fotos d'un dia en surt el resum del dia, que és
+// el que mostra la web. Vegeu docs/transport.md.
 import { createHash } from 'node:crypto';
-import { esTall, FontNoRespon, SourceError, TEMPS_LIMIT_MS, type Fetch } from './comun.ts';
+import { fitxerZip, GTFS_RENFE } from './colors-linies.ts';
+import { esTall, FontNoRespon, numero, SourceError, TEMPS_LIMIT_MS, type Fetch } from './comun.ts';
 import {
   enHora,
   FGC,
@@ -45,7 +46,14 @@ export const FONTS_FGC = ['fgc', 'fgc-metadades'] as const satisfies Font[];
 /** Una resposta desada: d'on surt, l'empremta dels bytes i el fitxer on és, comprimit. */
 export type Captura = { font: Font; url: string; sha256: string; fitxer: string };
 
-export type Foto = ReturnType<typeof construeixFoto> & { captures: Captura[] };
+/**
+ * La foto, amb les còpies d'on surt. L'horari de Rodalies és a part perquè es fa un cop al dia: la foto
+ * en diu el fitxer i l'empremta dels bytes.
+ */
+export type Foto = ReturnType<typeof construeixFoto> & {
+  captures: Captura[];
+  horari_rodalies: { fitxer: string; sha256: string };
+};
 
 /** El dia i l'hora a Catalunya, que és com s'agrupen les fotos. */
 export function diaHora(consultat: Date) {
@@ -80,11 +88,13 @@ const json = <T>(text: string, font: Font) => {
 };
 
 /**
- * La foto que surt de les respostes. Només depèn dels bytes i de l'hora de la consulta, perquè
- * qualsevol persona la pugui tornar a fer amb les còpies i comprovar que surt igual.
+ * La foto que surt de les respostes i de l'horari de Rodalies del dia. Només depèn dels bytes i de
+ * l'hora de la consulta, perquè qualsevol persona la pugui tornar a fer amb les còpies i comprovar que
+ * surt igual.
  */
 export function construeixFoto(
   respostes: Partial<Record<Font, string>>,
+  horari: Horari,
   consultat: string,
   fgcNoHaRespost: string | null,
 ) {
@@ -93,15 +103,32 @@ export function construeixFoto(
     if (r === undefined) throw new SourceError(`Falta la resposta de ${font}.`);
     return r;
   };
+  const moment = diaHora(new Date(consultat));
+  // Amb l'horari d'un altre dia, un tren que encara no ha sortit comptaria com si circulés.
+  if (horari.dia !== moment.dia)
+    throw new SourceError(
+      `L'horari de Rodalies és del ${horari.dia}, i la foto, del ${moment.dia}.`,
+    );
   const feed = json<RenfeFeed<TripUpdate>>(resposta('rodalies'), 'rodalies');
   const avisos = json<RenfeFeed<AlertaRenfe>>(resposta('rodalies-avisos'), 'rodalies-avisos');
   const rodalies: Record<string, { retards: Record<string, number | null>; cancellats: string[] }> =
     {};
+  // Renfe publica els trens fins a una hora abans que surtin, amb retard 0. Si comptessin, la part de
+  // trens amb retard semblaria més petita. Un viatge que no és a l'horari del dia (els SPECIAL_ o els
+  // del dia anterior que passen de mitjanit) compta com a tren en circulació.
+  const perSortir: string[] = [];
   for (const e of feed.entity ?? []) {
     const id = e.tripUpdate.trip.tripId;
     if (nucli(id) !== NUCLI_RODALIES) continue;
-    const l = (rodalies[liniaViatge(id).linia] ??= { retards: {}, cancellats: [] });
-    if (e.tripUpdate.trip.scheduleRelationship === 'CANCELED') l.cancellats.push(id);
+    const { linia } = liniaViatge(id);
+    const cancellat = e.tripUpdate.trip.scheduleRelationship === 'CANCELED';
+    const sortida = horari.sortides[id];
+    if (!cancellat && sortida !== undefined && Date.parse(sortida) > Date.parse(consultat)) {
+      perSortir.push(id);
+      continue;
+    }
+    const l = (rodalies[linia] ??= { retards: {}, cancellats: [] });
+    if (cancellat) l.cancellats.push(id);
     else l.retards[id] = retardSegons(e.tripUpdate);
   }
   let fgc:
@@ -124,10 +151,11 @@ export function construeixFoto(
   }
   return {
     consultat,
-    ...diaHora(new Date(consultat)),
+    ...moment,
     rodalies: {
       dades_de: new Date(Number(feed.header.timestamp) * 1000).toISOString(),
       linies: rodalies,
+      per_sortir: perSortir,
     },
     fgc,
     avisos_rodalies: {
@@ -149,7 +177,7 @@ export const empremta = (bytes: Uint8Array) => createHash('sha256').update(bytes
  * El text d'una resposta, a partir dels bytes que es desen. Un byte que no és UTF-8 és un error:
  * canviar-lo per un altre caràcter faria que la còpia digués una cosa que la font no va dir.
  */
-export function decodifica(bytes: Uint8Array, font: Font) {
+export function decodifica(bytes: Uint8Array, font: string) {
   try {
     return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   } catch {
@@ -201,6 +229,136 @@ export async function baixaAmbReintents(
       await new Promise((resol) => setTimeout(resol, pausaMs));
     }
   }
+}
+
+// --- L'horari de Rodalies ---
+
+/**
+ * L'hora de sortida de cada viatge de Rodalies d'un dia, segons el GTFS de Renfe, amb la còpia del GTFS
+ * d'on surt. Cap camp del temps real no diu si un tren ja ha sortit: cal l'horari. Es fa a la primera
+ * foto del dia, i les altres el llegeixen del bucket.
+ */
+export type Horari = {
+  dia: string;
+  consultat: string;
+  url: string;
+  sha256: string;
+  fitxer: string;
+  sortides: Record<string, string>;
+};
+
+/**
+ * Les files de Rodalies d'un fitxer del GTFS de Renfe, només amb les columnes que es demanen: la
+ * primera ha de començar pel nucli. Renfe omple els camps amb espais fins a una amplada fixa, i cap camp
+ * no porta comes.
+ */
+function* filesGtfs<const C extends readonly string[]>(zip: Uint8Array, nom: string, columnes: C) {
+  const linies = decodifica(fitxerZip(zip, nom), `${nom} del GTFS de Renfe`).matchAll(/[^\r\n]+/g);
+  const capcalera = linies.next();
+  if (capcalera.done) throw new SourceError(`El ${nom} del GTFS de Renfe és buit.`);
+  const camps = capcalera.value[0].split(',').map((c) => c.trim());
+  const index = columnes.map((c) => camps.indexOf(c));
+  if (index.includes(-1))
+    throw new SourceError(
+      `El ${nom} del GTFS de Renfe no té les columnes esperades: ${capcalera.value[0]}`,
+    );
+  for (const [fila] of linies) {
+    if (fila.trim() === '') continue;
+    const valors = fila.split(',');
+    // El GTFS és de tot l'Estat, i el servei, la ruta i el viatge comencen pel nucli. Només es
+    // comproven les files de Rodalies: una fila estranya d'un altre nucli no ha de deixar el dia sense
+    // fotos.
+    if (valors[index[0]!]?.trim().slice(0, 2) !== NUCLI_RODALIES) continue;
+    if (valors.length !== camps.length)
+      throw new SourceError(
+        `Una fila del ${nom} del GTFS de Renfe no té ${camps.length} camps: ${fila}`,
+      );
+    yield index.map((i) => valors[i]!.trim()) as { [K in keyof C]: string };
+  }
+}
+
+const DIES_SETMANA = [
+  'sunday',
+  'monday',
+  'tuesday',
+  'wednesday',
+  'thursday',
+  'friday',
+  'saturday',
+] as const;
+
+/**
+ * L'hora de sortida de l'origen de cada viatge del nucli de Barcelona que circula el dia, com a instant.
+ * El GTFS de Renfe no té calendar_dates.txt: els dies que circula cada servei només són a calendar.txt,
+ * que comença el dia que es publica el fitxer. Un dia que no hi és no té horari, i és un error.
+ */
+export function sortidesRodalies(zip: Uint8Array, dia: string) {
+  const data = dia.replaceAll('-', '');
+  const setmana = DIES_SETMANA[new Date(`${dia}T12:00:00Z`).getUTCDay()]!;
+  const serveis = new Set<string>();
+  for (const [servei, circula, inici, fi] of filesGtfs(zip, 'calendar.txt', [
+    'service_id',
+    setmana,
+    'start_date',
+    'end_date',
+  ])) {
+    if (!/^\d{8}$/.test(inici) || !/^\d{8}$/.test(fi))
+      throw new SourceError(
+        `El servei ${servei} del GTFS de Renfe té unes dates que no s'entenen.`,
+      );
+    if (circula === '1' && inici <= data && data <= fi) serveis.add(servei);
+  }
+  const viatges = new Set<string>();
+  for (const [ruta, servei, viatge] of filesGtfs(zip, 'trips.txt', [
+    'route_id',
+    'service_id',
+    'trip_id',
+  ]))
+    if (ruta.slice(0, 2) === NUCLI_RODALIES && serveis.has(servei)) viatges.add(viatge);
+  if (viatges.size === 0)
+    throw new SourceError(`El GTFS de Renfe no té cap viatge de Rodalies el ${dia}.`);
+  const primeres = new Map<string, { ordre: number; sortida: string }>();
+  for (const [viatge, sortida, ordre] of filesGtfs(zip, 'stop_times.txt', [
+    'trip_id',
+    'departure_time',
+    'stop_sequence',
+  ])) {
+    if (!viatges.has(viatge)) continue;
+    const n = numero(ordre, `El stop_sequence del viatge ${viatge}`);
+    const p = primeres.get(viatge);
+    if (p === undefined || n < p.ordre) primeres.set(viatge, { ordre: n, sortida });
+  }
+  // GTFS compta les hores des del migdia menys 12 hores, que és mitjanit tret dels dies que canvia
+  // l'hora, i escriu les de després de mitjanit com a 24:10, 25:05…
+  const [a, m, d] = dia.split('-').map(Number);
+  const migdia = Date.UTC(a!, m! - 1, d!, 12);
+  const zero = migdia - Number(diaHora(new Date(migdia)).hora.slice(0, 2)) * 3600_000;
+  // Un viatge de l'horari sense parades (el 6/12/2026 n'hi havia 1) no en té l'hora de sortida: es
+  // tracta com un viatge que no és a l'horari.
+  const sortides: Record<string, string> = {};
+  for (const [viatge, { sortida }] of primeres) {
+    const h = /^(\d{1,2}):([0-5]\d):([0-5]\d)$/.exec(sortida);
+    if (h === null)
+      throw new SourceError(
+        `Renfe publica una hora que no s'entén al viatge ${viatge}: ${sortida}.`,
+      );
+    const segons = (Number(h[1]) * 60 + Number(h[2])) * 60 + Number(h[3]);
+    sortides[viatge] = new Date(zero + segons * 1000).toISOString();
+  }
+  return sortides;
+}
+
+/** L'horari del dia de la consulta. `fitxer` és on es desa la còpia del GTFS. */
+export function horariRodalies(zip: Uint8Array, consultat: string, fitxer: string): Horari {
+  const { dia } = diaHora(new Date(consultat));
+  return {
+    dia,
+    consultat,
+    url: GTFS_RENFE,
+    sha256: empremta(zip),
+    fitxer,
+    sortides: sortidesRodalies(zip, dia),
+  };
 }
 
 // --- El dia ---

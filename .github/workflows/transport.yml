@@ -2,9 +2,10 @@ name: Històric del transport públic
 
 # Cada 10 minuts fa una foto de com van els trens de Rodalies i d'FGC i dels avisos de Rodalies i de
 # TMB, i la publica a historic.finestraoberta.cat (un bucket R2 de Cloudflare, de lectura pública) amb
-# la còpia comprimida de cada resposta. La foto, el resum del dia, el resum general i els CSV amb tots
-# els dies se signen amb una atestació de GitHub. No s'esborra res: les còpies i les fotos es guarden
-# per sempre. Vegeu docs/transport.md.
+# la còpia comprimida de cada resposta. La primera foto del dia també baixa el GTFS de Renfe i en desa
+# l'horari de Rodalies del dia, amb la còpia del GTFS. La foto, l'horari, el resum del dia, el resum
+# general i els CSV amb tots els dies se signen amb una atestació de GitHub. No s'esborra res: les
+# còpies, les fotos i els horaris es guarden per sempre. Vegeu docs/transport.md.
 # Si una font falla o la foto no surt de les còpies, la tasca falla, s'obre una issue (avisa.yml) i el que hi
 # ha publicat es queda com estava. L'excepció és FGC quan no respon: la foto es fa sense FGC i ho diu.
 # El llança el cron del Worker de la web (web/wrangler.jsonc) cada 10 minuts, del minut 7 al 57 de cada hora: el
@@ -51,8 +52,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Sense npm ci: la foto només fa servir src/historic.ts i src/operadors.ts, que no tenen cap
-      # dependència, i així no s'executa cap paquet de tercers en un pas amb claus.
+      # Sense npm ci: la foto només fa servir src/historic.ts, src/operadors.ts, src/colors-linies.ts i
+      # src/comun.ts, que no tenen cap dependència, i així no s'executa cap paquet de tercers en un pas
+      # amb claus.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
@@ -78,6 +80,9 @@ jobs:
               exit 1
             fi
           }
+          avui=$(TZ=Europe/Madrid date +%F)
+          # Amb l'horari d'avui, la foto no torna a baixar el GTFS de Renfe.
+          baixa "horaris/$avui.json" || echo "Encara no hi ha l'horari d'avui: la foto el baixarà de Renfe."
           falta=""
           if [ "$REFES" != true ]; then
             for f in resum.json rodalies.csv fgc.csv; do
@@ -85,7 +90,7 @@ jobs:
             done
           fi
           if [ "$REFES" != true ] && [ -z "$falta" ]; then
-            baixa "dies/$(TZ=Europe/Madrid date +%F).json" || echo "Encara no hi ha cap foto d'avui."
+            baixa "dies/$avui.json" || echo "Encara no hi ha cap foto d'avui."
             exit 0
           fi
           # Si falta el resum o un CSV, o si es demana, es tornen a fer de zero a partir de dies/, que
@@ -117,10 +122,16 @@ jobs:
         working-directory: foto/sortida
         run: |
           for f in fotos/*/*.json; do node ../../src/verifica-foto.ts . "$f"; done
+          # L'horari només es torna a treure del GTFS a la foto que l'ha baixat, que és la que en té la còpia.
+          shopt -s nullglob
+          for z in captures/*/*-rodalies-horari.zip; do
+            node ../../src/verifica-foto.ts . "horaris/$(basename "$(dirname "$z")").json"
+          done
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
             foto/sortida/fotos/*/*.json
+            foto/sortida/horaris/*.json
             foto/sortida/dies/*.json
             foto/sortida/resum.json
             foto/sortida/rodalies.csv
@@ -132,8 +143,14 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
         run: |
-          aws s3 cp --no-progress --recursive captures "s3://$BUCKET/captures" \
+          aws s3 cp --no-progress --recursive captures "s3://$BUCKET/captures" --exclude '*.zip' \
             --content-type application/gzip --cache-control 'public, max-age=31536000, immutable'
+          # La còpia del GTFS de Renfe, que només hi és a la primera foto del dia.
+          aws s3 cp --no-progress --recursive captures "s3://$BUCKET/captures" --exclude '*' --include '*.zip' \
+            --content-type application/zip --cache-control 'public, max-age=31536000, immutable'
+          # Cada foto torna a escriure l'horari del dia amb els mateixos bytes que ha llegit del bucket.
+          aws s3 cp --no-progress --recursive horaris "s3://$BUCKET/horaris" \
+            --content-type application/json --cache-control 'public, max-age=300'
           aws s3 cp --no-progress --recursive fotos "s3://$BUCKET/fotos" \
             --content-type application/json --cache-control 'public, max-age=31536000, immutable'
           aws s3 cp --no-progress --recursive dies "s3://$BUCKET/dies" \

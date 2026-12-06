@@ -2,10 +2,11 @@
 import Pagina from '../layouts/Pagina.astro';
 import Transport from '../components/Transport.tsx';
 import '../styles/subpagines.css';
-import { POCS_TRENS } from '../dades/transport.ts';
+import { LINIES_FGC_CURTES, POCS_TRENS } from '../dades/transport.ts';
 import { colorsLinies } from '../dades/colors-linies.ts';
 import { textSobre } from '../dades/distintius.ts';
 
+const liniesCurtes = new Intl.ListFormat('ca').format(LINIES_FGC_CURTES.map((l) => `la ${l}`));
 const distintius = (colors: Record<string, string> | undefined) =>
   Object.fromEntries(Object.entries(colors ?? {}).map(([l, fons]) => [l, { fons, text: textSobre(fons) }]));
 ---
@@ -32,8 +33,10 @@ const distintius = (colors: Record<string, string> | undefined) =>
           <dt>Una foto cada 10 minuts</dt>
           <dd>
             Llegim quins trens circulen i com van, tal com ho publiquen Renfe i FGC. Un tren compta un sol cop
-            per dia, encara que surti a moltes fotos. Els primers dies la foto era cada mitja hora, i s'hi veuen
-            menys trens i menys retards: les xifres de cada dia diuen quantes fotos té.
+            per dia, encara que surti a moltes fotos. Un tren de Rodalies compta a partir de l'hora de sortida de
+            l'horari de Renfe, perquè Renfe el publica abans que surti. Els trens de {liniesCurtes} d'FGC fan
+            trajectes de pocs minuts, i les fotos només en veuen una part. Els primers dies la foto era cada mitja
+            hora, i s'hi veuen menys trens i menys retards: les xifres de cada dia diuen quantes fotos té.
           </dd>
         </div>
         <div>

@@ -2,6 +2,7 @@
 import { pagines } from '../dades/pagines.ts';
 import { quanFont } from '../dades/portada.ts';
 import { ordre, xifres } from '../dades/dades-xifres.ts';
+import { xifra as xifraSubvencions } from '../dades/subvencions.ts';
 
 // Una targeta per pàgina amb dades, amb el títol de la previsualització de pagines.ts: la targeta no
 // pot dir una altra cosa que la pàgina. La fan servir la portada i /dades/.
@@ -12,7 +13,7 @@ const visualitzacions = ordre.map((ruta) => {
   const pagina = pagines.find((p) => p.ruta === ruta);
   if (pagina === undefined) throw new Error(`La graella de dades enllaça ${ruta}, que no és a pagines.ts.`);
   const { titol, frase } = pagina.previsualitzacio;
-  return { ruta, titol, frase, xifra: xifres[ruta] };
+  return { ruta, titol, frase, xifra: ruta === '/subvencions/' ? xifraSubvencions : xifres[ruta] };
 });
 ---
 
@@ -53,7 +54,8 @@ const visualitzacions = ordre.map((ruta) => {
               </p>
             </>
           )}
-          {x === undefined && (
+          {x === undefined && ruta !== '/transport/' && <p class="que">{frase}</p>}
+          {x === undefined && ruta === '/transport/' && (
             <>
               {/* Els trens: la xifra la posa el navegador quan llegeix l'històric. Si no hi arriba, queda la frase. */}
               <p class="valor" data-trens-valor hidden />

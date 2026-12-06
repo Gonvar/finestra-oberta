@@ -116,6 +116,14 @@ export function perMesos<T extends Record<string, number>>(
     .map(([mes, m]) => ({ mes, dies: m.dies.size, xifres: m.xifres as T }));
 }
 
+/**
+ * Les línies d'FGC de trajectes de pocs minuts: un tren que fa el trajecte entre dues fotos no surt a
+ * cap. Surt de comparar les fotos del 4/12/2026 amb l'horari d'FGC d'aquell dia, que van veure 60 dels
+ * 193 viatges de la L6, 128 dels 293 de la L7 i 35 dels 257 de la L12. Dels de les línies llargues (S1,
+ * S2, S3, S4, S8 i R5) en van veure gairebé tots.
+ */
+export const LINIES_FGC_CURTES = ['L6', 'L7', 'L12'];
+
 /** L'ordre de les línies és el del seu codi (R1, R2, R2N… R11), el mateix per a totes. */
 export const ordreLinies = (a: string, b: string) => a.localeCompare(b, 'ca', { numeric: true });
 
