@@ -204,8 +204,7 @@ export const pagines: Pagina[] = [
   {
     ruta: '/eleccions/',
     titol: 'Eleccions · Finestra Oberta',
-    descripcio:
-      'Els resultats a Catalunya de les últimes eleccions al Parlament, al Congrés, al Senat i al Parlament Europeu, i què paga la Generalitat als partits.',
+    descripcio: 'Els resultats a Catalunya de les últimes eleccions al Parlament, al Congrés, al Senat i al Parlament Europeu, i què paga la Generalitat als partits.',
     previsualitzacio: {
       titol: 'Resultats de les últimes eleccions',
       frase: 'Parlament, Congrés, Senat i Parlament Europeu, amb dades oficials.',
