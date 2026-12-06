@@ -19,11 +19,14 @@ export const QUE_ES: Record<string, string> = {
 /**
  * Les xifres de la fitxa: el total, i de cada 100 euros gastats, quants va dedicar a cada política, de
  * més a menys. Cada política surt sola, i els euros sumen 100 com a «De cada 100 €» de la Generalitat.
+ * Si el pressupost o el gastat no passen de zero no es pot dir quina part se'n va gastar ni repartir-la:
+ * torna null, i la fitxa ho diu.
  */
 export function despesaMunicipal(liquidacio: Liquidacio) {
   const pressupost = liquidacio.politiques.reduce((s, p) => s + p.credits_definitius, 0);
   const gastat = liquidacio.politiques.reduce((s, p) => s + p.obligacions_reconegudes, 0);
   const pagat = liquidacio.politiques.reduce((s, p) => s + p.pagaments, 0);
+  if (!(pressupost > 0 && gastat > 0)) return null;
   const politiques = deCada100(
     liquidacio.politiques.map((p) => ({
       clau: p.codi,

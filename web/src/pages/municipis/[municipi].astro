@@ -75,10 +75,10 @@ const alcalde = alcaldia(ple);
 const registre = m.alcalde;
 const fontIdescat = `${indicadors.url}?id=${m.codi}`;
 const liquidacio = liquidacioDe(m.codi);
-const diners = liquidacio === undefined ? undefined : despesaMunicipal(liquidacio);
+const diners = liquidacio === undefined ? null : despesaMunicipal(liquidacio);
 // Els habitants del registre són d'un altre any que la liquidació: per això la xifra és aproximada.
-const perHabitant = diners === undefined || m.habitants === null ? null : diners.gastat / m.habitants;
-const ple100 = (part: number) => `width: ${Math.min(part, 1) * 100}%`;
+const perHabitant = diners === null || m.habitants === null ? null : diners.gastat / m.habitants;
+const ple100 = (proporcio: number) => `width: ${Math.min(proporcio, 1) * 100}%`;
 ---
 
 <Pagina>
@@ -267,14 +267,20 @@ const ple100 = (part: number) => `width: ${Math.min(part, 1) * 100}%`;
       </p>
     </section>
 
+    {
+      pressupostMunicipal !== undefined && (
     <section class="seccio" aria-labelledby="pressupost-titol">
       <h2 class="titol-seccio" id="pressupost-titol">Els diners de l'ajuntament</h2>
       {
-        liquidacio === undefined || diners === undefined ? (
+        liquidacio === undefined ? (
           <p class="entradeta">
-            {pressupostMunicipal === undefined
-              ? 'Aviat hi haurà el pressupost de cada ajuntament.'
-              : `L'ajuntament no ha presentat la liquidació del pressupost del ${pressupostMunicipal.exercicis[1]} ni del ${pressupostMunicipal.exercicis[0]}.`}
+            L'ajuntament no ha presentat la liquidació del pressupost del {pressupostMunicipal.exercicis[1]} ni del{' '}
+            {pressupostMunicipal.exercicis[0]}.
+          </p>
+        ) : diners === null ? (
+          <p class="entradeta">
+            A la liquidació del {liquidacio.exercici}, el pressupost o la despesa d'aquest ajuntament són zero, i no se'n
+            pot mostrar el repartiment.
           </p>
         ) : (
           <>
@@ -356,16 +362,14 @@ const ple100 = (part: number) => `width: ${Math.min(part, 1) * 100}%`;
           </>
         )
       }
-      {
-        pressupostMunicipal !== undefined && (
-          <p class="font-dada">
-            Font: <a href={pressupostMunicipal.url}>liquidació del pressupost</a>, Consorci AOC, actualitzada el{' '}
-            {dia(pressupostMunicipal.data_dades)}.
-            {perHabitant !== null && ` Els habitants són els del registre d'ens locals del ${m.any_habitants}.`}
-          </p>
-        )
-      }
+      <p class="font-dada">
+        Font: <a href={pressupostMunicipal.url}>liquidació del pressupost</a>, Consorci AOC, actualitzada el{' '}
+        {dia(pressupostMunicipal.data_dades)}.
+        {perHabitant !== null && ` Els habitants són els del registre d'ens locals del ${m.any_habitants}.`}
+      </p>
     </section>
+      )
+    }
 
     <p class="seccio altres">
       <a class="boto c-mun" href="/municipis/">Busca un altre municipi</a>

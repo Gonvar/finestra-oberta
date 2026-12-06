@@ -36,3 +36,14 @@ test('compara el pressupost amb el gastat i reparteix de cada 100 € gastats', 
     ],
   );
 });
+
+test('no reparteix res si el pressupost o el gastat no passen de zero', () => {
+  const liquidacio = (pressupost: number, gastat: number) => ({
+    codi: '080193',
+    ens: 'Ajuntament A',
+    exercici: 2025,
+    politiques: [politica('16', pressupost, gastat)],
+  });
+  assert.equal(despesaMunicipal(liquidacio(0, 10)), null);
+  assert.equal(despesaMunicipal(liquidacio(10, 0)), null);
+});
