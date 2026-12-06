@@ -25,7 +25,8 @@ const resum = resumNorma(n.url);
         resum !== undefined && (
           <Fragment>
             {' · '}
-            <a href="/metodologia/#resums">Descripció feta amb IA ({nomDelModel(resum.model)})</a>
+            <a href="/metodologia/#resums">Descripció feta amb IA ({nomDelModel(resum.model)})</a> a partir
+            del <a href={`${n.url}/dof/cat/html`}>text original</a>
           </Fragment>
         )
       }

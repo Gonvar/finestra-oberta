@@ -265,9 +265,6 @@ export function construirResumsIlp(ilps: Ilp[], escrits: EscritsIlp) {
 
 // Les lleis i els decrets llei publicats al DOGC -------------------------------------------------
 
-/** Quants caràcters del text de cada norma llegeix el model, com a màxim. */
-export const CARACTERS_NORMA = 20000;
-
 /** Les instruccions de les descripcions de les normes. Es publiquen tal com són a resums.json i a la web. */
 export const INSTRUCCIONS_NORMES = `Explica a la ciutadania què és una llei del Parlament de Catalunya o un decret llei del Govern de la Generalitat. Rebràs el títol i el text de la norma tal com es va publicar al Diari Oficial de la Generalitat de Catalunya (DOGC): el preàmbul i l'articulat. Si el text passa de 20.000 caràcters, només en rebràs els primers 20.000.
 
