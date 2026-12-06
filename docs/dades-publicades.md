@@ -72,7 +72,8 @@ Cada versió de la branca `dades` també es publica a `https://dades.finestraobe
 
 - **`actual.json`** diu quina versió és la vigent: `versio` (l'hora de la consulta més recent, que també és el nom de la carpeta), `consultat`, l'empremta de `procedencia.json` i de `resums.json`, i l'execució del workflow que va generar les dades. Es pot desar com a molt 60 segons en una memòria cau.
 - **`versions/<versio>/`** té `procedencia.json`, `resums.json` i cada JSON de la branca, byte a byte, i també `conjunts.json` i `conjunts/` amb els trossos que llegeix el servidor. La `verificacio` d'aquests trossos enllaça els fitxers de la mateixa versió, que no canvien. El bucket no deixa sobreescriure ni esborrar mai res de `versions/`, tampoc amb la clau del workflow: és l'històric de totes les versions.
-- **`versions.json`** és la llista de totes les versions, de la més antiga a la més nova. Una versió hi entra quan `actual.json` ja hi apunta. Les dades d'un dia són a `versions/<versio>/`, amb el nom tal com surt a la llista.
+- **`versions.json`** és la llista de totes les versions, de la més antiga a la més nova. Una versió hi entra quan `actual.json` ja hi apunta, o quan el job troba la seva carpeta a `versions/` amb `procedencia.json`. Les dades d'un dia són a `versions/<versio>/`, amb el nom tal com surt a la llista.
+- **`versions.json`** és la llista de totes les versions, de la més antiga a la més nova. Una versió hi entra quan `actual.json` ja hi apunta, o quan el job troba la seva carpeta a `versions/` amb `procedencia.json`. Les dades d'un dia són a `versions/<versio>/`, amb el nom tal com surt a la llista.
 - **`captures/` no hi és.** La branca continua sent l'arxiu complet i la base de les comprovacions de [institucions.md](institucions.md#com-comprovar-que-les-dades-són-de-la-font).
 
 Els fitxers es desen comprimits amb gzip, i Cloudflare els descomprimeix per a qui no ho demana. L'empremta és sempre la del fitxer sense comprimir:
