@@ -1,11 +1,13 @@
 ---
 import type { Norma } from '../dades/activitat.ts';
 import { diaCurt } from '../dades/institucions.ts';
+import { nomDelModel, resumNorma } from '../dades/resums.ts';
 
 type Props = { n: Norma };
 const { n } = Astro.props;
 // La llei la fa el Parlament i el decret llei, el Govern: el color diu de quina institució és, i el text també.
 const llei = n.rang === 'Llei';
+const resum = resumNorma(n.url);
 ---
 
 <li class="fila">
@@ -16,8 +18,17 @@ const llei = n.rang === 'Llei';
       <span class="qui">{llei ? '· del Parlament' : '· del Govern'}</span>
     </p>
     <p class="frase"><a href={n.url}>{n.titol}</a></p>
+    {resum !== undefined && <p class="descripcio">{resum.text}</p>}
     <p class="secundari">
       DOGC núm. {n.dogc}{n.vigencia !== 'Vigent' && ` · ${n.vigencia}`}
+      {
+        resum !== undefined && (
+          <Fragment>
+            {' · '}
+            <a href="/metodologia/#resums">Descripció feta amb IA ({nomDelModel(resum.model)})</a>
+          </Fragment>
+        )
+      }
     </p>
   </div>
 </li>
@@ -63,6 +74,14 @@ const llei = n.rang === 'Llei';
 
   .frase a {
     color: inherit;
+  }
+
+  .descripcio {
+    margin-top: 0.375rem;
+    max-width: 65ch;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.5;
   }
 
   .secundari {
