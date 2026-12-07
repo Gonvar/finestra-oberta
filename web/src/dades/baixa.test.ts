@@ -5,7 +5,7 @@ import { mkdtempSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { baixa, esCompleta } from './baixa.ts';
+import { baixa, comprovaCarpeta } from './baixa.ts';
 
 const ADRECA = 'https://exemple.cat';
 const VERSIO = '2026-11-30T08:27:51.345Z';
@@ -53,23 +53,21 @@ test("falla si resums.json no té l'empremta del punter", async () => {
   await assert.rejects(baixa(bucket({ resums: '{}\n' }), ADRECA), /resums\.json/);
 });
 
-test('esCompleta només accepta una carpeta amb resums.json i tots els fitxers signats íntegres', async (t) => {
+test('comprovaCarpeta només accepta una carpeta amb resums.json i tots els fitxers signats íntegres', async (t) => {
   const carpeta = mkdtempSync(join(tmpdir(), 'finestra-oberta-dades-'));
   t.after(() => rmSync(carpeta, { recursive: true, force: true }));
 
-  assert.equal(esCompleta(join(carpeta, 'no-existeix')), false);
-  assert.equal(esCompleta(carpeta), false);
+  assert.throws(() => comprovaCarpeta(join(carpeta, 'no-existeix')), /procedencia\.json/);
+  assert.throws(() => comprovaCarpeta(carpeta), /procedencia\.json/);
 
   const fitxers = await baixa(bucket(), ADRECA);
   for (const [fitxer, bytes] of fitxers) writeFileSync(join(carpeta, fitxer), bytes);
-  assert.equal(esCompleta(carpeta), true);
+  comprovaCarpeta(carpeta);
 
-  // Un fitxer alterat deixa la carpeta incompleta.
   writeFileSync(join(carpeta, 'govern.json'), '{"font":"Canviat"}\n');
-  assert.equal(esCompleta(carpeta), false);
+  assert.throws(() => comprovaCarpeta(carpeta), /govern\.json/);
 
-  // Sense resums.json tampoc no és completa.
   writeFileSync(join(carpeta, 'govern.json'), fitxers.get('govern.json')!);
   unlinkSync(join(carpeta, 'resums.json'));
-  assert.equal(esCompleta(carpeta), false);
+  assert.throws(() => comprovaCarpeta(carpeta), /resums\.json/);
 });
