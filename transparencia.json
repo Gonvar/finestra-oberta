@@ -7,12 +7,12 @@
   "agenda": {
     "font": "Dades obertes de Catalunya: Agenda pública amb grups d’interès dels alts càrrecs i personal directiu; subdirectors/es i llocs assimilats de la Generalitat de Catalunya (Direcció General de Govern Obert)",
     "url": "https://analisi.transparenciacatalunya.cat/d/hd8k-y28e",
-    "data_dades": "2026-12-04"
+    "data_dades": "2026-12-07"
   },
   "viatges": {
     "font": "Dades obertes de Catalunya: Viatges a l’estranger dels alts càrrecs i personal directiu de la Generalitat de Catalunya (Direcció General de Govern Obert)",
     "url": "https://analisi.transparenciacatalunya.cat/d/5kte-hque",
-    "data_dades": "2026-12-04"
+    "data_dades": "2026-12-07"
   },
   "nota": "L’agenda i els viatges compten des del nomenament de cada persona en el càrrec actual. Les despeses dels viatges es publiquen quan s’han validat, i sense_despeses diu quants viatges encara no en tenen. Segons la relació, l’import d’un viatge pot incloure el de la comitiva. Qui encara no surt a l’agenda, que es publica per trimestres, no té el camp agenda. darrera_entrada és el dia de la fila més recent de cada persona, també si és «-».",
   "persones": [
@@ -111,10 +111,17 @@
         ]
       },
       "viatges": {
-        "viatges": 15,
+        "viatges": 16,
         "sense_despeses": 0,
-        "despeses": 748065.94,
+        "despeses": 777198.7,
         "darrers": [
+          {
+            "inici": "2026-09-02",
+            "fi": "2026-09-05",
+            "destinacio": "Kíiv (Ucraïna)",
+            "motiu": "Viatge oficial del President a Ucraïna",
+            "despeses": 29132.76
+          },
           {
             "inici": "2026-07-25",
             "fi": "2026-07-30",
@@ -142,13 +149,6 @@
             "destinacio": "Londres (Regne Unit)",
             "motiu": "Viatge institucional del President a Londres el dia 15/10/2025, amb motiu de l'acte a la Fundació Circular Bioeconomy Alliance i d'altres reunions institucionals.",
             "despeses": 22414.08
-          },
-          {
-            "inici": "2025-09-30",
-            "fi": "2025-10-03",
-            "destinacio": "Roma (Itàlia)",
-            "motiu": "Viatge institucional del President a Roma, amb motiu de l'audiència privada amb Sa Santedat el Papa Lleó XIV, de diverses reunions institucionals, de la conferència del President a la Facultat de Ciències Polítiques de la Università de la Sapienza i de la inauguració de l'exposició del mil·lenari de Montserrat.",
-            "despeses": 33028.28
           }
         ]
       }
@@ -222,9 +222,21 @@
         }
       ],
       "agenda": {
-        "darrera_entrada": "2026-11-14",
-        "contactes": 1224,
+        "darrera_entrada": "2026-11-26",
+        "contactes": 1226,
         "darrers": [
+          {
+            "data": "2026-11-26",
+            "grup": "VPM Insect, SL",
+            "activitat": "Acte",
+            "tema": "L'empresa Grillco convida al Conseller a presidir l'acte d'inauguració de l'empresa GRILLCO i a realitzar una visita a les instal·lacions amb la finalitat de visualitzar aquest sector en creixement a Catalunya i donar-hi suport."
+          },
+          {
+            "data": "2026-11-25",
+            "grup": "Asoprovac Catalunya",
+            "activitat": "Acte",
+            "tema": "CONVIDEN AL CONSELLER A L'ACTE D'INAUGURACIÓ DE LA JORNADA TÈCNICA  ASOPROVAC, EL FUTURO DE LA GANADERÍA EUROPEA: ESTRATEGIA, VISIÓN SECTORIAL Y CLAVES DE COMPETITIVIDAD."
+          },
           {
             "data": "2026-11-14",
             "grup": "Olis de Santa Bàrbara, SCCL",
@@ -242,18 +254,6 @@
             "grup": "Joves Agricultors i Ramaders de Catalunya-jarc",
             "activitat": "Reunió",
             "tema": "1.\tPla de xoc de resposta a la crisi agrària provocada per l’augment de costos, la caiguda dels preus, l’emergència climàtica i les crisis sanitàries.\n2.\tEstat de la modificació en tràmit del PEPAC 2023-2027 de l’Estat espanyol."
-          },
-          {
-            "data": "2026-11-13",
-            "grup": "Federacio de Cooperatives Agraries de Catalunya",
-            "activitat": "Reunió",
-            "tema": "1.\tPla de xoc de resposta a la crisi agrària provocada per l’augment de costos, la caiguda dels preus, l’emergència climàtica i les crisis sanitàries.\n2.\tEstat de la modificació en tràmit del PEPAC 2023-2027 de l’Estat espanyol."
-          },
-          {
-            "data": "2026-11-12",
-            "grup": "Moodin Policy, SL",
-            "activitat": "Acte",
-            "tema": "Participació en la jornada de treball sobre la Llei de l'Alimentació de Catalunya. Per primera vegada, Catalunya es dota d’una llei per al conjunt del seu sistema alimentari, una llei pionera.\n"
           }
         ]
       },
@@ -1415,38 +1415,38 @@
         }
       ],
       "agenda": {
-        "darrera_entrada": "2026-07-29",
-        "contactes": 125,
+        "darrera_entrada": "2026-10-02",
+        "contactes": 129,
         "darrers": [
+          {
+            "data": "2026-10-02",
+            "grup": "Mediaproducción, S.L.U.",
+            "activitat": "Acte",
+            "tema": "El conseller de la Presidència participa a la cloenda de Barcelona Desperta sota el títol El sector de la economia circular a Catalunya: de residus a recursos."
+          },
+          {
+            "data": "2026-09-21",
+            "grup": "Mediaproducción, S.L.U.",
+            "activitat": "Acte",
+            "tema": "El Conseller inaugura l'espai Imagina, un nou centre d'experiències culturals i d'entreteniment a Barcelona. També visita exposició d'autoritats"
+          },
+          {
+            "data": "2026-09-19",
+            "grup": "Fundació Pau Casals",
+            "activitat": "Acte",
+            "tema": "El conseller visita la Fundació Pau Casals dins del cicle d'actes «Dos anys construint el futur» per fer balanç dels dos anys de legislatura del Govern."
+          },
+          {
+            "data": "2026-09-10",
+            "grup": "Federacio de Cooperatives Agraries de Catalunya",
+            "activitat": "Reunió",
+            "tema": "Reunió trobada es van abordar per la situació del cooperativisme agrari i del sector agroalimentari a Catalunya,  qüestions clau com el programa IMPULS.COOP, el Fons de Transició Nuclear i la modernització del Registre de Cooperatives. "
+          },
           {
             "data": "2026-07-29",
             "grup": "Fundació Privada d'Empresaris FemCAT",
             "activitat": "Reunió",
             "tema": "Reunió sobre l'avantprojecte de llei: tràmits urbanístics i ambientals amb l'objectiu de reduir la burocràcia, modificar una quinzena de normes i agilitzar els procediments administratius. "
-          },
-          {
-            "data": "2026-07-10",
-            "grup": "Ppsrc-iese",
-            "activitat": "Reunió",
-            "tema": "Trobada per compartir impressions sobre lideratge i els reptes de futur. Intercanviar idees i explorar possibles vies de col·laboració entre l’àmbit públic"
-          },
-          {
-            "data": "2026-07-07",
-            "grup": "Hipra, S.A.",
-            "activitat": "Reunió",
-            "tema": "La trobada institucional  es va centrar en la col·laboració estratègica entre el sector públic i la indústria farmacèutica catalana."
-          },
-          {
-            "data": "2026-06-26",
-            "grup": "Confederacio d'Organitzacions Empresarials de Lleida - COELL",
-            "activitat": "Reunió",
-            "tema": "Trobada amb el sector industrial i empresarial amb el Ministre d'Indústria i Turisme, Jordi Hereu. Reunió de treball per tractar temes clau del municipi:  van centrar el debat en l'impuls del teixit socioeconòmic de les terres lleidatanes."
-          },
-          {
-            "data": "2026-06-26",
-            "grup": "Bonarea Agrupa",
-            "activitat": "Reunió",
-            "tema": "Recorregut pel Centre Alimentari \"La Closa, presentació de la Fundació bonÀrea: Es van exposar els projectes socials i de l'entorn que promou la corporació i trobada amb la directiva del Grup."
           }
         ]
       },
