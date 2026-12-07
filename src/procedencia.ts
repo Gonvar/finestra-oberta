@@ -22,6 +22,11 @@ export type Captura = {
   estat: number;
   tipus: string | null;
   sha256: string;
+  /**
+   * Només a les còpies d'una font que dona dades personals que no es poden publicar: la còpia no són
+   * els bytes que van arribar, sinó el que en deixa la neteja del grup (vegeu `Neteja`).
+   */
+  netejada?: true;
 };
 
 /**
@@ -58,6 +63,7 @@ const esCaptura = (c: Record<string, unknown>) =>
   (c.estat as number) < 300 &&
   (typeof c.tipus === 'string' || c.tipus === null) &&
   esEmpremta(c.sha256) &&
+  (c.netejada === undefined || c.netejada === true) &&
   (c.peticio === undefined ||
     (esObjecte(c.peticio) &&
       typeof c.peticio.metode === 'string' &&
@@ -161,6 +167,16 @@ async function consultaAmbReintents(
 
 /** Cada font, pel seu nom, amb la funció que en construeix els JSON. */
 export type Fonts = Record<string, Construeix>;
+
+/**
+ * Treu d'una resposta 2xx les dades personals que no es poden publicar. El que en surt és el que es
+ * desa a `captures/` i també el que rep la font, de manera que les dades es tornen a generar
+ * idèntiques a partir de la còpia. Ha de ser determinista: la mateixa resposta, els mateixos bytes.
+ */
+export type Neteja = (url: string, cos: Uint8Array) => Uint8Array<ArrayBuffer>;
+
+/** La pausa entre consultes seguides a una mateixa font, en mil·lisegons. */
+export const PAUSA_MS = 300;
 
 type UnioAInterseccio<U> = (U extends unknown ? (x: U) => void : never) extends (x: infer I) => void
   ? I
@@ -386,7 +402,8 @@ export async function genera<F extends Fonts>(
   fetchImpl: Fetch,
   data: string,
   fonts: F,
-  pausaMs = 300,
+  pausaMs = PAUSA_MS,
+  netejes: Partial<Record<keyof F, Neteja>> = {},
 ) {
   let anterior: Awaited<ReturnType<typeof llegeixCarpeta>> | null = null;
   try {
@@ -408,8 +425,13 @@ export async function genera<F extends Fonts>(
   for (const [nom, construeix] of Object.entries(fonts)) {
     const captures: Captura[] = [];
     const delGrup = new Map<string, Uint8Array>();
+    const neteja = netejes[nom];
     const enregistrat: Fetch = async (input, init) => {
-      const { resposta, cos } = await consultaAmbReintents(fetchImpl, input, init, pausaMs);
+      const consulta = await consultaAmbReintents(fetchImpl, input, init, pausaMs);
+      const { resposta } = consulta;
+      // Una resposta que no és 2xx no es publica mai (vegeu esCaptura): no cal netejar-la.
+      const netejada = neteja !== undefined && resposta.ok;
+      const cos = netejada ? neteja(String(input), consulta.cos) : consulta.cos;
       const sha256 = empremta(cos);
       const demanat = peticio(init);
       captures.push({
@@ -420,6 +442,7 @@ export async function genera<F extends Fonts>(
         estat: resposta.status,
         tipus: resposta.headers.get('content-type'),
         sha256,
+        ...(netejada ? { netejada: true as const } : {}),
       });
       delGrup.set(sha256, cos);
       return new Response(cos, { status: resposta.status, headers: resposta.headers });

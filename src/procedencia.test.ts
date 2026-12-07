@@ -66,6 +66,38 @@ test('genera desa cada resposta amb la seva empremta, i les dades es poden repro
   await rm(carpeta, { recursive: true });
 });
 
+test('una font amb neteja desa la resposta netejada, i les dades se’n reprodueixen', async () => {
+  const carpeta = await mkdtemp(join(tmpdir(), 'procedencia-'));
+  const ambNom: Fetch = async (input, init) =>
+    String(input) === A ? Response.json({ valor: 7, nom: 'Persona Inventada' }) : font(input, init);
+  const sensNom = (url: string, cos: Uint8Array) => {
+    assert.equal(url, A);
+    const { valor } = JSON.parse(new TextDecoder().decode(cos)) as { valor: number };
+    return new TextEncoder().encode(JSON.stringify({ valor }));
+  };
+  const rebut: string[] = [];
+  const llegeixA: Construeix = async (fetchImpl) => {
+    rebut.push(await (await fetchImpl(A)).text());
+    return { 'a.json': { a: true } };
+  };
+  await genera(carpeta, ambNom, '2026-11-22', { font: construeix, a: llegeixA }, 0, {
+    a: sensNom,
+  });
+  const procedencia = await llegeixProcedencia(carpeta);
+  const [captura] = procedencia.grups.a!.captures;
+  assert.equal(captura!.netejada, true);
+  assert.equal(await readFile(join(carpeta, 'captures', captura!.sha256), 'utf8'), '{"valor":7}');
+  assert.deepEqual(rebut, ['{"valor":7}']);
+  // La neteja només és de la seva font: l'altra desa la resposta sencera.
+  assert.equal(procedencia.grups.font!.captures[0]!.netejada, undefined);
+  assert.match(
+    await readFile(join(carpeta, 'captures', procedencia.grups.font!.captures[0]!.sha256), 'utf8'),
+    /Persona Inventada/,
+  );
+  await verifica(carpeta, { font: construeix, a: llegeixA });
+  await rm(carpeta, { recursive: true });
+});
+
 test('genera esborra les còpies d’una actualització anterior', async () => {
   const carpeta = await carpetaGenerada();
   await writeFile(join(carpeta, 'captures', 'antiga'), 'x');
