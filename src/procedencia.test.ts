@@ -94,7 +94,30 @@ test('una font amb neteja desa la resposta netejada, i les dades se’n reprodue
     await readFile(join(carpeta, 'captures', procedencia.grups.font!.captures[0]!.sha256), 'utf8'),
     /Persona Inventada/,
   );
-  await verifica(carpeta, { font: construeix, a: llegeixA });
+  await verifica(carpeta, { font: construeix, a: llegeixA }, { a: sensNom });
+  // La marca ha de dir el que fa el codi: ni sobra ni falta.
+  await assert.rejects(
+    verifica(carpeta, { font: construeix, a: llegeixA }),
+    (error) => error instanceof DesquadreError && /diu que està netejada/.test(error.message),
+  );
+  await assert.rejects(
+    verifica(carpeta, { font: construeix, a: llegeixA }, { a: sensNom, font: sensNom }),
+    (error) => error instanceof DesquadreError && /no està netejada/.test(error.message),
+  );
+  await rm(carpeta, { recursive: true });
+});
+
+test('una resposta que no és 2xx no passa per la neteja', async () => {
+  const carpeta = await mkdtemp(join(tmpdir(), 'procedencia-'));
+  const noTrobat: Fetch = async () => new Response('No hi és', { status: 404 });
+  const tolera404: Construeix = async (fetchImpl) => ({
+    'a.json': { estat: (await fetchImpl(A)).status },
+  });
+  const neteja = () => assert.fail('No s’havia de netejar.');
+  await genera(carpeta, noTrobat, '2026-11-22', { a: tolera404 }, 0, { a: neteja });
+  const [captura] = (await llegeixProcedencia(carpeta)).grups.a!.captures;
+  assert.equal(captura!.netejada, undefined);
+  assert.equal(await readFile(join(carpeta, 'captures', captura!.sha256), 'utf8'), 'No hi és');
   await rm(carpeta, { recursive: true });
 });
 

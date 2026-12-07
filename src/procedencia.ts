@@ -172,11 +172,13 @@ export type Fonts = Record<string, Construeix>;
  * Treu d'una resposta 2xx les dades personals que no es poden publicar. El que en surt és el que es
  * desa a `captures/` i també el que rep la font, de manera que les dades es tornen a generar
  * idèntiques a partir de la còpia. Ha de ser determinista: la mateixa resposta, els mateixos bytes.
+ * Davant d'una resposta que no sap llegir, ha de llançar SourceError, com una font: així es mantenen
+ * les dades publicades d'aquella font en lloc d'aturar la tasca.
  */
 export type Neteja = (url: string, cos: Uint8Array) => Uint8Array<ArrayBuffer>;
 
-/** La pausa entre consultes seguides a una mateixa font, en mil·lisegons. */
-export const PAUSA_MS = 300;
+/** Les netejes de les fonts que en tenen, pel nom de la font. */
+export type Netejes<F extends Fonts = Fonts> = Partial<Record<keyof F, Neteja>>;
 
 type UnioAInterseccio<U> = (U extends unknown ? (x: U) => void : never) extends (x: infer I) => void
   ? I
@@ -236,8 +238,18 @@ type Llegeix = Awaited<ReturnType<typeof llegeixCarpeta>>['llegeix'];
 async function reprodueixGrup(
   llegeix: Llegeix,
   grup: Grup,
+  ambNeteja: boolean,
   construeix: (fetchImpl: Fetch, data: string) => Promise<Record<string, unknown>>,
 ) {
+  // Una còpia sense netejar d'una font que en té neteja publicaria les dades personals, i la marca
+  // d'una que no ho està diria una cosa falsa: les dues fan les mateixes dades i cal mirar la marca.
+  for (const captura of grup.captures)
+    if ((captura.netejada === true) !== ambNeteja)
+      throw new DesquadreError(
+        ambNeteja
+          ? `La còpia de ${captura.url} no està netejada, i la font en treu dades personals.`
+          : `La còpia de ${captura.url} diu que està netejada, i la font no en neteja cap.`,
+      );
   const cossos = await Promise.all(
     grup.captures.map(async (captura) => {
       const cos = new Uint8Array(await llegeix('captures', captura.sha256));
@@ -287,8 +299,14 @@ async function reprodueixGrup(
  * Comprova un grup publicat: tornant a construir-lo amb el codi d'ara a partir de les seves còpies,
  * els JSON surten idèntics, byte a byte, als publicats i a les empremtes de procedencia.json.
  */
-async function verificaGrup(llegeix: Llegeix, nom: string, grup: Grup, construeix: Construeix) {
-  const resultat = await reprodueixGrup(llegeix, grup, (fetchImpl, data) =>
+async function verificaGrup(
+  llegeix: Llegeix,
+  nom: string,
+  grup: Grup,
+  construeix: Construeix,
+  ambNeteja: boolean,
+) {
+  const resultat = await reprodueixGrup(llegeix, grup, ambNeteja, (fetchImpl, data) =>
     construeix(fetchImpl, data, 0),
   );
   const noms = Object.keys(resultat.fitxers);
@@ -402,8 +420,8 @@ export async function genera<F extends Fonts>(
   fetchImpl: Fetch,
   data: string,
   fonts: F,
-  pausaMs = PAUSA_MS,
-  netejes: Partial<Record<keyof F, Neteja>> = {},
+  pausaMs = 300,
+  netejes: Netejes<F> = {},
 ) {
   let anterior: Awaited<ReturnType<typeof llegeixCarpeta>> | null = null;
   try {
@@ -475,7 +493,13 @@ export async function genera<F extends Fonts>(
         throw new SourceError(`${nom}: ${error.message} I no se'n té cap versió publicada.`);
       let mantingut;
       try {
-        mantingut = await verificaGrup(anterior!.llegeix, nom, publicat, construeix);
+        mantingut = await verificaGrup(
+          anterior!.llegeix,
+          nom,
+          publicat,
+          construeix,
+          neteja !== undefined,
+        );
       } catch (desquadre) {
         if (!(desquadre instanceof DesquadreError || desquadre instanceof SourceError))
           throw desquadre;
@@ -531,7 +555,11 @@ export async function genera<F extends Fonts>(
  * Comprova que les còpies de cada font tenen l'empremta que diu procedencia.json i que, tornant a
  * construir les dades a partir d'aquestes còpies, els JSON publicats surten idèntics, byte a byte.
  */
-export async function verifica(carpeta: string, fonts: Fonts) {
+export async function verifica<F extends Fonts>(
+  carpeta: string,
+  fonts: F,
+  netejes: Netejes<F> = {},
+) {
   const { procedencia, llegeix } = await llegeixCarpeta(carpeta);
   if (!mateixesFonts(procedencia, fonts))
     throw new DesquadreError(
@@ -541,7 +569,15 @@ export async function verifica(carpeta: string, fonts: Fonts) {
   for (const [nom, construeix] of Object.entries(fonts))
     noms.push(
       ...Object.keys(
-        (await verificaGrup(llegeix, nom, procedencia.grups[nom]!, construeix)).fitxers,
+        (
+          await verificaGrup(
+            llegeix,
+            nom,
+            procedencia.grups[nom]!,
+            construeix,
+            Object.hasOwn(netejes, nom),
+          )
+        ).fitxers,
       ),
     );
   return { procedencia, fitxers: noms };
@@ -552,7 +588,12 @@ export async function verifica(carpeta: string, fonts: Fonts) {
  * ho fa servir per construir la web amb les dades d'una pull request sense tornar a consultar les
  * fonts. Falla amb DesquadreError si el codi d'ara no demana les mateixes URL que les còpies.
  */
-export async function reprodueix(origen: string, desti: string, fonts: Fonts) {
+export async function reprodueix<F extends Fonts>(
+  origen: string,
+  desti: string,
+  fonts: F,
+  netejes: Netejes<F> = {},
+) {
   const publicada = await llegeixCarpeta(origen);
   const llegeix = publicada.llegeix;
   const procedencia = await divideix(publicada.procedencia, llegeix, fonts);
@@ -569,7 +610,9 @@ export async function reprodueix(origen: string, desti: string, fonts: Fonts) {
   for (const [nom, construeix] of Object.entries(fonts)) {
     const grup = procedencia.grups[nom]!;
     const delGrup = (
-      await reprodueixGrup(llegeix, grup, (fetchImpl, data) => construeix(fetchImpl, data, 0))
+      await reprodueixGrup(llegeix, grup, Object.hasOwn(netejes, nom), (fetchImpl, data) =>
+        construeix(fetchImpl, data, 0),
+      )
     ).fitxers;
     Object.assign(fitxers, delGrup);
     grups[nom] = {
