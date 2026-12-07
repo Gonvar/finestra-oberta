@@ -53,12 +53,20 @@ export async function consulta(fetchImpl: Fetch, url: string, init: RequestInit)
 }
 
 export async function getJson<T>(fetchImpl: Fetch, url: string) {
-  const text = await (await get(fetchImpl, url, 'application/json')).text();
+  const response = await get(fetchImpl, url, 'application/json');
+  const text = await response.text();
   try {
     return JSON.parse(text) as T;
   } catch {
-    // Alguns serveis, com els WFS, responen un error en XML amb un codi 200.
-    throw new SourceError(`La font no ha tornat JSON: ${text.slice(0, 200)}`);
+    // Alguns serveis, com els WFS, responen un error en XML amb un codi 200. El cos no surt mai a
+    // l'error: una font pot repetir-hi l'URL amb claus com les de TMB.
+    const inici = text.trimStart();
+    if (/<(?:[\w-]+:)?(?:ExceptionReport|ServiceExceptionReport)\b/.test(inici.slice(0, 200)))
+      throw new SourceError('La font no ha tornat JSON, sinó un error en XML.');
+    const tipus = response.headers.get('content-type');
+    if (inici.startsWith('<?xml') || (tipus !== null && tipus.includes('xml')))
+      throw new SourceError('La font no ha tornat JSON, sinó XML.');
+    throw new SourceError('La font no ha tornat JSON.');
   }
 }
 

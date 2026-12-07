@@ -64,13 +64,13 @@ function web(procedencia: Procedencia, publicats: Record<string, unknown>) {
   return fitxers;
 }
 
-function fals(fitxers = web(procedencia, publicats)) {
+function fals(fitxers = web(procedencia, publicats), versio?: string) {
   const llegits: string[] = [];
   const dades = creaDades(async (fitxer) => {
     llegits.push(fitxer);
     if (!(fitxer in fitxers)) throw new Error(`no hi és: ${fitxer}`);
     return JSON.stringify(fitxers[fitxer]);
-  });
+  }, versio);
   return { dades, llegits };
 }
 
@@ -366,4 +366,42 @@ test('l’estructura d’una llista gran surt del build, i la data de consulta a
   });
   assert.equal(data_consulta, '2026-11-23');
   await assert.rejects(dades.estructura('mapa', 'municipis.400'), /de 0 a 399/);
+});
+
+test('una pàgina amb més elements torna la versió i rebutja continuar-la sobre una altra publicació', async () => {
+  const v1 = '2026-11-23T05:10:00.000Z';
+  const v2 = '2026-11-24T05:10:00.000Z';
+  const { dades } = fals(web(procedencia, publicats), v1);
+  const primera = await dades.consulta('govern', { cami: 'consellers', desde: 0, quants: 2 });
+  assert.equal(primera.seguent, 2);
+  assert.equal(primera.versio, v1);
+
+  const ultima = await dades.consulta('govern', {
+    cami: 'consellers',
+    desde: 2,
+    quants: 2,
+    versio: v1,
+  });
+  assert.equal('seguent' in ultima, false);
+  assert.equal('versio' in ultima, false);
+
+  const { dades: nova } = fals(web(procedencia, publicats), v2);
+  await assert.rejects(
+    nova.consulta('govern', { cami: 'consellers', desde: 2, quants: 2, versio: v1 }),
+    (error: unknown) => {
+      assert.ok(error instanceof SourceError);
+      assert.match(error.message, /s'han actualitzat.*Torna a consultar des del principi/);
+      return true;
+    },
+  );
+
+  // També en una llista gran partida en pàgines.
+  const { dades: dadesMapa } = fals(fitxersMapa, v1);
+  const paginaMapa = await dadesMapa.consulta('mapa', { cami: 'municipis', desde: 0, quants: 2 });
+  assert.equal(paginaMapa.seguent, 2);
+  assert.equal(paginaMapa.versio, v1);
+  await assert.rejects(
+    dadesMapa.consulta('mapa', { cami: 'municipis', desde: 2, quants: 2, versio: v2 }),
+    SourceError,
+  );
 });
