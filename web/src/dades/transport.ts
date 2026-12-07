@@ -15,6 +15,18 @@ export type LiniaRodalies = {
 export type LiniaFgc = { trens: number; fora_d_hora: number; sense_dada: number };
 type AvisMetro = { id: number; linies: string[]; estacions: string[]; textos: string[] };
 type AvisBus = { id: number; linies: string[]; causa: string; tipus: string; text: string };
+/**
+ * Un avís de Rodalies tal com el dona Renfe: les línies, el període si en diu un i els textos, que
+ * solen ser el mateix en castellà i en català sense dir quin és quin. Els que només diuen l'estació no
+ * hi són (vegeu docs/transport.md).
+ */
+export type AvisRodalies = {
+  id: string;
+  inici?: string;
+  fi?: string;
+  linies: string[];
+  textos: string[];
+};
 
 export type Dia = {
   dia: string;
@@ -33,6 +45,7 @@ export type Resum = {
     rodalies: { dades_de: string; linies: Record<string, LiniaRodalies> };
     // Quan l'API d'FGC no respon, la foto es fa igual i ho diu.
     fgc: { dades_de: string; linies: Record<string, LiniaFgc> } | { no_ha_respost: string };
+    avisos_rodalies: { dades_de: string; avisos: AvisRodalies[] };
     tmb: { metro: AvisMetro[]; bus: AvisBus[] };
   };
   dies: Dia[];
@@ -43,6 +56,14 @@ export type Resum = {
  * Per sota d'aquest nombre només es diuen els trens, sense barra.
  */
 export const POCS_TRENS = 10;
+
+/**
+ * Les línies d'FGC de trajectes de pocs minuts: un tren que fa el trajecte entre dues fotos no surt a
+ * cap. Surt de comparar les fotos del 4/12/2026 amb l'horari d'FGC d'aquell dia, que van veure 60 dels
+ * 193 viatges de la L6, 128 dels 293 de la L7 i 35 dels 257 de la L12. Dels de les línies llargues (S1,
+ * S2, S3, S4, S8 i R5) en van veure gairebé tots.
+ */
+export const LINIES_FGC_CURTES = ['L6', 'L7', 'L12'];
 
 /** L'ordre de les línies és el del seu codi (R1, R2, R2N… R11), el mateix per a totes. */
 export const ordreLinies = (a: string, b: string) => a.localeCompare(b, 'ca', { numeric: true });
@@ -109,6 +130,11 @@ export const diaDe = (iso: string) => dia.format(new Date(iso));
 
 /** «el 23 de novembre», però «l’1 de desembre» i «l’11 de desembre», com es pronuncien. */
 export const ambArticle = (dia: string) => (/^1?1 /.test(dia) ? `l’${dia}` : `el ${dia}`);
+
+/** «Des del 5 de desembre», però «Des de l’1 de desembre». */
+export const desDe = (dia: string) => (/^1?1 /.test(dia) ? `Des de l’${dia}` : `Des del ${dia}`);
+/** «fins al 14 de desembre», però «fins a l’1 de gener». */
+export const finsA = (dia: string) => (/^1?1 /.test(dia) ? `fins a l’${dia}` : `fins al ${dia}`);
 
 /** Per a la frase «el 23 de novembre a les 10.07». */
 export const momentDe = (iso: string) => `${ambArticle(diaDe(iso))} a les ${horaDe(iso)}`;

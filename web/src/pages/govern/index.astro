@@ -68,6 +68,7 @@ const retard = (i: number) => 240 + Math.round(320 * (1 - (1 - i / ultim) ** 2))
       </p>
       <p class="mes-carrecs entra" style="--ordre: 5">
         <a class="boto" href="/govern/carrecs/">Tots els alts càrrecs i els seus sous</a>
+        <a class="boto secundari-boto" href="/govern/acords/">Què ha aprovat el Govern</a>
       </p>
     </section>
 
@@ -192,6 +193,9 @@ const retard = (i: number) => 240 + Math.round(320 * (1 - (1 - i / ultim) ** 2))
 
 <style>
   .mes-carrecs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     margin-top: 1.25rem;
   }
 

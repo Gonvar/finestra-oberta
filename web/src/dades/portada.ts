@@ -1,6 +1,10 @@
 // El que mostra la portada. Cada xifra es calcula a partir dels fitxers de dades/ i porta la font i
 // la data: una xifra sense totes dues no es publica.
 
+import { acordsGovern } from './acords.ts';
+import { activitat } from './activitat.ts';
+import { alDia } from './contractes.ts';
+import { fetsRecents, type Entrades } from './cronologia.ts';
 import { perfils, presentacio } from './diputats.ts';
 import { dia, govern, membres, nombre, parlament, slug } from './institucions.ts';
 import { ajuntaments, municipis } from './municipis.ts';
@@ -31,7 +35,6 @@ export type Fet = {
 
 export const REPO = 'https://github.com/Gonvar/finestra-oberta';
 
-export const cronologia: Fet[] = [];
 
 /** Els departaments diferents: el president i un conseller poden portar el mateix. */
 export const departaments = (persones: { departament: string }[]) =>
@@ -71,6 +74,24 @@ export const pressupostGeneralitat = {
   exercici: pressupost.despeses.exercici,
   finsA: finsA(pressupost.despeses.exercici, pressupost.despeses.mes),
 };
+
+/**
+ * «Què ha passat»: la regla és a cronologia.ts. Les iniciatives arriben de la pàgina, perquè
+ * iniciatives.ts només es pot llegir dins del build (fa servir import.meta.glob).
+ */
+export const cronologia = (iniciatives: Entrades['iniciatives']): Fet[] =>
+  fetsRecents({
+    normes: activitat.normes.normes,
+    sessionsPle: activitat.sessions,
+    sessionsGovern: { sessions: acordsGovern.sessions, url: acordsGovern.url },
+    iniciatives,
+    pressupost: {
+      data: pressupost.data_despeses,
+      frase: `Fins ${alDia(dia(pressupostGeneralitat.finsA))}, la Generalitat havia gastat el ${percentatge(pressupostGeneralitat.partGastada)} del pressupost del ${pressupostGeneralitat.exercici}.`,
+      url: pressupost.url_despeses,
+      font: 'Execució del pressupost',
+    },
+  });
 
 // L'ordre és el del camí que fa el vot: tu tries el Parlament, el Parlament tria qui presideix el
 // Govern i el Govern gasta el pressupost. Els ajuntaments també els tries tu. La relació de cada
@@ -153,11 +174,13 @@ export const peces: Peca[] = [
 export const preguntes: { text: string; href: string; color: Color }[] = [
   { text: 'Qui governa el meu municipi?', href: '/municipis/', color: 'mun' },
   { text: 'Qui són els diputats?', href: '/parlament/', color: 'par' },
-  { text: 'Què ha aprovat el Parlament?', href: '/parlament/decisions/', color: 'par' },
-  { text: 'Quants vots ha tingut cada votació?', href: '/parlament/votacions/', color: 'par' },
-  { text: 'Quines lleis proposa cada grup?', href: '/parlament/iniciatives/', color: 'par' },
+  { text: 'Què ha aprovat el Govern?', href: '/govern/acords/', color: 'gov' },
+  { text: 'Què ha aprovat el Parlament?', href: '/parlament/ple/', color: 'par' },
+  { text: 'Quants vots ha tingut cada votació?', href: '/parlament/ple/', color: 'par' },
+  { text: 'Quines lleis proposa cada grup?', href: '/parlament/lleis/', color: 'par' },
   { text: 'Com van anar les últimes eleccions?', href: '/eleccions/', color: 'par' },
   { text: 'On van els diners?', href: '/pressupost/', color: 'dad' },
+  { text: 'A qui donen subvencions les administracions?', href: '/subvencions/', color: 'dad' },
   { text: 'Quins ajuts hi ha oberts?', href: '/ajuts/', color: 'ciu' },
   { text: 'Hi ha oposicions obertes?', href: '/feina-publica/', color: 'ciu' },
 ];
@@ -170,14 +193,15 @@ export const cercables = {
     { nom: 'Com funciona', href: '/com-funciona/' },
     { nom: 'Govern', href: '/govern/' },
     { nom: 'Alts càrrecs i sous', href: '/govern/carrecs/' },
+    { nom: 'Què ha aprovat el Govern', href: '/govern/acords/' },
     { nom: 'Parlament', href: '/parlament/' },
-    { nom: 'Què ha decidit el Parlament', href: '/parlament/decisions/' },
-    { nom: 'Lleis proposades al Parlament', href: '/parlament/iniciatives/' },
-    { nom: 'Com s’ha votat al Ple', href: '/parlament/votacions/' },
+    { nom: 'Què s’ha decidit al Ple', href: '/parlament/ple/' },
+    { nom: 'Les lleis del Parlament', href: '/parlament/lleis/' },
     { nom: 'Municipis', href: '/municipis/' },
     { nom: 'Eleccions', href: '/eleccions/' },
     { nom: 'Pressupost de la Generalitat', href: '/pressupost/' },
     { nom: 'Contractes públics', href: '/contractes/' },
+    { nom: 'Subvencions concedides', href: '/subvencions/' },
     { nom: 'Ajuts oberts', href: '/ajuts/' },
     { nom: 'Feina pública', href: '/feina-publica/' },
     { nom: 'Agenda', href: '/agenda/' },
@@ -207,6 +231,3 @@ const transit: Enllac = {
 
 /** Preguntes amb la resposta real, obtinguda dels servidors, a docs/exemples.md. */
 export const respostes: Enllac[] = [osona, transit];
-
-/** La conversa d'exemple del bloc per a la IA. Les xifres de la resposta són a docs/exemples.md, no a la web. */
-export const exempleIA = transit;

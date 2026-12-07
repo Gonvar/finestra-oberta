@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { construirAjuts, CONVOCATORIES, dataIso } from './ajuts.ts';
-import type { Fetch } from './comun.ts';
+import { SourceError, type Fetch } from './comun.ts';
 
 const AVUI = '2026-11-22';
 const META = {
@@ -13,7 +13,7 @@ const META = {
 };
 
 const FINALS = [
-  { data_fi_presentaci_sol: '01/12/2026', n: '1' },
+  { data_fi_presentaci_sol: '01/12/2026', n: '2' },
   { data_fi_presentaci_sol: '19/10/2026', n: '40' },
   { data_fi_presentaci_sol: '22/11/2026', n: '1' },
   { data_fi_presentaci_sol: '31/01/2030', n: '1' },
@@ -45,6 +45,11 @@ const VIGENTS = [
     data_inici_presentaci_sol: '01/11/2026',
     data_fi_presentaci_sol: '22/11/2026',
   },
+  {
+    codi_raisc: 'D-26-004',
+    t_tol_convocat_ria_catal: 'Subvenció futura de prova',
+    data_fi_presentaci_sol: '31/01/2030',
+  },
 ];
 
 function font(finals: unknown[], vigents: unknown[]) {
@@ -72,7 +77,7 @@ test('publica les convocatòries que el dia de la consulta encara no han acabat 
   assert.equal(ajuts.url, `https://analisi.transparenciacatalunya.cat/d/${CONVOCATORIES}`);
   assert.deepEqual(
     ajuts.convocatories.map((c) => c.codi_raisc),
-    ['C-26-003', 'A-26-001', 'B-26-002'],
+    ['C-26-003', 'A-26-001', 'B-26-002', 'D-26-004'],
   );
   assert.deepEqual(ajuts.convocatories[2], {
     codi_raisc: 'B-26-002',
@@ -110,7 +115,7 @@ test('deixa fora les convocatòries sense un final de termini que sigui una data
 
 test("un inici que no és una data surt com a null, amb l'original al costat", async () => {
   const fila = { ...VIGENTS[0], data_inici_presentaci_sol: '-' };
-  const { fetchImpl } = font(FINALS, [fila]);
+  const { fetchImpl } = font([{ data_fi_presentaci_sol: '01/12/2026', n: '1' }], [fila]);
   const [convocatoria] = (await construirAjuts(fetchImpl, AVUI)).convocatories;
   assert.equal(convocatoria!.inici, null);
   assert.equal(convocatoria!.inici_font, '-');
@@ -121,7 +126,17 @@ test('demana les convocatòries de cent en cent dates, perquè l’URL no sigui 
     const d = new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10).split('-');
     return { data_fi_presentaci_sol: `${d[2]}/${d[1]}/${d[0]}`, n: '1' };
   });
-  const { fetchImpl, urls } = font(finals, []);
+  const urls: string[] = [];
+  const fetchImpl: Fetch = async (input) => {
+    const url = new URL(String(input));
+    urls.push(String(input));
+    if (url.pathname === `/api/views/${CONVOCATORIES}.json`) return Response.json(META);
+    if (url.searchParams.has('$group')) return Response.json(finals);
+    const dates = [...url.searchParams.get('$where')!.matchAll(/'([^']+)'/g)].map((m) => m[1]!);
+    return Response.json(
+      dates.map((data) => ({ codi_raisc: `R-${data}`, data_fi_presentaci_sol: data })),
+    );
+  };
   await construirAjuts(fetchImpl, AVUI);
   const consultes = urls.slice(2).map((u) => new URL(u).searchParams.get('$where')!);
   assert.equal(consultes.length, 2);
@@ -137,8 +152,20 @@ test("s'atura si cap final de termini és d'avui o més endavant", async () => {
 });
 
 test("s'atura si una convocatòria surt dues vegades", async () => {
-  const doble = font(FINALS, [VIGENTS[0], VIGENTS[0]]);
+  const doble = font([{ data_fi_presentaci_sol: '01/12/2026', n: '2' }], [VIGENTS[0], VIGENTS[0]]);
   await assert.rejects(construirAjuts(doble.fetchImpl, AVUI), /surt dues vegades/);
+});
+
+test("s'atura si els detalls tornen menys convocatòries que les anunciades per a una data", async () => {
+  const parcial = font(
+    FINALS,
+    VIGENTS.filter((v) => v.codi_raisc !== 'A-26-001'),
+  );
+  await assert.rejects(construirAjuts(parcial.fetchImpl, AVUI), (error: unknown) => {
+    assert.ok(error instanceof SourceError);
+    assert.match(error.message, /anunciava 2 convocatòries per al 01\/12\/2026 i n’ha tornat 1/);
+    return true;
+  });
 });
 
 test('dataIso només accepta les dates que existeixen', () => {

@@ -20,9 +20,20 @@ export type Terme = { id: string; nom: string; definicio: string };
 // Per ordre alfabètic, que és com es busca en un glossari.
 export const termes: Terme[] = [
   {
+    id: 'acord-govern',
+    nom: 'Acord del Govern',
+    definicio:
+      'Una decisió que pren el Govern a la seva reunió de cada setmana: per exemple, nomenar una persona, donar una subvenció o aprovar un pla.',
+  },
+  {
     id: 'adjudicar',
     nom: 'Adjudicar',
     definicio: 'Donar un contracte públic a una empresa: dir quina el farà i per quin preu.',
+  },
+  {
+    id: 'adjudicatari',
+    nom: 'Adjudicatari',
+    definicio: 'L’empresa o la persona a qui s’ha adjudicat un contracte públic.',
   },
   {
     id: 'alcalde',
@@ -129,6 +140,12 @@ export const termes: Terme[] = [
     nom: 'Departament',
     definicio:
       'Cada una de les àrees en què s’organitza el Govern, amb un conseller o una consellera al capdavant.',
+  },
+  {
+    id: 'dogc',
+    nom: 'DOGC',
+    definicio:
+      'El Diari Oficial de la Generalitat de Catalunya. Hi surten les lleis, els decrets i els acords que s’han de fer públics.',
   },
   {
     id: 'esco',
