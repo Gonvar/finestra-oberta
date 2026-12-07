@@ -3,18 +3,20 @@
 // secció no pot quedar amagada al peu.
 // El color és el de la institució de la secció (DESIGN.md §2.1); sense color, la secció no és de cap.
 export type Color = 'gov' | 'par' | 'mun' | 'dad' | 'ciu';
-export type Enllac = { nom: string; href: string; color?: Color };
+// Les principals (com funciona, les institucions i el pressupost) van més grans al menú del mòbil,
+// perquè es trobin d'un cop d'ull entre la vintena de seccions.
+export type Enllac = { nom: string; href: string; color?: Color; principal?: true };
 export type Grup = { titol: string; enllacos: Enllac[] };
 
 export const grups: Grup[] = [
   {
     titol: 'Entén',
     enllacos: [
-      { nom: 'Com funciona', href: '/com-funciona/', color: 'ciu' },
-      { nom: 'Govern', href: '/govern/', color: 'gov' },
+      { nom: 'Com funciona', href: '/com-funciona/', color: 'ciu', principal: true },
+      { nom: 'Govern', href: '/govern/', color: 'gov', principal: true },
+      { nom: 'Parlament', href: '/parlament/', color: 'par', principal: true },
+      { nom: 'Municipis', href: '/municipis/', color: 'mun', principal: true },
       { nom: 'Alts càrrecs i sous', href: '/govern/carrecs/', color: 'gov' },
-      { nom: 'Parlament', href: '/parlament/', color: 'par' },
-      { nom: 'Municipis', href: '/municipis/', color: 'mun' },
       { nom: 'Eleccions', href: '/eleccions/' },
     ],
   },
@@ -38,7 +40,7 @@ export const grups: Grup[] = [
   {
     titol: 'Diners',
     enllacos: [
-      { nom: 'Pressupost', href: '/pressupost/', color: 'dad' },
+      { nom: 'Pressupost', href: '/pressupost/', color: 'dad', principal: true },
       { nom: 'Contractes', href: '/contractes/', color: 'dad' },
       { nom: 'Subvencions concedides', href: '/subvencions/', color: 'dad' },
       { nom: 'Totes les dades', href: '/dades/', color: 'dad' },

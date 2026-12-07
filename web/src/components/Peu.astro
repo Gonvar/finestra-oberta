@@ -1,13 +1,17 @@
 ---
 import { grups } from '../dades/navegacio.ts';
+
+// A l'escriptori (des de 62em, com BarraLateral.astro), la barra lateral ja té totes les seccions:
+// el peu només hi deixa «Sobre el web».
+const ultim = grups.length - 1;
 ---
 
 <footer class="peu">
   <div class="contingut">
     <div class="graella">
       {
-        grups.map((g) => (
-          <nav aria-label={g.titol}>
+        grups.map((g, i) => (
+          <nav aria-label={g.titol} class:list={[i !== ultim && 'nomes-estret']}>
             <h2>{g.titol}</h2>
             <ul>
               {g.enllacos.map((e) => (
@@ -47,6 +51,23 @@ import { grups } from '../dades/navegacio.ts';
   @media (min-width: 48em) {
     .graella {
       grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    }
+  }
+
+  @media (min-width: 62em) {
+    .nomes-estret {
+      display: none;
+    }
+
+    /* Sola, la llista de «Sobre el web» va en una fila. */
+    .graella {
+      display: block;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1.5rem;
     }
   }
 

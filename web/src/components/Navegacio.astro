@@ -296,9 +296,38 @@ const { url, titol, cerca } = Astro.props;
     color: var(--ink);
   }
 
-  /* Al menú del mòbil, la lletra de la llista és la del text: s'ha de llegir i tocar bé. */
+  /* Al menú del mòbil, les seccions principals van grans i a tota l'amplada, i la resta, en dues
+     columnes: així el menú es veu sencer d'un cop d'ull, sense amagar cap secció. */
+  .menu :global(.llista-seccions ul) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.25rem;
+  }
+
   .menu :global(.llista-seccions a) {
-    font-size: 1.0625rem;
+    font-size: 0.9375rem;
+  }
+
+  .menu :global(.llista-seccions li:has(.principal)) {
+    grid-column: 1 / -1;
+  }
+
+  .menu :global(.llista-seccions a.principal) {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* La pàgina on ets es distingeix també pel pes, no només pel fons i la senyera. */
+  .menu :global(.llista-seccions a.principal[aria-current='page']) {
+    font-weight: 650;
+  }
+
+  /* Amb el text ampliat, dues columnes tallarien els noms. */
+  @media (max-width: 22em) {
+    .menu :global(.llista-seccions ul) {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   .tanca {
