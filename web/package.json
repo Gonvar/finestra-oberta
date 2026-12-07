@@ -6,11 +6,14 @@
     "node": ">=24"
   },
   "scripts": {
+    "dades": "node src/dades/baixa.ts ../dades",
+    "predev": "node src/dades/baixa.ts --si-falten ../dades",
     "dev": "astro dev",
-    "prebuild": "test -d ../dades || node src/dades/baixa.ts ../dades",
+    "prebuild": "node src/dades/baixa.ts --si-falten ../dades",
     "build": "astro build",
+    "pretest": "node src/dades/baixa.ts --si-falten ../dades",
     "test": "node --test \"src/**/*.test.ts\"",
-    "preview": "astro build && wrangler dev"
+    "preview": "npm run build && wrangler dev"
   },
   "dependencies": {
     "@astrojs/react": "7.1.9",

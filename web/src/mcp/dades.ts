@@ -23,14 +23,14 @@ export type Punter = {
   execucio: string;
 };
 
-const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
+export const VERSIO_ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 
 /** Llegeix actual.json, que fa de camí: una versió que no té la forma que escriu el workflow és un error. */
 export function llegeixPunter(text: string): Punter {
   const punter = JSON.parse(text) as Punter;
   if (
-    !ISO.test(punter.versio) ||
+    !VERSIO_ISO.test(punter.versio) ||
     punter.consultat !== punter.versio ||
     !SHA256.test(punter.procedencia_sha256) ||
     !SHA256.test(punter.resums_sha256)
@@ -196,14 +196,23 @@ export const MAX_ELEMENTS = 100;
 // Una resposta més llarga ja no hi cap, en el context d'un assistent, amb la resta de la conversa.
 export const MAX_CARACTERS = 60_000;
 
-type Consulta = { cami: string; cerca?: string; camp?: string; desde: number; quants: number };
+type Consulta = {
+  cami: string;
+  cerca?: string;
+  camp?: string;
+  desde: number;
+  quants: number;
+  versio?: string;
+};
 
 /** La pàgina d'una llista: els índexs de la font que hi entren, i el que diu la resposta. */
 function pagina(
   elements: number,
   trobats: number[],
-  { cerca, camp, desde, quants }: Omit<Consulta, 'cami'>,
+  { cerca, camp, desde, quants }: Omit<Consulta, 'cami' | 'versio'>,
+  versio?: string,
 ) {
+  const hiHaSeguent = desde + quants < trobats.length;
   return {
     capcalera: {
       elements,
@@ -211,13 +220,19 @@ function pagina(
         ? {}
         : { cerca, ...(camp === undefined ? {} : { camp }), coincidencies: trobats.length }),
       desde,
-      ...(desde + quants < trobats.length ? { seguent: desde + quants } : {}),
+      ...(hiHaSeguent
+        ? { seguent: desde + quants, ...(versio === undefined ? {} : { versio }) }
+        : {}),
     },
     indexs: trobats.slice(desde, desde + quants),
   };
 }
 
-function consultaValor(valor: Valor, { cami, cerca, camp, desde, quants }: Consulta): Objecte {
+function consultaValor(
+  valor: Valor,
+  { cami, cerca, camp, desde, quants }: Consulta,
+  versio?: string,
+): Objecte {
   if (camp !== undefined && cerca === undefined)
     throw new SourceError('«camp» diu on cercar: cal també «cerca».');
   if (!Array.isArray(valor)) {
@@ -234,7 +249,12 @@ function consultaValor(valor: Valor, { cami, cerca, camp, desde, quants }: Consu
   const trobats = valor.flatMap((element, index) =>
     matches(textDe(on(element, camp)), paraules) ? [index] : [],
   );
-  const { capcalera, indexs } = pagina(valor.length, trobats, { cerca, camp, desde, quants });
+  const { capcalera, indexs } = pagina(
+    valor.length,
+    trobats,
+    { cerca, camp, desde, quants },
+    versio,
+  );
   return { ...capcalera, resultat: indexs.map((index) => ({ index, valor: valor[index]! })) };
 }
 
@@ -385,7 +405,7 @@ export function trossos(
  * Llegeix els trossos publicats a /conjunts/ un sol cop. Els fitxers d'una versió de la web no
  * canvien: quan es publiquen dades noves, Cloudflare en compila una altra amb un altre Worker.
  */
-export function creaDades(llegeix: Llegeix) {
+export function creaDades(llegeix: Llegeix, versio?: string) {
   const llegits = new Map<string, Promise<Valor>>();
   const json = (fitxer: string) => {
     let promesa = llegits.get(fitxer);
@@ -476,7 +496,12 @@ export function creaDades(llegeix: Llegeix) {
       const paraules = words(cerca);
       trobats = trobats.filter((index) => matches(textos[index]!, paraules));
     }
-    const { capcalera, indexs } = pagina(partida.elements, trobats, { cerca, camp, desde, quants });
+    const { capcalera, indexs } = pagina(
+      partida.elements,
+      trobats,
+      { cerca, camp, desde, quants },
+      versio,
+    );
     const minim = indexs.reduce((suma, index) => suma + partida.mides[index]!, 0);
     if (minim > MAX_CARACTERS) throw massaGran(`més de ${minim}`);
     const valors = await elements(nom, clau, partida, indexs);
@@ -500,6 +525,14 @@ export function creaDades(llegeix: Llegeix) {
       return limita({ ...context, cami, estructura: resultat });
     },
     async consulta(nom: string, parametres: Consulta) {
+      // Una pàgina començada sobre una publicació anterior podria repetir o saltar elements si les
+      // dades han canviat entremig: s'atura perquè l'assistent torni a començar.
+      if (parametres.versio !== undefined && parametres.versio !== versio)
+        throw new SourceError(
+          versio === undefined
+            ? `La versió ${parametres.versio} no correspon a les dades servides. Torna a consultar des del principi (desde: 0) sense «versio».`
+            : `Les dades s'han actualitzat a la versió ${versio} i aquesta pàgina era de ${parametres.versio}. Torna a consultar des del principi (desde: 0) sense «versio».`,
+        );
       const { claus, context } = await arrel(nom);
       const { cami } = parametres;
       if (cami === '' && parametres.cerca !== undefined)
@@ -508,8 +541,8 @@ export function creaDades(llegeix: Llegeix) {
       const resposta = partida
         ? await consultaPartida(nom, cami, partida, parametres)
         : cami === ''
-          ? consultaValor(await sencer(nom, claus), parametres)
-          : consultaValor(await valor(nom, claus, cami), parametres);
+          ? consultaValor(await sencer(nom, claus), parametres, versio)
+          : consultaValor(await valor(nom, claus, cami), parametres, versio);
       return limita({ ...context, cami, ...resposta });
     },
   };

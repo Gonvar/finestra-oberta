@@ -1,7 +1,7 @@
 // Dades sintètiques amb la forma de les respostes de l'API Taules v2, no captures reals.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { Fetch } from './comun.ts';
+import { SourceError, type Fetch } from './comun.ts';
 import { dadesTaula, explorar, MAX_DADES } from './idescat.ts';
 
 const meta = {
@@ -147,5 +147,60 @@ test('explorar dona camins relatius i filtra per paraules sense accents', async 
     });
   assert.deepEqual((await explorar(fetchImpl, 'pmh', 'EDAT')).elements, [
     { cami: 'pmh/1180', nom: 'Població. Per sexe i edat' },
+  ]);
+});
+
+test('rebutja un cub de dades truncat o amb dimensions incoherents i conserva els null', async () => {
+  const dimension = {
+    ...meta.dimension,
+    YEAR: {
+      label: 'any',
+      category: { index: ['2024', '2025'], label: { 2024: '2024', 2025: '2025' } },
+    },
+    COM: { label: 'comarca o Aran', category: { index: ['24'], label: { 24: 'Osona' } } },
+    SEX: { label: 'sexe', category: { index: ['F'], label: { F: 'dones' } } },
+  };
+  const filtres = { COM: 'Osona', SEX: 'dones' };
+
+  const truncat = fake({ size: [2, 1, 1, 1], dimension, value: [81532] });
+  await assert.rejects(
+    dadesTaula(truncat.fetchImpl, 'pmh/446/477/com', 2, filtres),
+    (error: unknown) => {
+      assert.ok(error instanceof SourceError);
+      assert.match(error.message, /anuncia 2 cel·les i n'ha tornat 1/);
+      return true;
+    },
+  );
+
+  const midaDolenta = fake({ size: [2, 1, 1], dimension, value: [81532, 82348] });
+  await assert.rejects(
+    dadesTaula(midaDolenta.fetchImpl, 'pmh/446/477/com', 2, filtres),
+    SourceError,
+  );
+
+  const categoriesDolentes = fake({
+    size: [2, 2, 1, 1],
+    dimension,
+    value: [1, 2, 3, 4],
+  });
+  await assert.rejects(
+    dadesTaula(categoriesDolentes.fetchImpl, 'pmh/446/477/com', 2, filtres),
+    (error: unknown) => {
+      assert.ok(error instanceof SourceError);
+      assert.match(error.message, /dimensió «COM» anuncia 2 valors i n'ha tornat 1/);
+      return true;
+    },
+  );
+
+  const ambNull = fake({ size: [2, 1, 1, 1], dimension, value: [81532, null] });
+  const resultat = await dadesTaula(ambNull.fetchImpl, 'pmh/446/477/com', 2, filtres);
+  assert.deepEqual(resultat.series, [
+    {
+      nom: 'Osona · dones',
+      dades: [
+        { periode: '2025', valor: null, estat: undefined },
+        { periode: '2024', valor: 81532, estat: undefined },
+      ],
+    },
   ]);
 });

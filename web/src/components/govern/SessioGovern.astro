@@ -1,0 +1,147 @@
+---
+// Una sessió del Govern: el dia, quants acords i cada acord en l'ordre de la font, amb el títol i el
+// departament tal com els escriu i l'enllaç a cada document que en dona.
+import { dia, nombre } from '../../dades/institucions.ts';
+import { acordsEnText, nomDocument, type SessioGovern } from '../../dades/acords.ts';
+
+type Props = { s: SessioGovern };
+const { s } = Astro.props;
+// Totes les sessions mostren els mateixos primers acords, en l'ordre de la font; la resta, plegats.
+const VISIBLES = 5;
+const id = `sessio-${s.data}`;
+---
+
+<article class="sessio" aria-labelledby={id}>
+  <h3 id={id}>
+    <time datetime={s.data}>{dia(s.data)}</time>
+    <span class="secundari">{acordsEnText(s.acords.length, nombre)}</span>
+  </h3>
+  <ol class="acords">
+    {
+      s.acords.slice(0, VISIBLES).map((a) => (
+        <li>
+          <p class="titol">{a.titol}</p>
+          <p class="secundari">
+            {a.departament}
+            {a.documents.map((d) => (
+              <>
+                {' · '}
+                <a href={d}>{nomDocument(d)}</a>
+              </>
+            ))}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+  {
+    s.acords.length > VISIBLES && (
+      <details class="mes">
+        <summary>
+          {acordsEnText(s.acords.length - VISIBLES, nombre)} més
+          <span class="xebro" aria-hidden="true" />
+        </summary>
+        <ol class="acords" start={VISIBLES + 1}>
+          {s.acords.slice(VISIBLES).map((a) => (
+            <li>
+              <p class="titol">{a.titol}</p>
+              <p class="secundari">
+                {a.departament}
+                {a.documents.map((d) => (
+                  <>
+                    {' · '}
+                    <a href={d}>{nomDocument(d)}</a>
+                  </>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </details>
+    )
+  }
+</article>
+
+<style>
+  .sessio {
+    padding: 1.25rem 1.25rem 1rem;
+    border-radius: var(--r-l);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
+  }
+
+  h3 {
+    display: grid;
+    gap: 0.125rem;
+    font-size: 1.1875rem;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  h3 .secundari {
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .acords {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+  }
+
+  .acords li {
+    padding: 0.75rem 0;
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .titol {
+    line-height: 1.45;
+  }
+
+  .acords .secundari {
+    margin-top: 0.25rem;
+  }
+
+  /* Els enllaços als documents són curts («DOGC», «PDF»): l'àrea tàctil els fa arribar a 44px. */
+  .acords .secundari a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  details summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+    color: var(--gov);
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .xebro {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--t-bloc) var(--ease-out);
+  }
+
+  details[open] > summary .xebro {
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  .mes .acords {
+    margin-top: 0;
+  }
+</style>

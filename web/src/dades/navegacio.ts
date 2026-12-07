@@ -22,6 +22,7 @@ export const grups: Grup[] = [
     titol: 'Segueix',
     enllacos: [
       { nom: 'Agenda', href: '/agenda/' },
+      { nom: 'Què ha aprovat el Govern', href: '/govern/acords/', color: 'gov' },
       { nom: 'Què s’ha decidit al Ple', href: '/parlament/ple/', color: 'par' },
       { nom: 'Les lleis del Parlament', href: '/parlament/lleis/', color: 'par' },
       { nom: 'Transport', href: '/transport/', color: 'ciu' },
