@@ -12,9 +12,10 @@ import { nomImatge, pagina } from '../dades/pagines.ts';
 import { versio } from '../dades/publicades.ts';
 import { DADES } from '../mcp/dades.ts';
 
-// Només la portada té el cercador; a la resta, el botó no obriria res.
-type Props = { cerca?: boolean };
-const { cerca = false } = Astro.props;
+// Només la portada té el cercador; a la resta, el botó no obriria res. `canal` és el canal RSS de la
+// pàgina, si en té, perquè els lectors de canals el trobin.
+type Props = { cerca?: boolean; canal?: { titol: string; href: string } };
+const { cerca = false, canal } = Astro.props;
 const { ruta, titol, descripcio, previsualitzacio } = pagina(Astro.url.pathname);
 const canonica = new URL(ruta, Astro.site).href;
 const imatge = new URL(`/previsualitzacions/${nomImatge(ruta)}.png`, Astro.site).href;
@@ -38,6 +39,7 @@ const textImatge = [previsualitzacio.titol, previsualitzacio.destacat, previsual
     <link rel="icon" href="/icona.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    {canal && <link rel="alternate" type="application/rss+xml" title={canal.titol} href={canal.href} />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Finestra Oberta" />

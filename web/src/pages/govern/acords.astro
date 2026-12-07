@@ -6,6 +6,7 @@ import { dia, nombre } from '../../dades/institucions.ts';
 import { perAny } from '../../dades/parlament-vista.ts';
 import Sessio from '../../components/govern/SessioGovern.astro';
 import { acordsEnText, acordsGovern, totalAcords } from '../../dades/acords.ts';
+import { SESSIONS_CANAL } from '../../dades/canals.ts';
 
 const { sessions } = acordsGovern;
 // Les sessions més noves es veuen obertes; la resta, plegades per any, perquè la pàgina no sigui
@@ -17,7 +18,7 @@ const total = totalAcords(sessions);
 const actualitzat = dia(acordsGovern.data_dades);
 ---
 
-<Pagina>
+<Pagina canal={{ titol: 'Acords del Govern', href: '/govern/acords.xml' }}>
   <main class="contingut" id="principal">
     <section class="capcalera" aria-labelledby="titol">
       <p class="avantitol c-gov entra">Govern de la Generalitat</p>
@@ -94,6 +95,10 @@ const actualitzat = dia(acordsGovern.data_dades);
       <p class="font-dada peu">
         Font: <a href={acordsGovern.url}>Acords del Govern</a>, del Departament de la Presidència, a Dades obertes de
         Catalunya, actualitzades el {actualitzat}.
+      </p>
+      <p class="font-dada">
+        Rep els acords nous en un lector de notícies amb el <a href="/govern/acords.xml">canal RSS</a>, que porta les
+        últimes {SESSIONS_CANAL} sessions.
       </p>
     </section>
   </main>
