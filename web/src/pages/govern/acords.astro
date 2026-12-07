@@ -50,10 +50,7 @@ const actualitzat = dia(acordsGovern.data_dades);
 
     <section class="seccio" aria-labelledby="sessions-titol">
       <h2 class="titol-seccio" id="sessions-titol">Sessió a sessió</h2>
-      <p class="nota">
-        Cada acord, amb el títol oficial i el departament que el proposa, en l'ordre de la font. L'enllaç porta al
-        text de l'acord, al Diari Oficial (DOGC) o en PDF.
-      </p>
+      <p class="nota">Cada acord, amb el títol oficial i el departament, en l'ordre de la font.</p>
       <div class="termes">
         <details class="explica c-gov">
           <summary>Què vol dir «acord del Govern»?</summary>
@@ -215,53 +212,9 @@ const actualitzat = dia(acordsGovern.data_dades);
     }
   }
 
-  .plega summary {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    padding: 0.625rem 0;
-    cursor: pointer;
-    list-style: none;
-    font-weight: 600;
+  /* Els blocs plegats són de subpagines.css; aquí només porten el color del Govern. */
+  .plega > summary {
     color: var(--gov);
-  }
-
-  .plega summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .plega summary .secundari {
-    font-weight: 400;
-  }
-
-  .xebro {
-    width: 0.5rem;
-    height: 0.5rem;
-    margin-left: 0.25rem;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: translateY(-25%) rotate(45deg);
-    transition: transform var(--t-bloc) var(--ease-out);
-  }
-
-  .plega[open] > summary .xebro {
-    transform: translateY(25%) rotate(-135deg);
-  }
-
-  .any {
-    margin-top: 1rem;
-    padding: 0.25rem 1.25rem;
-    border-radius: var(--r-l);
-    background: var(--bg-2);
-  }
-
-  .any + .any {
-    margin-top: 0.75rem;
-  }
-
-  .any[open] {
-    padding-bottom: 1.25rem;
   }
 
   .any .linia {
