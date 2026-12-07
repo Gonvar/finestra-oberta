@@ -1,12 +1,27 @@
 ---
 import Copia from './Copia.tsx';
-import { exempleIA, REPO } from '../dades/portada.ts';
+import { REPO } from '../dades/portada.ts';
+import { WEB } from '../mcp/dades.ts';
 
-const ordres = [
+// El servidor remot és el que no demana instal·lar res, i per això va primer. Els passos de cada
+// client són els de docs/dades-publicades.md, i els clients van per ordre alfabètic: cap no es
+// recomana per damunt dels altres.
+const ADRECA = `${WEB}/mcp`;
+const claudeCode = `claude mcp add --transport http finestra-oberta ${ADRECA}`;
+const DOCS = `${REPO}/blob/main/docs/dades-publicades.md`;
+
+// Els servidors locals llegeixen les fonts directament, sense passar per la web (README.md).
+const locals = [
   `git clone ${REPO}.git`,
   'cd finestra-oberta && npm install',
   'claude mcp add idescat -- node "$PWD/src/index.ts" idescat',
   'claude mcp add dades-obertes -- node "$PWD/src/index.ts" dades-obertes',
+  'claude mcp add barcelona -- node "$PWD/src/index.ts" barcelona',
+  'claude mcp add transport -e TMB_APP_ID=… -e TMB_APP_KEY=… -- node "$PWD/src/index.ts" transport',
+].join('\n');
+const plugin = [
+  '/plugin marketplace add Gonvar/finestra-oberta',
+  '/plugin install finestra-oberta@finestra-oberta',
 ].join('\n');
 ---
 
@@ -15,38 +30,64 @@ const ordres = [
     <div class="connecta">
       <h2 class="titol-ia" id="ia-titol">Per a la teva IA</h2>
       <p class="frase">
-        Amb aquestes ordres, Claude Code pot consultar les dades obertes de la Generalitat i les estadístiques de l'Idescat. Cal
-        Node.js 24.
+        Connecta el teu assistent d'IA a les dades d'aquesta web, amb la font i la data de cada una. No cal
+        instal·lar res ni cap clau: només aquesta adreça.
       </p>
       <div class="codi">
-        <pre><code>{ordres}</code></pre>
-        <Copia client:visible text={ordres} />
+        <pre><code>{ADRECA}</code></pre>
+        <Copia client:visible text={ADRECA} />
       </div>
       <p class="altres">
-        <a href={`${REPO}#com-fer-los-servir`}>Altres servidors i clients</a>
+        <a href={DOCS}>Què hi ha i com funciona</a>
       </p>
     </div>
 
-    {/* Sense xifres: la web només publica xifres calculades de dades/, i la resposta real és a
-        docs/exemples.md. */}
-    <figure class="conversa" data-apareix>
-      <p class="tu">{exempleIA.nom}</p>
-      <p class="resposta">
-        Claude Code busca les dades d’accidents del Departament d’Interior i et respon amb la comarca, el
-        nombre de morts, la font i la data.
+    <div class="clients">
+      <h3 class="titol-bloc">Com l'afegeixes</h3>
+      <dl>
+        <div>
+          <dt>ChatGPT, Claude, Cursor i altres assistents</dt>
+          <dd>Afegeix un connector o un servidor MCP remot amb aquesta adreça. No demana iniciar sessió.</dd>
+        </div>
+        <div>
+          <dt>Claude Code</dt>
+          <dd>
+            <div class="codi">
+              <pre><code>{claudeCode}</code></pre>
+              <Copia client:visible text={claudeCode} />
+            </div>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <details class="locals">
+      <summary>
+        Servidors locals i plugin de Claude Code
+        <span class="xebro" aria-hidden="true"></span>
+      </summary>
+      <p>
+        Els servidors locals consulten directament l'Idescat, les dades obertes de la Generalitat, l'Open Data BCN i
+        el transport públic. S'instal·len al teu ordinador i necessiten Node.js 24. El de transport necessita una clau
+        gratuïta de TMB per a les dades de TMB.
       </p>
-      <figcaption class="font-dada">
-        <a href={exempleIA.href}>Llegeix la resposta sencera</a>
-      </figcaption>
-    </figure>
+      <div class="codi">
+        <pre><code>{locals}</code></pre>
+        <Copia client:visible text={locals} />
+      </div>
+      <p>El plugin de Claude Code afegeix el servidor remot:</p>
+      <div class="codi">
+        <pre><code>{plugin}</code></pre>
+        <Copia client:visible text={plugin} />
+      </div>
+      <p class="altres">
+        <a href={`${REPO}#com-fer-los-servir`}>Altres clients i totes les opcions</a>
+      </p>
+    </details>
   </div>
 </section>
 
 <style>
-  .bloc-ia .font-dada {
-    color: var(--ink-2);
-  }
-
   .bloc-ia {
     display: grid;
     gap: 2rem;
@@ -58,8 +99,12 @@ const ordres = [
   @media (min-width: 56.25em) {
     .bloc-ia {
       grid-template-columns: 1fr 1fr;
-      gap: 3rem;
+      column-gap: 3rem;
       padding: 2.5rem;
+    }
+
+    .locals {
+      grid-column: 1 / -1;
     }
   }
 
@@ -70,7 +115,8 @@ const ordres = [
     letter-spacing: -0.025em;
   }
 
-  .connecta {
+  .connecta,
+  .clients {
     min-width: 0;
   }
 
@@ -84,10 +130,14 @@ const ordres = [
     display: flex;
     align-items: flex-start;
     gap: 0.5rem;
-    margin-top: 1.5rem;
+    margin-top: 1rem;
     padding: 0.75rem 0.75rem 0.75rem 1rem;
     border-radius: var(--r-s);
     background: var(--surface);
+  }
+
+  .connecta .codi {
+    margin-top: 1.5rem;
   }
 
   @media (max-width: 29.9375em) {
@@ -112,6 +162,10 @@ const ordres = [
     line-height: 1.6;
     letter-spacing: 0;
     color: var(--ink);
+  }
+
+  .connecta pre {
+    font-size: 1rem;
   }
 
   .codi :global(.copia) {
@@ -145,53 +199,62 @@ const ordres = [
     min-height: 44px;
   }
 
-  .conversa {
-    margin: 0;
-    min-width: 0;
+  dl {
+    display: grid;
+    gap: 1.25rem;
+    margin: 1rem 0 0;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+    color: var(--ink-2);
+  }
+
+  dd .codi {
+    margin-top: 0.5rem;
+  }
+
+  .locals {
+    padding-top: 1rem;
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .locals summary {
     display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .tu,
-  .resposta {
-    padding: 0.875rem 1.125rem;
-    border-radius: var(--r-m);
-    font-size: 1rem;
-    line-height: 1.45;
-  }
-
-  .tu {
-    align-self: flex-end;
-    max-width: 85%;
-    background: var(--ciu);
-    color: #fff;
-  }
-
-  .resposta {
-    align-self: flex-start;
-    max-width: 92%;
-    background: var(--surface);
-    color: var(--ink);
-  }
-
-  .conversa .font-dada a {
-    display: inline-flex;
     align-items: center;
+    gap: 0.5rem;
     min-height: 44px;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
   }
 
-  /* La conversa va per torns: primer la pregunta i, quan ja hi és, la resposta. Una sola vegada,
-     quan s'hi arriba. Si el focus del teclat arriba a l'enllaç abans, es mostra de seguida. */
-  :global(.moviment) .conversa[data-apareix]:not([data-vist], :focus-within) > * {
-    opacity: 0;
+  .locals summary::-webkit-details-marker {
+    display: none;
   }
 
-  :global(.moviment) .conversa[data-vist] > * {
-    animation: entra 420ms var(--ease-out) backwards;
+  .xebro {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-left: 0.25rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--t-bloc) var(--ease-out);
   }
 
-  :global(.moviment) .conversa[data-vist] > :not(.tu) {
-    animation-delay: 260ms;
+  .locals[open] > summary .xebro {
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  .locals > p {
+    margin-top: 0.75rem;
+    max-width: 44rem;
+    color: var(--ink-2);
   }
 </style>

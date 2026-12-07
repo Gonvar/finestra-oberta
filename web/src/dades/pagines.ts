@@ -2,6 +2,7 @@
 // La plantilla Pagina.astro i les imatges de /previsualitzacions surten d'aquesta llista, i una
 // pàgina que no hi és no es pot construir.
 import type { Previsualitzacio } from '../previsualitzacio/pinta.ts';
+import { acordsGovern, totalAcords } from './acords.ts';
 import { activitat, decretsLlei, lleis } from './activitat.ts';
 import { alts, directius } from './carrecs.ts';
 import { perfils, presentacio } from './diputats.ts';
@@ -74,6 +75,17 @@ export const pagines: Pagina[] = [
     previsualitzacio: {
       titol: 'Qui forma el Govern i què porta cadascú',
       frase: `El president i ${govern.consellers.length} consellers i conselleres, un per departament.`,
+      institucio: 'gov',
+    },
+  },
+  {
+    ruta: '/govern/acords/',
+    titol: 'Què ha aprovat el Govern · Finestra Oberta',
+    descripcio:
+      'Tots els acords del Govern de la Generalitat d’aquesta legislatura, sessió a sessió, amb el títol oficial i l’enllaç al text.',
+    previsualitzacio: {
+      titol: 'Què ha aprovat el Govern',
+      frase: `${nombre(totalAcords(acordsGovern.sessions))} acords en ${nombre(acordsGovern.sessions.length)} sessions d’aquesta legislatura.`,
       institucio: 'gov',
     },
   },

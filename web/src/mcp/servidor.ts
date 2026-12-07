@@ -5,7 +5,7 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { READ_ONLY_EXTERNAL, run } from '../../../src/comun.ts';
-import { MAX_ELEMENTS, type Dades } from './dades.ts';
+import { MAX_ELEMENTS, VERSIO_ISO, type Dades } from './dades.ts';
 
 const SOURCE =
   "Font: la que diu «fonts» de cada conjunt. El workflow de Finestra Oberta genera i signa les dades a partir d'aquesta font oficial, les notes («nota») diuen què s'hi ha fet, i «verificacio» diu com comprovar-ho. Cita la font i la data quan facis servir les dades.";
@@ -64,7 +64,7 @@ export function creaServidor(dades: Dades) {
     'consultar',
     {
       title: 'Consultar un conjunt',
-      description: `Les dades d'un camí d'un conjunt, tal com es publiquen. Si el camí és una llista, en torna una pàgina, en l'ordre de la font i amb l'índex de cada element; amb «cerca», només els elements que contenen totes les paraules, a tot l'element o al «camp» que es digui (en una llista gran, cal dir el camp). Com a màxim ${MAX_ELEMENTS} elements.`,
+      description: `Les dades d'un camí d'un conjunt, tal com es publiquen. Si el camí és una llista, en torna una pàgina, en l'ordre de la font i amb l'índex de cada element; quan hi ha més pàgines, torna «seguent» i «versio», que cal passar a la crida següent perquè totes les pàgines siguin de la mateixa publicació. Amb «cerca», només els elements que contenen totes les paraules, a tot l'element o al «camp» que es digui (en una llista gran, cal dir el camp). Com a màxim ${MAX_ELEMENTS} elements.`,
       inputSchema: z.object({
         conjunt: nom,
         cami,
@@ -84,11 +84,18 @@ export function creaServidor(dades: Dades) {
           ),
         desde: z.number().int().min(0).default(0).describe('El primer element de la pàgina.'),
         quants: z.number().int().min(1).max(MAX_ELEMENTS).default(20),
+        versio: z
+          .string()
+          .regex(VERSIO_ISO, 'La versió ha de ser la que ha tornat una pàgina anterior.')
+          .optional()
+          .describe(
+            'La versió tornada amb «seguent» a la pàgina anterior, per continuar sobre la mateixa publicació.',
+          ),
       }),
       annotations: NOMES_LECTURA,
     },
-    ({ conjunt, cami = '', cerca, camp, desde, quants }) =>
-      run(SOURCE, () => dades.consulta(conjunt, { cami, cerca, camp, desde, quants })),
+    ({ conjunt, cami = '', cerca, camp, desde, quants, versio }) =>
+      run(SOURCE, () => dades.consulta(conjunt, { cami, cerca, camp, desde, quants, versio })),
   );
   return s;
 }

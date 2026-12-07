@@ -328,3 +328,18 @@ test('demana els metros de totes les línies de l’estació i en calcula els mi
   assert.match(err.message, /cap estació de metro que es digui «Catalunia»/);
   assert.doesNotMatch(err.message, /clau-de-prova/);
 });
+
+test('si TMB torna un cos no JSON que repeteix la URL, les credencials no surten a l’error', async (t) => {
+  t.after(() => {
+    delete process.env.TMB_APP_ID;
+    delete process.env.TMB_APP_KEY;
+  });
+  process.env.TMB_APP_ID = 'id-de-prova';
+  process.env.TMB_APP_KEY = 'clau-de-prova';
+  const fetchImpl: Fetch = async (input) =>
+    new Response(`<html>Error a ${String(input)}</html>`, { status: 200 });
+  const err = await avisosTmb(fetchImpl).catch((e: Error) => e);
+  assert.ok(err instanceof Error);
+  assert.match(err.message, /no ha tornat JSON/);
+  assert.doesNotMatch(err.message, /id-de-prova|clau-de-prova|app_id|app_key/);
+});

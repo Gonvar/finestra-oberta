@@ -1,8 +1,11 @@
 // Un dades.finestraoberta.cat fals, amb dades sintètiques, no captures reals.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { mkdtempSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { baixa } from './baixa.ts';
+import { baixa, comprovaCarpeta } from './baixa.ts';
 
 const ADRECA = 'https://exemple.cat';
 const VERSIO = '2026-11-30T08:27:51.345Z';
@@ -48,4 +51,23 @@ test("falla si un fitxer no té l'empremta de procedencia.json", async () => {
 
 test("falla si resums.json no té l'empremta del punter", async () => {
   await assert.rejects(baixa(bucket({ resums: '{}\n' }), ADRECA), /resums\.json/);
+});
+
+test('comprovaCarpeta només accepta una carpeta amb resums.json i tots els fitxers signats íntegres', async (t) => {
+  const carpeta = mkdtempSync(join(tmpdir(), 'finestra-oberta-dades-'));
+  t.after(() => rmSync(carpeta, { recursive: true, force: true }));
+
+  assert.throws(() => comprovaCarpeta(join(carpeta, 'no-existeix')), /procedencia\.json/);
+  assert.throws(() => comprovaCarpeta(carpeta), /procedencia\.json/);
+
+  const fitxers = await baixa(bucket(), ADRECA);
+  for (const [fitxer, bytes] of fitxers) writeFileSync(join(carpeta, fitxer), bytes);
+  comprovaCarpeta(carpeta);
+
+  writeFileSync(join(carpeta, 'govern.json'), '{"font":"Canviat"}\n');
+  assert.throws(() => comprovaCarpeta(carpeta), /govern\.json/);
+
+  writeFileSync(join(carpeta, 'govern.json'), fitxers.get('govern.json')!);
+  unlinkSync(join(carpeta, 'resums.json'));
+  assert.throws(() => comprovaCarpeta(carpeta), /resums\.json/);
 });

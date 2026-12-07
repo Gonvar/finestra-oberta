@@ -198,6 +198,91 @@ test('si R2 no respon, serveix les dades de la compilació', async () => {
   assert.equal(resposta.verificacio.sha256, 'a'.repeat(64));
 });
 
+test('una paginació començada abans d’una publicació nova falla en lloc de barrejar versions', async () => {
+  const governDos = { ...govern, consellers: [{ nom: 'Persona U' }, { nom: 'Persona Dos' }] };
+  const fitxersDos: Record<string, unknown> = {
+    'versio.json': { versio: COMPILADA },
+    'conjunts.json': cataleg(procedencia, () => governDos, BRANCA),
+    ...Object.fromEntries(
+      Object.entries(trossos('govern', 'a'.repeat(64), governDos, '2026-11-23', BRANCA)).map(
+        ([cami, tros]) => [`conjunts/${cami}`, tros],
+      ),
+    ),
+  };
+  const envDos = {
+    ...env,
+    ASSETS: {
+      fetch: async (request: Request) => {
+        const fitxer = new URL(request.url).pathname.slice(1);
+        return fitxer in fitxersDos
+          ? Response.json(fitxersDos[fitxer])
+          : new Response('', { status: 404 });
+      },
+    },
+  };
+  let ara = 0;
+  let actual = COMPILADA;
+  const mcpPag = creaMcp(
+    async (input) => {
+      const url = String(input);
+      if (url === `${DADES}/actual.json`) return Response.json(punter(actual));
+      const fitxer = url.slice(`${DADES}/versions/${NOVA}/`.length);
+      return fitxer in r2 ? Response.json(r2[fitxer]) : new Response('', { status: 404 });
+    },
+    () => ara,
+  );
+  const consulta = (args: object) =>
+    mcpPag(
+      new Request('https://finestraoberta.cat/mcp', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json, text/event-stream',
+          'MCP-Protocol-Version': '2025-06-18',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 1,
+          method: 'tools/call',
+          params: { name: 'consultar', arguments: args },
+        }),
+      }),
+      envDos,
+    ).then(missatge);
+
+  const p1 = await consulta({ conjunt: 'govern', cami: 'consellers', desde: 0, quants: 1 });
+  assert.equal(p1.result.isError, undefined);
+  const dades1 = JSON.parse(p1.result.content[0].text);
+  assert.equal(dades1.seguent, 1);
+  assert.equal(dades1.versio, COMPILADA);
+
+  // Mentre la versió no canvia, la pàgina següent funciona.
+  const p2 = await consulta({
+    conjunt: 'govern',
+    cami: 'consellers',
+    desde: dades1.seguent,
+    quants: 1,
+    versio: dades1.versio,
+  });
+  assert.equal(p2.result.isError, undefined);
+  assert.deepEqual(JSON.parse(p2.result.content[0].text).resultat, [
+    { index: 1, valor: { nom: 'Persona Dos' } },
+  ]);
+
+  // En publicar-se una versió nova, continuar amb la versió anterior retorna un error clar.
+  ara += 60_000;
+  actual = NOVA;
+  const caducada = await consulta({
+    conjunt: 'govern',
+    cami: 'consellers',
+    desde: dades1.seguent,
+    quants: 1,
+    versio: dades1.versio,
+  });
+  assert.equal(caducada.result.isError, true);
+  assert.match(caducada.result.content[0].text, /s'han actualitzat.*des del principi/);
+});
+
 test('una cerca només d’espais no passa la validació', async () => {
   const { result } = await missatge(
     await crida({

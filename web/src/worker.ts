@@ -108,7 +108,7 @@ export function creaMcp(fetchImpl: typeof fetch, ara: () => number) {
       // Sense comprovació d'Origin ni de Host: el servidor és públic, no té sessions ni credencials
       // i només llegeix fitxers que ja són públics. Una pàgina d'un altre lloc no hi pot aconseguir
       // res que no pugui descarregar directament.
-      const dades = creaDades(llegeix);
+      const dades = creaDades(llegeix, versio);
       servidor = { versio, handler: createMcpHandler(() => creaServidor(dades)) };
     }
     return servidor.handler.fetch(request);

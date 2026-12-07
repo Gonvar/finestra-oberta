@@ -8,6 +8,9 @@ import {
   ambArticle,
   avui,
   de,
+  desDe,
+  diaDe,
+  finsA,
   HISTORIC,
   horaDe,
   LINIES_FGC_CURTES,
@@ -28,11 +31,11 @@ import {
   tramsRetard,
   ultimsDies,
   xifra,
-  type AvisRodalies,
   type Dia,
   type FilaCsv,
   type LiniaFgc,
   type LiniaRodalies,
+  type AvisRodalies,
   type Resum,
 } from '../dades/transport.ts';
 
@@ -66,7 +69,6 @@ const nomTrens = (n: number) => (n === 1 ? 'tren' : 'trens');
 /** «de 131 trens», «d’1 tren». */
 const deTrens = (n: number) => `${de(n)} ${nomTrens(n)}`;
 const cancellats = (n: number) => `${xifra(n)} ${n === 1 ? 'cancel·lat' : 'cancel·lats'}`;
-const nomAvisos = (n: number) => (n === 1 ? '1 avís' : `${xifra(n)} avisos`);
 
 /** Les línies de l'última foto, en el mateix ordre que les dels dies. */
 const liniesAra = <T,>(linies: Record<string, T>) =>
@@ -164,7 +166,6 @@ export default function Transport({
           : `${interval((dies.at(-1) as Dia).dia, darrer.dia)}, fins a les ${horaDe(darrer.darrera)}.`,
   };
 
-  const avisos = ara.avisos_rodalies.avisos;
   const liniesRodalies =
     periode === 'ara'
       ? liniesAra(ara.rodalies.linies)
@@ -218,7 +219,7 @@ export default function Transport({
           {quan}
         </h2>
         <p className="secundari subtitol">
-          Els trens que circulaven en aquell moment i els avisos del metro.
+          Els trens que circulaven en aquell moment i els avisos de Rodalies i del metro.
         </p>
         <ul className="operadors" ref={apareix} data-apareix>
           <li>
@@ -280,9 +281,14 @@ export default function Transport({
               : `Uns altres ${xifra(rod.cancellats)} trens estaven cancel·lats.`}
           {rod.sense_retard_publicat > 0 &&
             ` ${majuscula(deTrens(rod.sense_retard_publicat))} més, Renfe no en publicava el retard.`}
-          {avisos.length === 0 && ' Renfe no tenia cap avís vigent.'}
         </p>
-        <AvisosRodalies avisos={avisos} distintius={colors.rodalies} />
+        <h3 className="titol-bloc">Avisos de Renfe</h3>
+        <AvisosRodalies avisos={ara.avisos_rodalies.avisos} distintius={colors.rodalies} />
+        <p className="font-dada">
+          Font: <a href="https://data.renfe.com/dataset/incidencias-avisos">avisos de Renfe</a>,
+          actualitzades {momentDe(ara.avisos_rodalies.dades_de)}. Els avisos que només diuen una
+          estació, sense la línia, no hi són.
+        </p>
         <h3 className="titol-bloc">Trens amb 5 minuts o més de retard, per línia</h3>
         <SelectorPeriode {...selector} />
         <LlegendaTrams />
@@ -555,59 +561,6 @@ function FilaLinia(props: { fila: Fila; color: Distintius[string] | undefined; o
   );
 }
 
-/** «Des del 6 de desembre a les 12.52», «Des de l’11 de novembre a les 12.20». */
-function desDe(iso: string) {
-  const moment = momentDe(iso);
-  return moment.startsWith('el ') ? `Des del ${moment.slice(3)}` : `Des de ${moment}`;
-}
-
-/**
- * Els avisos de Renfe de l'última foto, cadascun un sol cop, amb les línies que diu Renfe i el text
- * tal com arriba. No van dins de cada línia: són d'ara, i les files poden ser de 7 o de 30 dies.
- */
-function AvisosRodalies({
-  avisos,
-  distintius,
-}: {
-  avisos: AvisRodalies[];
-  distintius: Distintius;
-}) {
-  if (avisos.length === 0) return null;
-  return (
-    <details className="avisos-renfe">
-      <summary>
-        {nomAvisos(avisos.length)} {avisos.length === 1 ? 'vigent' : 'vigents'} de Renfe
-      </summary>
-      <ul>
-        {avisos.map((a) => (
-          <li key={a.id}>
-            <span className="linies-avis">
-              <span className="visualment-amagat">Línies: </span>
-              {a.linies.map((linia) => {
-                const color = distintius[linia];
-                return (
-                  <span
-                    key={linia}
-                    className={color ? 'codi-linia amb-color' : 'codi-linia'}
-                    style={color && { background: color.fons, color: color.text }}
-                  >
-                    {linia}
-                  </span>
-                );
-              })}
-            </span>
-            {/* Renfe sol donar el text en castellà i després en català: es mostra l'últim. */}
-            <p>
-              {a.textos.at(-1)}
-              {a.inici && <span className="secundari"> {desDe(a.inici)}.</span>}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </details>
-  );
-}
-
 /** Quin to és cada tram de retard. */
 function LlegendaTrams() {
   return (
@@ -806,6 +759,55 @@ function AvisosMetro({ avisos }: { avisos: AvisMetro[] }) {
               ))}
             </ul>
           </details>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Els avisos de Rodalies, un per avís i en l'ordre de Renfe. No van per línia com els del metro,
+ * perquè n'hi ha que afecten totes les línies i sortirien repetits a cadascuna.
+ */
+function AvisosRodalies({
+  avisos,
+  distintius,
+}: {
+  avisos: AvisRodalies[];
+  distintius: Distintius;
+}) {
+  if (avisos.length === 0)
+    return <p className="que-llarg">Renfe no publicava cap avís per a Rodalies.</p>;
+  return (
+    <ul className="avisos-rodalies">
+      {avisos.map((a) => (
+        <li key={a.id}>
+          <p className="linies-avis">
+            <span className="visualment-amagat">
+              {a.linies.length === 1 ? 'Línia ' : 'Línies '}
+            </span>
+            {a.linies.map((l) => {
+              const color = distintius[l];
+              return (
+                <span
+                  key={l}
+                  className={color ? 'codi-linia amb-color' : 'codi-linia'}
+                  style={color && { background: color.fons, color: color.text }}
+                >
+                  {l}
+                </span>
+              );
+            })}
+          </p>
+          {a.inici && (
+            <p className="secundari">
+              {desDe(diaDe(a.inici))}
+              {a.fi && ` ${finsA(diaDe(a.fi))}`}
+            </p>
+          )}
+          {a.textos.map((t) => (
+            <p key={t}>{t}</p>
+          ))}
         </li>
       ))}
     </ul>

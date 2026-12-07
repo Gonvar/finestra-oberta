@@ -1,0 +1,227 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import '../../styles/subpagines.css';
+import { terme } from '../../components/com-funciona/termes.ts';
+import { dia, nombre } from '../../dades/institucions.ts';
+import { perAny } from '../../dades/parlament-vista.ts';
+import Sessio from '../../components/govern/SessioGovern.astro';
+import { acordsEnText, acordsGovern, totalAcords } from '../../dades/acords.ts';
+import { SESSIONS_CANAL } from '../../dades/canals.ts';
+
+const { sessions } = acordsGovern;
+// Les sessions més noves es veuen obertes; la resta, plegades per any, perquè la pàgina no sigui
+// infinita.
+const OBERTES = 4;
+const anteriors = perAny(sessions.slice(OBERTES));
+const anysOberts = new Set(sessions.slice(0, OBERTES).map((s) => s.data.slice(0, 4)));
+const total = totalAcords(sessions);
+const actualitzat = dia(acordsGovern.data_dades);
+---
+
+<Pagina canal={{ titol: 'Acords del Govern', href: '/govern/acords.xml' }}>
+  <main class="contingut" id="principal">
+    <section class="capcalera" aria-labelledby="titol">
+      <p class="avantitol c-gov entra">Govern de la Generalitat</p>
+      <h1 id="titol" class="entra" style="--ordre: 1">Què ha aprovat el Govern</h1>
+      <p class="entradeta entra" style="--ordre: 2">
+        Cada setmana es reuneix el Govern i aprova acords: nomenaments, subvencions, convenis, plans. Aquí hi ha tots
+        els d'aquesta legislatura, sessió a sessió.
+      </p>
+      <p class="avis entra" style="--ordre: 3">
+        La font publica cada sessió uns dies després. Les sessions més recents poden no ser-hi encara.
+      </p>
+
+      <div class="xifres c-gov entra" style="--ordre: 4">
+        <div>
+          <p class="valor">{nombre(total)}</p>
+          <p class="que">acords des del {dia(acordsGovern.inici)}</p>
+        </div>
+        <div>
+          <p class="valor">{nombre(sessions.length)}</p>
+          <p class="que">{sessions.length === 1 ? 'sessió' : 'sessions'} del Govern</p>
+        </div>
+      </div>
+      <p class="font-dada entra" style="--ordre: 5">
+        Font: <a href={acordsGovern.url}>Acords del Govern</a>, a Dades obertes de Catalunya, actualitzades el {
+          actualitzat
+        }.
+      </p>
+    </section>
+
+    <section class="seccio" aria-labelledby="sessions-titol">
+      <h2 class="titol-seccio" id="sessions-titol">Sessió a sessió</h2>
+      <p class="nota">Cada acord, amb el títol oficial i el departament, en l'ordre de la font.</p>
+      <div class="termes">
+        <details class="explica c-gov">
+          <summary>Què vol dir «acord del Govern»?</summary>
+          <p>{terme('acord-govern').definicio}</p>
+        </details>
+        <details class="explica c-gov">
+          <summary>Què vol dir «DOGC»?</summary>
+          <p>{terme('dogc').definicio}</p>
+        </details>
+      </div>
+
+      <ol class="linia" aria-label="Sessions del Govern, de la més nova a la més antiga">
+        {
+          sessions.slice(0, OBERTES).map((s) => (
+            <li>
+              <Sessio s={s} />
+            </li>
+          ))
+        }
+      </ol>
+      {
+        anteriors.map((a) => (
+          <details class="plega any">
+            <summary>
+              {anysOberts.has(a.any) ? 'Altres sessions' : 'Sessions'} del {a.any}
+              <span class="secundari">({acordsEnText(totalAcords(a.sessions), nombre)})</span>
+              <span class="xebro" aria-hidden="true" />
+            </summary>
+            <ol class="linia">
+              {a.sessions.map((s) => (
+                <li>
+                  <Sessio s={s} />
+                </li>
+              ))}
+            </ol>
+          </details>
+        ))
+      }
+      <p class="font-dada peu">
+        Font: <a href={acordsGovern.url}>Acords del Govern</a>, del Departament de la Presidència, a Dades obertes de
+        Catalunya, actualitzades el {actualitzat}.
+      </p>
+      <p class="font-dada">
+        Rep els acords nous en un lector de notícies amb el <a href="/govern/acords.xml">canal RSS</a>, que porta les
+        últimes {SESSIONS_CANAL} sessions.
+      </p>
+    </section>
+  </main>
+</Pagina>
+
+<style>
+  .avis {
+    margin-top: 1.5rem;
+    max-width: 40rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--r-m);
+    background: var(--bg-2);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  .nota {
+    margin-top: 1rem;
+    max-width: 40rem;
+    color: var(--ink-2);
+  }
+
+  .peu {
+    margin-top: 1rem;
+    max-width: 44rem;
+  }
+
+  .termes {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    max-width: 44rem;
+  }
+
+  /* La línia del temps: un fil vertical i un punt per sessió, amb la targeta al costat. */
+  .linia {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .linia > li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  .linia > li::before {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    top: 1.625rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 999px;
+    background: var(--gov);
+    box-shadow: 0 0 0 4px var(--bg);
+    z-index: 1;
+  }
+
+  .linia > li::after {
+    content: '';
+    position: absolute;
+    left: calc(0.625rem - 1px);
+    top: 0;
+    bottom: -1rem;
+    width: 2px;
+    background: var(--hair);
+  }
+
+  .linia > li:last-child::after {
+    bottom: 0;
+  }
+
+  /* En baixar per la pàgina, el punt de cada sessió apareix i el fil es dibuixa fins a la següent. Va
+     lligat al desplaçament i no a un temporitzador: el ritme el posa qui llegeix. */
+  @supports (animation-timeline: view()) {
+    .linia > li {
+      view-timeline: --sessio block;
+    }
+
+    .linia > li::before {
+      animation: punt-entra linear both;
+      animation-timeline: --sessio;
+      animation-range: entry 15% entry 45%;
+    }
+
+    .linia > li::after {
+      transform-origin: top;
+      animation: fil-baixa linear both;
+      animation-timeline: --sessio;
+      animation-range: entry 20% cover 45%;
+    }
+  }
+
+  @keyframes punt-entra {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+
+  @keyframes fil-baixa {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .linia > li::before,
+    .linia > li::after {
+      animation: none;
+    }
+  }
+
+  /* Els blocs plegats són de subpagines.css; aquí només porten el color del Govern. */
+  .plega > summary {
+    color: var(--gov);
+  }
+
+  .any .linia {
+    margin-top: 0.5rem;
+  }
+
+  .any .linia > li::before {
+    box-shadow: 0 0 0 4px var(--bg-2);
+  }
+</style>

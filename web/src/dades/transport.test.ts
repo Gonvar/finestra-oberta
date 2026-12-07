@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  desDe,
+  finsA,
   avui,
   de,
   llegeixCsv,
@@ -129,4 +131,12 @@ test('suma l’històric per mesos, de totes les línies o d’una de sola', () 
   assert.deepEqual(perMesos(files, 'L6'), [
     { mes: '2026-11', dies: 2, xifres: { trens: 122, fora_d_hora: 3, sense_dada: 1 } },
   ]);
+});
+
+test('el període d’un avís es diu com es pronuncia', () => {
+  assert.equal(desDe('5 de desembre'), 'Des del 5 de desembre');
+  assert.equal(desDe('1 de desembre'), 'Des de l’1 de desembre');
+  assert.equal(desDe('11 de desembre'), 'Des de l’11 de desembre');
+  assert.equal(finsA('14 de desembre'), 'fins al 14 de desembre');
+  assert.equal(finsA('1 de gener'), 'fins a l’1 de gener');
 });

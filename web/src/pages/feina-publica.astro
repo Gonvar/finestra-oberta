@@ -71,7 +71,7 @@ const passos = [
 ];
 ---
 
-<Pagina>
+<Pagina canal={{ titol: 'Feina pública', href: '/feina-publica.xml' }}>
   <main class="contingut" id="principal">
     <section class="capcalera c-ciu" aria-labelledby="titol">
       <p class="avantitol entra">Feina pública</p>
@@ -117,6 +117,9 @@ const passos = [
     <p class="font-dada font-bloc">
       Font: <a href={oposicions.url}>CIDO, cercador d’informació i documentació oficials</a> de la
       Diputació de Barcelona, consultades el {consultat}.
+    </p>
+    <p class="font-dada font-bloc">
+      Rep els processos nous en un lector de notícies amb el <a href="/feina-publica.xml">canal RSS</a>.
     </p>
 
     <section class="seccio" aria-labelledby="com-s-hi-entra">
