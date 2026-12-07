@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  desDe,
+  finsA,
   avui,
   de,
   momentDe,
@@ -85,4 +87,12 @@ test('«de» s’apostrofa davant dels nombres que es llegeixen amb vocal', () =
 
 test('avui és el dia a Catalunya', () => {
   assert.equal(avui(new Date('2026-11-23T23:20:00Z')), '2026-11-24');
+});
+
+test('el període d’un avís es diu com es pronuncia', () => {
+  assert.equal(desDe('5 de desembre'), 'Des del 5 de desembre');
+  assert.equal(desDe('1 de desembre'), 'Des de l’1 de desembre');
+  assert.equal(desDe('11 de desembre'), 'Des de l’11 de desembre');
+  assert.equal(finsA('14 de desembre'), 'fins al 14 de desembre');
+  assert.equal(finsA('1 de gener'), 'fins a l’1 de gener');
 });
