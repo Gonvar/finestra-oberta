@@ -7,6 +7,7 @@ import {
   beneficiari,
   construirSubvencionsEstat,
   mesos,
+  netejaResposta,
   PAGINA,
   REGIONS,
 } from './subvencions-estat.ts';
@@ -32,7 +33,8 @@ const concessio = (camps: Record<string, unknown>) => ({
 
 /**
  * Respon les concessions de cada mes, en pàgines de `PAGINA`, i desa les URL demanades. El mes
- * `noAvui` diu una concessió més de les que torna.
+ * `noAvui` diu una concessió més de les que torna. Com a src/dades.ts, la font rep cada resposta
+ * després de netejaResposta.
  */
 function font(perMes: Record<string, unknown[]>, noAvui = '') {
   const urls: URL[] = [];
@@ -42,25 +44,75 @@ function font(perMes: Record<string, unknown[]>, noAvui = '') {
     const totes = perMes[url.searchParams.get('fechaDesde')!] ?? [];
     const pagina = Number(url.searchParams.get('page'));
     const content = totes.slice(pagina * PAGINA, (pagina + 1) * PAGINA);
-    return Response.json({
+    const cru = await Response.json({
       content,
       totalElements: totes.length + (url.searchParams.get('fechaDesde') === noAvui ? 1 : 0),
       last: (pagina + 1) * PAGINA >= totes.length,
-    });
+    }).bytes();
+    return new Response(netejaResposta(String(input), cru));
   };
   return { fetchImpl, urls };
 }
 
 test('separa el nom de les entitats i no torna el de les persones físiques', () => {
-  assert.equal(beneficiari('B67586024 VIPERTRANS ANOIA SL'), 'VIPERTRANS ANOIA SL');
-  assert.equal(beneficiari('G25476219 ASSOCIACIÓ DE PROVA    '), 'ASSOCIACIÓ DE PROVA');
+  assert.equal(beneficiari('B12345678 TRANSPORTS INVENTATS SL'), 'TRANSPORTS INVENTATS SL');
+  assert.equal(beneficiari('G00000001 ASSOCIACIÓ DE PROVA    '), 'ASSOCIACIÓ DE PROVA');
   assert.equal(beneficiari('***3640** NOM COGNOM'), null);
   assert.equal(beneficiari('****2163* NOM COGNOM'), null);
   assert.equal(beneficiari('12345678Z NOM COGNOM'), null);
   assert.equal(beneficiari('X1234567L NOM COGNOM'), null);
   assert.equal(beneficiari('K1234567A NOM COGNOM'), null);
   assert.equal(beneficiari('M1234567B NOM COGNOM'), null);
-  assert.throws(() => beneficiari('B67586024'), /sense NIF i nom/);
+  assert.throws(() => beneficiari('B12345678'), /sense NIF i nom/);
+});
+
+test('la còpia només desa els camps que es fan servir, i sense el nom de les persones físiques', () => {
+  const cru = new TextEncoder().encode(
+    JSON.stringify({
+      content: [
+        concessio({ beneficiario: '***3640** NOM COGNOM' }),
+        concessio({ beneficiario: 'K1234567A ALTRE NOM' }),
+        concessio({}),
+      ],
+      totalElements: 3,
+      last: true,
+      pageable: { pageNumber: 0 },
+    }),
+  );
+  const neta = JSON.parse(new TextDecoder().decode(netejaResposta('https://bdns.example', cru)));
+  assert.deepEqual(Object.keys(neta), ['content', 'totalElements', 'last']);
+  assert.deepEqual(
+    neta.content.map((c: { beneficiario: string | null }) => c.beneficiario),
+    [null, null, 'B00000000 ENTITAT DE PROVA SL'],
+  );
+  assert.deepEqual(Object.keys(neta.content[0]), [
+    'id',
+    'fechaConcesion',
+    'beneficiario',
+    'importe',
+    'ayudaEquivalente',
+    'numeroConvocatoria',
+    'convocatoria',
+    'nivel1',
+    'nivel2',
+    'nivel3',
+  ]);
+  const text = JSON.stringify(neta);
+  assert.ok(!text.includes('NOM COGNOM') && !text.includes('ALTRE NOM') && !text.includes('3640'));
+  assert.throws(
+    () => netejaResposta('https://bdns.example', new TextEncoder().encode('<html>')),
+    /no ha respost amb JSON/,
+  );
+});
+
+test('no publica el nom d’una persona física d’una resposta sense netejar', async () => {
+  const sensNeteja: Fetch = async () =>
+    Response.json({
+      content: [concessio({ beneficiario: '***3640** NOM COGNOM' })],
+      totalElements: 1,
+      last: true,
+    });
+  await assert.rejects(construirSubvencionsEstat(sensNeteja, '2026-01-10'), /no és una entitat/);
 });
 
 test("demana cada mes de l'any fins avui, amb el dia d'avui com a últim", () => {

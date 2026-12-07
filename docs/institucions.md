@@ -373,6 +373,21 @@ Les iniciatives legislatives de la legislatura en curs: les que poden acabar en 
   - Les concessions amb una data posterior a la consulta, o sense data, es compten a `concessions_posteriors` i `concessions_sense_data`, perquè no desapareguin sense dir-ho.
 - **Si falla:** si no respon se'n mantenen les dades anteriors, i si en canvia la forma la tasca s'atura.
 
+## `subvencions-estat.json`
+
+- **Font:** les concessions de la [Base de Dades Nacional de Subvencions](https://www.infosubvenciones.es/bdnstrans/GE/es/concesiones) (BDNS), de la Intervenció General de l'Administració de l'Estat, amb les condicions del seu [avís legal](https://www.infosubvenciones.es/bdnstrans/GE/es/avisolegal). Per què aquesta font i què se'n llegeix és a [subvencions-estat.md](subvencions-estat.md).
+- **Data:** `data_consulta` és el dia de la consulta, que és fins on arriben les concessions, i `any`, l'any de les concessions.
+- **Contingut:** les concessions de l'Administració General de l'Estat a Catalunya des de l'1 de gener fins al dia de la consulta, comptades i sumades en total, per ministeri, per organisme, per convocatòria i per entitat beneficiària. Cap concessió no es publica una per una. `import` és l'import concedit i `ajuda_equivalent`, el valor de l'ajut que en calcula la font, que és diferent en els préstecs i els avals.
+- **Beneficiaris:** de les entitats es publica el nom tal com l'escriu la font, sense el NIF. Els beneficiaris que no tenen un NIF de persona jurídica es compten a `persones_fisiques`, sense el nom.
+- **Còpies:** la còpia de cada resposta està netejada (`"netejada": true`): només porta els camps que es fan servir, i sense el nom de les persones físiques. Vegeu [subvencions-estat.md](subvencions-estat.md#la-còpia-de-cada-resposta).
+- **Com es llegeix:** mes a mes, en pàgines de 5.000 concessions, i el codi en fa les sumes en cèntims perquè no quedin restes de coma flotant.
+- **Comprovacions:**
+  - Cada mes ha de tornar tantes concessions com diu `totalElements`, i una pàgina que no és l'última ha de ser plena.
+  - Una concessió que surt dues vegades, o que no és de l'Estat, atura la font.
+  - Cada concessió ha de tenir data, beneficiari, convocatòria, ministeri i organisme, i un import i un ajut equivalent que siguin nombres.
+  - A partir de l'1 de febrer ha d'haver-hi alguna concessió de l'any.
+- **Si falla:** com les altres fonts, se'n mantenen les dades anteriors.
+
 ## `pressupost.json`
 
 - **Fonts:** l'execució mensual del pressupost de la Generalitat de Catalunya, del Departament d'Economia i Finances, a Dades obertes de Catalunya, amb la [llicència de dades obertes de la Generalitat](https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/):

@@ -12,6 +12,3 @@ const fitxers = import.meta.glob<SubvencionsEstat>('../../../dades/subvencions-e
 });
 
 export const subvencions: SubvencionsEstat | undefined = fitxers[FITXER];
-
-export const concessionsEnText = (n: number, nombre: (n: number) => string) =>
-  `${nombre(n)} ${n === 1 ? 'concessió' : 'concessions'}`;

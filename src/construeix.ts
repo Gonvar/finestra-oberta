@@ -17,6 +17,7 @@ import {
 } from './carrecs.ts';
 import { construirColorsLinies } from './colors-linies.ts';
 import type { Fetch } from './comun.ts';
+import type { Netejes } from './procedencia.ts';
 import { construirConcessions } from './concessions.ts';
 import { construirContractes } from './contractes.ts';
 import { construirDiputats } from './diputats.ts';
@@ -35,7 +36,7 @@ import { construirOposicions } from './oposicions.ts';
 import { construirPartits } from './partits.ts';
 import { construirPressupost } from './pressupost.ts';
 import { construirPressupostMunicipal } from './pressupost-municipal.ts';
-import { construirSubvencionsEstat } from './subvencions-estat.ts';
+import { construirSubvencionsEstat, netejaResposta } from './subvencions-estat.ts';
 import { construirVotacions } from './votacions.ts';
 
 export const FONTS = {
@@ -122,3 +123,6 @@ export const FONTS = {
     'colors-linies.json': await construirColorsLinies(fetchImpl),
   }),
 };
+
+/** Les fonts que donen dades personals que no es poden publicar, amb la neteja de les seves còpies. */
+export const NETEJES: Netejes<typeof FONTS> = { 'subvencions-estat': netejaResposta };

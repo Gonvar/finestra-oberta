@@ -7,7 +7,7 @@
 // codi 1 i deixa la carpeta com estava.
 import { fileURLToPath } from 'node:url';
 import { SourceError } from './comun.ts';
-import { FONTS } from './construeix.ts';
+import { FONTS, NETEJES } from './construeix.ts';
 import { genera } from './procedencia.ts';
 
 const carpeta = process.argv[2] ?? fileURLToPath(new URL('../dades', import.meta.url));
@@ -46,7 +46,7 @@ try {
     },
     fallades,
     incoherencies,
-  } = await genera(carpeta, fetch, avui, FONTS);
+  } = await genera(carpeta, fetch, avui, FONTS, undefined, NETEJES);
   // GitHub mostra aquestes línies com a avisos i errors de l'execució.
   for (const [font, missatge] of Object.entries(fallades))
     console.log(

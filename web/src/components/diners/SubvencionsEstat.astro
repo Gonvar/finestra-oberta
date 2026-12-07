@@ -4,7 +4,8 @@ import { dia, eurosRodons, nombre } from '../../dades/institucions.ts';
 import { milions } from '../../dades/pressupost.ts';
 import { REPO } from '../../dades/portada.ts';
 import { alDia } from '../../dades/contractes.ts';
-import { concessionsEnText, type SubvencionsEstat } from '../../dades/subvencions-estat.ts';
+import type { SubvencionsEstat } from '../../dades/subvencions-estat.ts';
+import { concessionsEnText } from '../../dades/subvencions-vista.ts';
 
 type Props = { s: SubvencionsEstat };
 const { s } = Astro.props;

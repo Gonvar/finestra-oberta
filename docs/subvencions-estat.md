@@ -26,3 +26,12 @@ L'[avís legal](https://www.infosubvenciones.es/bdnstrans/GE/es/avisolegal) perm
 - Les dades personals només es poden reutilitzar per controlar l'actuació dels gestors públics, que és la finalitat d'aquest projecte. La publicitat de les concessions a persones físiques es limita a l'any de la concessió i el següent.
 
 Per això les persones físiques no s'hi publiquen amb el nom, i només se'n compten les concessions i l'import. El nom només es publica si el NIF és d'una persona jurídica, sense el NIF, com als contractes. La BDNS emmascara el NIF de les persones físiques (`***1234**`), i els NIF que no són d'entitat, com els que comencen per K, L o M, també es compten sense nom.
+
+## La còpia de cada resposta
+
+La còpia de cada resposta que es desa a `captures/` (vegeu [institucions.md](institucions.md#com-comprovar-que-les-dades-són-de-la-font)) es publica per sempre. La BDNS dona el nom sencer de les persones físiques darrere del NIF emmascarat (`***1234** NOM COGNOMS`), i aquesta còpia el publicaria més enllà del termini de l'avís legal. Per això no és la resposta exacta de la font. Abans de desar-la, `netejaResposta` (`src/subvencions-estat.ts`):
+
+- només hi deixa els camps de cada concessió que fa servir el codi: `id`, `fechaConcesion`, `beneficiario`, `importe`, `ayudaEquivalente`, `numeroConvocatoria`, `convocatoria`, `nivel1`, `nivel2` i `nivel3`, i de la resposta, `content`, `totalElements` i `last`;
+- posa `null` al `beneficiario` quan el NIF no és d'una persona jurídica.
+
+A `procedencia.json`, aquestes còpies porten `"netejada": true`. El JSON es genera a partir de la còpia netejada, i per això qualsevol persona el pot tornar a generar idèntic. El que no es pot comprovar amb la còpia és que la BDNS donés aquests valors. Per comprovar-ho, cal tornar a consultar la font, com a la comprovació 3 d'[institucions.md](institucions.md#com-comprovar-que-les-dades-són-de-la-font).

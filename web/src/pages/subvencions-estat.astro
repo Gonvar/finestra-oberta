@@ -29,6 +29,11 @@ import { subvencions } from '../dades/subvencions-estat.ts';
         <section class="seccio">
           <p class="entradeta">Aquestes dades encara no s'han publicat.</p>
         </section>
+      ) : subvencions.total.concessions === 0 ? (
+        // Els primers dies de gener encara no s'ha registrat cap concessió de l'any.
+        <section class="seccio">
+          <p class="entradeta">Encara no hi ha cap ajut registrat del {subvencions.any}.</p>
+        </section>
       ) : (
         <SubvencionsEstat s={subvencions} />
       )

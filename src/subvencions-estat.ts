@@ -16,7 +16,8 @@ export const PAGINA = 5000;
 type Concessio = {
   id: number;
   fechaConcesion: string;
-  beneficiario: string;
+  /** Null quan el NIF no és d'una entitat: la neteja n'ha tret el nom (vegeu netejaResposta). */
+  beneficiario: string | null;
   importe: number;
   ayudaEquivalente: number;
   numeroConvocatoria: string;
@@ -34,9 +35,10 @@ const esImport = (v: unknown): v is number => typeof v === 'number' && Number.is
 function llegeixConcessio(c: unknown): Concessio {
   if (typeof c !== 'object' || c === null) throw new SourceError('Una concessió no és un objecte.');
   const f = c as Record<string, unknown>;
+  if (f.beneficiario !== null && !esText(f.beneficiario))
+    throw new SourceError(`La concessió ${String(f.id)} de la BDNS no té beneficiario.`);
   for (const camp of [
     'fechaConcesion',
-    'beneficiario',
     'numeroConvocatoria',
     'convocatoria',
     'nivel1',
@@ -55,7 +57,7 @@ function llegeixConcessio(c: unknown): Concessio {
 }
 
 /**
- * El beneficiari és el NIF i el nom en un sol text: «B67586024 VIPERTRANS ANOIA SL». El nom només es
+ * El beneficiari és el NIF i el nom en un sol text: «B12345678 TRANSPORTS INVENTATS SL». El nom només es
  * publica si el NIF és d'una persona jurídica (la lletra inicial dels NIF d'entitat). Els altres,
  * com els NIF que la BDNS emmascara («***3640** NOM») o els que comencen per K, L o M, poden ser de
  * persones físiques, i el nom no es publica (docs/subvencions-estat.md).
@@ -64,6 +66,53 @@ export function beneficiari(text: string) {
   const m = /^(\S+)\s+(\S.*?)\s*$/.exec(text);
   if (m === null) throw new SourceError(`Beneficiari sense NIF i nom: ${text}.`);
   return /^[ABCDEFGHJNPQRSUVW]\d{7}[0-9A-J]$/.test(m[1]!) ? m[2]! : null;
+}
+
+/** Els camps de cada concessió que fa servir aquest codi. La resta no es desa. */
+const CAMPS = [
+  'id',
+  'fechaConcesion',
+  'beneficiario',
+  'importe',
+  'ayudaEquivalente',
+  'numeroConvocatoria',
+  'convocatoria',
+  'nivel1',
+  'nivel2',
+  'nivel3',
+] as const;
+
+/**
+ * La còpia que es desa de cada resposta de la BDNS (vegeu Neteja a src/procedencia.ts). La BDNS dona
+ * el nom sencer de les persones físiques, i la còpia es publica per sempre, mentre que l'avís legal
+ * en limita la publicitat a l'any de la concessió i el següent. Per això de cada concessió només es
+ * desen els camps de CAMPS, i el beneficiari és null si el NIF no és d'una entitat.
+ */
+export function netejaResposta(_url: string, cos: Uint8Array) {
+  let r: unknown;
+  try {
+    r = JSON.parse(new TextDecoder().decode(cos));
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+    throw new SourceError('La BDNS no ha respost amb JSON.');
+  }
+  const { content, totalElements, last } = r as Record<string, unknown>;
+  if (!Array.isArray(content) || typeof totalElements !== 'number' || typeof last !== 'boolean')
+    throw new SourceError('La BDNS ha respost sense la llista de concessions.');
+  const netes = content.map((c: unknown) => {
+    if (typeof c !== 'object' || c === null)
+      throw new SourceError('Una concessió no és un objecte.');
+    const f = c as Record<string, unknown>;
+    if (!esText(f.beneficiario))
+      throw new SourceError(`La concessió ${String(f.id)} de la BDNS no té beneficiario.`);
+    return Object.fromEntries(
+      CAMPS.map((camp) => [
+        camp,
+        camp === 'beneficiario' && beneficiari(f.beneficiario as string) === null ? null : f[camp],
+      ]),
+    );
+  });
+  return new TextEncoder().encode(JSON.stringify({ content: netes, totalElements, last }));
 }
 
 /** El primer i l'últim dia de cada mes de l'any fins avui, en la forma DD/MM/AAAA de l'API. */
@@ -161,9 +210,17 @@ export async function construirSubvencionsEstat(fetchImpl: Fetch, avui: string) 
   const deEntitats: (Concessio & { nom: string })[] = [];
   for (const c of concessions) {
     afegeix(total, c);
+    if (c.beneficiario === null) {
+      afegeix(fisiques, c);
+      continue;
+    }
     const nom = beneficiari(c.beneficiario);
-    if (nom === null) afegeix(fisiques, c);
-    else deEntitats.push({ ...c, nom });
+    // Només passa si la resposta no ha passat per netejaResposta: no s'ha de publicar.
+    if (nom === null)
+      throw new SourceError(
+        `La concessió ${c.id} té el nom d'un beneficiari que no és una entitat.`,
+      );
+    deEntitats.push({ ...c, nom });
   }
 
   const any = Number(avui.slice(0, 4));
