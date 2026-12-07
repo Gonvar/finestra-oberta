@@ -31,6 +31,7 @@ test('«gastat» diu com en diu la font', () => {
 
 test('els termes que expliquen les altres seccions del web són al glossari', () => {
   const fora = [
+    'acord-govern',
     'adjudicar',
     'alt-carrec',
     'bases-reguladores',
@@ -42,6 +43,7 @@ test('els termes que expliquen les altres seccions del web són al glossari', ()
     'concurs',
     'convocatoria',
     'declaracio-activitats',
+    'dogc',
     'funcionari',
     'galetes',
     'grup-interes',

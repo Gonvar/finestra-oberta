@@ -153,6 +153,7 @@ export const peces: Peca[] = [
 export const preguntes: { text: string; href: string; color: Color }[] = [
   { text: 'Qui governa el meu municipi?', href: '/municipis/', color: 'mun' },
   { text: 'Qui són els diputats?', href: '/parlament/', color: 'par' },
+  { text: 'Què ha aprovat el Govern?', href: '/govern/acords/', color: 'gov' },
   { text: 'Què ha aprovat el Parlament?', href: '/parlament/ple/', color: 'par' },
   { text: 'Quants vots ha tingut cada votació?', href: '/parlament/ple/', color: 'par' },
   { text: 'Quines lleis proposa cada grup?', href: '/parlament/lleis/', color: 'par' },
@@ -171,6 +172,7 @@ export const cercables = {
     { nom: 'Com funciona', href: '/com-funciona/' },
     { nom: 'Govern', href: '/govern/' },
     { nom: 'Alts càrrecs i sous', href: '/govern/carrecs/' },
+    { nom: 'Què ha aprovat el Govern', href: '/govern/acords/' },
     { nom: 'Parlament', href: '/parlament/' },
     { nom: 'Què s’ha decidit al Ple', href: '/parlament/ple/' },
     { nom: 'Les lleis del Parlament', href: '/parlament/lleis/' },
