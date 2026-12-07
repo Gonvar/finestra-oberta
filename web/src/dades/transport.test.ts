@@ -5,13 +5,17 @@ import {
   finsA,
   avui,
   de,
+  llegeixCsv,
   momentDe,
   nomDia,
   percentatge,
+  perMesos,
   sumaLinies,
   totals,
+  tramsRetard,
   ultimsDies,
   type Dia,
+  type LiniaFgc,
   type LiniaRodalies,
 } from './transport.ts';
 
@@ -25,9 +29,11 @@ const dia = (d: string, rodalies: Dia['rodalies']): Dia => ({
   tmb: { metro: {}, bus: {} },
 });
 
-const r = (trens: number, amb: number, cancellats = 0) => ({
+const r = (trens: number, amb: number, cancellats = 0, de15 = 0, de30 = 0) => ({
   trens,
   amb_retard_de_5_min_o_mes: amb,
+  amb_retard_de_15_min_o_mes: de15,
+  amb_retard_de_30_min_o_mes: de30,
   cancellats,
   sense_retard_publicat: 0,
 });
@@ -87,6 +93,44 @@ test('«de» s’apostrofa davant dels nombres que es llegeixen amb vocal', () =
 
 test('avui és el dia a Catalunya', () => {
   assert.equal(avui(new Date('2026-11-23T23:20:00Z')), '2026-11-24');
+});
+
+test('els trams de retard no se solapen i sumen els trens amb 5 minuts o més', () => {
+  assert.deepEqual(tramsRetard(r(40, 12, 0, 5, 2)), [7, 3, 2]);
+  assert.deepEqual(tramsRetard(r(40, 0)), [0, 0, 0]);
+});
+
+const CSV_FGC = `dia,fotos,linia,trens,fora_d_hora,sense_dada
+2026-11-29,48,L6,60,3,1
+2026-11-30,47,L6,62,0,0
+2026-11-30,47,S1,150,12,2
+2026-12-01,48,S1,149,9,0
+`;
+
+test('llegeix cada fila del CSV amb les xifres de la capçalera', () => {
+  assert.deepEqual(llegeixCsv<LiniaFgc>(CSV_FGC)[2], {
+    dia: '2026-11-30',
+    fotos: 47,
+    linia: 'S1',
+    xifres: { trens: 150, fora_d_hora: 12, sense_dada: 2 },
+  });
+});
+
+test('un CSV amb una fila trencada és un error, no una fila amb zeros', () => {
+  assert.throws(() => llegeixCsv('dia,fotos,linia,trens\n2026-11-30,47,S1,\n'), /no s'entén/);
+  assert.throws(() => llegeixCsv('dia,fotos,linia,trens\n2026-11-30,47,S1,12,3\n'), /no s'entén/);
+  assert.throws(() => llegeixCsv('dia,fotos,linia,trens\n<html>\n'), /no s'entén/);
+});
+
+test('suma l’històric per mesos, de totes les línies o d’una de sola', () => {
+  const files = llegeixCsv<LiniaFgc>(CSV_FGC);
+  assert.deepEqual(perMesos(files, null), [
+    { mes: '2026-11', dies: 2, xifres: { trens: 272, fora_d_hora: 15, sense_dada: 3 } },
+    { mes: '2026-12', dies: 1, xifres: { trens: 149, fora_d_hora: 9, sense_dada: 0 } },
+  ]);
+  assert.deepEqual(perMesos(files, 'L6'), [
+    { mes: '2026-11', dies: 2, xifres: { trens: 122, fora_d_hora: 3, sense_dada: 1 } },
+  ]);
 });
 
 test('el període d’un avís es diu com es pronuncia', () => {

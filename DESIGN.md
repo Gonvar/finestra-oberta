@@ -65,6 +65,7 @@ Decisions:
 - **L'agenda va en tinta neutra**, perquè és del Govern i del Parlament alhora. El color de cada institució només és el punt, sempre amb el nom al costat.
 - **Els colors dels grups parlamentaris són dades, no marca.** Surten de la font (el mapa d'escons del Parlament) i no s'escriuen al codi ([NEUTRALITAT.md](NEUTRALITAT.md) §3). Van al seient, a la mostra de la llegenda, al costat de la sigla i a la barra de la fila d'una taula de resultats, sempre amb el nom del grup a la mateixa fila. Mai com a fons ni per a res més. Els colors de les candidatures de les dades electorals (`candidatura_color`) segueixen la mateixa regla.
 - **Els hemicicles van en tinta neutra.** El marc és una targeta blanca i cada seient té un contorn de tinta al 18 % (`rgb(20 22 31 / 0.18)`), perquè els colors clars de la font es vegin. Les dades municipals no porten colors de partit. El ple d'un ajuntament alterna dos tons de tinta: `--ink-2` i una barreja del 62 % de `--ink-2` amb `--surface`. Mai no s'inventa un color de partit.
+- **Els trams de retard de Rodalies són tres tons de `--ciu`**, del més clar (de 5 a 15 minuts) al més fosc (30 minuts o més): una barreja del 72 % de `--ciu` amb `--surface`, `--ciu`, i una barreja del 30 % de `--ciu` amb `--ink`. És una sola mesura, el retard, que creix: per això són tons d'un mateix color i no tres colors. Els trams se separen amb un fil blanc, i la llegenda i les xifres de cada tram són al costat, en text.
 - **On va el color:** com a fons suau, el tint (`.explica`, `.xip`); com a color ple, només peces petites (botons, números dels passos, la icona «?», punts, quadrets i barres). Cap targeta no té un fons de color ple.
 - **El text sobre color és sempre blanc**, i només sobre els cinc colors o `--ink`. El text en color (avantítol, xifres de `.xifres`) va en pes 600 o més.
 - **El color mai és l'únic indicador.** Cada punt, quadret o barra de color té el nom al costat.
@@ -246,7 +247,7 @@ Fons `--bg-2`. Cinc grups d'enllaços de 44px (Entén, Segueix, Serveis, Diners 
 | `--dad`   | 5,10   | 5,32        | 4,63     | 4,70        |
 | `--ciu`   | 6,20   | 6,47        | 5,63     | 5,55        |
 
-Text blanc sobre color: `--gov` 5,92, `--par` 7,67, `--mun` 5,95, `--dad` 5,32, `--ciu` 6,47 i `--ink` 18,04. El to clar del ple municipal fa 3,48 sobre blanc, prou per a un element gràfic (3:1). `--hair` fa 1,28 sobre blanc: no pot ser l'únic límit d'un element que s'ha de veure.
+Text blanc sobre color: `--gov` 5,92, `--par` 7,67, `--mun` 5,95, `--dad` 5,32, `--ciu` 6,47 i `--ink` 18,04. El to clar del ple municipal fa 3,48 sobre blanc, prou per a un element gràfic (3:1). Els tres tons dels trams de retard fan 3,58, 6,47 i 14,26 sobre blanc. El més clar fa 3,43 sobre `--bg` i 3,07 sobre `--ciu-tint`, que és la pista de la barra. `--hair` fa 1,28 sobre blanc: no pot ser l'únic límit d'un element que s'ha de veure.
 
 - **Focus visible:** contorn de 2px en `--gov`, amb 3px de separació.
 - **Objectius tàctils de 44px** com a mínim: enllaços de la navegació i del peu, xips, botons, resums de `.explica` i files dels gràfics.

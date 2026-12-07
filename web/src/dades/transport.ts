@@ -8,6 +8,9 @@ export const HISTORIC = 'https://historic.finestraoberta.cat';
 export type LiniaRodalies = {
   trens: number;
   amb_retard_de_5_min_o_mes: number;
+  /** Cada tram inclou els següents: els de 30 minuts o més també compten als de 15 i als de 5. */
+  amb_retard_de_15_min_o_mes: number;
+  amb_retard_de_30_min_o_mes: number;
   sense_retard_publicat: number;
   cancellats: number;
 };
@@ -56,6 +59,66 @@ export type Resum = {
  * Per sota d'aquest nombre només es diuen els trens, sense barra.
  */
 export const POCS_TRENS = 10;
+
+/**
+ * Els trens amb retard d'una línia de Rodalies, repartits en trams que no se solapen: de 5 a 15
+ * minuts, de 15 a 30 i 30 o més. Sumen els de 5 minuts o més, que és la xifra que es diu al costat.
+ */
+export const tramsRetard = (l: LiniaRodalies): [number, number, number] => [
+  l.amb_retard_de_5_min_o_mes - l.amb_retard_de_15_min_o_mes,
+  l.amb_retard_de_15_min_o_mes - l.amb_retard_de_30_min_o_mes,
+  l.amb_retard_de_30_min_o_mes,
+];
+export const NOMS_TRAMS = ['De 5 a 15 minuts', 'De 15 a 30 minuts', '30 minuts o més'] as const;
+
+/** Una fila dels CSV amb tot l'històric: un dia i una línia, amb les xifres de l'operador. */
+export type FilaCsv<T> = { dia: string; fotos: number; linia: string; xifres: T };
+
+/**
+ * Llegeix rodalies.csv o fgc.csv. Són fitxers que escriu el workflow, només amb dates, codis de línia
+ * i nombres: no hi ha cometes ni comes dins d'un valor. Una fila amb un nombre que no ho és, o amb més
+ * o menys columnes que la capçalera, és un fitxer trencat, i és un error.
+ */
+export function llegeixCsv<T extends Record<string, number>>(text: string): FilaCsv<T>[] {
+  const [capcalera, ...files] = text.trimEnd().split('\n');
+  const columnes = (capcalera as string).split(',').slice(3);
+  return files.map((fila) => {
+    const [dia, fotos, linia, ...valors] = fila.split(',');
+    const textos = [fotos, ...valors];
+    // Number('') és 0: un valor buit ha de ser un error, no un zero.
+    if (valors.length !== columnes.length || textos.some((t) => !/^\d+$/.test(t as string)))
+      throw new Error(`Fila de l'històric que no s'entén: ${fila}`);
+    const nombres = textos.map(Number);
+    return {
+      dia: dia as string,
+      fotos: nombres[0] as number,
+      linia: linia as string,
+      xifres: Object.fromEntries(columnes.map((c, i) => [c, nombres[i + 1]])) as T,
+    };
+  });
+}
+
+/**
+ * Les files sumades per mes («2026-11»), del més antic al més recent, de totes les línies o d'una de
+ * sola. `dies` diu quants dies amb trens té cada mes: el primer i l'últim no solen ser sencers.
+ */
+export function perMesos<T extends Record<string, number>>(
+  files: FilaCsv<T>[],
+  linia: string | null,
+): { mes: string; dies: number; xifres: T }[] {
+  const mesos = new Map<string, { dies: Set<string>; xifres: Record<string, number> }>();
+  for (const f of files) {
+    if (linia !== null && f.linia !== linia) continue;
+    const mes = f.dia.slice(0, 7);
+    const m = mesos.get(mes) ?? { dies: new Set<string>(), xifres: {} };
+    m.dies.add(f.dia);
+    for (const [k, v] of Object.entries(f.xifres)) m.xifres[k] = (m.xifres[k] ?? 0) + v;
+    mesos.set(mes, m);
+  }
+  return [...mesos]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([mes, m]) => ({ mes, dies: m.dies.size, xifres: m.xifres as T }));
+}
 
 /**
  * Les línies d'FGC de trajectes de pocs minuts: un tren que fa el trajecte entre dues fotos no surt a
@@ -112,6 +175,18 @@ const dia = new Intl.DateTimeFormat('ca', {
   day: 'numeric',
   month: 'long',
 });
+const mes = new Intl.DateTimeFormat('ca', {
+  timeZone: 'Europe/Madrid',
+  month: 'long',
+  year: 'numeric',
+});
+const mesCurt = new Intl.DateTimeFormat('ca', { timeZone: 'Europe/Madrid', month: 'short' });
+const diaAny = new Intl.DateTimeFormat('ca', {
+  timeZone: 'Europe/Madrid',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
 const diaCurt = new Intl.DateTimeFormat('ca', {
   timeZone: 'Europe/Madrid',
   day: 'numeric',
@@ -127,6 +202,12 @@ export const horaDe = (iso: string) => hora.format(new Date(iso)).replace(':', '
 export const nomDia = (d: string) => dia.format(new Date(`${d}T12:00:00Z`));
 export const nomDiaCurt = (d: string) => diaCurt.format(new Date(`${d}T12:00:00Z`));
 export const diaDe = (iso: string) => dia.format(new Date(iso));
+/** «23 de novembre del 2026». */
+export const nomDiaAny = (d: string) => diaAny.format(new Date(`${d}T12:00:00Z`));
+/** «nov.», per a l'eix d'un gràfic. */
+export const nomMesCurt = (m: string) => mesCurt.format(new Date(`${m}-15T12:00:00Z`));
+/** «novembre del 2026», d'un mes escrit «2026-11». */
+export const nomMes = (m: string) => mes.format(new Date(`${m}-15T12:00:00Z`));
 
 /** «el 23 de novembre», però «l’1 de desembre» i «l’11 de desembre», com es pronuncien. */
 export const ambArticle = (dia: string) => (/^1?1 /.test(dia) ? `l’${dia}` : `el ${dia}`);
