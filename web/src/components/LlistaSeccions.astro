@@ -14,6 +14,7 @@ const actual = enllacActual(decodeURI(Astro.url.pathname).replace(/\/?$/, '/'));
             <li>
               <a
                 href={e.href}
+                class:list={[e.principal && 'principal']}
                 aria-current={e.href === actual ? 'page' : undefined}
                 style={e.color && `--color: var(--${e.color}); --tint: var(--${e.color}-tint)`}
               >

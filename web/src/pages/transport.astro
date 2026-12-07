@@ -2,7 +2,7 @@
 import Pagina from '../layouts/Pagina.astro';
 import Transport from '../components/Transport.tsx';
 import '../styles/subpagines.css';
-import { HISTORIC, LINIES_FGC_CURTES, POCS_TRENS } from '../dades/transport.ts';
+import { LINIES_FGC_CURTES, POCS_TRENS } from '../dades/transport.ts';
 import { colorsLinies } from '../dades/colors-linies.ts';
 import { textSobre } from '../dades/distintius.ts';
 
@@ -32,17 +32,17 @@ const distintius = (colors: Record<string, string> | undefined) =>
         <div>
           <dt>Una foto cada mitja hora</dt>
           <dd>
-            Cada mitja hora llegim quins trens circulen i com van, tal com ho publiquen Renfe i FGC. Un tren
-            compta un sol cop per dia, encara que surti a moltes fotos. Un tren de Rodalies compta a partir de l'hora de
-            sortida de l'horari de Renfe, perquè Renfe el publica abans que surti. Els trens de {liniesCurtes} d'FGC fan
+            Llegim quins trens circulen i com van, tal com ho publiquen Renfe i FGC. Un tren compta un sol cop
+            per dia, encara que surti a moltes fotos. Un tren de Rodalies compta a partir de l'hora de sortida de
+            l'horari de Renfe, perquè Renfe el publica abans que surti. Els trens de {liniesCurtes} d'FGC fan
             trajectes de pocs minuts, i les fotos només en veuen una part.
           </dd>
         </div>
         <div>
           <dt>Amb retard, a Rodalies</dt>
           <dd>
-            Un tren que en alguna foto portava 5 minuts o més de retard, segons Renfe. Els 5 minuts són una tria
-            d'aquesta web, no de Renfe.
+            Un tren que en alguna foto portava 5 minuts o més de retard, segons Renfe. Compta al tram del retard més
+            gran que se n'ha vist. Els trams de 5, 15 i 30 minuts són una tria d'aquesta web, no de Renfe.
           </dd>
         </div>
         <div>
@@ -68,13 +68,6 @@ const distintius = (colors: Record<string, string> | undefined) =>
           </dd>
         </div>
       </dl>
-      <p class="comprova">
-        Cada foto es desa amb una còpia de les respostes dels operadors, i se signa. Les còpies es poden baixar
-        durant 30 dies a <a href={HISTORIC}>historic.finestraoberta.cat</a>, per comprovar que les xifres no
-        s'han tocat. <a href="https://github.com/Gonvar/finestra-oberta/blob/main/docs/transport.md"
-          >Com comprovar-ho</a
-        >.
-      </p>
     </section>
   </main>
 </Pagina>
@@ -109,12 +102,6 @@ const distintius = (colors: Record<string, string> | undefined) =>
     font-size: 0.9375rem;
     color: var(--ink-2);
   }
-
-  .comprova {
-    margin-top: 1.5rem;
-    max-width: 40rem;
-    color: var(--ink-2);
-  }
 </style>
 
 <!-- L'illa de React no rep els estils amb àmbit d'Astro: aquests només valen dins de .transport. -->
@@ -144,6 +131,14 @@ const distintius = (colors: Record<string, string> | undefined) =>
     align-items: center;
     min-height: 44px;
     font-weight: 600;
+  }
+
+  /* Els tres trams de retard de Rodalies són tres tons del color de la secció: com més fosc, més
+     retard. El text els diu igualment, al detall de cada línia i a la taula. */
+  .transport {
+    --tram-1: color-mix(in srgb, var(--ciu) 72%, var(--surface));
+    --tram-2: var(--ciu);
+    --tram-3: color-mix(in srgb, var(--ciu) 30%, var(--ink));
   }
 
   .transport .subtitol {
@@ -265,7 +260,43 @@ const distintius = (colors: Record<string, string> | undefined) =>
     outline-offset: 2px;
   }
 
-  /* Una fila per línia: el codi, la barra i la xifra. Al mòbil, la xifra passa a sota. */
+  .transport .llegenda-trams {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+
+  .transport .llegenda-trams li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .transport .mostra {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 3px;
+  }
+
+  .transport .tram-1 {
+    background: var(--tram-1);
+  }
+
+  .transport .tram-2 {
+    background: var(--tram-2);
+  }
+
+  .transport .tram-3 {
+    background: var(--tram-3);
+  }
+
+  /* Una fila per línia: el codi, la barra i la xifra. Al mòbil, la xifra passa a sota. Cada fila
+     s'obre i ensenya el detall de la línia. */
   .transport .linies {
     list-style: none;
     margin: 1rem 0 0;
@@ -275,21 +306,44 @@ const distintius = (colors: Record<string, string> | undefined) =>
     box-shadow: var(--ombra-1);
   }
 
-  .transport .linies > li {
+  .transport .linies > li + li {
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .transport .linies > li > details > summary {
     display: grid;
-    grid-template-columns: 3.5rem minmax(0, 1fr);
+    grid-template-columns: 3.5rem minmax(0, 1fr) 1.375rem;
     align-items: center;
     column-gap: 1rem;
     row-gap: 0.375rem;
     padding: 0.75rem 0;
   }
 
-  .transport .linies > li + li {
-    box-shadow: inset 0 1px 0 var(--hair);
+  /* El senyal d'obrir va al final de la fila, perquè el codi de la línia quedi alineat a l'esquerra. */
+  .transport .linies > li > details > summary::before {
+    content: none;
+  }
+
+  .transport .linies > li > details > summary::after {
+    content: '+';
+    grid-column: 3;
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 999px;
+    background: var(--bg-2);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .transport .linies > li > details[open] > summary::after {
+    content: '–';
   }
 
   .transport .linies .xifra {
-    grid-column: 2;
+    grid-column: 2 / -1;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -314,13 +368,65 @@ const distintius = (colors: Record<string, string> | undefined) =>
       padding: 0.25rem 1.5rem;
     }
 
-    .transport .linies > li {
-      grid-template-columns: 3.5rem minmax(0, 1fr) 19rem;
+    .transport .linies > li > details > summary {
+      grid-template-columns: 3.5rem minmax(0, 1fr) 19rem 1.375rem;
     }
 
     .transport .linies .xifra {
       grid-column: 3;
     }
+
+    .transport .linies > li > details > summary::after {
+      grid-column: 4;
+    }
+  }
+
+  .transport .detall-linia {
+    padding: 0.25rem 0 1.5rem;
+  }
+
+  .transport .detall-linia .titol-bloc {
+    margin-top: 1.5rem;
+  }
+
+  /* Dins d'una fila, el gràfic no torna a ser una targeta: ja és dins de la targeta de les línies. */
+  .transport .detall-linia .marc-grafic {
+    padding: 1rem;
+    background: var(--bg);
+    box-shadow: none;
+  }
+
+  .transport .trams-linia {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .transport .trams-linia > div {
+    display: flex;
+    gap: 0.375rem;
+  }
+
+  .transport .trams-linia dt {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ink-2);
+  }
+
+  .transport .trams-linia .mostra {
+    margin-right: 0.5rem;
+  }
+
+  .transport .trams-linia dt::after {
+    content: ':';
+  }
+
+  .transport .trams-linia dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
 
   .transport .codi-linia {
@@ -383,6 +489,20 @@ const distintius = (colors: Record<string, string> | undefined) =>
     height: 0.625rem;
   }
 
+  /* Els trams van l'un darrere l'altre, separats per un fil blanc perquè no depenguin només del to. */
+  .transport .barra.trams {
+    display: flex;
+  }
+
+  .transport .barra.trams > span {
+    flex: none;
+    border-radius: 0;
+  }
+
+  .transport .barra.trams > span + span {
+    box-shadow: inset 1px 0 0 var(--surface);
+  }
+
   /* El fons de la barra ha de destacar sobre el blanc (WCAG 1.4.11). */
   .transport .barra {
     background: var(--ciu-tint);
@@ -402,6 +522,15 @@ const distintius = (colors: Record<string, string> | undefined) =>
 
   .transport .columnes {
     margin: 0;
+  }
+
+  .transport .columnes > .periode {
+    display: inline-flex;
+    margin-top: 1rem;
+  }
+
+  .transport .sense-grafic {
+    margin-top: 1rem;
   }
 
   .transport .marc-grafic {
@@ -452,12 +581,21 @@ const distintius = (colors: Record<string, string> | undefined) =>
     height: 100%;
   }
 
+  /* Amb poques columnes (els mesos, o una línia amb pocs dies), no s'estiren d'una punta a l'altra. */
+  .transport .eix.poques .columna,
+  .transport .eix-noms > span {
+    max-width: 4rem;
+  }
+
+  /* Els trams s'apilen de baix a dalt, del retard més curt al més llarg. */
   .transport .columna .ple {
-    display: block;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 1px;
+    overflow: hidden;
     width: 100%;
     min-height: 1px;
     border-radius: 3px 3px 0 0;
-    background: var(--ciu);
     transform-origin: bottom;
     transition: transform 500ms var(--ease-out);
     transition-delay: calc(var(--i) * 12ms);
@@ -466,6 +604,27 @@ const distintius = (colors: Record<string, string> | undefined) =>
   /* Els dies pugen d'esquerra a dreta, en l'ordre en què es llegeixen. */
   .moviment .transport [data-apareix]:not([data-vist]) .columna .ple {
     transform: scaleY(0);
+  }
+
+  .transport .columna .ple > span {
+    flex: 1 0 0;
+  }
+
+  .transport .columna .ple > span:not([class]) {
+    background: var(--ciu);
+  }
+
+  /* El nom de cada columna, a sota, amb la mateixa amplada que la columna. */
+  .transport .eix-noms {
+    display: flex;
+    gap: 3px;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .transport .eix-noms > span {
+    flex: 1;
+    text-align: center;
   }
 
   .transport .eix-dates {
@@ -537,9 +696,28 @@ const distintius = (colors: Record<string, string> | undefined) =>
     font-weight: 400;
   }
 
+  /* Una taula que no hi cap es desplaça de costat: les capçaleres i els dies no es parteixen. */
+  .transport th {
+    white-space: nowrap;
+  }
+
   .transport thead th {
     color: var(--ink-3);
     font-weight: 400;
+  }
+
+  .transport .baixades {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+
+  .transport .comprova {
+    margin-top: 1rem;
+    max-width: 40rem;
   }
 
   .transport .avisos {

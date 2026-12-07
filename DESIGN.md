@@ -65,6 +65,7 @@ Decisions:
 - **L'agenda va en tinta neutra**, perquè és del Govern i del Parlament alhora. El color de cada institució només és el punt, sempre amb el nom al costat.
 - **Els colors dels grups parlamentaris són dades, no marca.** Surten de la font (el mapa d'escons del Parlament) i no s'escriuen al codi ([NEUTRALITAT.md](NEUTRALITAT.md) §3). Van al seient, a la mostra de la llegenda, al costat de la sigla i a la barra de la fila d'una taula de resultats, sempre amb el nom del grup a la mateixa fila. Mai com a fons ni per a res més. Els colors de les candidatures de les dades electorals (`candidatura_color`) segueixen la mateixa regla.
 - **Els hemicicles van en tinta neutra.** El marc és una targeta blanca i cada seient té un contorn de tinta al 18 % (`rgb(20 22 31 / 0.18)`), perquè els colors clars de la font es vegin. Les dades municipals no porten colors de partit. El ple d'un ajuntament alterna dos tons de tinta: `--ink-2` i una barreja del 62 % de `--ink-2` amb `--surface`. Mai no s'inventa un color de partit.
+- **Els trams de retard de Rodalies són tres tons de `--ciu`**, del més clar (de 5 a 15 minuts) al més fosc (30 minuts o més): una barreja del 72 % de `--ciu` amb `--surface`, `--ciu`, i una barreja del 30 % de `--ciu` amb `--ink`. És una sola mesura, el retard, que creix: per això són tons d'un mateix color i no tres colors. Els trams se separen amb un fil blanc, i la llegenda i les xifres de cada tram són al costat, en text.
 - **On va el color:** com a fons suau, el tint (`.explica`, `.xip`); com a color ple, només peces petites (botons, números dels passos, la icona «?», punts, quadrets i barres). Cap targeta no té un fons de color ple.
 - **El text sobre color és sempre blanc**, i només sobre els cinc colors o `--ink`. El text en color (avantítol, xifres de `.xifres`) va en pes 600 o més.
 - **El color mai és l'únic indicador.** Cada punt, quadret o barra de color té el nom al costat.
@@ -97,7 +98,7 @@ S'usa la font del sistema (`--font`: San Francisco a Apple, Segoe UI a Windows i
 ### 2.3 Espai, forma i profunditat
 
 - **Contingut:** `.contingut`, de `--ample` (72rem) com a molt, amb marges `--marge-e` i `--marge-d` (`max(20px, env(safe-area-inset-*))`).
-- **Entre seccions:** `--entre-seccions`, 4rem i 6rem des de 48em. El blanc separa; no calen línies.
+- **Entre seccions:** `--entre-seccions`, 4rem i 6rem des de 48em, i 9rem a la portada des de 62em, perquè cada secció es llegeixi sola. El blanc separa; no calen línies.
 - **Radis:** `--r-s` (10px) per a files i opcions, `--r-m` (16px) per a `.explica`, el cercador i els nodes de la cadena, `--r-l` (24px) per a targetes, xifres, marcs de gràfic i el menú, i 999px per a botons, xips, barres i punts. Les marques petites fan de 2 a 4px.
 - **Sense vores.** Una targeta es separa del fons amb `--ombra-1`, i una fila de la següent amb `box-shadow: inset 0 1px 0 var(--hair)`. El botó secundari porta un contorn interior d'1px en `--hair`. Un camp de text porta un contorn interior de `--ink-3` (d'1 a 1,5px), perquè es vegi on s'escriu (WCAG 1.4.11). Una barra sobre blanc que ha de destacar (WCAG 1.4.11) porta un contorn interior del seu color.
 - **Ombres:** `--ombra-1` en repòs; `--ombra-2` en passar per sobre d'una targeta enllaç i a les capes que s'obren damunt de la pàgina (menú, etiqueta del mapa).
@@ -154,7 +155,7 @@ Cada pàgina fa servir [Pagina.astro](web/src/layouts/Pagina.astro): l'enllaç �
 - Barra fixa de 60px, translúcida (§2.3). Amb poca alçada (`max-height: 30em`, per exemple amb el text ampliat), deixa de ser fixa.
 - A l'esquerra, el logotip i el nom en pes 650. El logotip són quatre quadrets com els vidres d'una finestra, en `--gov`, `--par`, `--mun` i `--dad`. La icona del web i les imatges per compartir porten el mateix.
 - A la dreta, «Cerca» a totes les pàgines: a la portada obre el cercador (⌘K o Ctrl+K) i, sense JavaScript, porta a «Què hi pots consultar», i a la resta porta a la portada i l'obre. Després, «Comparteix» i, per sota de 62em, «Menú», que obre un `popover` des de dalt amb totes les seccions. Té una creu fixa a dalt («Tanca el menú») i un botó «Tanca» a baix, es tanca amb Esc o tocant fora, i sempre deixa una franja de pàgina visible. Per sota de 36em, els botons es queden amb la icona i el nom amagat.
-- Des de 62em, una barra lateral fixa a l'esquerra (`<nav aria-label="Seccions">`) amb totes les seccions, en els mateixos cinc grups que el peu, separats per una línia `--hair`. Cada enllaç porta un quadret del color de la seva institució (§2.1); l'agenda i «Sobre el web», que no són de cap, el porten `--ink-3`. El menú del mòbil porta la mateixa llista. Totes surten de [navegacio.ts](web/src/dades/navegacio.ts), i una prova falla si una pàgina no hi és: cap secció no pot quedar només al peu.
+- Des de 62em, una barra lateral fixa a l'esquerra (`<nav aria-label="Seccions">`) amb totes les seccions, en els mateixos cinc grups que el peu, separats per una línia `--hair`. Cada enllaç porta un quadret del color de la seva institució (§2.1); l'agenda i «Sobre el web», que no són de cap, el porten `--ink-3`. El menú del mòbil porta la mateixa llista: les seccions principals (Com funciona, Govern, Parlament, Municipis i Pressupost) a tota l'amplada, en 1,25rem i pes 600, i la resta en dues columnes, o en una per sota de 22em. Totes surten de [navegacio.ts](web/src/dades/navegacio.ts), i una prova falla si una pàgina no hi és: cap secció no pot quedar només al peu.
 - La pàgina on ets porta `aria-current="page"`, fons del tint de la institució (o `--bg-2`), pes 650 i, al costat, una barra de 4px amb la senyera (`--senyera-groc`, `--senyera-vermell`). La fitxa d'una persona o d'un municipi marca la seva secció. Els enllaços fan 44px d'alt.
 
 ### Seccions de les pàgines
@@ -205,7 +206,7 @@ X és un enllaç a la pàgina oficial. Amb més d'una font, «Fonts:» i cada un
 
 ### Peu
 
-Fons `--bg-2`. Cinc grups d'enllaços de 44px (Entén, Segueix, Serveis, Diners i Sobre el web), en dues columnes al mòbil i cinc des de 48em. A sota, una línia: projecte independent, sense vinculació amb cap administració ni cap partit, les dades de fonts oficials i el crèdit a Reforma Digital.
+Fons `--bg-2`. Cinc grups d'enllaços de 44px (Entén, Segueix, Serveis, Diners i Sobre el web), en dues columnes al mòbil i cinc des de 48em. Des de 62em, la barra lateral ja té totes les seccions, i el peu només deixa «Sobre el web», en una fila. A sota, una línia: projecte independent, sense vinculació amb cap administració ni cap partit, les dades de fonts oficials i el crèdit a Reforma Digital.
 
 ### Gràfics
 
@@ -246,7 +247,7 @@ Fons `--bg-2`. Cinc grups d'enllaços de 44px (Entén, Segueix, Serveis, Diners 
 | `--dad`   | 5,10   | 5,32        | 4,63     | 4,70        |
 | `--ciu`   | 6,20   | 6,47        | 5,63     | 5,55        |
 
-Text blanc sobre color: `--gov` 5,92, `--par` 7,67, `--mun` 5,95, `--dad` 5,32, `--ciu` 6,47 i `--ink` 18,04. El to clar del ple municipal fa 3,48 sobre blanc, prou per a un element gràfic (3:1). `--hair` fa 1,28 sobre blanc: no pot ser l'únic límit d'un element que s'ha de veure.
+Text blanc sobre color: `--gov` 5,92, `--par` 7,67, `--mun` 5,95, `--dad` 5,32, `--ciu` 6,47 i `--ink` 18,04. El to clar del ple municipal fa 3,48 sobre blanc, prou per a un element gràfic (3:1). Els tres tons dels trams de retard fan 3,58, 6,47 i 14,26 sobre blanc. El més clar fa 3,43 sobre `--bg` i 3,07 sobre `--ciu-tint`, que és la pista de la barra. `--hair` fa 1,28 sobre blanc: no pot ser l'únic límit d'un element que s'ha de veure.
 
 - **Focus visible:** contorn de 2px en `--gov`, amb 3px de separació.
 - **Objectius tàctils de 44px** com a mínim: enllaços de la navegació i del peu, xips, botons, resums de `.explica` i files dels gràfics.
