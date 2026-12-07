@@ -1,5 +1,5 @@
 // L'històric del transport públic que publica el workflow de transport a historic.finestraoberta.cat.
-// La pàgina el llegeix al navegador, i no en compilar-se, perquè es fa una foto cada mitja hora i la
+// La pàgina el llegeix al navegador, i no en compilar-se, perquè es fa una foto cada 10 minuts i la
 // web només es compila un cop al dia. Vegeu docs/transport.md.
 
 export const HISTORIC = 'https://historic.finestraoberta.cat';
