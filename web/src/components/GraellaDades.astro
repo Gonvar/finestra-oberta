@@ -1,7 +1,8 @@
 ---
 import { pagines } from '../dades/pagines.ts';
-import { nomsDeLesFonts, quanFont } from '../dades/portada.ts';
+import { quanFont } from '../dades/portada.ts';
 import { ordre, xifres } from '../dades/dades-xifres.ts';
+import { xifra as xifraSubvencions } from '../dades/subvencions.ts';
 
 // Una targeta per pàgina amb dades, amb el títol de la previsualització de pagines.ts: la targeta no
 // pot dir una altra cosa que la pàgina. La fan servir la portada i /dades/.
@@ -12,15 +13,13 @@ const visualitzacions = ordre.map((ruta) => {
   const pagina = pagines.find((p) => p.ruta === ruta);
   if (pagina === undefined) throw new Error(`La graella de dades enllaça ${ruta}, que no és a pagines.ts.`);
   const { titol, frase } = pagina.previsualitzacio;
-  const xifra = xifres[ruta];
-  const noms = xifra === undefined ? [] : nomsDeLesFonts(xifra.fonts.map((f) => f.nom));
-  return { ruta, titol, frase, xifra, noms };
+  return { ruta, titol, frase, xifra: ruta === '/subvencions/' ? xifraSubvencions : xifres[ruta] };
 });
 ---
 
 <ul class="graella">
   {
-    visualitzacions.map(({ ruta, titol, frase, xifra: x, noms }, i) => (
+    visualitzacions.map(({ ruta, titol, frase, xifra: x }, i) => (
       <li class="entra" style={`--ordre: ${Math.min(i, 5) + primerOrdre}`}>
         <article
           class:list={['targeta', 'enllac', 'fitxa', x ? x.color !== 'tinta' && `c-${x.color}` : 'c-ciu']}
@@ -48,14 +47,15 @@ const visualitzacions = ordre.map((ruta) => {
                 {x.fonts.map((f, j) => (
                   <>
                     {j > 0 && (j === x.fonts.length - 1 ? ' i ' : ', ')}
-                    <a href={f.url}>{noms[j]}</a>, {quanFont(f)}
+                    <a href={f.url}>{f.nom}</a>, {quanFont(f)}
                   </>
                 ))}
                 .
               </p>
             </>
           )}
-          {x === undefined && (
+          {x === undefined && ruta !== '/transport/' && <p class="que">{frase}</p>}
+          {x === undefined && ruta === '/transport/' && (
             <>
               {/* Els trens: la xifra la posa el navegador quan llegeix l'històric. Si no hi arriba, queda la frase. */}
               <p class="valor" data-trens-valor hidden />

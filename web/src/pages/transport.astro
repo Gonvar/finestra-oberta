@@ -2,10 +2,11 @@
 import Pagina from '../layouts/Pagina.astro';
 import Transport from '../components/Transport.tsx';
 import '../styles/subpagines.css';
-import { HISTORIC, POCS_TRENS } from '../dades/transport.ts';
+import { HISTORIC, LINIES_FGC_CURTES, POCS_TRENS } from '../dades/transport.ts';
 import { colorsLinies } from '../dades/colors-linies.ts';
 import { textSobre } from '../dades/distintius.ts';
 
+const liniesCurtes = new Intl.ListFormat('ca').format(LINIES_FGC_CURTES.map((l) => `la ${l}`));
 const distintius = (colors: Record<string, string> | undefined) =>
   Object.fromEntries(Object.entries(colors ?? {}).map(([l, fons]) => [l, { fons, text: textSobre(fons) }]));
 ---
@@ -32,7 +33,9 @@ const distintius = (colors: Record<string, string> | undefined) =>
           <dt>Una foto cada mitja hora</dt>
           <dd>
             Cada mitja hora llegim quins trens circulen i com van, tal com ho publiquen Renfe i FGC. Un tren
-            compta un sol cop per dia, encara que surti a moltes fotos.
+            compta un sol cop per dia, encara que surti a moltes fotos. Un tren de Rodalies compta a partir de l'hora de
+            sortida de l'horari de Renfe, perquè Renfe el publica abans que surti. Els trens de {liniesCurtes} d'FGC fan
+            trajectes de pocs minuts, i les fotos només en veuen una part.
           </dd>
         </div>
         <div>
@@ -335,6 +338,38 @@ const distintius = (colors: Record<string, string> | undefined) =>
   }
 
   /* Amb el color oficial de la línia, el contorn sobra: el text ja contrasta amb el fons. */
+  .transport .avisos-rodalies {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+
+  .transport .avisos-rodalies > li {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-radius: var(--r-m);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    max-width: 44rem;
+  }
+
+  .transport .linies-avis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    color: var(--ink);
+  }
+
+  .transport .avisos-rodalies + .font-dada {
+    margin-top: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
   .transport .codi-linia.amb-color {
     box-shadow: none;
   }

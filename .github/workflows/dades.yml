@@ -97,7 +97,7 @@ jobs:
           # Una font que deixa de respondre, o que hi torna, també és un canvi: procedencia.json ho diu,
           # encara que els JSON siguin els mateixos.
           FALLADES='[.grups | to_entries[] | [.key, .value.fallada]]'
-          if [ "$BONES" = true ] && git diff --cached --quiet -I '"data_consulta"' -- govern.json transparencia.json parlament.json diputats.json ajuntaments.json activitat.json iniciatives.json votacions.json ajuts.json pressupost.json pressupost-municipal.json municipis.json eleccions-municipals.json mapa-municipis.json contractes.json adjudicataris.json oposicions.json acords-govern.json alts-carrecs.json directius.json personal-eventual.json carrecs-transparencia.json partits.json colors-linies.json \
+          if [ "$BONES" = true ] && git diff --cached --quiet -I '"data_consulta"' -- govern.json transparencia.json parlament.json diputats.json ajuntaments.json activitat.json iniciatives.json votacions.json ajuts.json concessions.json pressupost.json pressupost-municipal.json municipis.json eleccions-municipals.json mapa-municipis.json contractes.json adjudicataris.json oposicions.json acords-govern.json alts-carrecs.json directius.json personal-eventual.json carrecs-transparencia.json partits.json colors-linies.json \
             && git diff --cached --quiet -- agenda.json \
             && [ "$(git show HEAD:procedencia.json | jq -c "$FALLADES")" = "$(jq -c "$FALLADES" procedencia.json)" ]; then
             echo "Ni la composició ni l'agenda han canviat."
@@ -375,6 +375,10 @@ jobs:
           }
           export -f puja
           (cd versio && find . -type f | cut -c3-) | xargs -P 8 -I{} bash -c 'puja "$1"' _ {}
+          # Quan tots els fitxers de la versió ja són a R2, s'escriu el marcador que la marca com a
+          # completa. Va després del lot en paral·lel perquè una pujada a mitges no el deixi mai.
+          cp actual.json versio/completa.json
+          puja completa.json
           # L'últim, i només si ningú no l'ha canviat des que s'ha llegit.
           if [ -n "$ETAG" ]; then CONDICIO=(--if-match "$ETAG"); else CONDICIO=(--if-none-match '*'); fi
           aws s3api put-object --bucket "$BUCKET" --key actual.json --body actual.json \
@@ -427,15 +431,18 @@ jobs:
             --query 'CommonPrefixes[].Prefix' --output json > carpetes.json
           # Una carpeta que no és a la llista pot ser d'una pujada que va fallar a mitges. Una carpeta
           # posterior a la vigent no s'ha publicat. Una amb un altre nom no l'ha escrit aquest job.
+          # Només s'hi afegeixen les que tenen completa.json, que s'escriu l'últim quan tots els
+          # fitxers ja són a R2; les versions històriques publicades abans d'aquest marcador ja són a
+          # versions.json i no passen per aquí.
           NOVES=()
           for v in $(jq -r --slurpfile llista llista.json --arg vigent "$VERSIO" '.[]
               | ltrimstr("versions/") | rtrimstr("/")
               | select(test("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$") and . < $vigent)
               | select(. as $v | $llista[0].versions | index($v) | not)' carpetes.json); do
-            if sortida=$(aws s3api head-object --bucket "$BUCKET" --key "versions/$v/procedencia.json" 2>&1); then
+            if sortida=$(aws s3api head-object --bucket "$BUCKET" --key "versions/$v/completa.json" 2>&1); then
               NOVES+=("$v")
             elif grep -q 'Not Found\|404' <<< "$sortida"; then
-              echo "::warning::versions/$v no té procedencia.json: no entra a la llista."
+              echo "::warning::versions/$v no té completa.json: no entra a la llista."
             else
               echo "$sortida" >&2
               exit 1

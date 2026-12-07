@@ -4,15 +4,11 @@ import { dia, nombre, parlament } from './institucions.ts';
 import { ajuntaments, municipis } from './municipis.ts';
 import {
   departaments,
-  exempleIA,
   peces,
   preguntes,
   pressupostGeneralitat,
-  nomCurt,
-  nomsDeLesFonts,
   quanFont,
   regidors,
-  respostes,
 } from './portada.ts';
 import { milions } from './pressupost.ts';
 
@@ -50,10 +46,6 @@ test('els regidors del mapa diuen que són els que hi ha avui als plens', () => 
   );
 });
 
-test('la conversa d’exemple per a la IA és una de les respostes del cercador', () => {
-  assert.ok(respostes.includes(exempleIA));
-});
-
 test('les xifres del mapa surten dels fitxers de dades', () => {
   const peca = (id: string) => {
     const trobada = peces.find((p) => p.id === id);
@@ -79,29 +71,4 @@ test('el pressupost del mapa és el mateix que diu la resta de la web, en milion
     `${diners.xifra.valor} ${diners.xifra.unitat}`,
     `${milions(pressupostGeneralitat.total)} d’euros`,
   );
-});
-
-test('a la targeta, la font es diu pel nom de qui la publica', () => {
-  // Noms sintètics amb la forma dels que publiquen les fonts.
-  assert.equal(
-    nomCurt('Dades obertes de Catalunya: Relació de càrrecs (Secretaria)'),
-    'Dades obertes de Catalunya',
-  );
-  assert.equal(nomCurt('Parlament de Catalunya: distribució d’escons'), 'Parlament de Catalunya');
-  assert.equal(nomCurt('CIDO, Cercador d’informació (Diputació de Barcelona)'), 'CIDO');
-  assert.equal(nomCurt('Idescat'), 'Idescat');
-});
-
-test('dues fonts del mateix organisme a la mateixa targeta porten el nom sencer', () => {
-  const a = 'Dades obertes de Catalunya: Actes del Govern';
-  const b = 'Dades obertes de Catalunya: Agenda parlamentària';
-  assert.deepEqual(nomsDeLesFonts([a, b]), [a, b]);
-  assert.deepEqual(nomsDeLesFonts([a, 'Parlament de Catalunya: escons']), [
-    'Dades obertes de Catalunya',
-    'Parlament de Catalunya',
-  ]);
-});
-
-test('un nom de font sense organisme al davant és un error', () => {
-  assert.throws(() => nomCurt('(sense organisme)'));
 });

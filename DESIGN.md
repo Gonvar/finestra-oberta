@@ -154,7 +154,7 @@ Cada pàgina fa servir [Pagina.astro](web/src/layouts/Pagina.astro): l'enllaç �
 - Barra fixa de 60px, translúcida (§2.3). Amb poca alçada (`max-height: 30em`, per exemple amb el text ampliat), deixa de ser fixa.
 - A l'esquerra, el logotip i el nom en pes 650. El logotip són quatre quadrets com els vidres d'una finestra, en `--gov`, `--par`, `--mun` i `--dad`. La icona del web i les imatges per compartir porten el mateix.
 - A la dreta, «Cerca» a totes les pàgines: a la portada obre el cercador (⌘K o Ctrl+K) i, sense JavaScript, porta a «Què hi pots consultar», i a la resta porta a la portada i l'obre. Després, «Comparteix» i, per sota de 62em, «Menú», que obre un `popover` des de dalt amb totes les seccions. Té una creu fixa a dalt («Tanca el menú») i un botó «Tanca» a baix, es tanca amb Esc o tocant fora, i sempre deixa una franja de pàgina visible. Per sota de 36em, els botons es queden amb la icona i el nom amagat.
-- Des de 62em, una barra lateral fixa a l'esquerra (`<nav aria-label="Seccions">`) amb totes les seccions, en els mateixos cinc grups que el peu, separats per una línia `--hair`. Cada enllaç porta un quadret del color de la seva institució (§2.1); l'agenda i «Sobre el web», que no són de cap, el porten `--ink-3`. El menú del mòbil porta la mateixa llista. Totes surten de [navegacio.ts](web/src/dades/navegacio.ts), i una prova falla si una pàgina no hi és: cap secció no pot quedar només al peu.
+- Des de 62em, una barra lateral fixa a l'esquerra (`<nav aria-label="Seccions">`) amb totes les seccions, en els mateixos cinc grups que el peu, separats per una línia `--hair`. Cada enllaç porta un quadret del color de la seva institució (§2.1); l'agenda i «Sobre el web», que no són de cap, el porten `--ink-3`. El menú del mòbil porta la mateixa llista: les seccions principals (Com funciona, Govern, Parlament, Municipis i Pressupost) a tota l'amplada, en 1,25rem i pes 600, i la resta en dues columnes, o en una per sota de 22em. Totes surten de [navegacio.ts](web/src/dades/navegacio.ts), i una prova falla si una pàgina no hi és: cap secció no pot quedar només al peu.
 - La pàgina on ets porta `aria-current="page"`, fons del tint de la institució (o `--bg-2`), pes 650 i, al costat, una barra de 4px amb la senyera (`--senyera-groc`, `--senyera-vermell`). La fitxa d'una persona o d'un municipi marca la seva secció. Els enllaços fan 44px d'alt.
 
 ### Seccions de les pàgines
@@ -181,7 +181,7 @@ Les fitxes (una persona del Govern o del Parlament, un municipi) comencen amb `<
 - «Font: X, actualitzades el D» quan la font diu quan va canviar les dades.
 - «Font: X, consultades el D» quan la data és el dia que el workflow de dades les va llegir.
 
-X és un enllaç a la pàgina oficial. Amb més d'una font, «Fonts:» i cada una amb la seva data. Una nota sobre la dada («Imports en milions d'euros», «En l'ordre de la font») va davant de «Font:». A les targetes de dades (la portada i /dades/), X és el nom de qui la publica (el text fins als primers dos punts, coma o parèntesi); si dues fonts d'una targeta són del mateix organisme, porten el nom sencer, perquè la font càpiga en una o dues línies; el nom sencer és a «D'on surten les dades».
+X és un enllaç a la pàgina oficial. Amb més d'una font, «Fonts:» i cada una amb la seva data. Una nota sobre la dada («Imports en milions d'euros», «En l'ordre de la font») va davant de «Font:».
 
 ### «Què vol dir…?»
 
@@ -205,7 +205,7 @@ X és un enllaç a la pàgina oficial. Amb més d'una font, «Fonts:» i cada un
 
 ### Peu
 
-Fons `--bg-2`. Cinc grups d'enllaços de 44px (Entén, Segueix, Serveis, Diners i Sobre el web), en dues columnes al mòbil i cinc des de 48em. A sota, una línia: projecte independent, sense vinculació amb cap administració ni cap partit, les dades de fonts oficials i el crèdit a Reforma Digital.
+Fons `--bg-2`. Cinc grups d'enllaços de 44px (Entén, Segueix, Serveis, Diners i Sobre el web), en dues columnes al mòbil i cinc des de 48em. Des de 62em, la barra lateral ja té totes les seccions, i el peu només deixa «Sobre el web», en una fila. A sota, una línia: projecte independent, sense vinculació amb cap administració ni cap partit, les dades de fonts oficials i el crèdit a Reforma Digital.
 
 ### Gràfics
 

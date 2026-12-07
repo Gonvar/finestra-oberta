@@ -6,8 +6,10 @@ import Cronologia from '../components/Cronologia.astro';
 import GraellaDades from '../components/GraellaDades.astro';
 import BlocIA from '../components/BlocIA.astro';
 import Bustia from '../components/Bustia.tsx';
-import { REPO, cercables, cronologia, peces, preguntes, respostes } from '../dades/portada.ts';
+import { REPO, cercables, cronologia as fetsDe, peces, preguntes, respostes } from '../dades/portada.ts';
+import { iniciatives, qui } from '../dades/iniciatives.ts';
 
+const cronologia = fetsDe(iniciatives === undefined ? null : { llista: iniciatives.iniciatives, qui });
 // «Què ha passat» només surt quan hi ha fets: una secció buida no respon cap pregunta.
 const ambCronologia = cronologia.length > 0;
 

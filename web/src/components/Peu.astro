@@ -1,6 +1,5 @@
 ---
 import { grups } from '../dades/navegacio.ts';
-import { consultaFonts } from '../dades/publicades.ts';
 
 // A l'escriptori (des de 62em, com BarraLateral.astro), la barra lateral ja té totes les seccions:
 // el peu només hi deixa «Sobre el web».
@@ -25,9 +24,6 @@ const ultim = grups.length - 1;
         ))
       }
     </div>
-    <p class="consulta">
-      {consultaFonts} <a href="/metodologia/#quan">Cada quant s'actualitza</a>
-    </p>
     <p>
       Projecte independent, sense vinculació amb cap administració ni cap partit. Totes les dades surten de
       fonts oficials. Inspirat en <a href="https://github.com/samuelcorsan/reforma-digital">Reforma Digital</a>.
@@ -111,15 +107,5 @@ const ultim = grups.length - 1;
 
   p a {
     color: inherit;
-  }
-
-  .consulta {
-    color: var(--ink-2);
-  }
-
-  .consulta + p {
-    margin-top: 0.75rem;
-    padding-top: 0;
-    box-shadow: none;
   }
 </style>

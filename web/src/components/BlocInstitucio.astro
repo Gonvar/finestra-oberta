@@ -4,7 +4,7 @@
 // d'enllaç i s'estén per sobre de la targeta, en lloc d'embolicar-ho tot amb un <a>.
 // La línia que arriba a la peça la dibuixa el <li>, i la targeta n'és un fill: així la línia es pot
 // dibuixar abans que la targeta aparegui, i no es mou quan la targeta s'aixeca en passar-hi per sobre.
-import { nomCurt, quanFont, type Peca } from '../dades/portada.ts';
+import { quanFont, type Peca } from '../dades/portada.ts';
 
 type Props = { peca: Peca };
 const { peca } = Astro.props;
@@ -36,7 +36,7 @@ const { peca } = Astro.props;
     }
     <p class="que">{peca.que}</p>
     <p class="font-dada">
-      Font: <a href={peca.font.url}>{nomCurt(peca.font.nom)}</a>, {quanFont(peca.font)}.
+      Font: <a href={peca.font.url}>{peca.font.nom}</a>, {quanFont(peca.font)}.
     </p>
   </div>
 </li>

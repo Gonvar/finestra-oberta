@@ -41,11 +41,12 @@ npm run format       # Prettier
 
 ## Canviar la interfície
 
-La web és a `web/`: un lloc estàtic fet amb [Astro](https://astro.build) que es publica a Cloudflare Workers.
+La web és a `web/`: un lloc estàtic fet amb [Astro](https://astro.build) que es publica a Cloudflare Workers. Necessita una còpia de les dades publicades a `../dades`: `dev`, `test`, `build` i `preview` la baixen si no hi és, i s'aturen si no està sencera. `npm run dades` la torna a baixar, de l'última versió publicada.
 
 ```sh
 cd web
 npm install
+npm run dades        # baixa o actualitza les dades publicades a ../dades
 npm run dev          # servidor local amb recàrrega
 npm test             # les proves de la web
 npm run build        # la compilació que fa la CI

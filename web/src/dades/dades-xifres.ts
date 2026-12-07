@@ -1,9 +1,11 @@
 // Una xifra de cada pàgina amb dades, per a la pàgina /dades/. Totes surten dels fitxers de dades/
 // i porten la font i la data, com a la portada: una xifra sense totes dues no es publica.
-// Els trens no hi són: l'històric es llegeix al navegador, i la pàgina /dades/ ho fa igual.
+// Els trens no hi són: l'històric es llegeix al navegador, i la pàgina /dades/ ho fa igual. La de les
+// subvencions l'afegeix GraellaDades.astro des de subvencions.ts, perquè concessions.json pot no ser-hi.
 import agenda from '../../../dades/agenda.json' with { type: 'json' };
 import ajuts from '../../../dades/ajuts.json' with { type: 'json' };
 import oposicions from '../../../dades/oposicions.json' with { type: 'json' };
+import { acordsGovern, totalAcords } from './acords.ts';
 import { activitat, lleis } from './activitat.ts';
 import { dilluns, interval, ordena, recompteSetmana, setmanaDe } from './agenda.ts';
 import { alts } from './carrecs.ts';
@@ -28,11 +30,13 @@ export type Xifra = {
 export const ordre = [
   '/govern/',
   '/govern/carrecs/',
+  '/govern/acords/',
   '/parlament/',
   '/parlament/lleis/',
   '/municipis/',
   '/pressupost/',
   '/contractes/',
+  '/subvencions/',
   '/ajuts/',
   '/feina-publica/',
   '/transport/',
@@ -71,6 +75,14 @@ export const xifres: Record<string, Xifra> = {
     que: 'consellers i conselleres, un per departament',
     color: 'gov',
     fonts: [{ nom: govern.font, url: govern.url, tipus: 'dades', dia: govern.data_dades }],
+  },
+  '/govern/acords/': {
+    valor: nombre(totalAcords(acordsGovern.sessions)),
+    que: `acords del Govern en ${nombre(acordsGovern.sessions.length)} sessions d’aquesta legislatura`,
+    color: 'gov',
+    fonts: [
+      { nom: acordsGovern.font, url: acordsGovern.url, tipus: 'dades', dia: acordsGovern.data_dades },
+    ],
   },
   '/parlament/': {
     valor: nombre(parlament.escons),

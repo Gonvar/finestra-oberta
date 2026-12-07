@@ -8,8 +8,12 @@ import {
   ambArticle,
   avui,
   de,
+  desDe,
+  diaDe,
+  finsA,
   HISTORIC,
   horaDe,
+  LINIES_FGC_CURTES,
   momentDe,
   nomDia,
   nomDiaCurt,
@@ -22,6 +26,7 @@ import {
   type Dia,
   type LiniaFgc,
   type LiniaRodalies,
+  type AvisRodalies,
   type Resum,
 } from '../dades/transport.ts';
 
@@ -111,7 +116,7 @@ export default function Transport({
           {quan}
         </h2>
         <p className="secundari subtitol">
-          Els trens que circulaven en aquell moment i els avisos del metro.
+          Els trens que circulaven en aquell moment i els avisos de Rodalies i del metro.
         </p>
         <ul className="operadors" ref={apareix} data-apareix>
           <li>
@@ -174,6 +179,13 @@ export default function Transport({
           {rod.sense_retard_publicat > 0 &&
             ` ${majuscula(deTrens(rod.sense_retard_publicat))} més, Renfe no en publicava el retard.`}
         </p>
+        <h3 className="titol-bloc">Avisos de Renfe</h3>
+        <AvisosRodalies avisos={ara.avisos_rodalies.avisos} distintius={colors.rodalies} />
+        <p className="font-dada">
+          Font: <a href="https://data.renfe.com/dataset/incidencias-avisos">avisos de Renfe</a>,
+          actualitzades {momentDe(ara.avisos_rodalies.dades_de)}. Els avisos que només diuen una
+          estació, sense la línia, no hi són.
+        </p>
         <h3 className="titol-bloc">Trens amb 5 minuts o més de retard, per línia</h3>
         <Periode {...selector} />
         <Linies
@@ -224,7 +236,12 @@ export default function Transport({
             linia,
             part: l.fora_d_hora,
             total: l.trens,
-            nota: l.sense_dada ? `${xifra(l.sense_dada)} sense dada` : '',
+            nota: [
+              LINIES_FGC_CURTES.includes(linia) && 'no hi surten tots els trens',
+              l.sense_dada && `${xifra(l.sense_dada)} sense dada`,
+            ]
+              .filter(Boolean)
+              .join(' · '),
           }))}
         />
         <Columnes
@@ -453,6 +470,55 @@ function AvisosMetro({ avisos }: { avisos: AvisMetro[] }) {
               ))}
             </ul>
           </details>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Els avisos de Rodalies, un per avís i en l'ordre de Renfe. No van per línia com els del metro,
+ * perquè n'hi ha que afecten totes les línies i sortirien repetits a cadascuna.
+ */
+function AvisosRodalies({
+  avisos,
+  distintius,
+}: {
+  avisos: AvisRodalies[];
+  distintius: Distintius;
+}) {
+  if (avisos.length === 0)
+    return <p className="que-llarg">Renfe no publicava cap avís per a Rodalies.</p>;
+  return (
+    <ul className="avisos-rodalies">
+      {avisos.map((a) => (
+        <li key={a.id}>
+          <p className="linies-avis">
+            <span className="visualment-amagat">
+              {a.linies.length === 1 ? 'Línia ' : 'Línies '}
+            </span>
+            {a.linies.map((l) => {
+              const color = distintius[l];
+              return (
+                <span
+                  key={l}
+                  className={color ? 'codi-linia amb-color' : 'codi-linia'}
+                  style={color && { background: color.fons, color: color.text }}
+                >
+                  {l}
+                </span>
+              );
+            })}
+          </p>
+          {a.inici && (
+            <p className="secundari">
+              {desDe(diaDe(a.inici))}
+              {a.fi && ` ${finsA(diaDe(a.fi))}`}
+            </p>
+          )}
+          {a.textos.map((t) => (
+            <p key={t}>{t}</p>
+          ))}
         </li>
       ))}
     </ul>
