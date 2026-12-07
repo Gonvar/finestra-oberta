@@ -26,7 +26,7 @@ El servidor de les dades publicades és a `https://finestraoberta.cat/mcp`, al m
 
 ## Com es publica la web
 
-La web de `web/` és estàtica: Cloudflare Workers serveix els fitxers que genera Astro. L'únic codi que s'executa a Cloudflare és el del Worker ([web/src/worker.ts](web/src/worker.ts)): el servidor MCP de `/mcp`, la bústia de `/suggeriments`, i el cron que cada 10 minuts llança la foto del transport amb una crida a l'API de GitHub. La resta de peticions no hi passen.
+La web de `web/` és estàtica: Cloudflare Workers serveix els fitxers que genera Astro. L'únic codi que s'executa a Cloudflare és el del Worker ([web/src/worker.ts](web/src/worker.ts)): el servidor MCP de `/mcp`, la bústia de `/suggeriments`, i el cron que cada mitja hora llança la foto del transport amb una crida a l'API de GitHub. La resta de peticions no hi passen.
 
 - Workers Builds, connectat a aquest repositori, publica [finestraoberta.cat](https://finestraoberta.cat) cada vegada que canvia la branca `main` i cada vegada que el workflow de dades publica dades noves. El workflow ho fa amb un deploy hook, que només pot llançar una compilació de `main`. El repositori no té cap ordre per publicar a mà, però la persona que administra el compte de Cloudflare encara ho podria fer amb `wrangler deploy`.
 - `main` està protegida i els canvis hi arriben per pull requests que han passat la CI. Els administradors del repositori es poden saltar aquesta protecció.

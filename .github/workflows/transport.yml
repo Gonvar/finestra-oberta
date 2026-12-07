@@ -1,6 +1,6 @@
 name: Històric del transport públic
 
-# Cada 10 minuts fa una foto de com van els trens de Rodalies i d'FGC i dels avisos de Rodalies i de
+# Cada mitja hora fa una foto de com van els trens de Rodalies i d'FGC i dels avisos de Rodalies i de
 # TMB, i la publica a historic.finestraoberta.cat (un bucket R2 de Cloudflare, de lectura pública) amb
 # la còpia comprimida de cada resposta. La primera foto del dia també baixa el GTFS de Renfe i en desa
 # l'horari de Rodalies del dia, amb la còpia del GTFS. La foto, l'horari, el resum del dia, el resum
@@ -8,7 +8,7 @@ name: Històric del transport públic
 # còpies, les fotos i els horaris es guarden per sempre. Vegeu docs/transport.md.
 # Si una font falla o la foto no surt de les còpies, la tasca falla, s'obre una issue (avisa.yml) i el que hi
 # ha publicat es queda com estava. L'excepció és FGC quan no respon: la foto es fa sense FGC i ho diu.
-# El llança el cron del Worker de la web (web/wrangler.jsonc) cada 10 minuts, del minut 7 al 57 de cada hora: el
+# El llança el cron del Worker de la web (web/wrangler.jsonc) als minuts 7 i 37 de cada hora: el
 # `schedule` de GitHub no s'ha disparat mai en aquest repositori. Si el cron no el pot llançar (per
 # exemple, perquè el token ha caducat), GitHub no ho sap: l'error només queda als registres del Worker.
 on:

@@ -14,7 +14,7 @@ type Env = EnvSuggeriments & {
 
 /** Cada cron de wrangler.jsonc i el workflow que llança. */
 export const WORKFLOWS: Record<string, string> = {
-  '7,17,27,37,47,57 * * * *': 'transport.yml',
+  '7,37 * * * *': 'transport.yml',
   '0 5 * * *': 'dades.yml',
 };
 
