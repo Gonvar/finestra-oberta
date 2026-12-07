@@ -1,0 +1,994 @@
+{
+  "id" : "8squ-bk4r",
+  "name" : "Liquidació del pressupost (econòmic i per programes)",
+  "assetType" : "dataset",
+  "attribution" : "Consorci Administració Oberta de Catalunya (AOC)",
+  "attributionLink" : "https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
+  "averageRating" : 0,
+  "category" : "Sector Públic",
+  "createdAt" : 1575891104,
+  "description" : "Aquest conjunt de dades inclou els estats demostratius de l’execució dels ingressos i despeses del Pressupost de l’Ajuntament, així com el càlcul del resultat pressupostari i el romanent de tresoreria.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 1842,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "SEE_TERMS_OF_USE",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 1573388,
+  "provenance" : "official",
+  "publicationAppendEnabled" : true,
+  "publicationDate" : 1575893400,
+  "publicationGroup" : 1052408,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1796527661,
+  "rowsUpdatedBy" : "a4b5-gx6v",
+  "tableId" : 1052408,
+  "totalTimesRated" : 0,
+  "viewCount" : 6657,
+  "viewLastModified" : 1796525452,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1584347231,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 581725,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1584347231,
+    "targetAudience" : "public",
+    "workflowId" : 182,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1584347231,
+      "failureCount" : 0,
+      "startedAt" : 1584347231,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a4b5-gx6v",
+      "displayName" : "Dades Obertes Catalunya"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 13175191,
+    "name" : "ANY_EXERCICI",
+    "dataTypeName" : "text",
+    "description" : "Fa referència a l'any sobre el qual es mostren les dades",
+    "fieldName" : "any_exercici",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8267023,
+    "cachedContents" : {
+      "non_null" : "4664429",
+      "largest" : "2025",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2012",
+        "count" : "878281"
+      }, {
+        "item" : "2011",
+        "count" : "367792"
+      }, {
+        "item" : "2010",
+        "count" : "271824"
+      }, {
+        "item" : "2024",
+        "count" : "251422"
+      }, {
+        "item" : "2023",
+        "count" : "251097"
+      }, {
+        "item" : "2022",
+        "count" : "250957"
+      }, {
+        "item" : "2021",
+        "count" : "249518"
+      }, {
+        "item" : "2020",
+        "count" : "246898"
+      }, {
+        "item" : "2019",
+        "count" : "243965"
+      }, {
+        "item" : "2018",
+        "count" : "243536"
+      }, {
+        "item" : "2017",
+        "count" : "241432"
+      }, {
+        "item" : "2025",
+        "count" : "241320"
+      }, {
+        "item" : "2016",
+        "count" : "239558"
+      }, {
+        "item" : "2015",
+        "count" : "238113"
+      }, {
+        "item" : "2014",
+        "count" : "230964"
+      }, {
+        "item" : "2013",
+        "count" : "217421"
+      }, {
+        "item" : "2009",
+        "count" : "223"
+      }, {
+        "item" : "2008",
+        "count" : "108"
+      } ],
+      "smallest" : "2008",
+      "count" : "4664429",
+      "cardinality" : "4664429"
+    },
+    "format" : { }
+  }, {
+    "id" : 13175180,
+    "name" : "TIPUS_PARTIDA",
+    "dataTypeName" : "text",
+    "description" : "Descriu si les dades corresponen a ingressos o a despeses",
+    "fieldName" : "tipus_partida",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8267012,
+    "cachedContents" : {
+      "non_null" : "4664429",
+      "largest" : "I",
+      "null" : "0",
+      "top" : [ {
+        "item" : "D",
+        "count" : "3037898"
+      }, {
+        "item" : "I",
+        "count" : "1626531"
+      } ],
+      "smallest" : "D",
+      "count" : "4664429",
+      "cardinality" : "4664429"
+    },
+    "format" : { }
+  }, {
+    "id" : 13175181,
+    "name" : "TIPUS_CLASSIF",
+    "dataTypeName" : "text",
+    "description" : "Tipus de classificació: E=Econòmica; F=Per programes",
+    "fieldName" : "tipus_classif",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8267013,
+    "cachedContents" : {
+      "non_null" : "4664429",
+      "largest" : "F",
+      "null" : "0",
+      "top" : [ {
+        "item" : "E",
+        "count" : "3820828"
+      }, {
+        "item" : "F",
+        "count" : "843601"
+      } ],
+      "smallest" : "E",
+      "count" : "4664429",
+      "cardinality" : "4664429"
+    },
+    "format" : { }
+  }, {
+    "id" : 13175192,
+    "name" : "CODI_PANTALLA",
+    "dataTypeName" : "text",
+    "description" : "Correspon al codi de l'estructura pressupostaria descrit per la normativa vigent",
+    "fieldName" : "codi_pantalla",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8267024,
+    "cachedContents" : {
+      "non_null" : "4664429",
+      "largest" : "944",
+      "null" : "0",
+      "top" : [ {
+        "item" : "3",
+        "count" : "54514"
+      }, {
+        "item" : "4",
+        "count" : "54128"
+      }, {
+        "item" : "1",
+        "count" : "52323"
+      }, {
+        "item" : "2",
+        "count" : "50547"
+      }, {
+        "item" : "13",
+        "count" : "42945"
+      }, {
+        "item" : "9",
+        "count" : "38399"
+      }, {
+        "item" : "46",
+        "count" : "36721"
+      }, {
+        "item" : "130",
+        "count" : "36657"
+      }, {
+        "item" : "31",
+        "count" : "36512"
+      }, {
+        "item" : "16",
+        "count" : "36484"
+      }, {
+        "item" : "91",
+        "count" : "34535"
+      }, {
+        "item" : "45",
+        "count" : "34301"
+      }, {
+        "item" : "33",
+        "count" : "33876"
+      }, {
+        "item" : "23",
+        "count" : "32876"
+      }, {
+        "item" : "32",
+        "count" : "30692"
+      }, {
+        "item" : "34",
+        "count" : "28086"
+      }, {
+        "item" : "231",
+        "count" : "27550"
+      }, {
+        "item" : "160",
+        "count" : "26558"
+      }, {
+        "item" : "7",
+        "count" : "25800"
+      }, {
+        "item" : "162",
+        "count" : "25216"
+      } ],
+      "smallest" : "0",
+      "count" : "4664429",
+      "cardinality" : "4664429"
+    },
+    "format" : { }
+  }, {
+    "id" : 13175183,
+    "name" : "NIVELL",
+    "dataTypeName" : "number",
+    "description" : "Correspon al nivell d'estructura pressupostaria segons la classificació.  Econòmica: capítol (1), article (2), concepte (3) i subconcepte (4).  Per programes: àrea de despesa (1), política de despesa (2), grup de programes (3), programes (4).",
+    "fieldName" : "nivell",
+    "position" : 5,
+    "renderTypeName" : "number",
+    "tableColumnId" : 8267015,
+    "cachedContents" : {
+      "non_null" : "4664429",
+      "largest" : "4",
+      "null" : "0",
+      "top" : [ {
+        "item" : "3",
+        "count" : "2209841"
+      }, {
+        "item" : "4",
+        "count" : "1059644"
+      }, {
+        "item" : "2",
+        "count" : "1037393"
+      }, {
+        "item" : "1",
+        "count" : "357551"
+      } ],
+      "smallest" : "1",
+      "count" : "4664429",
+      "cardinality" : "4664429"
+    },
+    "format" : { }
+  }, {
+    "id" : 13175184,
+    "name" : "DESCRIPCIO",
+    "dataTypeName" : "text",
+    "description" : "Correspon al nom de l'aplicació pressupostaria",
+    "fieldName" : "descripcio",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8267016,
+    "cachedContents" : {
+      "non_null" : "4664429",
+      "largest" : "Vigilància del compliment de l'escolaritat obli",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Retribucions bàsiques",
+        "count" : "51862"
+      }, {
+        "item" : "D'entitats locals",
+        "count" : "44569"
+      }, {
+        "item" : "Edificis i altres construccions",
+        "count" : "43045"
+      }, {
+        "item" : "De comunitats autònomes",
+        "count" : "42304"
+      }, {
+        "item" : "Deute públic",
+        "count" : "39348"
+      }, {
+        "item" : "Transferències corrents",
+        "count" : "37916"
+      }, {
+        "item" : "Maquinària, instal·lacions tècniques i utillatge",
+        "count" : "36698"
+      }, {
+        "item" : "De diputacions, consells o cabildos",
+        "count" : "34319"
+      }, {
+        "item" : "De l'administració general de les CA",
+        "count" : "33143"
+      }, {
+        "item" : "Romanent de tresoreria",
+        "count" : "31287"
+      }, {
+        "item" : "Impost sobre activitats econòmiques",
+        "count" : "31119"
+      }, {
+        "item" : "Òrgans de govern",
+        "count" : "30130"
+      }, {
+        "item" : "A entitats locals",
+        "count" : "28263"
+      }, {
+        "item" : "Equips per a processos d'informació",
+        "count" : "27807"
+      }, {
+        "item" : "Dels membres dels òrgans de govern",
+        "count" : "27674"
+      }, {
+        "item" : "Transferències de capital",
+        "count" : "25800"
+      }, {
+        "item" : "Mobiliari",
+        "count" : "24414"
+      }, {
+        "item" : "A famílies i institucions sense ànim de lucre",
+        "count" : "21094"
+      }, {
+        "item" : "Del personal no directiu",
+        "count" : "20969"
+      }, {
+        "item" : "De l'Administració de l'Estat",
+        "count" : "20849"
+      } ],
+      "smallest" : "A ajuntaments",
+      "count" : "4664429",
+      "cardinality" : "4664429"
+    },
+    "format" : { }
+  }, {
+    "id" : 13175185,
+    "name" : "IMPORT_REC_PAG",
+    "dataTypeName" : "number",
+    "description" : "Correspon a l'import de la recaptació neta o els pagaments líquids",
+    "fieldName" : "import_rec_pag",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 8267017,
+    "cachedContents" : {
+      "non_null" : "4332642",
+      "largest" : "1777887512.55",
+      "null" : "331787",
+      "top" : [ {
+        "item" : "0.00",
+        "count" : "1103315"
+      }, {
+        "item" : "1000.00",
+        "count" : "2796"
+      }, {
+        "item" : "3000.00",
+        "count" : "2557"
+      }, {
+        "item" : "100.00",
+        "count" : "2248"
+      }, {
+        "item" : "5000.00",
+        "count" : "2231"
+      }, {
+        "item" : "300.00",
+        "count" : "2135"
+      }, {
+        "item" : "500.00",
+        "count" : "1988"
+      }, {
+        "item" : "2000.00",
+        "count" : "1930"
+      }, {
+        "item" : "600.00",
+        "count" : "1849"
+      }, {
+        "item" : "1500.00",
+        "count" : "1815"
+      }, {
+        "item" : "6000.00",
+        "count" : "1690"
+      }, {
+        "item" : "10000.00",
+        "count" : "1589"
+      }, {
+        "item" : "200.00",
+        "count" : "1331"
+      }, {
+        "item" : "150.00",
+        "count" : "1263"
+      }, {
+        "item" : "4000.00",
+        "count" : "1261"
+      }, {
+        "item" : "1200.00",
+        "count" : "1244"
+      }, {
+        "item" : "400.00",
+        "count" : "1177"
+      }, {
+        "item" : "15000.00",
+        "count" : "1138"
+      }, {
+        "item" : "20000.00",
+        "count" : "1021"
+      }, {
+        "item" : "900.00",
+        "count" : "1012"
+      } ],
+      "smallest" : "-29417712.50",
+      "count" : "4664429",
+      "cardinality" : "4664429"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "noCommas" : "true",
+      "precision" : "2",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 13175186,
+    "name" : "IMPORT_DRET_OBLIG",
+    "dataTypeName" : "number",
+    "description" : "Correspon a l'import dels drets reconeguts nets o de les obligacions reconegudes netes",
+    "fieldName" : "import_dret_oblig",
+    "position" : 8,
+    "renderTypeName" : "number",
+    "tableColumnId" : 8267018,
+    "cachedContents" : {
+      "non_null" : "4333579",
+      "largest" : "1839849465.31",
+      "null" : "330850",
+      "top" : [ {
+        "item" : "0.00",
+        "count" : "1000554"
+      }, {
+        "item" : "1000.00",
+        "count" : "2903"
+      }, {
+        "item" : "3000.00",
+        "count" : "2832"
+      }, {
+        "item" : "5000.00",
+        "count" : "2430"
+      }, {
+        "item" : "100.00",
+        "count" : "2114"
+      }, {
+        "item" : "2000.00",
+        "count" : "2024"
+      }, {
+        "item" : "300.00",
+        "count" : "2004"
+      }, {
+        "item" : "1500.00",
+        "count" : "1988"
+      }, {
+        "item" : "500.00",
+        "count" : "1952"
+      }, {
+        "item" : "6000.00",
+        "count" : "1935"
+      }, {
+        "item" : "600.00",
+        "count" : "1908"
+      }, {
+        "item" : "10000.00",
+        "count" : "1737"
+      }, {
+        "item" : "4000.00",
+        "count" : "1334"
+      }, {
+        "item" : "200.00",
+        "count" : "1307"
+      }, {
+        "item" : "15000.00",
+        "count" : "1257"
+      }, {
+        "item" : "150.00",
+        "count" : "1237"
+      }, {
+        "item" : "1200.00",
+        "count" : "1227"
+      }, {
+        "item" : "400.00",
+        "count" : "1222"
+      }, {
+        "item" : "30000.00",
+        "count" : "1141"
+      }, {
+        "item" : "20000.00",
+        "count" : "1073"
+      } ],
+      "smallest" : "-26113840.40",
+      "count" : "4664429",
+      "cardinality" : "4664429"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "noCommas" : "true",
+      "precision" : "2",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 13175187,
+    "name" : "IMPORT_PREV_CRED",
+    "dataTypeName" : "number",
+    "description" : "Correspon a l'import de la previsió definitiva o dels crèdits definitius",
+    "fieldName" : "import_prev_cred",
+    "position" : 9,
+    "renderTypeName" : "number",
+    "tableColumnId" : 8267019,
+    "cachedContents" : {
+      "non_null" : "4335531",
+      "largest" : "1809452312.74",
+      "null" : "328898",
+      "top" : [ {
+        "item" : "0.00",
+        "count" : "687461"
+      }, {
+        "item" : "1000.00",
+        "count" : "68880"
+      }, {
+        "item" : "500.00",
+        "count" : "49246"
+      }, {
+        "item" : "2000.00",
+        "count" : "46268"
+      }, {
+        "item" : "100.00",
+        "count" : "42122"
+      }, {
+        "item" : "3000.00",
+        "count" : "41415"
+      }, {
+        "item" : "5000.00",
+        "count" : "36429"
+      }, {
+        "item" : "1500.00",
+        "count" : "32606"
+      }, {
+        "item" : "10000.00",
+        "count" : "29290"
+      }, {
+        "item" : "4000.00",
+        "count" : "27035"
+      }, {
+        "item" : "6000.00",
+        "count" : "25722"
+      }, {
+        "item" : "2500.00",
+        "count" : "22064"
+      }, {
+        "item" : "200.00",
+        "count" : "21611"
+      }, {
+        "item" : "300.00",
+        "count" : "21272"
+      }, {
+        "item" : "15000.00",
+        "count" : "21063"
+      }, {
+        "item" : "20000.00",
+        "count" : "18557"
+      }, {
+        "item" : "8000.00",
+        "count" : "16840"
+      }, {
+        "item" : "600.00",
+        "count" : "16724"
+      }, {
+        "item" : "12000.00",
+        "count" : "15826"
+      }, {
+        "item" : "7000.00",
+        "count" : "15715"
+      } ],
+      "smallest" : "-25666928.76",
+      "count" : "4664429",
+      "cardinality" : "4664429"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "noCommas" : "true",
+      "precision" : "2",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 13175188,
+    "name" : "IMP_EXE_TANC",
+    "dataTypeName" : "number",
+    "description" : "Correspon a l'import de la recaptació neta o els pagaments líquids d'exercicis tancats",
+    "fieldName" : "imp_exe_tanc",
+    "position" : 10,
+    "renderTypeName" : "number",
+    "tableColumnId" : 8267020,
+    "cachedContents" : {
+      "non_null" : "40",
+      "largest" : "0.00",
+      "null" : "4664389",
+      "top" : [ {
+        "item" : "0.00",
+        "count" : "40"
+      } ],
+      "smallest" : "0.00",
+      "count" : "4664429",
+      "cardinality" : "4664429"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "noCommas" : "true",
+      "precision" : "2",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 13175182,
+    "name" : "ID_ESTRUCTURA",
+    "dataTypeName" : "text",
+    "description" : "Correspon a l'identificador de l'estructura pressupostària aplicable a un exercici concret",
+    "fieldName" : "id_estructura",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8267014,
+    "cachedContents" : {
+      "non_null" : "4664429",
+      "largest" : "8",
+      "null" : "0",
+      "top" : [ {
+        "item" : "8",
+        "count" : "2220224"
+      }, {
+        "item" : "3",
+        "count" : "878281"
+      }, {
+        "item" : "2",
+        "count" : "367792"
+      }, {
+        "item" : "1",
+        "count" : "272155"
+      }, {
+        "item" : "7",
+        "count" : "239465"
+      }, {
+        "item" : "6",
+        "count" : "238177"
+      }, {
+        "item" : "5",
+        "count" : "230903"
+      }, {
+        "item" : "4",
+        "count" : "217432"
+      } ],
+      "smallest" : "1",
+      "count" : "4664429",
+      "cardinality" : "4664429"
+    },
+    "format" : { }
+  }, {
+    "id" : 13175189,
+    "name" : "ESTRUCTURA",
+    "dataTypeName" : "number",
+    "description" : "Correspon al codi intern de l'estructura pressupostària utilitzat per l'aplicatiu que recull les dades",
+    "fieldName" : "estructura",
+    "position" : 12,
+    "renderTypeName" : "number",
+    "tableColumnId" : 8267021,
+    "cachedContents" : {
+      "non_null" : "4664429",
+      "largest" : "920301",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1",
+        "count" : "65343"
+      }, {
+        "item" : "3",
+        "count" : "54514"
+      }, {
+        "item" : "4",
+        "count" : "54128"
+      }, {
+        "item" : "2",
+        "count" : "50547"
+      }, {
+        "item" : "13",
+        "count" : "42945"
+      }, {
+        "item" : "9",
+        "count" : "38399"
+      }, {
+        "item" : "46",
+        "count" : "36721"
+      }, {
+        "item" : "1300",
+        "count" : "36657"
+      }, {
+        "item" : "31",
+        "count" : "36512"
+      }, {
+        "item" : "16",
+        "count" : "36484"
+      }, {
+        "item" : "91",
+        "count" : "34535"
+      }, {
+        "item" : "45",
+        "count" : "34301"
+      }, {
+        "item" : "33",
+        "count" : "33876"
+      }, {
+        "item" : "23",
+        "count" : "32876"
+      }, {
+        "item" : "32",
+        "count" : "30692"
+      }, {
+        "item" : "34",
+        "count" : "28086"
+      }, {
+        "item" : "2301",
+        "count" : "27550"
+      }, {
+        "item" : "1600",
+        "count" : "26558"
+      }, {
+        "item" : "7",
+        "count" : "25800"
+      }, {
+        "item" : "1602",
+        "count" : "25216"
+      } ],
+      "smallest" : "0",
+      "count" : "4664429",
+      "cardinality" : "4664429"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "noCommas" : "true",
+      "precision" : "2",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 13175193,
+    "name" : "CODI_ENS",
+    "dataTypeName" : "text",
+    "description" : "Correspon al codi INE10 de l'ens al que fa referència",
+    "fieldName" : "codi_ens",
+    "position" : 13,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8267025,
+    "cachedContents" : {
+      "non_null" : "4664429",
+      "largest" : "9836900000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "801930008",
+        "count" : "8149"
+      }, {
+        "item" : "818780001",
+        "count" : "7515"
+      }, {
+        "item" : "820550006",
+        "count" : "7206"
+      }, {
+        "item" : "810170005",
+        "count" : "7129"
+      }, {
+        "item" : "8004330008",
+        "count" : "7117"
+      }, {
+        "item" : "801550006",
+        "count" : "6965"
+      }, {
+        "item" : "4314820002",
+        "count" : "6825"
+      }, {
+        "item" : "809610007",
+        "count" : "6688"
+      }, {
+        "item" : "824570005",
+        "count" : "6667"
+      }, {
+        "item" : "8000840003",
+        "count" : "6666"
+      }, {
+        "item" : "816350006",
+        "count" : "6666"
+      }, {
+        "item" : "4315540003",
+        "count" : "6456"
+      }, {
+        "item" : "820090004",
+        "count" : "6449"
+      }, {
+        "item" : "4312330008",
+        "count" : "6438"
+      }, {
+        "item" : "812130008",
+        "count" : "6424"
+      }, {
+        "item" : "825200000",
+        "count" : "6419"
+      }, {
+        "item" : "822120002",
+        "count" : "6402"
+      }, {
+        "item" : "1709500000",
+        "count" : "6393"
+      }, {
+        "item" : "2512070005",
+        "count" : "6388"
+      }, {
+        "item" : "2520380001",
+        "count" : "6382"
+      } ],
+      "smallest" : "1700100000",
+      "count" : "4664429",
+      "cardinality" : "4664429"
+    },
+    "format" : { }
+  }, {
+    "id" : 13175190,
+    "name" : "NOM_COMPLERT",
+    "dataTypeName" : "text",
+    "description" : "Correspon al nom complert de l'ens al que fa referència",
+    "fieldName" : "nom_complert",
+    "position" : 14,
+    "renderTypeName" : "text",
+    "tableColumnId" : 8267022,
+    "cachedContents" : {
+      "non_null" : "4664429",
+      "largest" : "Turisme de les Valls d'Àneu",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Ajuntament de Barcelona",
+        "count" : "8149"
+      }, {
+        "item" : "Ajuntament de Sabadell",
+        "count" : "7515"
+      }, {
+        "item" : "Ajuntament de Sant Cugat del Vallès",
+        "count" : "7206"
+      }, {
+        "item" : "Ajuntament de l'Hospitalet de Llobregat",
+        "count" : "7129"
+      }, {
+        "item" : "Diputació de Tarragona",
+        "count" : "7117"
+      }, {
+        "item" : "Ajuntament de Badalona",
+        "count" : "6965"
+      }, {
+        "item" : "Ajuntament de Tarragona",
+        "count" : "6825"
+      }, {
+        "item" : "Ajuntament de Granollers",
+        "count" : "6688"
+      }, {
+        "item" : "Ajuntament de Santa Coloma de Gramenet",
+        "count" : "6667"
+      }, {
+        "item" : "Diputació de Barcelona",
+        "count" : "6666"
+      }, {
+        "item" : "Ajuntament de Pineda de Mar",
+        "count" : "6666"
+      }, {
+        "item" : "Ajuntament de Tortosa",
+        "count" : "6456"
+      }, {
+        "item" : "Ajuntament de Sant Boi de Llobregat",
+        "count" : "6449"
+      }, {
+        "item" : "Ajuntament de Reus",
+        "count" : "6438"
+      }, {
+        "item" : "Ajuntament de Mataró",
+        "count" : "6424"
+      }, {
+        "item" : "Ajuntament de Barberà del Vallès",
+        "count" : "6419"
+      }, {
+        "item" : "Ajuntament de Sant Just Desvern",
+        "count" : "6402"
+      }, {
+        "item" : "Ajuntament de Lloret de Mar",
+        "count" : "6393"
+      }, {
+        "item" : "Ajuntament de Lleida",
+        "count" : "6388"
+      }, {
+        "item" : "Ajuntament de la Seu d'Urgell",
+        "count" : "6382"
+      } ],
+      "smallest" : "Agència d'Ecologia Urbana de Barcelona",
+      "count" : "4664429",
+      "cardinality" : "4664429"
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "See Terms of Use"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Freqüència d'actualització" : {
+        "Freqüència d'actualització" : "Setmanal"
+      },
+      "Idioma" : {
+        "Idioma" : "Català",
+        "Dataset name (EN)" : "Budget settlement (economic and by programs)",
+        "Nombre del conjunto de datos (ES)" : "Liquidación del presupuesto (económico y por programas)"
+      },
+      "Informació de gènere o sexe" : {
+        "Informació de gènere o sexe" : "No aplicable"
+      },
+      "Actors" : {
+        "Departament" : "Presidència",
+        "Organisme o institució" : "Consorci AOC",
+        "Tipus actor" : "Administració local"
+      },
+      "Àmbit geogràfic" : {
+        "Àmbit geogràfic" : "Catalunya"
+      }
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "a4b5-gx6v",
+    "displayName" : "Dades Obertes Catalunya",
+    "profileImageUrlLarge" : "/api/users/a4b5-gx6v/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/a4b5-gx6v/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/a4b5-gx6v/profile_images/TINY",
+    "screenName" : "Dades Obertes Catalunya",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "a4b5-gx6v",
+    "displayName" : "Dades Obertes Catalunya",
+    "profileImageUrlLarge" : "/api/users/a4b5-gx6v/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/a4b5-gx6v/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/a4b5-gx6v/profile_images/TINY",
+    "screenName" : "Dades Obertes Catalunya",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "tags" : [ "administració pública", "execució", "pressupost", "consorci aoc", "ods16_pau justícies i institucions sòlides" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

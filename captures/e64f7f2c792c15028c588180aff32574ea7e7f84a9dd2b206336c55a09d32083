@@ -1,0 +1,702 @@
+{
+  "id" : "hqna-p2bx",
+  "name" : "Subvencions a les formacions polítiques",
+  "assetType" : "dataset",
+  "attribution" : "Subdirecció General de Processos Electorals i Democràcia Directa",
+  "attributionLink" : "https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
+  "averageRating" : 0,
+  "category" : "Sector Públic",
+  "createdAt" : 1561973227,
+  "description" : "Imports rebuts per les formacions polítiques catalanes en concepte de subvencions per a les despeses ocasionades amb motiu de les eleccions al Parlament de Catalunya i al Consell General d’Aran, així com per al funcionament de les formacions polítiques amb representació al Parlament.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 1541,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "SEE_TERMS_OF_USE",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 3041856,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1752133339,
+  "publicationGroup" : 941164,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1752146519,
+  "rowsUpdatedBy" : "a4b5-gx6v",
+  "tableId" : 2042685,
+  "totalTimesRated" : 0,
+  "viewCount" : 6056,
+  "viewLastModified" : 1758535496,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1562675672,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 1511967,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1562675672,
+    "targetAudience" : "public",
+    "workflowId" : 182,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1562675672,
+      "failureCount" : 0,
+      "startedAt" : 1562675672,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a4b5-gx6v",
+      "displayName" : "Dades Obertes Catalunya"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 26842520,
+    "name" : "Índex",
+    "dataTypeName" : "text",
+    "description" : "Índex autonumèric",
+    "fieldName" : "index",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 14533423,
+    "cachedContents" : {
+      "non_null" : "128",
+      "largest" : "99",
+      "null" : "0",
+      "top" : [ {
+        "item" : "118",
+        "count" : "1"
+      }, {
+        "item" : "123",
+        "count" : "1"
+      }, {
+        "item" : "8",
+        "count" : "1"
+      }, {
+        "item" : "75",
+        "count" : "1"
+      }, {
+        "item" : "96",
+        "count" : "1"
+      }, {
+        "item" : "13",
+        "count" : "1"
+      }, {
+        "item" : "121",
+        "count" : "1"
+      }, {
+        "item" : "113",
+        "count" : "1"
+      }, {
+        "item" : "93",
+        "count" : "1"
+      }, {
+        "item" : "94",
+        "count" : "1"
+      }, {
+        "item" : "95",
+        "count" : "1"
+      }, {
+        "item" : "34",
+        "count" : "1"
+      }, {
+        "item" : "115",
+        "count" : "1"
+      }, {
+        "item" : "104",
+        "count" : "1"
+      }, {
+        "item" : "18",
+        "count" : "1"
+      }, {
+        "item" : "32",
+        "count" : "1"
+      }, {
+        "item" : "2",
+        "count" : "1"
+      }, {
+        "item" : "76",
+        "count" : "1"
+      }, {
+        "item" : "74",
+        "count" : "1"
+      }, {
+        "item" : "71",
+        "count" : "1"
+      } ],
+      "smallest" : "1",
+      "count" : "128",
+      "cardinality" : "128"
+    },
+    "format" : { }
+  }, {
+    "id" : 26842521,
+    "name" : "Any",
+    "dataTypeName" : "text",
+    "description" : "Any en què s’ha atorgat la subvenció",
+    "fieldName" : "any",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 7376046,
+    "cachedContents" : {
+      "non_null" : "128",
+      "largest" : "2025",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2024",
+        "count" : "24"
+      }, {
+        "item" : "1999",
+        "count" : "10"
+      }, {
+        "item" : "2015",
+        "count" : "9"
+      }, {
+        "item" : "2021",
+        "count" : "8"
+      }, {
+        "item" : "2025",
+        "count" : "8"
+      }, {
+        "item" : "1995",
+        "count" : "8"
+      }, {
+        "item" : "2003",
+        "count" : "8"
+      }, {
+        "item" : "2010",
+        "count" : "7"
+      }, {
+        "item" : "2017",
+        "count" : "7"
+      }, {
+        "item" : "2012",
+        "count" : "7"
+      }, {
+        "item" : "1988",
+        "count" : "6"
+      }, {
+        "item" : "2006",
+        "count" : "6"
+      }, {
+        "item" : "1992",
+        "count" : "5"
+      }, {
+        "item" : "1984",
+        "count" : "5"
+      }, {
+        "item" : "2007",
+        "count" : "3"
+      }, {
+        "item" : "2011",
+        "count" : "3"
+      }, {
+        "item" : "2019",
+        "count" : "2"
+      }, {
+        "item" : "2023",
+        "count" : "2"
+      } ],
+      "smallest" : "1984",
+      "count" : "128",
+      "cardinality" : "18"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 26842522,
+    "name" : "Tipus",
+    "dataTypeName" : "text",
+    "description" : "Tipus de subvenció: Electoral i Funcionament.   Les electorals són les que  subvencionen les despeses ocasionades als partits polítics, federacions, coalicions o agrupacions d'electors amb motiu de les eleccions. Les de funcionament són les que subvencionen les despeses de funcionament als partits polítics, les federacions, les coalicions i les agrupacions d’electors amb representació al Parlament de Catalunya. ",
+    "fieldName" : "tipus",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15664081,
+    "cachedContents" : {
+      "non_null" : "128",
+      "largest" : "Funcionament",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Electoral",
+        "count" : "104"
+      }, {
+        "item" : "Funcionament",
+        "count" : "24"
+      } ],
+      "smallest" : "Electoral",
+      "count" : "128",
+      "cardinality" : "2"
+    },
+    "format" : { }
+  }, {
+    "id" : 26842523,
+    "name" : "Àmbit",
+    "dataTypeName" : "text",
+    "description" : "En el cas de les subvencions electorals, tipus de procés electoral (Parlament de Catalunya i Consell General d’Aran); en el cas de les subvencions de funcionament, legislatura en què s’atorguen.",
+    "fieldName" : "proc_s_electoral",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 7302029,
+    "cachedContents" : {
+      "non_null" : "128",
+      "largest" : "XV Legislatura",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Parlament de Catalunya",
+        "count" : "81"
+      }, {
+        "item" : "Consell General Aran",
+        "count" : "23"
+      }, {
+        "item" : "XV Legislatura",
+        "count" : "16"
+      }, {
+        "item" : "XIII-XIV Legislatura",
+        "count" : "8"
+      } ],
+      "smallest" : "Consell General Aran",
+      "count" : "128",
+      "cardinality" : "4"
+    },
+    "format" : { }
+  }, {
+    "id" : 26842524,
+    "name" : "Formació política",
+    "dataTypeName" : "text",
+    "description" : "Nom de la formació política que rep la subvenció",
+    "fieldName" : "formaci_pol_tica",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 7302028,
+    "cachedContents" : {
+      "non_null" : "128",
+      "largest" : "Vox",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Esquerra Republicana de Catalunya",
+        "count" : "13"
+      }, {
+        "item" : "Partit dels Socialistes de Catalunya",
+        "count" : "12"
+      }, {
+        "item" : "Partit Popular",
+        "count" : "11"
+      }, {
+        "item" : "Convergència i Unió",
+        "count" : "9"
+      }, {
+        "item" : "Convergència Democràtica Aranesa – Partit Nacionalista Aranès",
+        "count" : "8"
+      }, {
+        "item" : "Ciutadans - Partido de la Ciudadanía",
+        "count" : "7"
+      }, {
+        "item" : "Unitat d’Aran – Partit dels Socialistes de Catalunya – Candidatura de Progrés",
+        "count" : "6"
+      }, {
+        "item" : "Vox",
+        "count" : "5"
+      }, {
+        "item" : "Partit Renovador Arties-Garòs",
+        "count" : "5"
+      }, {
+        "item" : "Partit dels Socialistes de Catalunya - Ciutadans pel Canvi",
+        "count" : "4"
+      }, {
+        "item" : "Iniciativa per Catalunya / Verds - Esquerra Unida i Alternativa",
+        "count" : "4"
+      }, {
+        "item" : "Partit Popular / Partido Popular",
+        "count" : "3"
+      }, {
+        "item" : "Comuns Sumar",
+        "count" : "3"
+      }, {
+        "item" : "Aliança Catalana",
+        "count" : "3"
+      }, {
+        "item" : "Candidatura d'Unitat Popular - Defensem la Terra",
+        "count" : "3"
+      }, {
+        "item" : "Junts per Catalunya",
+        "count" : "3"
+      }, {
+        "item" : "Junts + Carles Puigdemont per Catalunya-Junts+",
+        "count" : "3"
+      }, {
+        "item" : "Iniciativa per Catalunya / Verds",
+        "count" : "2"
+      }, {
+        "item" : "Iniciativa per Catalunya",
+        "count" : "2"
+      }, {
+        "item" : "En Comú Podem - Podem en Comú",
+        "count" : "2"
+      } ],
+      "smallest" : "Aliança Catalana",
+      "count" : "128",
+      "cardinality" : "37"
+    },
+    "format" : { }
+  }, {
+    "id" : 26842525,
+    "name" : "Subvenció total",
+    "dataTypeName" : "number",
+    "description" : "Import total de la subvenció (en euros)",
+    "fieldName" : "subvenci_total",
+    "position" : 6,
+    "renderTypeName" : "number",
+    "tableColumnId" : 7302026,
+    "cachedContents" : {
+      "non_null" : "128",
+      "largest" : "3276249.28",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0",
+        "count" : "4"
+      }, {
+        "item" : "204984.09",
+        "count" : "1"
+      }, {
+        "item" : "100927.06",
+        "count" : "1"
+      }, {
+        "item" : "1480400.67",
+        "count" : "1"
+      }, {
+        "item" : "104909.14",
+        "count" : "1"
+      }, {
+        "item" : "1275511.59",
+        "count" : "1"
+      }, {
+        "item" : "1106853.93",
+        "count" : "1"
+      }, {
+        "item" : "714075.98",
+        "count" : "1"
+      }, {
+        "item" : "1636783.86",
+        "count" : "1"
+      }, {
+        "item" : "413211.13",
+        "count" : "1"
+      }, {
+        "item" : "1135408.16",
+        "count" : "1"
+      }, {
+        "item" : "3877.61",
+        "count" : "1"
+      }, {
+        "item" : "1429989.76",
+        "count" : "1"
+      }, {
+        "item" : "109.09",
+        "count" : "1"
+      }, {
+        "item" : "3389.74",
+        "count" : "1"
+      }, {
+        "item" : "1364147.82",
+        "count" : "1"
+      }, {
+        "item" : "1521441.09",
+        "count" : "1"
+      }, {
+        "item" : "1739389.32",
+        "count" : "1"
+      }, {
+        "item" : "1799268.13",
+        "count" : "1"
+      }, {
+        "item" : "1123645.4",
+        "count" : "1"
+      } ],
+      "smallest" : "0",
+      "count" : "128",
+      "cardinality" : "125"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "decimalSeparator" : ",",
+      "currencyStyle" : "EUR",
+      "noCommas" : "false",
+      "precision" : "2",
+      "groupSeparator" : ".",
+      "align" : "right"
+    }
+  }, {
+    "id" : 26842526,
+    "name" : "Per despeses ordinàries",
+    "dataTypeName" : "number",
+    "description" : "Import total (en euros) de la subvenció electoral destinat a despeses ordinàries.  Les cel·les buides per aquest concepte es deuen a la falta d'informació. Només aplica al tipus de subvenció Electoral. ",
+    "fieldName" : "per_despeses_ordin_ries",
+    "position" : 7,
+    "renderTypeName" : "number",
+    "tableColumnId" : 7302025,
+    "cachedContents" : {
+      "non_null" : "93",
+      "largest" : "2162024.8",
+      "null" : "35",
+      "top" : [ {
+        "item" : "0",
+        "count" : "4"
+      }, {
+        "item" : "453297.7",
+        "count" : "1"
+      }, {
+        "item" : "130877.49",
+        "count" : "1"
+      }, {
+        "item" : "1427800.42",
+        "count" : "1"
+      }, {
+        "item" : "2561.2",
+        "count" : "1"
+      }, {
+        "item" : "305.88",
+        "count" : "1"
+      }, {
+        "item" : "863279.99",
+        "count" : "1"
+      }, {
+        "item" : "193198.83",
+        "count" : "1"
+      }, {
+        "item" : "371054.76",
+        "count" : "1"
+      }, {
+        "item" : "104909.14",
+        "count" : "1"
+      }, {
+        "item" : "1004.43",
+        "count" : "1"
+      }, {
+        "item" : "1877.28",
+        "count" : "1"
+      }, {
+        "item" : "2776.86",
+        "count" : "1"
+      }, {
+        "item" : "128773.4",
+        "count" : "1"
+      }, {
+        "item" : "146310.62",
+        "count" : "1"
+      }, {
+        "item" : "435165.31",
+        "count" : "1"
+      }, {
+        "item" : "849752.47",
+        "count" : "1"
+      }, {
+        "item" : "109.09",
+        "count" : "1"
+      }, {
+        "item" : "479393.88",
+        "count" : "1"
+      }, {
+        "item" : "257356.84",
+        "count" : "1"
+      } ],
+      "smallest" : "0",
+      "count" : "128",
+      "cardinality" : "90"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "precision" : "2",
+      "groupSeparator" : ".",
+      "align" : "right"
+    }
+  }, {
+    "id" : 26842527,
+    "name" : "Per trameses electorals",
+    "dataTypeName" : "number",
+    "description" : "Import total (en euros)  de la subvenció electoral destinat a despeses originades per la tramesa a electors de sobres i paperetes electorals, o de publicitat electoral. Les cel·les buides per aquest concepte es deuen a la falta d'informació. Només aplica al tipus de subvenció Electoral.",
+    "fieldName" : "per_mailing",
+    "position" : 8,
+    "renderTypeName" : "number",
+    "tableColumnId" : 7302024,
+    "cachedContents" : {
+      "non_null" : "93",
+      "largest" : "1125354.8",
+      "null" : "35",
+      "top" : [ {
+        "item" : "0",
+        "count" : "24"
+      }, {
+        "item" : "1010928.82",
+        "count" : "3"
+      }, {
+        "item" : "581668.05",
+        "count" : "3"
+      }, {
+        "item" : "671688.62",
+        "count" : "3"
+      }, {
+        "item" : "606644.94",
+        "count" : "2"
+      }, {
+        "item" : "902332.29",
+        "count" : "2"
+      }, {
+        "item" : "899094.2",
+        "count" : "1"
+      }, {
+        "item" : "795378.07",
+        "count" : "1"
+      }, {
+        "item" : "491437.16",
+        "count" : "1"
+      }, {
+        "item" : "373183.39",
+        "count" : "1"
+      }, {
+        "item" : "870282.72",
+        "count" : "1"
+      }, {
+        "item" : "646.09",
+        "count" : "1"
+      }, {
+        "item" : "1434.74",
+        "count" : "1"
+      }, {
+        "item" : "401980.75",
+        "count" : "1"
+      }, {
+        "item" : "810308.64",
+        "count" : "1"
+      }, {
+        "item" : "463390.61",
+        "count" : "1"
+      }, {
+        "item" : "998415.41",
+        "count" : "1"
+      }, {
+        "item" : "798570.04",
+        "count" : "1"
+      }, {
+        "item" : "1602.41",
+        "count" : "1"
+      }, {
+        "item" : "693993.25",
+        "count" : "1"
+      } ],
+      "smallest" : "0",
+      "count" : "128",
+      "cardinality" : "62"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "precision" : "2",
+      "groupSeparator" : ".",
+      "align" : "right"
+    }
+  }, {
+    "id" : 26842528,
+    "name" : "Reduccions",
+    "dataTypeName" : "number",
+    "description" : "Reduccions de l’import per pagament de despeses fora del compte electoral i/o pagaments fora de termini, a proposta de la Sindicatura de Comptes. Les cel·les buides per aquest concepte es deuen a la falta d'informació; aquestes reduccions s’han començat a aplicar a partir de 2024. Només aplica al tipus de subvenció Electoral.",
+    "fieldName" : "reduccions",
+    "position" : 9,
+    "renderTypeName" : "number",
+    "tableColumnId" : 16270636,
+    "cachedContents" : {
+      "non_null" : "4",
+      "largest" : "-660.74",
+      "null" : "124",
+      "top" : [ {
+        "item" : "-50267.29",
+        "count" : "1"
+      }, {
+        "item" : "-2319.8",
+        "count" : "1"
+      }, {
+        "item" : "-1476.55",
+        "count" : "1"
+      }, {
+        "item" : "-660.74",
+        "count" : "1"
+      } ],
+      "smallest" : "-50267.29",
+      "count" : "128",
+      "cardinality" : "4"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "precision" : "2",
+      "groupSeparator" : ".",
+      "align" : "right"
+    }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "See Terms of Use"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Freqüència d'actualització" : {
+        "Freqüència d'actualització" : "Variable"
+      },
+      "Idioma" : {
+        "Idioma" : "Català",
+        "Dataset name (EN)" : "Public grants received by political parties",
+        "Nombre del conjunto de datos (ES)" : "Subvenciones a las formaciones políticas "
+      },
+      "Informació de gènere o sexe" : {
+        "Informació de gènere o sexe" : "No aplicable"
+      },
+      "Dades d'Alt Valor" : {
+        "Categoria" : "No són dades d’alt valor"
+      },
+      "Actors" : {
+        "Departament" : "Justícia i Qualitat Democràtica",
+        "Tipus actor" : "Generalitat de Catalunya"
+      },
+      "Àmbit geogràfic" : {
+        "Informació geogràfica" : "Codi d'element",
+        "Àmbit geogràfic" : "Catalunya"
+      }
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "a4b5-gx6v",
+    "displayName" : "Dades Obertes Catalunya",
+    "profileImageUrlLarge" : "/api/users/a4b5-gx6v/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/a4b5-gx6v/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/a4b5-gx6v/profile_images/TINY",
+    "screenName" : "Dades Obertes Catalunya",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "a4b5-gx6v",
+    "displayName" : "Dades Obertes Catalunya",
+    "profileImageUrlLarge" : "/api/users/a4b5-gx6v/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/a4b5-gx6v/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/a4b5-gx6v/profile_images/TINY",
+    "screenName" : "Dades Obertes Catalunya",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "tags" : [ "subvencions", "partits polítics", "eleccions", "procés electoral", "despeses electorals", "parlament", "grups parlamentaris", "formacions polítiques", "ods16_pau justícies i institucions sòlides" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

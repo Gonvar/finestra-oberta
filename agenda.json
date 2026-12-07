@@ -2,7 +2,7 @@
   "govern": {
     "font": "Dades obertes de Catalunya: Actes del Govern (Direcció General de Comunicació)",
     "url": "https://analisi.transparenciacatalunya.cat/d/wf87-e34n",
-    "data_dades": "2026-12-06",
+    "data_dades": "2026-12-07",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "autoritats": [
@@ -5577,13 +5577,46 @@
         "municipi": "Parlavà",
         "autoritat": "Consellers",
         "departament": "Territori, Habitatge i Transició Ecològica"
+      },
+      {
+        "id": "1026533",
+        "data": "2026-12-06",
+        "hora": "09:00",
+        "titol": "El conseller Ordeig assisteix a l'Esmorzar de Pagès de la 80a Fira de la Puríssima de Sant Boi de Llobregat",
+        "descripcio": "El conseller d'Agricultura, Ramaderia, Pesca i Alimentació, Òscar Ordeig i Molist, assistirà a l'Esmorzar de Pagès que iniciarà la 80a Fira de la Puríssima de Sant Boi de Llobregat.",
+        "adreca": "Masia Can Julià (c. Bonaventura Calopa, 24-28)",
+        "municipi": "Sant Boi de Llobregat",
+        "autoritat": "Consellers",
+        "departament": "Agricultura, Ramaderia, Pesca i Alimentació"
+      },
+      {
+        "id": "1027773",
+        "data": "2026-12-06",
+        "hora": "10:30",
+        "titol": "La consellera Hernández fa un viatge institucional a Nova York",
+        "descripcio": "La consellera de Cultura, Sònia Hernández Almodóvar, visitarà el Metropolitan Museum of Art en el marc d'un viatge institucional a Nova York.",
+        "adreca": "Metropolitan Museum of Art (1000 5th Ave)",
+        "municipi": "Nova York",
+        "autoritat": "Consellers",
+        "departament": "Cultura"
+      },
+      {
+        "id": "1029272",
+        "data": "2026-12-06",
+        "hora": "12:00",
+        "titol": "Acte institucional del Dia de la Constitució",
+        "descripcio": "El president de la Generalitat, Salvador Illa, assistirà a l'acte institucional del Dia de la Constitució. L'acompanyarà la delegada del Govern a Madrid, Núria Marín.",
+        "adreca": "Congrés dels Diputats",
+        "municipi": "Madrid",
+        "autoritat": "President",
+        "departament": "President"
       }
     ]
   },
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-06",
+    "data_consulta": "2026-12-07",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [
