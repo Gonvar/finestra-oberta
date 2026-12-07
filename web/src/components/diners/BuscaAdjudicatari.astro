@@ -1,0 +1,211 @@
+---
+// La cerca de qui ha rebut contractes, pel nom. La llista sencera no cap a la pàgina: el navegador
+// la baixa de /contractes/adjudicataris.json la primera vegada que algú hi escriu. Sense script,
+// queda l'enllaç al fitxer complet.
+type Props = { complet: string };
+const { complet } = Astro.props;
+---
+
+<div class="busca" data-busca-adjudicatari>
+  <label class="titol-bloc" for="busca-adjudicatari">Busca qui ha rebut contractes</label>
+  <p class="secundari" id="adjudicatari-ajuda">Una empresa, una fundació, una persona…</p>
+  <input
+    id="busca-adjudicatari"
+    type="search"
+    autocomplete="off"
+    spellcheck="false"
+    aria-describedby="adjudicatari-ajuda adjudicatari-estat"
+    aria-controls="adjudicatari-llista"
+  />
+  <p class="secundari estat" id="adjudicatari-estat" role="status"></p>
+  <ol class="llista" id="adjudicatari-llista" aria-label="Resultats, per ordre alfabètic del nom"></ol>
+  <button type="button" class="boto secundari-boto mes" hidden>Mostra'n més</button>
+  <noscript>
+    <p class="secundari">Sense JavaScript no es pot cercar. Tots els noms són al <a href={complet}>fitxer complet</a>.</p>
+  </noscript>
+</div>
+
+<script>
+  import { cerca, paraules, pla, type Compactes } from '../../dades/adjudicataris.ts';
+
+  // Prou per veure tots els contractes d'un nom concret sense fer una llista infinita.
+  const PER_PAGINA = 50;
+
+  const arrel = document.querySelector<HTMLElement>('[data-busca-adjudicatari]')!;
+  const camp = arrel.querySelector<HTMLInputElement>('input')!;
+  const estat = arrel.querySelector<HTMLElement>('.estat')!;
+  const llista = arrel.querySelector<HTMLOListElement>('.llista')!;
+  const mes = arrel.querySelector<HTMLButtonElement>('.mes')!;
+  const nombre = new Intl.NumberFormat('ca');
+  const euros = new Intl.NumberFormat('ca', {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 0,
+  });
+  const contractes = (n: number) => `${nombre.format(n)} ${n === 1 ? 'contracte' : 'contractes'}`;
+
+  let dades: Promise<{ c: Compactes; plans: string[] }> | undefined;
+  const carrega = () =>
+    (dades ??= fetch('/contractes/adjudicataris.json')
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json() as Promise<Compactes>;
+      })
+      .then((c) => ({ c, plans: c.noms.map((n) => (n === null ? '' : pla(n))) })));
+
+  let trobades: Compactes['files'] = [];
+  let mostrades = 0;
+  let c: Compactes;
+
+  function fila([nom, organisme, inscripcions, import_]: Compactes['files'][number]) {
+    const li = document.createElement('li');
+    const [nomOrganisme, ambit] = c.organismes[organisme]!;
+    const adjudicatari = c.noms[nom]!;
+    const p = (classe: string, text: string) => {
+      const el = document.createElement('p');
+      el.className = classe;
+      el.textContent = text;
+      return el;
+    };
+    li.append(
+      p('nom', adjudicatari === null ? 'Sense adjudicatari a la font' : adjudicatari),
+      p('organisme', nomOrganisme),
+      p('secundari', ambit),
+      p('xifres-adjudicatari', `${euros.format(import_)} · ${contractes(inscripcions)}`),
+    );
+    return li;
+  }
+
+  function mostra() {
+    const seguents = trobades.slice(mostrades, mostrades + PER_PAGINA);
+    llista.append(...seguents.map(fila));
+    mostrades += seguents.length;
+    mes.hidden = mostrades >= trobades.length;
+  }
+
+  let espera: number | undefined;
+  let torn = 0;
+  // En entrar al camp ja es comença a baixar la llista. Si falla, l'error es diu quan es cerca, i
+  // aquella cerca ho torna a provar.
+  camp.addEventListener('focus', () => void carrega().catch(() => {}), { once: true });
+  camp.addEventListener('input', () => {
+    // S'espera que s'acabi d'escriure perquè el lector de pantalla no llegeixi cada lletra.
+    clearTimeout(espera);
+    espera = window.setTimeout(async () => {
+      const aquest = ++torn;
+      const llistaParaules = paraules(camp.value);
+      llista.replaceChildren();
+      mes.hidden = true;
+      if (llistaParaules === null) {
+        estat.textContent = camp.value.trim() ? 'Escriu almenys 3 lletres.' : '';
+        return;
+      }
+      estat.textContent = 'Carregant els noms…';
+      let carregades: Awaited<ReturnType<typeof carrega>>;
+      try {
+        carregades = await carrega();
+      } catch {
+        dades = undefined;
+        estat.textContent = "Ara no es poden carregar els noms. Torna-ho a provar d'aquí a una estona.";
+        return;
+      }
+      if (aquest !== torn) return;
+      c = carregades.c;
+      trobades = cerca(c, carregades.plans, llistaParaules);
+      mostrades = 0;
+      estat.textContent =
+        trobades.length === 0
+          ? 'Cap resultat.'
+          : `${nombre.format(trobades.length)} ${trobades.length === 1 ? 'resultat' : 'resultats'}`;
+      mostra();
+    }, 250);
+  });
+  mes.addEventListener('click', mostra);
+</script>
+
+<style>
+  .busca {
+    display: grid;
+    margin-top: 2rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--r-l);
+    background: var(--surface);
+    box-shadow: var(--ombra-1);
+  }
+
+  .busca > .secundari:first-of-type {
+    margin-top: 0.125rem;
+  }
+
+  input {
+    width: 100%;
+    max-width: 32rem;
+    min-height: 48px;
+    margin-top: 0.75rem;
+    padding: 0.625rem 1rem;
+    border: 0;
+    border-radius: var(--r-s);
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1.5px var(--ink-3);
+    font: inherit;
+    color: var(--ink);
+  }
+
+  input:focus-visible {
+    outline: 2px solid var(--gov);
+    outline-offset: 2px;
+  }
+
+  .estat {
+    margin-top: 0.75rem;
+  }
+
+  .estat:empty {
+    display: none;
+  }
+
+  .llista {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+  }
+
+  .llista:empty {
+    display: none;
+  }
+
+  /* Les files les crea l'script: cal :global perquè els estils hi arribin. */
+  .llista > :global(li) {
+    padding: 0.875rem 0;
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .llista :global(.nom) {
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .llista :global(.organisme) {
+    margin-top: 0.125rem;
+    line-height: 1.35;
+  }
+
+  .llista :global(.xifres-adjudicatari) {
+    margin-top: 0.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mes {
+    justify-self: start;
+    margin-top: 1rem;
+  }
+
+  .mes[hidden] {
+    display: none;
+  }
+
+  noscript p {
+    margin-top: 0.75rem;
+  }
+</style>

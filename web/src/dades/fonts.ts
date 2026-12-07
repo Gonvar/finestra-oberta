@@ -1,6 +1,8 @@
 // Les fonts de cada pàgina, per a «D'on surten les dades». El nom, l'enllaç i la data surten dels JSON
 // que publica el workflow, i així la pàgina no pot dir una font o una data diferent de la que fa servir.
+import adjudicataris from '../../../dades/adjudicataris.json' with { type: 'json' };
 import agenda from '../../../dades/agenda.json' with { type: 'json' };
+import { acordsGovern } from './acords.ts';
 import { activitat } from './activitat.ts';
 import { contractes } from './contractes.ts';
 import { diputats } from './diputats.ts';
@@ -60,6 +62,18 @@ export const seccions: Seccio[] = [
         nom: transparencia.viatges.font,
         url: transparencia.viatges.url,
         data: { tipus: 'dades', dia: transparencia.viatges.data_dades },
+      },
+    ],
+  },
+  {
+    titol: 'Què ha aprovat el Govern',
+    ruta: '/govern/acords/',
+    fonts: [
+      {
+        que: 'Els acords de cada sessió del Govern, amb el títol, el departament i els documents',
+        nom: acordsGovern.font,
+        url: acordsGovern.url,
+        data: { tipus: 'dades', dia: acordsGovern.data_dades },
       },
     ],
   },
@@ -150,6 +164,12 @@ export const seccions: Seccio[] = [
         nom: contractes.font,
         url: contractes.url,
         data: { tipus: 'dades', dia: contractes.data_dades },
+      },
+      {
+        que: 'A qui ha adjudicat contractes cada organisme',
+        nom: adjudicataris.font,
+        url: adjudicataris.url,
+        data: { tipus: 'dades', dia: adjudicataris.data_dades },
       },
     ],
   },

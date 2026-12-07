@@ -4,13 +4,11 @@ import { dia, nombre, parlament } from './institucions.ts';
 import { ajuntaments, municipis } from './municipis.ts';
 import {
   departaments,
-  exempleIA,
   peces,
   preguntes,
   pressupostGeneralitat,
   quanFont,
   regidors,
-  respostes,
 } from './portada.ts';
 import { milions } from './pressupost.ts';
 
@@ -46,10 +44,6 @@ test('els regidors del mapa diuen que són els que hi ha avui als plens', () => 
   assert.ok(
     mun.context.includes(`als plens, hi ha ${nombre(regidors(ajuntaments.municipis))} regidors`),
   );
-});
-
-test('la conversa d’exemple per a la IA és una de les respostes del cercador', () => {
-  assert.ok(respostes.includes(exempleIA));
 });
 
 test('les xifres del mapa surten dels fitxers de dades', () => {

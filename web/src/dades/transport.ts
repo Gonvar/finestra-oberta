@@ -15,6 +15,18 @@ export type LiniaRodalies = {
 export type LiniaFgc = { trens: number; fora_d_hora: number; sense_dada: number };
 type AvisMetro = { id: number; linies: string[]; estacions: string[]; textos: string[] };
 type AvisBus = { id: number; linies: string[]; causa: string; tipus: string; text: string };
+/**
+ * Un avís de Rodalies tal com el dona Renfe: les línies, el període si en diu un i els textos, que
+ * solen ser el mateix en castellà i en català sense dir quin és quin. Els que només diuen l'estació no
+ * hi són (vegeu docs/transport.md).
+ */
+export type AvisRodalies = {
+  id: string;
+  inici?: string;
+  fi?: string;
+  linies: string[];
+  textos: string[];
+};
 
 export type Dia = {
   dia: string;
@@ -33,6 +45,7 @@ export type Resum = {
     rodalies: { dades_de: string; linies: Record<string, LiniaRodalies> };
     // Quan l'API d'FGC no respon, la foto es fa igual i ho diu.
     fgc: { dades_de: string; linies: Record<string, LiniaFgc> } | { no_ha_respost: string };
+    avisos_rodalies: { dades_de: string; avisos: AvisRodalies[] };
     tmb: { metro: AvisMetro[]; bus: AvisBus[] };
   };
   dies: Dia[];
@@ -117,6 +130,11 @@ export const diaDe = (iso: string) => dia.format(new Date(iso));
 
 /** «el 23 de novembre», però «l’1 de desembre» i «l’11 de desembre», com es pronuncien. */
 export const ambArticle = (dia: string) => (/^1?1 /.test(dia) ? `l’${dia}` : `el ${dia}`);
+
+/** «Des del 5 de desembre», però «Des de l’1 de desembre». */
+export const desDe = (dia: string) => (/^1?1 /.test(dia) ? `Des de l’${dia}` : `Des del ${dia}`);
+/** «fins al 14 de desembre», però «fins a l’1 de gener». */
+export const finsA = (dia: string) => (/^1?1 /.test(dia) ? `fins a l’${dia}` : `fins al ${dia}`);
 
 /** Per a la frase «el 23 de novembre a les 10.07». */
 export const momentDe = (iso: string) => `${ambArticle(diaDe(iso))} a les ${horaDe(iso)}`;
