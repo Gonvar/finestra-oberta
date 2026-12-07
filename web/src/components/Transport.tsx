@@ -1,5 +1,5 @@
 // La part de la pàgina del transport que surt de l'històric. Es llegeix al navegador perquè
-// s'actualitza cada mitja hora i la web només es compila un cop al dia.
+// s'actualitza cada 10 minuts i la web només es compila un cop al dia.
 // Cada operador té la seva secció: Rodalies i FGC no fan servir el mateix criteri i no s'han de
 // llegir com si es poguessin comparar.
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
