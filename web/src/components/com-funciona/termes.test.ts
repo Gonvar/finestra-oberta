@@ -33,6 +33,7 @@ test('els termes que expliquen les altres seccions del web són al glossari', ()
   const fora = [
     'acord-govern',
     'adjudicar',
+    'adjudicatari',
     'alt-carrec',
     'bases-reguladores',
     'borsa-de-treball',

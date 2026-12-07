@@ -31,6 +31,11 @@ export const termes: Terme[] = [
     definicio: 'Donar un contracte públic a una empresa: dir quina el farà i per quin preu.',
   },
   {
+    id: 'adjudicatari',
+    nom: 'Adjudicatari',
+    definicio: 'L’empresa o la persona a qui s’ha adjudicat un contracte públic.',
+  },
+  {
     id: 'alcalde',
     nom: 'Alcalde o alcaldessa',
     definicio:
