@@ -210,6 +210,3 @@ const transit: Enllac = {
 
 /** Preguntes amb la resposta real, obtinguda dels servidors, a docs/exemples.md. */
 export const respostes: Enllac[] = [osona, transit];
-
-/** La conversa d'exemple del bloc per a la IA. Les xifres de la resposta són a docs/exemples.md, no a la web. */
-export const exempleIA = transit;
