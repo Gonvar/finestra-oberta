@@ -71,7 +71,7 @@ export async function construirAjuts(fetchImpl: Fetch, avui: string) {
   );
   if (finals.length === LIMIT)
     throw new SourceError('Els finals de termini del RAISC no caben en una pàgina.');
-  const vigents: string[] = [];
+  const esperats = new Map<string, number>();
   // Una convocatòria sense final de termini, o amb un final que no és una data, no es pot dir que
   // sigui oberta, i es deixa fora. El JSON diu quantes n'hi ha i quins valors tenen.
   const noLlegibles: { valor: string | null; convocatories: number }[] = [];
@@ -83,8 +83,15 @@ export async function construirAjuts(fetchImpl: Fetch, avui: string) {
         valor: text,
         convocatories: numero(obligatori(fila, 'n'), 'El recompte'),
       });
-    else if (iso >= avui && text !== null) vigents.push(text);
+    else if (iso >= avui && text !== null) {
+      if (esperats.has(text))
+        throw new SourceError(
+          `El final de termini ${text} surt dues vegades al recompte del RAISC.`,
+        );
+      esperats.set(text, numero(obligatori(fila, 'n'), 'El recompte'));
+    }
   }
+  const vigents = [...esperats.keys()];
   // El RAISC sempre té convocatòries obertes: si no en surt cap, la font ha canviat la forma de
   // les dates, i publicar una llista buida diria que no se'n pot demanar cap.
   if (vigents.length === 0)
@@ -150,6 +157,24 @@ export async function construirAjuts(fetchImpl: Fetch, avui: string) {
       bases_reguladores: camp(fila, 'url_catala_bases_reg'),
     };
   });
+
+  // Si la font canvia entre el recompte i la lectura dels detalls, o arriba una resposta parcial,
+  // el nombre de files per data no quadra i es manté l'última versió bona.
+  const rebuts = new Map<string, number>();
+  for (const c of convocatories) rebuts.set(c.fi_font, (rebuts.get(c.fi_font) ?? 0) + 1);
+  for (const [data, esperat] of esperats) {
+    const rebut = rebuts.get(data) ?? 0;
+    if (rebut !== esperat)
+      throw new SourceError(
+        `El RAISC anunciava ${esperat} convocatòries per al ${data} i n’ha tornat ${rebut}.`,
+      );
+  }
+  for (const [data, rebut] of rebuts) {
+    if (!esperats.has(data))
+      throw new SourceError(
+        `El RAISC ha tornat ${rebut} convocatòries per al ${data}, que no era al recompte inicial.`,
+      );
+  }
 
   return {
     font: `Dades obertes de Catalunya: ${meta.name} (${meta.attribution})`,
