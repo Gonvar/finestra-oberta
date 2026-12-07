@@ -131,17 +131,46 @@ function statusOf(data: Data, cell: number) {
  * dimensió que a la taula sencera (`m`) té un sol valor és la mateixa per a totes: no entra al nom.
  */
 function series(m: Meta, data: Data) {
-  const time = data.role.time?.[0];
-  const labels = data.id.map((id) => {
-    const category = data.dimension[id]!.category;
-    return codes(category).map((c) => category.label[c]!);
+  // Un cub truncat o amb mides que no quadren desplaçaria les etiquetes i assignaria xifres a un
+  // altre període o territori sense cap avís.
+  if (
+    !Array.isArray(data.id) ||
+    !Array.isArray(data.size) ||
+    data.id.length === 0 ||
+    data.id.length !== data.size.length
+  )
+    throw new SourceError("La resposta de l'Idescat no té les dimensions esperades.");
+  let total = 1;
+  const labels = data.id.map((id, d) => {
+    const mida = data.size[d]!;
+    if (!Number.isInteger(mida) || mida < 0)
+      throw new SourceError(`La dimensió «${id}» té una mida inesperada: ${mida}.`);
+    const dim = data.dimension[id];
+    if (dim === undefined)
+      throw new SourceError(`La resposta de l'Idescat no descriu la dimensió «${id}».`);
+    const codis = codes(dim.category);
+    if (codis.length !== mida)
+      throw new SourceError(
+        `La dimensió «${id}» anuncia ${mida} valors i n'ha tornat ${codis.length}.`,
+      );
+    total *= mida;
+    return codis.map((c) => dim.category.label[c]!);
   });
+  if (!Array.isArray(data.value))
+    throw new SourceError("La resposta de l'Idescat no conté una llista de valors.");
+  if (data.value.length !== total)
+    throw new SourceError(
+      `La resposta de l'Idescat anuncia ${total} cel·les i n'ha tornat ${data.value.length}.`,
+    );
+
+  const time = data.role.time?.[0];
   // Cada dada amb la posició del seu període: l'índex és cronològic, les etiquetes («T2/2026») no s'ordenen com a text.
   const bySeries = new Map<
     string,
     { pos: number; dada: { periode: string | undefined; valor: number | null; estat?: string } }[]
   >();
-  data.value.forEach((valor, cell) => {
+  for (let cell = 0; cell < total; cell++) {
+    const valor = data.value[cell]!;
     let rest = cell;
     const name: string[] = [];
     let periode: string | undefined;
@@ -157,7 +186,7 @@ function series(m: Meta, data: Data) {
     const dades = bySeries.get(key) ?? [];
     dades.push({ pos, dada: { periode, valor, estat: statusOf(data, cell) } });
     bySeries.set(key, dades);
-  });
+  }
   return {
     taula: data.label,
     actualitzada: data.updated,
