@@ -1,0 +1,741 @@
+{
+  "id" : "62n8-i8x7",
+  "name" : "Relació del personal directiu de les entitats del sector públic i les seves retribucions anuals previstes",
+  "assetType" : "dataset",
+  "attribution" : "Secretaria d'Administració i Funció Pública",
+  "attributionLink" : "https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
+  "averageRating" : 0,
+  "category" : "Treball",
+  "createdAt" : 1689769255,
+  "description" : "Informació de les retribucions del personal directiu corresponent a les entitats del sector públic de l’Administració de la Generalitat, que estan participades majoritàriament per l’Administració i els consorcis i fundacions que hi estan adscrits a l’empara de la Llei 40/2015, d’1 d’octubre, de Règim Jurídic del Sector Públic.\n\nTambé inclou les entitats i autoritats independents: Consell de Treball, Econòmic i Social de Catalunya; Institut Català Internacional per la Pau; Autoritat Catalana de la Competència; Autoritat Catalana de Protecció de Dades; Consell de l'Audiovisual de Catalunya i Institut Català de Finances.\n\nEl personal directiu de les institucions vinculades al Parlament de Catalunya, les entitats del sector públic de les universitats públiques de Catalunya, els centres classificats com a CERCA i la Fundació Institució Catalana de Recerca i Estudis Avançats (ICREA) no s’inclouen en aquesta publicació, en aquests casos, la informació es troba a les seves corresponents pàgines web.\n\nLa informació publicada és la que faciliten les pròpies entitats i inclou els màxims responsables executius que tenen la consideració tant, d’alt càrrec, com de personal directiu.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 4121,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "SEE_TERMS_OF_USE",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 2877159,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1706198052,
+  "publicationGroup" : 1827875,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1795685042,
+  "rowsUpdatedBy" : "9rf2-9pth",
+  "tableId" : 1925426,
+  "totalTimesRated" : 0,
+  "viewCount" : 49687,
+  "viewLastModified" : 1795685042,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1689834919,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 1420324,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1689834919,
+    "targetAudience" : "public",
+    "workflowId" : 182,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1689834919,
+      "failureCount" : 0,
+      "startedAt" : 1689834919,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "3c3u-s965",
+      "displayName" : "SGOID"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 25630701,
+    "name" : "Codi Catàleg",
+    "dataTypeName" : "text",
+    "description" : "Número de codi del Catàleg d’ens",
+    "fieldName" : "codi_cat_leg",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15221158,
+    "cachedContents" : {
+      "non_null" : "257",
+      "largest" : "9984",
+      "null" : "0",
+      "top" : [ {
+        "item" : "5100",
+        "count" : "28"
+      }, {
+        "item" : "5200",
+        "count" : "27"
+      }, {
+        "item" : "6250",
+        "count" : "9"
+      }, {
+        "item" : "7575",
+        "count" : "6"
+      }, {
+        "item" : "7705",
+        "count" : "5"
+      }, {
+        "item" : "6390",
+        "count" : "5"
+      }, {
+        "item" : "6740",
+        "count" : "5"
+      }, {
+        "item" : "6760",
+        "count" : "3"
+      }, {
+        "item" : "6830",
+        "count" : "3"
+      }, {
+        "item" : "6290",
+        "count" : "3"
+      }, {
+        "item" : "6970",
+        "count" : "3"
+      }, {
+        "item" : "9133",
+        "count" : "2"
+      }, {
+        "item" : "6340",
+        "count" : "2"
+      }, {
+        "item" : "7530",
+        "count" : "2"
+      }, {
+        "item" : "8240",
+        "count" : "2"
+      }, {
+        "item" : "6209",
+        "count" : "2"
+      }, {
+        "item" : "7490",
+        "count" : "2"
+      }, {
+        "item" : "6540",
+        "count" : "2"
+      }, {
+        "item" : "7585",
+        "count" : "2"
+      }, {
+        "item" : "7215",
+        "count" : "2"
+      } ],
+      "smallest" : "5100",
+      "count" : "257",
+      "cardinality" : "257"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 25630702,
+    "name" : "Cognoms i nom",
+    "dataTypeName" : "text",
+    "description" : "Nom i cognoms de la persona directiva",
+    "fieldName" : "cognoms_i_nom",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15221157,
+    "cachedContents" : {
+      "non_null" : "257",
+      "largest" : "XIRGO I TEIXIDOR, XEVI",
+      "null" : "0",
+      "top" : [ {
+        "item" : "RUIZ NOVELLA, CARLES",
+        "count" : "6"
+      }, {
+        "item" : "CRAYWINCKEL MARTÍ, GEMMA",
+        "count" : "2"
+      }, {
+        "item" : "MORALES LOZANO, ANGELES",
+        "count" : "2"
+      }, {
+        "item" : "RUIZ AGUINAGA, CARMEN",
+        "count" : "2"
+      }, {
+        "item" : "ROMÀ MONFÀ, ROSA",
+        "count" : "2"
+      }, {
+        "item" : "GRAS SALICRÍ, SIGFRID",
+        "count" : "1"
+      }, {
+        "item" : "GENÉ I ALBESA, JOAN",
+        "count" : "1"
+      }, {
+        "item" : "MAGRE FERRAN, JAUME",
+        "count" : "1"
+      }, {
+        "item" : "SERRA VILLALBA, JOSE",
+        "count" : "1"
+      }, {
+        "item" : "ALVARÍN ÁLVAREZ, RAÚL",
+        "count" : "1"
+      }, {
+        "item" : "BORRÀS I SOLÉ, MERITXELL",
+        "count" : "1"
+      }, {
+        "item" : "CAMP CASANOVAS, ANNA",
+        "count" : "1"
+      }, {
+        "item" : "BORRÀS GÓMEZ, JOAQUIM",
+        "count" : "1"
+      }, {
+        "item" : "BRUFAU PLA, LAIA",
+        "count" : "1"
+      }, {
+        "item" : "TORT BARTOLET, JAUME",
+        "count" : "1"
+      }, {
+        "item" : "ARJONA MENDOZA, M.ANGELS",
+        "count" : "1"
+      }, {
+        "item" : "LÓPEZ LÓPEZ, MARÍA JESÚS",
+        "count" : "1"
+      }, {
+        "item" : "POMAR REYNÉS, JOSEP M.",
+        "count" : "1"
+      }, {
+        "item" : "CAMI MORELL, JORDI",
+        "count" : "1"
+      }, {
+        "item" : "BENAVENT I AREU, JAUME",
+        "count" : "1"
+      } ],
+      "smallest" : "ABIAN PERRUCA, JUAN LUIS",
+      "count" : "257",
+      "cardinality" : "257"
+    },
+    "format" : { }
+  }, {
+    "id" : 25630703,
+    "name" : "Denominació del lloc",
+    "dataTypeName" : "text",
+    "description" : "Nom del lloc que ocupa la persona directiva",
+    "fieldName" : "denominaci_del_lloc",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15221156,
+    "cachedContents" : {
+      "non_null" : "257",
+      "largest" : "Vicepresident/a",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Director/a",
+        "count" : "56"
+      }, {
+        "item" : "Gerent/a",
+        "count" : "40"
+      }, {
+        "item" : "Director/a general",
+        "count" : "25"
+      }, {
+        "item" : "President/a",
+        "count" : "13"
+      }, {
+        "item" : "Director/a gerent/a",
+        "count" : "11"
+      }, {
+        "item" : "Director/a General",
+        "count" : "4"
+      }, {
+        "item" : "Director/a executiu/va",
+        "count" : "4"
+      }, {
+        "item" : "Conseller/a delegat/ada",
+        "count" : "4"
+      }, {
+        "item" : "Administrador/a",
+        "count" : "3"
+      }, {
+        "item" : "Director/a Tècnic/a",
+        "count" : "2"
+      }, {
+        "item" : "Director/a artístic/a",
+        "count" : "2"
+      }, {
+        "item" : "Cap de l'Assessoria Jurídica",
+        "count" : "1"
+      }, {
+        "item" : "Director/a de Negoci i Màrqueting",
+        "count" : "1"
+      }, {
+        "item" : "Director/a d'Equipaments i Serveis Energètics",
+        "count" : "1"
+      }, {
+        "item" : "GAPiC Alt Pirineu-Aran",
+        "count" : "1"
+      }, {
+        "item" : "Director/a H.Universitari Arnau de Vilanova",
+        "count" : "1"
+      }, {
+        "item" : "Director/a Infraestrucrures Digitals i Tecnològiques",
+        "count" : "1"
+      }, {
+        "item" : "Gerent d'Atenció Primària i a la Comunitat (Catalunya Central)",
+        "count" : "1"
+      }, {
+        "item" : "Director/a de l'Oficina d'Estratègia Corporativa i del Consell de Govern",
+        "count" : "1"
+      }, {
+        "item" : "Vicepresident/a",
+        "count" : "1"
+      } ],
+      "smallest" : "Adjunt/a a Gerència",
+      "count" : "257",
+      "cardinality" : "257"
+    },
+    "format" : { }
+  }, {
+    "id" : 25630704,
+    "name" : "Entitat",
+    "dataTypeName" : "text",
+    "description" : "Nom de l’entitat on es troba el lloc de direcció",
+    "fieldName" : "entitat",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15221155,
+    "cachedContents" : {
+      "non_null" : "257",
+      "largest" : "Vallter, SA",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Servei Català de la Salut",
+        "count" : "28"
+      }, {
+        "item" : "Institut Català de la Salut (ICS)",
+        "count" : "27"
+      }, {
+        "item" : "Corporació Catalana de Mitjans Audiovisuals (CCMA)",
+        "count" : "9"
+      }, {
+        "item" : "Agència Catalana del Patrimoni Cultural",
+        "count" : "6"
+      }, {
+        "item" : "Institut Català del Sòl (INCASÒL)",
+        "count" : "5"
+      }, {
+        "item" : "Infraestructures de la Generalitat de Catalunya, SA",
+        "count" : "5"
+      }, {
+        "item" : "Consell de l'Audiovisual de Catalunya",
+        "count" : "5"
+      }, {
+        "item" : "Infraestructures Ferroviàries de Catalunya (IFERCAT)",
+        "count" : "3"
+      }, {
+        "item" : "Institut Català de les Empreses Culturals (ICEC)",
+        "count" : "3"
+      }, {
+        "item" : "Consorci Sanitari de Barcelona",
+        "count" : "3"
+      }, {
+        "item" : "Centre de Telecomunicacions i Tecnologies de la Informació de la Generalitat de Catalunya (CTTI)",
+        "count" : "3"
+      }, {
+        "item" : "Teatre Nacional de Catalunya, SA",
+        "count" : "2"
+      }, {
+        "item" : "Ferrocarrils de la Generalitat de Catalunya",
+        "count" : "2"
+      }, {
+        "item" : "Energies Renovables Públiques de Catalunya, SAU",
+        "count" : "2"
+      }, {
+        "item" : "Consell del Treball, Economic i Social de Catalunya",
+        "count" : "2"
+      }, {
+        "item" : "Agència de l'Habitatge de Catalunya",
+        "count" : "2"
+      }, {
+        "item" : "Institut Català de les Dones",
+        "count" : "2"
+      }, {
+        "item" : "Consorci Museu Nacional d'Art de Catalunya",
+        "count" : "2"
+      }, {
+        "item" : "Consorci Parc de Recerca Biomèdica de Barcelona",
+        "count" : "2"
+      }, {
+        "item" : "Agència Catalana de l'Aigua (ACA)",
+        "count" : "2"
+      } ],
+      "smallest" : "Actius de Muntanya, SA",
+      "count" : "257",
+      "cardinality" : "257"
+    },
+    "format" : { }
+  }, {
+    "id" : 25630705,
+    "name" : "Departament",
+    "dataTypeName" : "text",
+    "description" : "Nom del departament a què pertany l'entitat on es troba el lloc de direcció",
+    "fieldName" : "departament",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15221154,
+    "cachedContents" : {
+      "non_null" : "257",
+      "largest" : "Departament d'Unió Europea i Acció Exterior",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Departament de Salut",
+        "count" : "93"
+      }, {
+        "item" : "Departament de Territori, Habitatge i Transició Ecològica",
+        "count" : "55"
+      }, {
+        "item" : "Departament de la Presidència",
+        "count" : "27"
+      }, {
+        "item" : "Departament de Cultura",
+        "count" : "22"
+      }, {
+        "item" : "Departament d'Empresa i Treball",
+        "count" : "12"
+      }, {
+        "item" : "Departament d'Economia i Finances",
+        "count" : "8"
+      }, {
+        "item" : "Departament de Recerca i Universitats",
+        "count" : "6"
+      }, {
+        "item" : "Departament de Justícia I Qualitat Democràtica",
+        "count" : "5"
+      }, {
+        "item" : "Departament d'Educació i Formació Professional",
+        "count" : "5"
+      }, {
+        "item" : "Departament de Drets Socials i Inclusió",
+        "count" : "5"
+      }, {
+        "item" : "Departament d’Agricultura, Ramaderia, Pesca i Alimentació",
+        "count" : "5"
+      }, {
+        "item" : "Departament d'Esports",
+        "count" : "4"
+      }, {
+        "item" : "Departament d'Unió Europea i Acció Exterior",
+        "count" : "3"
+      }, {
+        "item" : "Departament d'Interior i Seguretat Pública",
+        "count" : "3"
+      }, {
+        "item" : "Departament de Política Lingüística",
+        "count" : "2"
+      }, {
+        "item" : "Departament d'Igualtat i Feminisme",
+        "count" : "2"
+      } ],
+      "smallest" : "Departament d’Agricultura, Ramaderia, Pesca i Alimentació",
+      "count" : "257",
+      "cardinality" : "257"
+    },
+    "format" : { }
+  }, {
+    "id" : 25630706,
+    "name" : "Retribució fixa anual prevista",
+    "dataTypeName" : "number",
+    "description" : "Import de la retribució anual de la persona directiva",
+    "fieldName" : "retribuci_fixa_anual_prevista",
+    "position" : 6,
+    "renderTypeName" : "number",
+    "tableColumnId" : 15221153,
+    "cachedContents" : {
+      "non_null" : "257",
+      "largest" : "130049.1",
+      "null" : "0",
+      "top" : [ {
+        "item" : "0",
+        "count" : "20"
+      }, {
+        "item" : "99345.92",
+        "count" : "19"
+      }, {
+        "item" : "97396.88",
+        "count" : "12"
+      }, {
+        "item" : "97943.72",
+        "count" : "11"
+      }, {
+        "item" : "98092.12",
+        "count" : "6"
+      }, {
+        "item" : "117627.72",
+        "count" : "5"
+      }, {
+        "item" : "102763.5",
+        "count" : "5"
+      }, {
+        "item" : "122317.72",
+        "count" : "5"
+      }, {
+        "item" : "112526.82",
+        "count" : "4"
+      }, {
+        "item" : "103645.82",
+        "count" : "4"
+      }, {
+        "item" : "126710.88",
+        "count" : "3"
+      }, {
+        "item" : "99345.94",
+        "count" : "3"
+      }, {
+        "item" : "94517.64",
+        "count" : "3"
+      }, {
+        "item" : "105166.04",
+        "count" : "3"
+      }, {
+        "item" : "130047.36",
+        "count" : "3"
+      }, {
+        "item" : "126257.74",
+        "count" : "2"
+      }, {
+        "item" : "98710.11",
+        "count" : "2"
+      }, {
+        "item" : "92114.48",
+        "count" : "2"
+      }, {
+        "item" : "80325.64",
+        "count" : "2"
+      }, {
+        "item" : "130049.1",
+        "count" : "2"
+      } ],
+      "smallest" : "0",
+      "count" : "257",
+      "cardinality" : "257"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "decimalSeparator" : ",",
+      "currencyStyle" : "EUR",
+      "precision" : "2",
+      "groupSeparator" : ".",
+      "align" : "right"
+    }
+  }, {
+    "id" : 25630707,
+    "name" : "Lloc del càrrec acumulat",
+    "dataTypeName" : "text",
+    "description" : "Lloc del càrrec acumulat",
+    "fieldName" : "lloc_del_c_rrec_acumulat",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 15221159,
+    "cachedContents" : {
+      "non_null" : "257",
+      "largest" : "N/A",
+      "null" : "0",
+      "top" : [ {
+        "item" : "N/A",
+        "count" : "237"
+      }, {
+        "item" : "Càrrec acumulat\n(Presidència FGC)",
+        "count" : "5"
+      }, {
+        "item" : "Càrrec acumulat\n(Director de governança d'entitats participades de l'Incasòl)",
+        "count" : "1"
+      }, {
+        "item" : "Càrrec acumulat (President/a CCMA)",
+        "count" : "1"
+      }, {
+        "item" : "Càrrec acumulat (Gerent/a territorial de l’ICS a Tarragona)",
+        "count" : "1"
+      }, {
+        "item" : "Càrrec acumulat (Dtor/a Gral. Polítiques de Muntanyal)",
+        "count" : "1"
+      }, {
+        "item" : "Càrrec Acumulat\n(Directora general CIMALSA)",
+        "count" : "1"
+      }, {
+        "item" : "Càrrec acumulat (Director General del Patrimoni Cultural)",
+        "count" : "1"
+      }, {
+        "item" : "Càrrec acumulat (secretari d'Empresa i Competitivitat)",
+        "count" : "1"
+      }, {
+        "item" : "Càrrec acumulat (Director General Consorci Centre de Ciència i Tecnologia Forestal de Catalunya)",
+        "count" : "1"
+      }, {
+        "item" : "Càrrec acumulat (Gerent/a Territorial de l’ICS a Lleida i l’Alt Pirineu i Aran)",
+        "count" : "1"
+      }, {
+        "item" : "Càrrec acumulat a Directora general entitat 6950 (CCS Parc Taulí)",
+        "count" : "1"
+      }, {
+        "item" : "Càrrec acumulat (Gerent/a Territorial de Girona de l'ICS)",
+        "count" : "1"
+      }, {
+        "item" : "Càrrec acumulat (Gerent IMHAB-Ajuntament Barcelona)",
+        "count" : "1"
+      }, {
+        "item" : "Càrrec acumulat (Directora general de Transports i Mobilitat)",
+        "count" : "1"
+      }, {
+        "item" : "Càrrec acumulat (Responsable Dept. Transferència de Tecnologia CIMNE)",
+        "count" : "1"
+      }, {
+        "item" : "Càrrec acumulat (Secretària General departament d'IFE)",
+        "count" : "1"
+      } ],
+      "smallest" : "Càrrec acumulat a Directora general entitat 6950 (CCS Parc Taulí)",
+      "count" : "257",
+      "cardinality" : "257"
+    },
+    "format" : { }
+  }, {
+    "id" : 25630708,
+    "name" : "Data d'actualització",
+    "dataTypeName" : "calendar_date",
+    "description" : "Data d'actualització de l'import de les retribucions",
+    "fieldName" : "data_d_actualitzaci_",
+    "position" : 8,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 15626002,
+    "cachedContents" : {
+      "non_null" : "257",
+      "largest" : "2026-09-10T00:00:00.000",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2026-03-13T00:00:00.000",
+        "count" : "35"
+      }, {
+        "item" : "2026-03-24T00:00:00.000",
+        "count" : "33"
+      }, {
+        "item" : "2026-03-20T00:00:00.000",
+        "count" : "20"
+      }, {
+        "item" : "2026-03-01T00:00:00.000",
+        "count" : "17"
+      }, {
+        "item" : "2026-03-03T00:00:00.000",
+        "count" : "16"
+      }, {
+        "item" : "2026-03-06T00:00:00.000",
+        "count" : "13"
+      }, {
+        "item" : "2026-04-01T00:00:00.000",
+        "count" : "12"
+      }, {
+        "item" : "2026-03-02T00:00:00.000",
+        "count" : "12"
+      }, {
+        "item" : "2026-03-12T00:00:00.000",
+        "count" : "10"
+      }, {
+        "item" : "2026-03-17T00:00:00.000",
+        "count" : "9"
+      }, {
+        "item" : "2026-03-19T00:00:00.000",
+        "count" : "8"
+      }, {
+        "item" : "2026-03-26T00:00:00.000",
+        "count" : "8"
+      }, {
+        "item" : "2026-03-04T00:00:00.000",
+        "count" : "7"
+      }, {
+        "item" : "2026-03-09T00:00:00.000",
+        "count" : "7"
+      }, {
+        "item" : "2026-02-27T00:00:00.000",
+        "count" : "6"
+      }, {
+        "item" : "2026-03-10T00:00:00.000",
+        "count" : "6"
+      }, {
+        "item" : "2026-03-16T00:00:00.000",
+        "count" : "5"
+      }, {
+        "item" : "2026-03-18T00:00:00.000",
+        "count" : "4"
+      }, {
+        "item" : "2026-04-20T00:00:00.000",
+        "count" : "4"
+      }, {
+        "item" : "2026-03-05T00:00:00.000",
+        "count" : "3"
+      } ],
+      "smallest" : "2025-11-26T00:00:00.000",
+      "count" : "257",
+      "cardinality" : "257"
+    },
+    "format" : {
+      "view" : "date_dmy"
+    }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "See Terms of Use"
+  },
+  "metadata" : {
+    "custom_fields" : {
+      "Freqüència d'actualització" : {
+        "Freqüència d'actualització" : "Anual"
+      },
+      "Idioma" : {
+        "Idioma" : "Català",
+        "Dataset name (EN)" : "List of management staff of public sector entities and their annual planned remunerations",
+        "Nombre del conjunto de datos (ES)" : "Relación del personal directivo de las entidades del sector público y sus retribuciones anuales previstas"
+      },
+      "Informació de gènere o sexe" : {
+        "Informació de gènere o sexe" : "No"
+      },
+      "Actors" : {
+        "Departament" : "Presidència",
+        "Tipus actor" : "Generalitat de Catalunya"
+      },
+      "Àmbit geogràfic" : {
+        "Informació geogràfica" : "Sense informació geogràfica",
+        "Àmbit geogràfic" : "Catalunya"
+      }
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "a4b5-gx6v",
+    "displayName" : "Dades Obertes Catalunya",
+    "profileImageUrlLarge" : "/api/users/a4b5-gx6v/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/a4b5-gx6v/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/a4b5-gx6v/profile_images/TINY",
+    "screenName" : "Dades Obertes Catalunya",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "a4b5-gx6v",
+    "displayName" : "Dades Obertes Catalunya",
+    "profileImageUrlLarge" : "/api/users/a4b5-gx6v/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/a4b5-gx6v/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/a4b5-gx6v/profile_images/TINY",
+    "screenName" : "Dades Obertes Catalunya",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "tags" : [ "personal directiu", "entitats", "sector públic", "retribucions", "funció pública", "treball", "ods8_treball decent i creixement econòmic", "ods16_pau justícies i institucions sòlides", "treballadors públics" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

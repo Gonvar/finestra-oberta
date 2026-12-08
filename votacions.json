@@ -1,7 +1,7 @@
 {
   "font": "Parlament de Catalunya: Diari de Sessions del Ple",
   "url": "https://www.parlament.cat/ext/r/pcat_portal/siap-cerca/cerca-de-documents?clear=100&p100_tipus_document=PUB_DSPCP&p100_ordenacio=LEG_DESC_TITOL_DESC&p100_cerca_executada=S",
-  "data_consulta": "2026-12-07",
+  "data_consulta": "2026-12-08",
   "legislatura": 15,
   "nota": "El recompte de cada votació és el que llegeix la presidència i recull el Diari de Sessions del Ple, en PDF. `text` és la frase literal del Diari; `anunci`, la frase de la presidència que diu què es vota, si n’hi ha. `expedient` és el de l’encapçalament sota el qual es vota. El Parlament no publica qui ha votat què: el Diari només diu el vot de les persones que voten a distància, i aquí no es desa. Quan es vota per unanimitat, el Diari no diu quants vots hi ha hagut.",
   "diaris": [

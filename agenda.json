@@ -2,7 +2,7 @@
   "govern": {
     "font": "Dades obertes de Catalunya: Actes del Govern (Direcció General de Comunicació)",
     "url": "https://analisi.transparenciacatalunya.cat/d/wf87-e34n",
-    "data_dades": "2026-12-07",
+    "data_dades": "2026-12-08",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "autoritats": [
@@ -5610,13 +5610,99 @@
         "municipi": "Madrid",
         "autoritat": "President",
         "departament": "President"
+      },
+      {
+        "id": "1029292",
+        "data": "2026-12-07",
+        "hora": "08:30",
+        "titol": "(14.30 hora catalana) Trobada empresarial organitzada per la Cambra de Comerç de Barcelona",
+        "descripcio": "El president de la Generalitat, Salvador Illa, participarà en una trobada amb empresaris catalans amb presència a Nova York, organitzada per la Cambra de Comerç de Barcelona. A l'inici de la trobada, el president farà una intervenció.",
+        "adreca": "IESE Business School (165 W 57th St.)",
+        "municipi": "Nova York",
+        "autoritat": "President",
+        "departament": "President"
+      },
+      {
+        "id": "1028832",
+        "data": "2026-12-07",
+        "hora": "09:00",
+        "titol": "La consellera Paneque signa un protocol d'intencions amb l'Ajuntament de Salt per impulsar un pla de regeneració urbana",
+        "descripcio": "La consellera de Territori, Habitatge i Transició Ecològica, Sílvia Paneque, signarà un protocol d'intencions amb l'alcaldessa de Salt, Cristina Alarcón, per impulsar un pla conjunt de regeneració urbana al municipi.",
+        "adreca": "Ajuntament (pl. del President Lluís Companys, 1)",
+        "municipi": "Salt",
+        "autoritat": "Consellers",
+        "departament": "Territori, Habitatge i Transició Ecològica"
+      },
+      {
+        "id": "1029312",
+        "data": "2026-12-07",
+        "hora": "10:30",
+        "titol": "(16.30 hora catalana) Reunió amb Salesforce",
+        "descripcio": "El president de la Generalitat, Salvador Illa, mantindrà una reunió amb representants de Salesforce. Aquest gabinet en distribuirà imatges posteriorment.",
+        "adreca": "Salesforce Tower (1095 6th Ave.)",
+        "municipi": "Nova York",
+        "autoritat": "President",
+        "departament": "President"
+      },
+      {
+        "id": "1029404",
+        "data": "2026-12-07",
+        "hora": "12:00",
+        "titol": "El conseller Álvarez inicia el viatge institucional a Hong Kong",
+        "descripcio": "El conseller d'Esports, Berni Álvarez, acompanyat del secretari general del Departament d'Esports, Abel García, inicia el viatge institucional a Hong Kong, amb motiu de l'assemblea general de l'Associació de Comitès Olímpics Nacionals (ANOC) i el lliurament dels premis ANOC 2026.",
+        "autoritat": "Consellers",
+        "departament": "Esports"
+      },
+      {
+        "id": "1029332",
+        "data": "2026-12-07",
+        "hora": "16:30",
+        "titol": "(22.30 hora catalana) Reunió amb el sotssecretari general d'Afers Humanitaris de les Nacions Unides",
+        "descripcio": "El president de la Generalitat, Salvador Illa, es reunirà amb el sotssecretari general d'Afers Humanitaris i coordinador adjunt d'Ajuda d'Emergència de l'Oficina de les Nacions Unides per a la Coordinació d'Afers Humanitaris (OCHA), Mohamed Yahya. Aquest gabinet en distribuirà imatges posteriorment.",
+        "adreca": "One Dag Hammarskjöld Plaza, 245 East 47th St",
+        "municipi": "Nova York",
+        "autoritat": "President",
+        "departament": "President"
+      },
+      {
+        "id": "1029704",
+        "data": "2026-12-07",
+        "hora": "17:30",
+        "titol": "(23.30 h, hora catalana) Reunió amb el secretari general adjunt de les Nacions Unides i administrador del PNUD",
+        "descripcio": "El president de la Generalitat, Salvador Illa, es reunirà amb el secretari general adjunt de les Nacions Unides i administrador del Programa de les Nacions Unides per al Desenvolupament (PNUD), Alexander De Croo. Aquest gabinet en distribuirà imatges posteriorment.",
+        "adreca": "Oficina del PNUD. One United Nations Plaza",
+        "municipi": "Nova York",
+        "autoritat": "President",
+        "departament": "President"
+      },
+      {
+        "id": "1029333",
+        "data": "2026-12-07",
+        "hora": "18:00",
+        "titol": "(00.00 hora catalana) Concert commemoratiu del 150è aniversari del naixement de Pau Casals",
+        "descripcio": "El president de la Generalitat, Salvador Illa, assistirà al concert Music in the Service of Peace: Pau Casals and the United Nations, organitzat per la Generalitat de Catalunya i la Fundació Pau Casals amb motiu del 150è aniversari del naixement del músic català. El president Illa farà una intervenció a l'inici de l'acte. Acompanyat del conseller d'Unió Europea i Acció Exterior, Jaume Duch, i de la consellera de Cultura, Sònia Hernández Almodóvar.",
+        "adreca": "Seu de les Nacions Unides (405 East 45th St.)",
+        "municipi": "Nova York",
+        "autoritat": "President",
+        "departament": "President"
+      },
+      {
+        "id": "1029352",
+        "data": "2026-12-07",
+        "hora": "20:30",
+        "titol": "(2.30 hora catalana) Trobada amb la comunitat catalana a Nova York",
+        "descripcio": "El president de la Generalitat, Salvador Illa, mantindrà una trobada amb membres de la comunitat catalana resident a Nova York. Aquest gabinet en distribuirà imatges posteriorment. Acompanyat del conseller d'Unió Europea i Acció Exterior, Jaume Duch, i la consellera de Cultura, Sònia Hernández Almodóvar.",
+        "adreca": "The Knickerbocker (6 Times Square)",
+        "municipi": "Nova York",
+        "autoritat": "President",
+        "departament": "President"
       }
     ]
   },
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-07",
+    "data_consulta": "2026-12-08",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [

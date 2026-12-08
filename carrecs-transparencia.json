@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Càrrecs i llocs inclosos en les obligacions de transparència (Direcció General de Serveis Digitals i Experiència Ciutadana)",
   "url": "https://analisi.transparenciacatalunya.cat/d/37y5-gzur",
-  "data_dades": "2026-12-07",
+  "data_dades": "2026-12-08",
   "nota": "Els càrrecs i llocs de la Generalitat que han de publicar l’agenda, els obsequis i els viatges, amb qui els ocupa, sense retribució. tipologia és la de la font: «ALT CARREC» o «SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA». Quan la font escriu el text «null», aquí és null.",
   "carrecs": [
     {
@@ -255,15 +255,6 @@
       "tractament": "Sr.",
       "carrec": "director general de Prevenció i Protecció a la Infància i l'Adolescència",
       "tipologia": "ALT CARREC"
-    },
-    {
-      "codi": "5238",
-      "departament": "Departament de Justícia i Qualitat Democràtica",
-      "unitat": "Pavelló Hospitalari Penitenciari de Terrassa",
-      "responsable": "Antonio Gutiérrez Parra",
-      "tractament": "Sr.",
-      "carrec": "director del Pavelló Hospitalari Penitenciari de Terrassa",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
       "codi": "5447",
@@ -647,7 +638,7 @@
       "codi": "15943",
       "departament": "Departament de Justícia i Qualitat Democràtica",
       "unitat": "Centre Penitenciari Brians 2",
-      "responsable": "Pedro Arco Montalbán",
+      "responsable": "Jordi Pons Albalat (e.f.)",
       "tractament": "Sr.",
       "carrec": "Director del Centre Penitenciari Brians 2",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
@@ -1946,15 +1937,6 @@
       "responsable": "Eva Valcárcel Muntané (e.f.)",
       "tractament": "Sra.",
       "carrec": "Directora del Centre Penitenciari Quatre Camins",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "5232",
-      "departament": "Departament de Justícia i Qualitat Democràtica",
-      "unitat": "Centre Penitenciari Brians 1",
-      "responsable": "Jordi Pons Albalat",
-      "tractament": "Sr.",
-      "carrec": "director del Centre Penitenciari Brians 1",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -4919,6 +4901,15 @@
       "tipologia": "ALT CARREC"
     },
     {
+      "codi": "5238",
+      "departament": "Departament de Justícia i Qualitat Democràtica",
+      "unitat": "Pavelló Hospitalari Penitenciari de Terrassa",
+      "responsable": "Pedro Arco Montalban (e.f.)",
+      "tractament": "Sr.",
+      "carrec": "director del Pavelló Hospitalari Penitenciari de Terrassa",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
       "codi": "5347",
       "departament": "Departament d'Empresa i Treball",
       "unitat": "Serveis Territorials d'Empresa i Treball a Lleida",
@@ -6555,6 +6546,15 @@
       "tractament": "Sr.",
       "carrec": "director del Centre d'Estudis Jurídics i Formació Especialitzada",
       "tipologia": "ALT CARREC"
+    },
+    {
+      "codi": "5232",
+      "departament": "Departament de Justícia i Qualitat Democràtica",
+      "unitat": "Centre Penitenciari Brians 1",
+      "responsable": "Miriam Sole Garriga (e.f.)",
+      "tractament": "Sra.",
+      "carrec": "directora del Centre Penitenciari Brians 1",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
       "codi": "5235",
