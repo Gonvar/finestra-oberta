@@ -2,7 +2,7 @@
   "govern": {
     "font": "Dades obertes de Catalunya: Actes del Govern (Direcció General de Comunicació)",
     "url": "https://analisi.transparenciacatalunya.cat/d/wf87-e34n",
-    "data_dades": "2026-12-08",
+    "data_dades": "2026-12-09",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "autoritats": [
@@ -5696,13 +5696,97 @@
         "municipi": "Nova York",
         "autoritat": "President",
         "departament": "President"
+      },
+      {
+        "id": "1029960",
+        "data": "2026-12-08",
+        "hora": "08:30",
+        "titol": "(14.30 hora catalana) Visita a Europastry",
+        "descripcio": "El president de la Generalitat, Salvador Illa, visitarà la planta d'Europastry als Estats Units.",
+        "adreca": "571 Jersey Ave, New Bruswick",
+        "municipi": "New Jersey",
+        "autoritat": "President",
+        "departament": "President"
+      },
+      {
+        "id": "1027832",
+        "data": "2026-12-08",
+        "hora": "09:45",
+        "titol": "La consellera Hernández continua el viatge institucional a Nova York",
+        "descripcio": "La consellera de Cultura, Sònia Hernández Almodóvar, continua la seva agenda en el marc del viatge institucional a Nova York.",
+        "autoritat": "Consellers",
+        "departament": "Cultura"
+      },
+      {
+        "id": "1029424",
+        "data": "2026-12-08",
+        "hora": "10:00",
+        "titol": "El conseller Álvarez continua el viatge institucional a Hong Kong",
+        "descripcio": "El conseller d'Esports, Berni Álvarez, acompanyat del secretari general del Departament d'Esports, Abel García, continua el viatge institucional a Hong Kong, amb motiu de l'assemblea general de l'Associació de Comitès Olímpics Nacionals (ANOC) i el lliurament dels premis ANOC 2026.",
+        "autoritat": "Consellers",
+        "departament": "Esports"
+      },
+      {
+        "id": "1030060",
+        "data": "2026-12-08",
+        "hora": "11:00",
+        "titol": "(17:05 hora catalana) El conseller Duch es reuneix amb la secretària general adjunta i directora Executiva Adjunta d'Aliances d'UNICEF a Nova York",
+        "descripcio": "El conseller d'Unió Europea i Acció Exterior, Jaume Duch, es reunirà amb la secretària general adjunta i directora Executiva Adjunta d'Aliances d'UNICEF",
+        "adreca": "United Nations Plaza (New York, NY 10017)",
+        "municipi": "Nova York",
+        "autoritat": "Consellers",
+        "departament": "Unió Europea i Acció Exterior"
+      },
+      {
+        "id": "1029980",
+        "data": "2026-12-08",
+        "hora": "13:15",
+        "titol": "(19.15 hora catalana) Trobada amb Ferran Adrià",
+        "descripcio": "El president de la Generalitat, Salvador Illa, es trobarà amb el xef Ferran Adrià a Times Square.",
+        "adreca": "Times Square",
+        "municipi": "New York",
+        "autoritat": "President",
+        "departament": "President"
+      },
+      {
+        "id": "1030000",
+        "data": "2026-12-08",
+        "hora": "15:30",
+        "titol": "(21.30 hora catalana) Reunió amb Joseph Stiglitz",
+        "descripcio": "El president de la Generalitat, Salvador Illa, mantindrà una trobada amb l'economista i premi Nobel Joseph Stiglitz. L'economista nord-americà també va rebre el Premi Internacional Catalunya l'any 2023.",
+        "adreca": "Columbia University. Kravis Hall. 665w 130t St",
+        "municipi": "New York",
+        "autoritat": "President",
+        "departament": "President"
+      },
+      {
+        "id": "1028852",
+        "data": "2026-12-08",
+        "hora": "18:30",
+        "titol": "El conseller Espadaler assisteix a l'acte central de commemoració de l'Any Gaudí",
+        "descripcio": "El conseller de Justícia i Qualitat Democràtica, Ramon Espadaler, assistirà a l'acte central de commemoració de l'Any Gaudí a Mallorca. Prèviament, farà una visita institucional a la Catedral de Mallorca i, tot seguit, participarà en l'acte commemoratiu, que s'iniciarà amb la benvinguda de Mn. Antoni Vera Díaz, degà de la Catedral de Mallorca, seguida de la intervenció de Mons. Sebastià Taltavull Anglada, bisbe de Mallorca.",
+        "adreca": "Catedral de Mallorca (pl. de la Seu, 5-6)",
+        "municipi": "Mallorca",
+        "autoritat": "Consellers",
+        "departament": "Justícia i Qualitat Democràtica"
+      },
+      {
+        "id": "1030020",
+        "data": "2026-12-08",
+        "hora": "18:45",
+        "titol": "(00.45h hora catalana) Catalonia, the Best Gastronomy in the World",
+        "descripcio": "El president de la Generalitat, Salvador Illa, encapçalarà l'acte Catalonia, the Best Gastronomy in the World, organitzat per la Generlitat de Catalunya, amb motiu de la promoció internacional de la sèrie 'Gènesi' a Netflix. Durant l'acte hi intervindran el president de la Generalitat i de la consellera de Cultura, Sònia Hernàndez. També hi haurà una conversa entre els xefs Ferran Adrià i José Andrés, moderada pel periodista Arthur Lubow. A continuació, se celebrarà un còctel amb productes catalans. El conseller d'Unió Europea i Acció Exterior, Jaume Duch, assistirà a l'acte.",
+        "adreca": "Mercado Little Spain. 10 Hudson Yards",
+        "municipi": "New York",
+        "autoritat": "President",
+        "departament": "President"
       }
     ]
   },
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-08",
+    "data_consulta": "2026-12-09",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [
