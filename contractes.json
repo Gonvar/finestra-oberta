@@ -1,10 +1,10 @@
 {
   "font": "Dades obertes de Catalunya: Contractació pública a Catalunya: inscripcions al Registre públic de contractes (Departament d'Economia i Finances)",
   "url": "https://analisi.transparenciacatalunya.cat/d/hb6v-jcbf",
-  "data_dades": "2026-12-02",
+  "data_dades": "2026-12-09",
   "nota": "Les adjudicacions des de l’1 de gener fins al dia de l’última actualització de la font, inscrites al Registre públic de contractes, comptades i sumades per àmbit, departament o ens i procediment d’adjudicació; les sumes les fa l’API de la font. Cada inscripció és un contracte o un lot d’un contracte. Només es compten les inscripcions d’adjudicació i les de contractes menors: les liquidacions que s’han comparat repeteixen el contracte amb el mateix import, i les pròrrogues i les modificacions no porten l’import del contracte. Els imports són els d’adjudicació, en euros, tal com els dona la font, que no diu si porten IVA. Els noms i els àmbits són tal com els escriu la font; si un organisme els canvia durant l’any, surt en una fila per a cada nom. L’ordre és el de l’àmbit, el codi de l’organisme (com a text), el nom i el procediment, i les files sense procediment van al final del seu organisme. Les inscripcions amb una data d’adjudicació posterior a la de les dades, o sense data, no hi són: es compten a adjudicacions_posteriors i adjudicacions_sense_data.",
   "any": 2026,
-  "adjudicacions_posteriors": 1888,
+  "adjudicacions_posteriors": 1886,
   "adjudicacions_sense_data": 0,
   "files": [
     {
@@ -12,8 +12,8 @@
       "organisme_codi": "0000000002",
       "organisme": "DEPARTAMENT D'ECONOMIA I FINANCES",
       "procediment": "Adjudicacions directes no menors",
-      "inscripcions": 22,
-      "import": 69658.2
+      "inscripcions": 24,
+      "import": 77398.2
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -28,32 +28,32 @@
       "organisme_codi": "0000000002",
       "organisme": "DEPARTAMENT D'ECONOMIA I FINANCES",
       "procediment": "Basat en acord marc",
-      "inscripcions": 49,
-      "import": 20722108.99
+      "inscripcions": 53,
+      "import": 21944909.08
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "0000000002",
       "organisme": "DEPARTAMENT D'ECONOMIA I FINANCES",
       "procediment": "Menor",
-      "inscripcions": 427,
-      "import": 1429413.57
+      "inscripcions": 438,
+      "import": 1455878.41
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "0000000002",
       "organisme": "DEPARTAMENT D'ECONOMIA I FINANCES",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 6,
-      "import": 1560658.12
+      "inscripcions": 7,
+      "import": 1607658.12
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "0000000002",
       "organisme": "DEPARTAMENT D'ECONOMIA I FINANCES",
       "procediment": "Obert",
-      "inscripcions": 53,
-      "import": 12800486.12
+      "inscripcions": 55,
+      "import": 12933151.13
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -76,8 +76,8 @@
       "organisme_codi": "0000000003",
       "organisme": "DEPARTAMENT D'EMPRESA I TREBALL",
       "procediment": "Menor",
-      "inscripcions": 1821,
-      "import": 6020790.01
+      "inscripcions": 1848,
+      "import": 6095657.66
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -92,8 +92,8 @@
       "organisme_codi": "0000000003",
       "organisme": "DEPARTAMENT D'EMPRESA I TREBALL",
       "procediment": "Obert",
-      "inscripcions": 152,
-      "import": 11155986.92
+      "inscripcions": 160,
+      "import": 11246166.32
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -124,16 +124,16 @@
       "organisme_codi": "0000000011",
       "organisme": "DEPARTAMENT DE DRETS SOCIALS I INCLUSIÓ",
       "procediment": "Específic de sistema dinàmic de contractació",
-      "inscripcions": 17,
-      "import": 471755.03
+      "inscripcions": 18,
+      "import": 504210.89
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "0000000011",
       "organisme": "DEPARTAMENT DE DRETS SOCIALS I INCLUSIÓ",
       "procediment": "Menor",
-      "inscripcions": 2845,
-      "import": 11473571.24
+      "inscripcions": 2931,
+      "import": 11729193.73
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -148,8 +148,8 @@
       "organisme_codi": "0000000011",
       "organisme": "DEPARTAMENT DE DRETS SOCIALS I INCLUSIÓ",
       "procediment": "Obert",
-      "inscripcions": 95,
-      "import": 86367946.09
+      "inscripcions": 98,
+      "import": 87700996.09
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -164,16 +164,16 @@
       "organisme_codi": "1400",
       "organisme": "DEPARTAMENT DE CULTURA",
       "procediment": "Adjudicacions directes no menors",
-      "inscripcions": 27,
-      "import": 337048.57
+      "inscripcions": 29,
+      "import": 391511.6
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "1400",
       "organisme": "DEPARTAMENT DE CULTURA",
       "procediment": "Basat en acord marc",
-      "inscripcions": 81,
-      "import": 4263000.02
+      "inscripcions": 88,
+      "import": 6311525.39
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -188,40 +188,40 @@
       "organisme_codi": "1400",
       "organisme": "DEPARTAMENT DE CULTURA",
       "procediment": "Menor",
-      "inscripcions": 6490,
-      "import": 16478370.14
+      "inscripcions": 6678,
+      "import": 17001539.68
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "1400",
       "organisme": "DEPARTAMENT DE CULTURA",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 152,
-      "import": 9104914.96
+      "inscripcions": 153,
+      "import": 9121261.11
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "1400",
       "organisme": "DEPARTAMENT DE CULTURA",
       "procediment": "Obert",
-      "inscripcions": 236,
-      "import": 30877798.13
+      "inscripcions": 245,
+      "import": 37352671.14
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "1500",
       "organisme": "DEPARTAMENT DE SALUT",
       "procediment": "Adjudicacions directes no menors",
-      "inscripcions": 339,
-      "import": 3149338.03
+      "inscripcions": 361,
+      "import": 3442773.83
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "1500",
       "organisme": "DEPARTAMENT DE SALUT",
       "procediment": "Basat en acord marc",
-      "inscripcions": 3042,
-      "import": 167027632.37
+      "inscripcions": 3155,
+      "import": 179019531.67
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -244,48 +244,48 @@
       "organisme_codi": "1500",
       "organisme": "DEPARTAMENT DE SALUT",
       "procediment": "Específic de sistema dinàmic de contractació",
-      "inscripcions": 21404,
-      "import": 113615028.72
+      "inscripcions": 21756,
+      "import": 114977897.37
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "1500",
       "organisme": "DEPARTAMENT DE SALUT",
       "procediment": "Menor",
-      "inscripcions": 37172,
-      "import": 91604320.27
+      "inscripcions": 37409,
+      "import": 93986842.4
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "1500",
       "organisme": "DEPARTAMENT DE SALUT",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 781,
-      "import": 254133223.96
+      "inscripcions": 829,
+      "import": 263583365
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "1500",
       "organisme": "DEPARTAMENT DE SALUT",
       "procediment": "Obert",
-      "inscripcions": 1832,
-      "import": 334079265.27
+      "inscripcions": 1952,
+      "import": 374494693.97
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "1500",
       "organisme": "DEPARTAMENT DE SALUT",
       "procediment": "Restringit",
-      "inscripcions": 13,
-      "import": 1247002.86
+      "inscripcions": 14,
+      "import": 1653002.86
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9610210007",
       "organisme": "DEPARTAMENT D'ESPORTS",
       "procediment": "Adjudicacions directes no menors",
-      "inscripcions": 9,
-      "import": 66930.24
+      "inscripcions": 15,
+      "import": 70258.16
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -316,8 +316,8 @@
       "organisme_codi": "9610210007",
       "organisme": "DEPARTAMENT D'ESPORTS",
       "procediment": "Menor",
-      "inscripcions": 1056,
-      "import": 3983692.2
+      "inscripcions": 1089,
+      "import": 4082321.22
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -332,56 +332,56 @@
       "organisme_codi": "9610210007",
       "organisme": "DEPARTAMENT D'ESPORTS",
       "procediment": "Obert",
-      "inscripcions": 32,
-      "import": 1769272.58
+      "inscripcions": 34,
+      "import": 2303334.7
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9610210007",
       "organisme": "DEPARTAMENT DE LA PRESIDÈNCIA",
       "procediment": "Adjudicacions directes no menors",
-      "inscripcions": 16,
-      "import": 395075.02
+      "inscripcions": 17,
+      "import": 395775.02
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9610210007",
       "organisme": "DEPARTAMENT DE LA PRESIDÈNCIA",
       "procediment": "Basat en acord marc",
-      "inscripcions": 777,
-      "import": 546645784.36
+      "inscripcions": 793,
+      "import": 558219115.02
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9610210007",
       "organisme": "DEPARTAMENT DE LA PRESIDÈNCIA",
       "procediment": "Específic de sistema dinàmic de contractació",
-      "inscripcions": 47,
-      "import": 40749995.34
+      "inscripcions": 53,
+      "import": 41884168.62
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9610210007",
       "organisme": "DEPARTAMENT DE LA PRESIDÈNCIA",
       "procediment": "Menor",
-      "inscripcions": 3770,
-      "import": 6567454.62
+      "inscripcions": 3819,
+      "import": 6681878.81
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9610210007",
       "organisme": "DEPARTAMENT DE LA PRESIDÈNCIA",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 25,
-      "import": 33504342.07
+      "inscripcions": 26,
+      "import": 33804342.07
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9610210007",
       "organisme": "DEPARTAMENT DE LA PRESIDÈNCIA",
       "procediment": "Obert",
-      "inscripcions": 163,
-      "import": 121460205.12
+      "inscripcions": 164,
+      "import": 121543541.62
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -404,8 +404,8 @@
       "organisme_codi": "9610210007",
       "organisme": "DEPARTAMENT DE POLÍTICA LINGÜÍSTICA",
       "procediment": "Basat en acord marc",
-      "inscripcions": 27,
-      "import": 1298712.66
+      "inscripcions": 30,
+      "import": 2416832.66
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -420,8 +420,8 @@
       "organisme_codi": "9610210007",
       "organisme": "DEPARTAMENT DE POLÍTICA LINGÜÍSTICA",
       "procediment": "Menor",
-      "inscripcions": 403,
-      "import": 1326770.14
+      "inscripcions": 410,
+      "import": 1355960.99
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -460,16 +460,16 @@
       "organisme_codi": "9610680001",
       "organisme": "DEPARTAMENT D'EDUCACIÓ I FORMACIÓ PROFESSIONAL",
       "procediment": "Menor",
-      "inscripcions": 7746,
-      "import": 49175192.32
+      "inscripcions": 7796,
+      "import": 49619017.79
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9610680001",
       "organisme": "DEPARTAMENT D'EDUCACIÓ I FORMACIÓ PROFESSIONAL",
       "procediment": "Obert",
-      "inscripcions": 371,
-      "import": 35829020.71
+      "inscripcions": 388,
+      "import": 38670634.22
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -484,48 +484,48 @@
       "organisme_codi": "9610930008",
       "organisme": "DEPARTAMENT DE TERRITORI, HABITATGE I TRANSICIÓ ECOLÒGICA",
       "procediment": "Basat en acord marc",
-      "inscripcions": 1461,
-      "import": 70393737.09
+      "inscripcions": 1487,
+      "import": 74307902.06
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9610930008",
       "organisme": "DEPARTAMENT DE TERRITORI, HABITATGE I TRANSICIÓ ECOLÒGICA",
       "procediment": "Contractes d'emergències",
-      "inscripcions": 67,
-      "import": 34027901.08
+      "inscripcions": 69,
+      "import": 34330549.5
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9610930008",
       "organisme": "DEPARTAMENT DE TERRITORI, HABITATGE I TRANSICIÓ ECOLÒGICA",
       "procediment": "Específic de sistema dinàmic de contractació",
-      "inscripcions": 299,
-      "import": 16771027.71
+      "inscripcions": 303,
+      "import": 17099685.62
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9610930008",
       "organisme": "DEPARTAMENT DE TERRITORI, HABITATGE I TRANSICIÓ ECOLÒGICA",
       "procediment": "Menor",
-      "inscripcions": 4843,
-      "import": 18301278.03
+      "inscripcions": 4901,
+      "import": 18549425.24
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9610930008",
       "organisme": "DEPARTAMENT DE TERRITORI, HABITATGE I TRANSICIÓ ECOLÒGICA",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 199,
-      "import": 80795566.04
+      "inscripcions": 205,
+      "import": 82958787.04
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9610930008",
       "organisme": "DEPARTAMENT DE TERRITORI, HABITATGE I TRANSICIÓ ECOLÒGICA",
       "procediment": "Obert",
-      "inscripcions": 1622,
-      "import": 738436834.3
+      "inscripcions": 1696,
+      "import": 782757731.38
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -548,56 +548,56 @@
       "organisme_codi": "9611070005",
       "organisme": "DEPARTAMENT D'AGRICULTURA, RAMADERIA, PESCA I ALIMENTACIÓ",
       "procediment": "Basat en acord marc",
-      "inscripcions": 412,
-      "import": 2727463.5
+      "inscripcions": 429,
+      "import": 3138631.63
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9611070005",
       "organisme": "DEPARTAMENT D'AGRICULTURA, RAMADERIA, PESCA I ALIMENTACIÓ",
       "procediment": "Contractes d'emergències",
-      "inscripcions": 101,
-      "import": 3249329.5
+      "inscripcions": 105,
+      "import": 3379519.3
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9611070005",
       "organisme": "DEPARTAMENT D'AGRICULTURA, RAMADERIA, PESCA I ALIMENTACIÓ",
       "procediment": "Específic de sistema dinàmic de contractació",
-      "inscripcions": 4509,
-      "import": 3122203.76
+      "inscripcions": 4511,
+      "import": 3369913.76
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9611070005",
       "organisme": "DEPARTAMENT D'AGRICULTURA, RAMADERIA, PESCA I ALIMENTACIÓ",
       "procediment": "Menor",
-      "inscripcions": 9522,
-      "import": 13187787.61
+      "inscripcions": 9569,
+      "import": 13353063.65
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9611070005",
       "organisme": "DEPARTAMENT D'AGRICULTURA, RAMADERIA, PESCA I ALIMENTACIÓ",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 24,
-      "import": 1075843.08
+      "inscripcions": 27,
+      "import": 1591110.27
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9611070005",
       "organisme": "DEPARTAMENT D'AGRICULTURA, RAMADERIA, PESCA I ALIMENTACIÓ",
       "procediment": "Obert",
-      "inscripcions": 278,
-      "import": 21802935.56
+      "inscripcions": 291,
+      "import": 24665449.16
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9611290004",
       "organisme": "DEPARTAMENT DE JUSTÍCIA I QUALITAT DEMOCRÀTICA",
       "procediment": "Basat en acord marc",
-      "inscripcions": 204,
-      "import": 7399475.79
+      "inscripcions": 212,
+      "import": 7985693.34
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -612,8 +612,8 @@
       "organisme_codi": "9611290004",
       "organisme": "DEPARTAMENT DE JUSTÍCIA I QUALITAT DEMOCRÀTICA",
       "procediment": "Menor",
-      "inscripcions": 1117,
-      "import": 5565077.2
+      "inscripcions": 1155,
+      "import": 5670649.94
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -628,8 +628,8 @@
       "organisme_codi": "9611290004",
       "organisme": "DEPARTAMENT DE JUSTÍCIA I QUALITAT DEMOCRÀTICA",
       "procediment": "Obert",
-      "inscripcions": 89,
-      "import": 30621410.25
+      "inscripcions": 91,
+      "import": 31932639.51
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -644,8 +644,8 @@
       "organisme_codi": "9611660009",
       "organisme": "DEPARTAMENT D'INTERIOR I SEGURETAT PÚBLICA",
       "procediment": "Basat en acord marc",
-      "inscripcions": 66,
-      "import": 4738107.71
+      "inscripcions": 67,
+      "import": 5117857.71
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -668,24 +668,24 @@
       "organisme_codi": "9611660009",
       "organisme": "DEPARTAMENT D'INTERIOR I SEGURETAT PÚBLICA",
       "procediment": "Menor",
-      "inscripcions": 1513,
-      "import": 7678187.6
+      "inscripcions": 1556,
+      "import": 7813220.65
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9611660009",
       "organisme": "DEPARTAMENT D'INTERIOR I SEGURETAT PÚBLICA",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 7,
-      "import": 2529609.34
+      "inscripcions": 8,
+      "import": 2580149.34
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9611660009",
       "organisme": "DEPARTAMENT D'INTERIOR I SEGURETAT PÚBLICA",
       "procediment": "Obert",
-      "inscripcions": 190,
-      "import": 117086209.83
+      "inscripcions": 210,
+      "import": 121980332.43
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -700,8 +700,8 @@
       "organisme_codi": "9612050007",
       "organisme": "DEPARTAMENT D'UNIÓ EUROPEA I ACCIO EXTERIOR",
       "procediment": "Basat en acord marc",
-      "inscripcions": 66,
-      "import": 799002.64
+      "inscripcions": 68,
+      "import": 983669.04
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -716,8 +716,8 @@
       "organisme_codi": "9612050007",
       "organisme": "DEPARTAMENT D'UNIÓ EUROPEA I ACCIO EXTERIOR",
       "procediment": "Menor",
-      "inscripcions": 1341,
-      "import": 2109294.69
+      "inscripcions": 1402,
+      "import": 2249114.6
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -756,32 +756,32 @@
       "organisme_codi": "9612160001",
       "organisme": "DEPARTAMENT D'IGUALTAT I FEMINISME",
       "procediment": "Menor",
-      "inscripcions": 241,
-      "import": 1054697.62
+      "inscripcions": 245,
+      "import": 1059032.82
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9612160001",
       "organisme": "DEPARTAMENT D'IGUALTAT I FEMINISME",
       "procediment": "Obert",
-      "inscripcions": 18,
-      "import": 768037.62
+      "inscripcions": 22,
+      "import": 935521.52
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9612260004",
       "organisme": "DEPARTAMENT DE RECERCA I UNIVERSITATS",
       "procediment": "Adjudicacions directes no menors",
-      "inscripcions": 1,
-      "import": 2160
+      "inscripcions": 2,
+      "import": 3192
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9612260004",
       "organisme": "DEPARTAMENT DE RECERCA I UNIVERSITATS",
       "procediment": "Basat en acord marc",
-      "inscripcions": 1090,
-      "import": 3010352.66
+      "inscripcions": 1092,
+      "import": 3065302.08
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
@@ -796,40 +796,40 @@
       "organisme_codi": "9612260004",
       "organisme": "DEPARTAMENT DE RECERCA I UNIVERSITATS",
       "procediment": "Específic de sistema dinàmic de contractació",
-      "inscripcions": 5747,
-      "import": 7652048.96
+      "inscripcions": 5752,
+      "import": 8217537.99
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9612260004",
       "organisme": "DEPARTAMENT DE RECERCA I UNIVERSITATS",
       "procediment": "Menor",
-      "inscripcions": 12732,
-      "import": 12724818.38
+      "inscripcions": 12822,
+      "import": 12988672.35
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9612260004",
       "organisme": "DEPARTAMENT DE RECERCA I UNIVERSITATS",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 31,
-      "import": 4490772.01
+      "inscripcions": 32,
+      "import": 4770772.01
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9612260004",
       "organisme": "DEPARTAMENT DE RECERCA I UNIVERSITATS",
       "procediment": "Obert",
-      "inscripcions": 172,
-      "import": 106365876.35
+      "inscripcions": 195,
+      "import": 107422719.91
     },
     {
       "ambit": "Departaments i Sector Públic de la Generalitat de Catalunya",
       "organisme_codi": "9612260004",
       "organisme": "DEPARTAMENT DE RECERCA I UNIVERSITATS",
       "procediment": "Restringit",
-      "inscripcions": 2,
-      "import": 0
+      "inscripcions": 4,
+      "import": 4923820.81
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -876,8 +876,8 @@
       "organisme_codi": "0800180001",
       "organisme": "Ajuntament d'Abrera",
       "procediment": "Obert",
-      "inscripcions": 33,
-      "import": 2448047.02
+      "inscripcions": 36,
+      "import": 2553865.77
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -932,8 +932,8 @@
       "organisme_codi": "0800570005",
       "organisme": "Ajuntament de l'Ametlla del Vallès",
       "procediment": "Obert",
-      "inscripcions": 23,
-      "import": 1077982.78
+      "inscripcions": 24,
+      "import": 1086082.78
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -996,16 +996,16 @@
       "organisme_codi": "0800760009",
       "organisme": "Ajuntament d'Arenys de Munt",
       "procediment": "Basat en acord marc",
-      "inscripcions": 5,
-      "import": 84264.98
+      "inscripcions": 8,
+      "import": 358249.54
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0800760009",
       "organisme": "Ajuntament d'Arenys de Munt",
       "procediment": "Contractes d'emergències",
-      "inscripcions": 1,
-      "import": 16490.37
+      "inscripcions": 2,
+      "import": 32980.74
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -1020,16 +1020,24 @@
       "organisme_codi": "0800760009",
       "organisme": "Ajuntament d'Arenys de Munt",
       "procediment": "Menor",
-      "inscripcions": 25,
-      "import": 381383.72
+      "inscripcions": 37,
+      "import": 580426.83
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "0800760009",
+      "organisme": "Ajuntament d'Arenys de Munt",
+      "procediment": "Negociat sense publicitat",
+      "inscripcions": 1,
+      "import": 17900
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0800760009",
       "organisme": "Ajuntament d'Arenys de Munt",
       "procediment": "Obert",
-      "inscripcions": 10,
-      "import": 1191503.85
+      "inscripcions": 11,
+      "import": 1349661.69
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -1164,16 +1172,16 @@
       "organisme_codi": "0801550006",
       "organisme": "Ajuntament de Badalona",
       "procediment": "Específic de sistema dinàmic de contractació",
-      "inscripcions": 15,
-      "import": 628048.78
+      "inscripcions": 16,
+      "import": 633007.3
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0801550006",
       "organisme": "Ajuntament de Badalona",
       "procediment": "Menor",
-      "inscripcions": 212,
-      "import": 1131335.6
+      "inscripcions": 218,
+      "import": 1196773.65
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -1188,8 +1196,8 @@
       "organisme_codi": "0801550006",
       "organisme": "Ajuntament de Badalona",
       "procediment": "Obert",
-      "inscripcions": 169,
-      "import": 40268901.32
+      "inscripcions": 179,
+      "import": 40804314.27
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -1340,16 +1348,16 @@
       "organisme_codi": "0801930008",
       "organisme": "Ajuntament de Barcelona",
       "procediment": "Adjudicacions directes no menors",
-      "inscripcions": 136,
-      "import": 824051.77
+      "inscripcions": 168,
+      "import": 945680.77
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0801930008",
       "organisme": "Ajuntament de Barcelona",
       "procediment": "Basat en acord marc",
-      "inscripcions": 2590,
-      "import": 57145773.16
+      "inscripcions": 2628,
+      "import": 58024844.36
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -1364,8 +1372,8 @@
       "organisme_codi": "0801930008",
       "organisme": "Ajuntament de Barcelona",
       "procediment": "Contractes d'emergències",
-      "inscripcions": 13,
-      "import": 1734351.23
+      "inscripcions": 23,
+      "import": 2278558.52
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -1380,24 +1388,24 @@
       "organisme_codi": "0801930008",
       "organisme": "Ajuntament de Barcelona",
       "procediment": "Menor",
-      "inscripcions": 9345,
-      "import": 32106773.99
+      "inscripcions": 9473,
+      "import": 32972563.97
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0801930008",
       "organisme": "Ajuntament de Barcelona",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 222,
-      "import": 30163936.54
+      "inscripcions": 244,
+      "import": 32913800.77
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0801930008",
       "organisme": "Ajuntament de Barcelona",
       "procediment": "Obert",
-      "inscripcions": 943,
-      "import": 261020051.04
+      "inscripcions": 1018,
+      "import": 304093373.85
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -1436,8 +1444,8 @@
       "organisme_codi": "0802070005",
       "organisme": "Ajuntament de Begues",
       "procediment": "Obert",
-      "inscripcions": 9,
-      "import": 905818.29
+      "inscripcions": 10,
+      "import": 982318.29
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -1708,8 +1716,8 @@
       "organisme_codi": "0803510007",
       "organisme": "Ajuntament de Calella",
       "procediment": "Obert",
-      "inscripcions": 34,
-      "import": 2385253.15
+      "inscripcions": 38,
+      "import": 2418537.5
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -1780,8 +1788,8 @@
       "organisme_codi": "0804100000",
       "organisme": "Ajuntament de Canovelles",
       "procediment": "Contractes d'emergències",
-      "inscripcions": 9,
-      "import": 544440.7
+      "inscripcions": 24,
+      "import": 567462.62
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -1804,8 +1812,8 @@
       "organisme_codi": "0804100000",
       "organisme": "Ajuntament de Canovelles",
       "procediment": "Obert",
-      "inscripcions": 4,
-      "import": 1049561.7
+      "inscripcions": 6,
+      "import": 1231159.11
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -1868,8 +1876,8 @@
       "organisme_codi": "0804620002",
       "organisme": "Ajuntament de Cardedeu",
       "procediment": "Obert",
-      "inscripcions": 13,
-      "import": 1988012.93
+      "inscripcions": 14,
+      "import": 2027062.93
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -1916,16 +1924,16 @@
       "organisme_codi": "0805170005",
       "organisme": "Ajuntament de Castellar del Vallès",
       "procediment": "Basat en acord marc",
-      "inscripcions": 11,
-      "import": 3443827.68
+      "inscripcions": 12,
+      "import": 3449116.26
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0805170005",
       "organisme": "Ajuntament de Castellar del Vallès",
       "procediment": "Menor",
-      "inscripcions": 28,
-      "import": 374984.5
+      "inscripcions": 31,
+      "import": 421632.82
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2012,8 +2020,8 @@
       "organisme_codi": "0805690004",
       "organisme": "Ajuntament de Castelldefels",
       "procediment": "Menor",
-      "inscripcions": 398,
-      "import": 1572738.03
+      "inscripcions": 403,
+      "import": 1632111.08
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2028,8 +2036,8 @@
       "organisme_codi": "0805690004",
       "organisme": "Ajuntament de Castelldefels",
       "procediment": "Obert",
-      "inscripcions": 63,
-      "import": 7866896.11
+      "inscripcions": 73,
+      "import": 8649910.81
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2100,8 +2108,8 @@
       "organisme_codi": "0806540003",
       "organisme": "Ajuntament de Castellví de la Marca",
       "procediment": "Obert",
-      "inscripcions": 1,
-      "import": 473151.38
+      "inscripcions": 2,
+      "import": 592161.75
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2252,8 +2260,8 @@
       "organisme_codi": "0807340003",
       "organisme": "Ajuntament de Cornellà de Llobregat",
       "procediment": "Obert",
-      "inscripcions": 50,
-      "import": 6000231.7
+      "inscripcions": 51,
+      "import": 6075045.8
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2308,8 +2316,8 @@
       "organisme_codi": "0807490004",
       "organisme": "Ajuntament de Cubelles",
       "procediment": "Obert",
-      "inscripcions": 9,
-      "import": 344161.57
+      "inscripcions": 10,
+      "import": 762409.44
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2340,24 +2348,24 @@
       "organisme_codi": "0807650006",
       "organisme": "Ajuntament d'Esparreguera",
       "procediment": "Altres adjudicacions segons instruccions internes aprovades",
-      "inscripcions": 1,
-      "import": 22000
+      "inscripcions": 2,
+      "import": 41834.72
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0807650006",
       "organisme": "Ajuntament d'Esparreguera",
       "procediment": "Basat en acord marc",
-      "inscripcions": 11,
-      "import": 1218028.94
+      "inscripcions": 13,
+      "import": 1282734.14
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0807650006",
       "organisme": "Ajuntament d'Esparreguera",
       "procediment": "Menor",
-      "inscripcions": 181,
-      "import": 608213.44
+      "inscripcions": 182,
+      "import": 609353.44
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2372,8 +2380,8 @@
       "organisme_codi": "0807650006",
       "organisme": "Ajuntament d'Esparreguera",
       "procediment": "Obert",
-      "inscripcions": 39,
-      "import": 1098153.78
+      "inscripcions": 40,
+      "import": 1110203.78
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2388,8 +2396,8 @@
       "organisme_codi": "0807710007",
       "organisme": "Ajuntament d'Esplugues de Llobregat",
       "procediment": "Menor",
-      "inscripcions": 123,
-      "import": 967602.68
+      "inscripcions": 124,
+      "import": 979132.68
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2580,8 +2588,8 @@
       "organisme_codi": "0808980001",
       "organisme": "Ajuntament de Gavà",
       "procediment": "Menor",
-      "inscripcions": 723,
-      "import": 1402040.49
+      "inscripcions": 725,
+      "import": 1434344.13
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2596,8 +2604,8 @@
       "organisme_codi": "0808980001",
       "organisme": "Ajuntament de Gavà",
       "procediment": "Obert",
-      "inscripcions": 64,
-      "import": 7879632.07
+      "inscripcions": 73,
+      "import": 9211884.42
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2684,8 +2692,8 @@
       "organisme_codi": "0809610007",
       "organisme": "Ajuntament de Granollers",
       "procediment": "Menor",
-      "inscripcions": 1347,
-      "import": 2969412.81
+      "inscripcions": 1352,
+      "import": 3019645.5
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2700,8 +2708,8 @@
       "organisme_codi": "0809610007",
       "organisme": "Ajuntament de Granollers",
       "procediment": "Obert",
-      "inscripcions": 112,
-      "import": 10421068.91
+      "inscripcions": 115,
+      "import": 10806630.27
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2788,8 +2796,8 @@
       "organisme_codi": "0810170005",
       "organisme": "Ajuntament de l'Hospitalet de Llobregat",
       "procediment": "Obert",
-      "inscripcions": 48,
-      "import": 39268830.55
+      "inscripcions": 51,
+      "import": 40730141.62
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2836,16 +2844,16 @@
       "organisme_codi": "0810220002",
       "organisme": "Ajuntament d'Igualada",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 19,
-      "import": 934007.66
+      "inscripcions": 22,
+      "import": 941006.01
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0810220002",
       "organisme": "Ajuntament d'Igualada",
       "procediment": "Obert",
-      "inscripcions": 103,
-      "import": 10077643.03
+      "inscripcions": 105,
+      "import": 11098737.03
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2916,8 +2924,8 @@
       "organisme_codi": "0810690004",
       "organisme": "Ajuntament de Llinars del Vallès",
       "procediment": "Obert",
-      "inscripcions": 27,
-      "import": 1701097.32
+      "inscripcions": 28,
+      "import": 1722492.66
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2940,8 +2948,8 @@
       "organisme_codi": "0810750006",
       "organisme": "Ajuntament de Lliçà d'Amunt",
       "procediment": "Obert",
-      "inscripcions": 14,
-      "import": 400786.7
+      "inscripcions": 15,
+      "import": 404386.7
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -2996,7 +3004,7 @@
       "organisme_codi": "0811080001",
       "organisme": "Ajuntament de Malgrat de Mar",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 1,
+      "inscripcions": 2,
       "import": 13056
     },
     {
@@ -3004,7 +3012,7 @@
       "organisme_codi": "0811080001",
       "organisme": "Ajuntament de Malgrat de Mar",
       "procediment": "Obert",
-      "inscripcions": 46,
+      "inscripcions": 47,
       "import": 19833589.54
     },
     {
@@ -3084,8 +3092,8 @@
       "organisme_codi": "0811360009",
       "organisme": "Ajuntament de Manresa",
       "procediment": "Obert",
-      "inscripcions": 59,
-      "import": 15269778.61
+      "inscripcions": 64,
+      "import": 15297188.05
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -3116,8 +3124,8 @@
       "organisme_codi": "0811410007",
       "organisme": "Ajuntament de Martorell",
       "procediment": "Menor",
-      "inscripcions": 78,
-      "import": 925583.13
+      "inscripcions": 85,
+      "import": 977756.71
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -3132,8 +3140,8 @@
       "organisme_codi": "0811410007",
       "organisme": "Ajuntament de Martorell",
       "procediment": "Obert",
-      "inscripcions": 36,
-      "import": 12717273.45
+      "inscripcions": 40,
+      "import": 12819294.05
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -3156,8 +3164,8 @@
       "organisme_codi": "0811540003",
       "organisme": "Ajuntament de Martorelles",
       "procediment": "Obert",
-      "inscripcions": 15,
-      "import": 769792.26
+      "inscripcions": 17,
+      "import": 826762.79
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -3236,8 +3244,8 @@
       "organisme_codi": "0811890004",
       "organisme": "Ajuntament del Masnou",
       "procediment": "Obert",
-      "inscripcions": 28,
-      "import": 4229384.52
+      "inscripcions": 30,
+      "import": 4283712.52
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -3324,8 +3332,8 @@
       "organisme_codi": "0812130008",
       "organisme": "Ajuntament de Mataró",
       "procediment": "Menor",
-      "inscripcions": 229,
-      "import": 2305231.37
+      "inscripcions": 232,
+      "import": 2367936.17
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -3340,8 +3348,8 @@
       "organisme_codi": "0812130008",
       "organisme": "Ajuntament de Mataró",
       "procediment": "Obert",
-      "inscripcions": 95,
-      "import": 13354233.88
+      "inscripcions": 102,
+      "import": 16233651.73
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -3364,8 +3372,8 @@
       "organisme_codi": "0812280001",
       "organisme": "Ajuntament de Mediona",
       "procediment": "Menor",
-      "inscripcions": 10,
-      "import": 113641.4
+      "inscripcions": 14,
+      "import": 185681.91
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -3388,8 +3396,8 @@
       "organisme_codi": "0812340003",
       "organisme": "Ajuntament de Molins de Rei",
       "procediment": "Contractes d'emergències",
-      "inscripcions": 2,
-      "import": 79167.69
+      "inscripcions": 3,
+      "import": 239267.32
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -3484,8 +3492,8 @@
       "organisme_codi": "0812520002",
       "organisme": "Ajuntament de Montcada i Reixac",
       "procediment": "Obert",
-      "inscripcions": 43,
-      "import": 7272428.89
+      "inscripcions": 45,
+      "import": 7543454.75
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -3494,6 +3502,14 @@
       "procediment": "Basat en acord marc",
       "inscripcions": 3,
       "import": 83553.69
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "0812650006",
+      "organisme": "Ajuntament de Montgat",
+      "procediment": "Contractes d'emergències",
+      "inscripcions": 1,
+      "import": 24460
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -3588,8 +3604,8 @@
       "organisme_codi": "0813470005",
       "organisme": "Ajuntament de Figaró-Montmany",
       "procediment": "Obert",
-      "inscripcions": 5,
-      "import": 77327.16
+      "inscripcions": 6,
+      "import": 167027.16
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -3611,9 +3627,17 @@
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0813500000",
       "organisme": "Ajuntament de Montmeló",
+      "procediment": "Negociat sense publicitat",
+      "inscripcions": 1,
+      "import": 57851.24
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "0813500000",
+      "organisme": "Ajuntament de Montmeló",
       "procediment": "Obert",
-      "inscripcions": 42,
-      "import": 1216107.26
+      "inscripcions": 43,
+      "import": 1366875.96
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4124,8 +4148,8 @@
       "organisme_codi": "0816660009",
       "organisme": "Ajuntament de La Pobla de Lillet",
       "procediment": "Menor",
-      "inscripcions": 36,
-      "import": 30082.25
+      "inscripcions": 81,
+      "import": 76649.9
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4164,8 +4188,8 @@
       "organisme_codi": "0816880001",
       "organisme": "Ajuntament de Pontons",
       "procediment": "Obert",
-      "inscripcions": 1,
-      "import": 129624.46
+      "inscripcions": 2,
+      "import": 211724.46
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4188,8 +4212,8 @@
       "organisme_codi": "0816910007",
       "organisme": "Ajuntament del Prat de Llobregat",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 5,
-      "import": 216664.05
+      "inscripcions": 6,
+      "import": 241436.69
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4236,8 +4260,8 @@
       "organisme_codi": "0817270005",
       "organisme": "Ajuntament de Premià de Mar",
       "procediment": "Menor",
-      "inscripcions": 10,
-      "import": 49986.92
+      "inscripcions": 19,
+      "import": 138582.42
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4324,8 +4348,8 @@
       "organisme_codi": "0818030008",
       "organisme": "Ajuntament de Ripollet",
       "procediment": "Obert",
-      "inscripcions": 23,
-      "import": 3687407.45
+      "inscripcions": 26,
+      "import": 5312672.57
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4372,16 +4396,16 @@
       "organisme_codi": "0818310007",
       "organisme": "Ajuntament de Roda de Ter",
       "procediment": "Menor",
-      "inscripcions": 32,
-      "import": 279865.03
+      "inscripcions": 35,
+      "import": 299002
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0818310007",
       "organisme": "Ajuntament de Roda de Ter",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 1,
-      "import": 6340
+      "inscripcions": 2,
+      "import": 20688
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4412,8 +4436,8 @@
       "organisme_codi": "0818460009",
       "organisme": "Ajuntament de Rubí",
       "procediment": "Menor",
-      "inscripcions": 132,
-      "import": 72307
+      "inscripcions": 133,
+      "import": 86757
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4428,8 +4452,8 @@
       "organisme_codi": "0818460009",
       "organisme": "Ajuntament de Rubí",
       "procediment": "Obert",
-      "inscripcions": 12,
-      "import": 2983816.99
+      "inscripcions": 14,
+      "import": 4173446.48
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4452,8 +4476,8 @@
       "organisme_codi": "0818780001",
       "organisme": "Ajuntament de Sabadell",
       "procediment": "Basat en acord marc",
-      "inscripcions": 927,
-      "import": 4262536.59
+      "inscripcions": 944,
+      "import": 4426543.78
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4468,24 +4492,24 @@
       "organisme_codi": "0818780001",
       "organisme": "Ajuntament de Sabadell",
       "procediment": "Menor",
-      "inscripcions": 788,
-      "import": 3363589.95
+      "inscripcions": 789,
+      "import": 3368693.95
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0818780001",
       "organisme": "Ajuntament de Sabadell",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 7,
-      "import": 529484.82
+      "inscripcions": 8,
+      "import": 541484.82
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0818780001",
       "organisme": "Ajuntament de Sabadell",
       "procediment": "Obert",
-      "inscripcions": 148,
-      "import": 36254906.83
+      "inscripcions": 158,
+      "import": 36817173.88
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4532,8 +4556,8 @@
       "organisme_codi": "0819230008",
       "organisme": "Ajuntament de Santpedor",
       "procediment": "Menor",
-      "inscripcions": 188,
-      "import": 356105.96
+      "inscripcions": 207,
+      "import": 445613.76
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4548,8 +4572,8 @@
       "organisme_codi": "0819230008",
       "organisme": "Ajuntament de Santpedor",
       "procediment": "Obert",
-      "inscripcions": 27,
-      "import": 2551951.37
+      "inscripcions": 28,
+      "import": 3549205.27
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4596,16 +4620,16 @@
       "organisme_codi": "0819445015",
       "organisme": "Estacionaments Urbans de Sant Adrià de Besòs, SA (EUSABSA)",
       "procediment": "Obert",
-      "inscripcions": 2,
-      "import": 761775.57
+      "inscripcions": 4,
+      "import": 831916.23
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0819445020",
       "organisme": "Pla de Besòs S.A",
       "procediment": "Menor",
-      "inscripcions": 2,
-      "import": 29998
+      "inscripcions": 3,
+      "import": 55308.06
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4644,8 +4668,8 @@
       "organisme_codi": "0819600000",
       "organisme": "Ajuntament de Sant Andreu de la Barca",
       "procediment": "Obert",
-      "inscripcions": 46,
-      "import": 3419320.01
+      "inscripcions": 47,
+      "import": 3421830.01
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4812,16 +4836,16 @@
       "organisme_codi": "0820210007",
       "organisme": "Ajuntament de Sant Celoni",
       "procediment": "Basat en acord marc",
-      "inscripcions": 26,
-      "import": 904728.63
+      "inscripcions": 31,
+      "import": 951068.4
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0820210007",
       "organisme": "Ajuntament de Sant Celoni",
       "procediment": "Menor",
-      "inscripcions": 30,
-      "import": 294016.93
+      "inscripcions": 31,
+      "import": 307616.93
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -4908,16 +4932,16 @@
       "organisme_codi": "0820550006",
       "organisme": "Ajuntament de Sant Cugat del Vallès",
       "procediment": "Menor",
-      "inscripcions": 631,
-      "import": 1152126.58
+      "inscripcions": 632,
+      "import": 1163326.58
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0820550006",
       "organisme": "Ajuntament de Sant Cugat del Vallès",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 12,
-      "import": 760075.14
+      "inscripcions": 13,
+      "import": 775980.14
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5004,8 +5028,8 @@
       "organisme_codi": "0820930008",
       "organisme": "Ajuntament de Sant Fost de Campsentelles",
       "procediment": "Obert",
-      "inscripcions": 26,
-      "import": 1295536.31
+      "inscripcions": 27,
+      "import": 1667485.02
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5052,8 +5076,8 @@
       "organisme_codi": "0821140003",
       "organisme": "Ajuntament de Sant Feliu de Llobregat",
       "procediment": "Menor",
-      "inscripcions": 315,
-      "import": 1658160.32
+      "inscripcions": 322,
+      "import": 1703532.46
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5172,8 +5196,8 @@
       "organisme_codi": "0821720002",
       "organisme": "Ajuntament de Sant Joan Despí",
       "procediment": "Obert",
-      "inscripcions": 36,
-      "import": 15869606.38
+      "inscripcions": 37,
+      "import": 16031106.38
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5257,6 +5281,14 @@
     },
     {
       "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "0822125014",
+      "organisme": "Promocions Municipals Santjustenques, SA",
+      "procediment": "Obert",
+      "inscripcions": 1,
+      "import": 42408
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0822270005",
       "organisme": "Ajuntament de Sant Llorenç d'Hortons",
       "procediment": "Obert",
@@ -5292,8 +5324,8 @@
       "organisme_codi": "0822510007",
       "organisme": "Ajuntament de Sant Martí d'Albars",
       "procediment": "Menor",
-      "inscripcions": 10,
-      "import": 203255.63
+      "inscripcions": 11,
+      "import": 217705.63
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5364,8 +5396,8 @@
       "organisme_codi": "0823030008",
       "organisme": "Ajuntament de Premià de Dalt",
       "procediment": "Obert",
-      "inscripcions": 9,
-      "import": 250219.7
+      "inscripcions": 12,
+      "import": 258732.3
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5428,8 +5460,8 @@
       "organisme_codi": "0823250006",
       "organisme": "Ajuntament de Sant Pere de Riudebitlles",
       "procediment": "Obert",
-      "inscripcions": 11,
-      "import": 569193.65
+      "inscripcions": 13,
+      "import": 626483.35
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5462,6 +5494,14 @@
       "procediment": "Obert",
       "inscripcions": 10,
       "import": 594419.38
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "0823590004",
+      "organisme": "Ajuntament de Sant Pol de Mar",
+      "procediment": "Basat en acord marc",
+      "inscripcions": 3,
+      "import": 73785.17
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5500,8 +5540,8 @@
       "organisme_codi": "0823780001",
       "organisme": "Ajuntament de Sant Quirze de Besora",
       "procediment": "Obert",
-      "inscripcions": 7,
-      "import": 534054.26
+      "inscripcions": 8,
+      "import": 606033.3
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5516,8 +5556,8 @@
       "organisme_codi": "0823840003",
       "organisme": "Ajuntament de Sant Quirze del Vallès",
       "procediment": "Menor",
-      "inscripcions": 285,
-      "import": 1325343.05
+      "inscripcions": 288,
+      "import": 1329162.05
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5532,8 +5572,8 @@
       "organisme_codi": "0823840003",
       "organisme": "Ajuntament de Sant Quirze del Vallès",
       "procediment": "Obert",
-      "inscripcions": 30,
-      "import": 2111993.44
+      "inscripcions": 31,
+      "import": 2306264.02
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5788,8 +5828,8 @@
       "organisme_codi": "0825200000",
       "organisme": "Ajuntament de Barberà del Vallès",
       "procediment": "Basat en acord marc",
-      "inscripcions": 42,
-      "import": 494127.16
+      "inscripcions": 57,
+      "import": 575776.35
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5812,8 +5852,8 @@
       "organisme_codi": "0825200000",
       "organisme": "Ajuntament de Barberà del Vallès",
       "procediment": "Obert",
-      "inscripcions": 52,
-      "import": 3381392.23
+      "inscripcions": 53,
+      "import": 3720977.23
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5900,8 +5940,8 @@
       "organisme_codi": "0826060009",
       "organisme": "Ajuntament de Santa Perpètua de Mogoda",
       "procediment": "Obert",
-      "inscripcions": 55,
-      "import": 5176565.35
+      "inscripcions": 59,
+      "import": 5219025.35
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5956,8 +5996,8 @@
       "organisme_codi": "0826280001",
       "organisme": "Ajuntament de Sant Vicenç de Castellet",
       "procediment": "Menor",
-      "inscripcions": 65,
-      "import": 196654.31
+      "inscripcions": 67,
+      "import": 226047.05
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -5988,8 +6028,8 @@
       "organisme_codi": "0826340003",
       "organisme": "Ajuntament de Sant Vicenç dels Horts",
       "procediment": "Menor",
-      "inscripcions": 33,
-      "import": 330190.78
+      "inscripcions": 44,
+      "import": 453071.62
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -6004,8 +6044,8 @@
       "organisme_codi": "0826340003",
       "organisme": "Ajuntament de Sant Vicenç dels Horts",
       "procediment": "Obert",
-      "inscripcions": 48,
-      "import": 5888049.05
+      "inscripcions": 54,
+      "import": 6049880.09
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -6139,9 +6179,17 @@
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0826870005",
       "organisme": "Ajuntament de Cercs",
+      "procediment": "Menor",
+      "inscripcions": 13,
+      "import": 178921.51
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "0826870005",
+      "organisme": "Ajuntament de Cercs",
       "procediment": "Obert",
-      "inscripcions": 2,
-      "import": 2400
+      "inscripcions": 4,
+      "import": 534762.61
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -6180,8 +6228,8 @@
       "organisme_codi": "0827040003",
       "organisme": "Ajuntament de Sitges",
       "procediment": "Menor",
-      "inscripcions": 68,
-      "import": 980808.9
+      "inscripcions": 70,
+      "import": 1007508.89
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -6236,8 +6284,8 @@
       "organisme_codi": "0827470005",
       "organisme": "Ajuntament de Súria",
       "procediment": "Obert",
-      "inscripcions": 5,
-      "import": 806241.82
+      "inscripcions": 6,
+      "import": 861210.57
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -6324,24 +6372,24 @@
       "organisme_codi": "0827980001",
       "organisme": "Ajuntament de Terrassa",
       "procediment": "Menor",
-      "inscripcions": 330,
-      "import": 2063117.45
+      "inscripcions": 331,
+      "import": 2066027.45
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0827980001",
       "organisme": "Ajuntament de Terrassa",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 19,
-      "import": 981938.77
+      "inscripcions": 20,
+      "import": 1152370.93
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0827980001",
       "organisme": "Ajuntament de Terrassa",
       "procediment": "Obert",
-      "inscripcions": 108,
-      "import": 9209523.86
+      "inscripcions": 109,
+      "import": 9487328.86
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -6436,8 +6484,8 @@
       "organisme_codi": "0828300000",
       "organisme": "Ajuntament de Tona",
       "procediment": "Obert",
-      "inscripcions": 8,
-      "import": 1512247.9
+      "inscripcions": 9,
+      "import": 1522525.9
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -6548,8 +6596,8 @@
       "organisme_codi": "0828830008",
       "organisme": "AJUNTAMENT DE TORRELLES DE FOIX",
       "procediment": "Menor",
-      "inscripcions": 142,
-      "import": 412222.77
+      "inscripcions": 176,
+      "import": 435426.46
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -6580,16 +6628,16 @@
       "organisme_codi": "0828960009",
       "organisme": "Ajuntament de Torrelles de Llobregat",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 1,
-      "import": 0
+      "inscripcions": 2,
+      "import": 84100.95
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0828960009",
       "organisme": "Ajuntament de Torrelles de Llobregat",
       "procediment": "Obert",
-      "inscripcions": 6,
-      "import": 245079.35
+      "inscripcions": 8,
+      "import": 282398.23
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -6612,8 +6660,8 @@
       "organisme_codi": "0829170005",
       "organisme": "Ajuntament de Vacarisses",
       "procediment": "Obert",
-      "inscripcions": 5,
-      "import": 1576286.11
+      "inscripcions": 7,
+      "import": 2201508.11
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -6812,8 +6860,8 @@
       "organisme_codi": "0830540003",
       "organisme": "Ajuntament de Vilafranca del Penedès",
       "procediment": "Obert",
-      "inscripcions": 53,
-      "import": 8770521.74
+      "inscripcions": 56,
+      "import": 8794045.7
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -6844,8 +6892,8 @@
       "organisme_codi": "0830730008",
       "organisme": "Ajuntament de Vilanova i la Geltrú",
       "procediment": "Menor",
-      "inscripcions": 1322,
-      "import": 2881390.47
+      "inscripcions": 1450,
+      "import": 2942631.17
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -6875,6 +6923,14 @@
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "0830733048",
       "organisme": "Organisme Municipal d'Assistència Integral, Social I Sanitària (AISSA - MITJÀ PR",
+      "procediment": "Específic de sistema dinàmic de contractació",
+      "inscripcions": 1,
+      "import": 19692.45
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "0830733048",
+      "organisme": "Organisme Municipal d'Assistència Integral, Social I Sanitària (AISSA - MITJÀ PR",
       "procediment": "Negociat sense publicitat",
       "inscripcions": 1,
       "import": 43114.26
@@ -6884,8 +6940,8 @@
       "organisme_codi": "0830733048",
       "organisme": "Organisme Municipal d'Assistència Integral, Social I Sanitària (AISSA - MITJÀ PR",
       "procediment": "Obert",
-      "inscripcions": 17,
-      "import": 238890.17
+      "inscripcions": 18,
+      "import": 876822.73
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -7316,8 +7372,8 @@
       "organisme_codi": "1702370005",
       "organisme": "Ajuntament de Blanes",
       "procediment": "Basat en acord marc",
-      "inscripcions": 21,
-      "import": 2219509.9
+      "inscripcions": 23,
+      "import": 2370484.25
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -7340,8 +7396,8 @@
       "organisme_codi": "1702370005",
       "organisme": "Ajuntament de Blanes",
       "procediment": "Obert",
-      "inscripcions": 30,
-      "import": 2648197.84
+      "inscripcions": 32,
+      "import": 2805757.93
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -7444,8 +7500,8 @@
       "organisme_codi": "1703400000",
       "organisme": "Ajuntament de Calonge i Sant Antoni",
       "procediment": "Basat en acord marc",
-      "inscripcions": 8,
-      "import": 367387.09
+      "inscripcions": 10,
+      "import": 384411.09
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -7476,8 +7532,8 @@
       "organisme_codi": "1703400000",
       "organisme": "Ajuntament de Calonge i Sant Antoni",
       "procediment": "Obert",
-      "inscripcions": 44,
-      "import": 2708816.98
+      "inscripcions": 45,
+      "import": 2722816.98
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -7548,8 +7604,8 @@
       "organisme_codi": "1703910007",
       "organisme": "Ajuntament de Camprodon",
       "procediment": "Obert",
-      "inscripcions": 8,
-      "import": 1133764
+      "inscripcions": 9,
+      "import": 1338364
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -7596,8 +7652,8 @@
       "organisme_codi": "1704480001",
       "organisme": "Ajuntament de Cassà de la Selva",
       "procediment": "Menor",
-      "inscripcions": 200,
-      "import": 838474.24
+      "inscripcions": 222,
+      "import": 936955.45
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -7612,8 +7668,8 @@
       "organisme_codi": "1704480001",
       "organisme": "Ajuntament de Cassà de la Selva",
       "procediment": "Obert",
-      "inscripcions": 22,
-      "import": 1501467.68
+      "inscripcions": 23,
+      "import": 1658767.68
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -7628,8 +7684,8 @@
       "organisme_codi": "1704640003",
       "organisme": "Ajuntament de Castellfollit de la Roca",
       "procediment": "Obert",
-      "inscripcions": 4,
-      "import": 251533.44
+      "inscripcions": 5,
+      "import": 341533.44
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -7780,7 +7836,7 @@
       "organisme_codi": "1706220002",
       "organisme": "Ajuntament de l'Escala",
       "procediment": "Obert",
-      "inscripcions": 8,
+      "inscripcions": 9,
       "import": 526884.96
     },
     {
@@ -7796,8 +7852,8 @@
       "organisme_codi": "1706690004",
       "organisme": "Ajuntament de Figueres",
       "procediment": "Basat en acord marc",
-      "inscripcions": 24,
-      "import": 632293
+      "inscripcions": 25,
+      "import": 637338.46
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -7820,8 +7876,8 @@
       "organisme_codi": "1706690004",
       "organisme": "Ajuntament de Figueres",
       "procediment": "Obert",
-      "inscripcions": 39,
-      "import": 3487658.98
+      "inscripcions": 42,
+      "import": 3887378.98
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -7836,8 +7892,8 @@
       "organisme_codi": "1707360009",
       "organisme": "Ajuntament de Fornells de la Selva",
       "procediment": "Menor",
-      "inscripcions": 318,
-      "import": 703828.6
+      "inscripcions": 334,
+      "import": 758783.13
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -7892,8 +7948,8 @@
       "organisme_codi": "1707920002",
       "organisme": "Ajuntament de Girona",
       "procediment": "Menor",
-      "inscripcions": 3352,
-      "import": 4160600.53
+      "inscripcions": 3353,
+      "import": 4170215.53
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -7985,6 +8041,14 @@
     },
     {
       "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "1708710007",
+      "organisme": "Ajuntament de Juià",
+      "procediment": "Obert",
+      "inscripcions": 1,
+      "import": 63625.41
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "1708870005",
       "organisme": "Ajuntament de Lladó",
       "procediment": "Obert",
@@ -8028,8 +8092,8 @@
       "organisme_codi": "170904000",
       "organisme": "Ajuntament de Llambilles",
       "procediment": "Basat en acord marc",
-      "inscripcions": 2,
-      "import": 1864.3
+      "inscripcions": 3,
+      "import": 5322.1
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -8108,8 +8172,8 @@
       "organisme_codi": "1709500000",
       "organisme": "Ajuntament de Lloret de Mar",
       "procediment": "Obert",
-      "inscripcions": 40,
-      "import": 8161988.57
+      "inscripcions": 41,
+      "import": 8211331.79
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -8156,8 +8220,8 @@
       "organisme_codi": "1710300000",
       "organisme": "Ajuntament de Maçanet de la Selva",
       "procediment": "Obert",
-      "inscripcions": 28,
-      "import": 1035374.31
+      "inscripcions": 29,
+      "import": 1043874.31
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -8252,7 +8316,7 @@
       "organisme_codi": "1711430008",
       "organisme": "Ajuntament d'Olot",
       "procediment": "Obert",
-      "inscripcions": 32,
+      "inscripcions": 33,
       "import": 2029596.54
     },
     {
@@ -8300,7 +8364,7 @@
       "organisme_codi": "1711750006",
       "organisme": "Ajuntament de Palafrugell",
       "procediment": "Obert",
-      "inscripcions": 16,
+      "inscripcions": 17,
       "import": 3809315.36
     },
     {
@@ -8316,8 +8380,8 @@
       "organisme_codi": "1711810007",
       "organisme": "Ajuntament de Palamós i Sant Joan",
       "procediment": "Menor",
-      "inscripcions": 842,
-      "import": 765860.08
+      "inscripcions": 865,
+      "import": 779435.4
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -8340,8 +8404,8 @@
       "organisme_codi": "1712080001",
       "organisme": "Ajuntament de Palau-saverdera",
       "procediment": "Menor",
-      "inscripcions": 285,
-      "import": 265325.92
+      "inscripcions": 297,
+      "import": 271359.67
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -8724,8 +8788,8 @@
       "organisme_codi": "1715230008",
       "organisme": "Ajuntament de Roses",
       "procediment": "Basat en acord marc",
-      "inscripcions": 33,
-      "import": 2389234.61
+      "inscripcions": 34,
+      "import": 2392734.61
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -8740,8 +8804,8 @@
       "organisme_codi": "1715230008",
       "organisme": "Ajuntament de Roses",
       "procediment": "Menor",
-      "inscripcions": 413,
-      "import": 1249263.55
+      "inscripcions": 415,
+      "import": 1273812.55
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -8756,8 +8820,8 @@
       "organisme_codi": "1715230008",
       "organisme": "Ajuntament de Roses",
       "procediment": "Obert",
-      "inscripcions": 26,
-      "import": 2997303.04
+      "inscripcions": 28,
+      "import": 3188340.95
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -8788,8 +8852,8 @@
       "organisme_codi": "1715570005",
       "organisme": "Ajuntament de Salt",
       "procediment": "Obert",
-      "inscripcions": 34,
-      "import": 2454239.4
+      "inscripcions": 35,
+      "import": 2482549.4
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -8892,8 +8956,8 @@
       "organisme_codi": "1716090004",
       "organisme": "Ajuntament de Sant Feliu de Guíxols",
       "procediment": "Obert",
-      "inscripcions": 51,
-      "import": 19870603.47
+      "inscripcions": 58,
+      "import": 20518049.88
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -9012,7 +9076,7 @@
       "organisme_codi": "1717400000",
       "organisme": "Ajuntament de Sant Miquel de Campmajor",
       "procediment": "Obert",
-      "inscripcions": 1,
+      "inscripcions": 2,
       "import": 499000
     },
     {
@@ -9172,8 +9236,8 @@
       "organisme_codi": "1718510007",
       "organisme": "Ajuntament de Sant Joan les Fonts",
       "procediment": "Obert",
-      "inscripcions": 1,
-      "import": 63205.71
+      "inscripcions": 2,
+      "import": 115917.84
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -9284,8 +9348,8 @@
       "organisme_codi": "1719780001",
       "organisme": "Ajuntament de Torrent",
       "procediment": "Menor",
-      "inscripcions": 24,
-      "import": 41057.92
+      "inscripcions": 30,
+      "import": 71687.96
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -9324,8 +9388,8 @@
       "organisme_codi": "1719970005",
       "organisme": "Ajuntament de Torroella de Montgrí",
       "procediment": "Obert",
-      "inscripcions": 29,
-      "import": 3554179.89
+      "inscripcions": 30,
+      "import": 3570915.42
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -9564,8 +9628,8 @@
       "organisme_codi": "1722660009",
       "organisme": "Ajuntament de Vilamalla",
       "procediment": "Menor",
-      "inscripcions": 192,
-      "import": 341378.39
+      "inscripcions": 196,
+      "import": 342893.93
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -9684,8 +9748,8 @@
       "organisme_codi": "2501000000",
       "organisme": "Ajuntament d'Alcanó",
       "procediment": "Menor",
-      "inscripcions": 337,
-      "import": 151815.1
+      "inscripcions": 338,
+      "import": 151856.42
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -9836,8 +9900,8 @@
       "organisme_codi": "2502920002",
       "organisme": "Ajuntament d'Arbeca",
       "procediment": "Obert",
-      "inscripcions": 1,
-      "import": 51564.84
+      "inscripcions": 2,
+      "import": 61404.97
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -9852,7 +9916,7 @@
       "organisme_codi": "2503490004",
       "organisme": "Ajuntament d'Artesa de Segre",
       "procediment": "Obert",
-      "inscripcions": 1,
+      "inscripcions": 2,
       "import": 81127.97
     },
     {
@@ -10108,8 +10172,8 @@
       "organisme_codi": "2507290004",
       "organisme": "Ajuntament de Cervera",
       "procediment": "Obert",
-      "inscripcions": 4,
-      "import": 457065.7
+      "inscripcions": 5,
+      "import": 559012.93
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -10236,8 +10300,8 @@
       "organisme_codi": "2511090004",
       "organisme": "Ajuntament de Guissona",
       "procediment": "Basat en acord marc",
-      "inscripcions": 15,
-      "import": 625076.7
+      "inscripcions": 16,
+      "import": 627323.85
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -10252,24 +10316,32 @@
       "organisme_codi": "2511090004",
       "organisme": "Ajuntament de Guissona",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 1,
-      "import": 37002
+      "inscripcions": 2,
+      "import": 52002
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "2511090004",
       "organisme": "Ajuntament de Guissona",
       "procediment": "Obert",
-      "inscripcions": 8,
-      "import": 164187.02
+      "inscripcions": 9,
+      "import": 377479.64
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "2511210007",
       "organisme": "Ajuntament d'Ivars de Noguera",
       "procediment": "Menor",
-      "inscripcions": 14,
-      "import": 85185.25
+      "inscripcions": 15,
+      "import": 88488.58
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "2511210007",
+      "organisme": "Ajuntament d'Ivars de Noguera",
+      "procediment": "Obert",
+      "inscripcions": 1,
+      "import": 106189.87
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -10324,8 +10396,8 @@
       "organisme_codi": "2511930008",
       "organisme": "Ajuntament de Juneda",
       "procediment": "Obert",
-      "inscripcions": 3,
-      "import": 338984.34
+      "inscripcions": 5,
+      "import": 358348.09
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -10348,8 +10420,8 @@
       "organisme_codi": "2512070005",
       "organisme": "Ajuntament de Lleida",
       "procediment": "Menor",
-      "inscripcions": 58,
-      "import": 625444.98
+      "inscripcions": 61,
+      "import": 691686.77
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -10364,8 +10436,8 @@
       "organisme_codi": "2512070005",
       "organisme": "Ajuntament de Lleida",
       "procediment": "Obert",
-      "inscripcions": 86,
-      "import": 9344597.16
+      "inscripcions": 88,
+      "import": 9457869.52
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -10940,8 +11012,8 @@
       "organisme_codi": "2520940003",
       "organisme": "Ajuntament de Sort",
       "procediment": "Obert",
-      "inscripcions": 3,
-      "import": 374002.76
+      "inscripcions": 4,
+      "import": 463989.21
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -10996,8 +11068,8 @@
       "organisme_codi": "2521730008",
       "organisme": "Ajuntament de Tàrrega",
       "procediment": "Menor",
-      "inscripcions": 195,
-      "import": 619789.13
+      "inscripcions": 196,
+      "import": 646839.5
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -11156,8 +11228,8 @@
       "organisme_codi": "2523980001",
       "organisme": "Ajuntament de les Valls de Valira",
       "procediment": "Menor",
-      "inscripcions": 430,
-      "import": 174243.72
+      "inscripcions": 431,
+      "import": 180478.72
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -11372,8 +11444,8 @@
       "organisme_codi": "2902",
       "organisme": "Transports de Barcelona",
       "procediment": "Obert",
-      "inscripcions": 72,
-      "import": 21915147.86
+      "inscripcions": 77,
+      "import": 22316419.85
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -11388,16 +11460,16 @@
       "organisme_codi": "2903",
       "organisme": "Ferrocarrils Metropolitans de Barcelona",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 29,
-      "import": 20594250.25
+      "inscripcions": 31,
+      "import": 22931750.25
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "2903",
       "organisme": "Ferrocarrils Metropolitans de Barcelona",
       "procediment": "Obert",
-      "inscripcions": 130,
-      "import": 94412658.88
+      "inscripcions": 131,
+      "import": 94456758.88
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -11564,8 +11636,8 @@
       "organisme_codi": "4301360009",
       "organisme": "Ajuntament de l'Ametlla de Mar",
       "procediment": "Menor",
-      "inscripcions": 88,
-      "import": 404886.72
+      "inscripcions": 91,
+      "import": 447901.63
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -11580,8 +11652,8 @@
       "organisme_codi": "4301360009",
       "organisme": "Ajuntament de l'Ametlla de Mar",
       "procediment": "Obert",
-      "inscripcions": 11,
-      "import": 708966.44
+      "inscripcions": 15,
+      "import": 755771.01
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -11620,8 +11692,8 @@
       "organisme_codi": "4301410007",
       "organisme": "Ajuntament d'Amposta",
       "procediment": "Obert",
-      "inscripcions": 14,
-      "import": 1541834.32
+      "inscripcions": 15,
+      "import": 1635684.32
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -11660,8 +11732,8 @@
       "organisme_codi": "4301415019",
       "organisme": "HOSPITAL COMARCAL D'AMPOSTA, SA MUNICIPAL",
       "procediment": "Obert",
-      "inscripcions": 8,
-      "import": 310414.5
+      "inscripcions": 9,
+      "import": 321646.5
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -11748,8 +11820,8 @@
       "organisme_codi": "4302060009",
       "organisme": "Ajuntament de Banyeres del Penedès",
       "procediment": "Obert",
-      "inscripcions": 10,
-      "import": 793209.34
+      "inscripcions": 11,
+      "import": 881209.34
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -11932,15 +12004,15 @@
       "organisme_codi": "4303790004",
       "organisme": "Ajuntament de Calafell",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 4,
-      "import": 94690.56
+      "inscripcions": 5,
+      "import": 157920.56
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "4303790004",
       "organisme": "Ajuntament de Calafell",
       "procediment": "Obert",
-      "inscripcions": 16,
+      "inscripcions": 17,
       "import": 4410687.03
     },
     {
@@ -11964,8 +12036,8 @@
       "organisme_codi": "4303795016",
       "organisme": "CALAFELL EMPRESA MUNICIPAL DE SERVEIS, SA",
       "procediment": "Obert",
-      "inscripcions": 56,
-      "import": 5721449.66
+      "inscripcions": 57,
+      "import": 5749343.66
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -12092,8 +12164,8 @@
       "organisme_codi": "4304450006",
       "organisme": "Ajuntament de la Sénia",
       "procediment": "Basat en acord marc",
-      "inscripcions": 1,
-      "import": 37500
+      "inscripcions": 3,
+      "import": 52725.33
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -12260,8 +12332,8 @@
       "organisme_codi": "4305420002",
       "organisme": "Ajuntament de l'Espluga de Francolí",
       "procediment": "Obert",
-      "inscripcions": 1,
-      "import": 85206.6
+      "inscripcions": 4,
+      "import": 246709.98
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -12812,7 +12884,7 @@
       "organisme_codi": "4310930008",
       "organisme": "Ajuntament de la Pobla de Mafumet",
       "procediment": "Obert",
-      "inscripcions": 13,
+      "inscripcions": 14,
       "import": 3479449.51
     },
     {
@@ -12916,32 +12988,32 @@
       "organisme_codi": "4312330008",
       "organisme": "Ajuntament de Reus",
       "procediment": "Basat en acord marc",
-      "inscripcions": 133,
-      "import": 6667629.36
+      "inscripcions": 159,
+      "import": 6803849.22
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "4312330008",
       "organisme": "Ajuntament de Reus",
       "procediment": "Menor",
-      "inscripcions": 4096,
-      "import": 3430759.72
+      "inscripcions": 4135,
+      "import": 3762897.85
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "4312330008",
       "organisme": "Ajuntament de Reus",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 8,
-      "import": 523981.75
+      "inscripcions": 10,
+      "import": 596557.25
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "4312330008",
       "organisme": "Ajuntament de Reus",
       "procediment": "Obert",
-      "inscripcions": 145,
-      "import": 9188488.52
+      "inscripcions": 159,
+      "import": 11445327.61
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -12972,7 +13044,7 @@
       "organisme_codi": "4312640003",
       "organisme": "Ajuntament de la Riera de Gaià",
       "procediment": "Obert",
-      "inscripcions": 1,
+      "inscripcions": 2,
       "import": 163000
     },
     {
@@ -12996,8 +13068,8 @@
       "organisme_codi": "4312990004",
       "organisme": "Ajuntament de Riudoms",
       "procediment": "Menor",
-      "inscripcions": 121,
-      "import": 228058.75
+      "inscripcions": 131,
+      "import": 268521.75
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -13012,8 +13084,8 @@
       "organisme_codi": "4312990004",
       "organisme": "Ajuntament de Riudoms",
       "procediment": "Obert",
-      "inscripcions": 14,
-      "import": 1442360.59
+      "inscripcions": 15,
+      "import": 1533963.53
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -13260,32 +13332,32 @@
       "organisme_codi": "4314820002",
       "organisme": "Ajuntament de Tarragona",
       "procediment": "Menor",
-      "inscripcions": 3780,
-      "import": 10042146.04
+      "inscripcions": 3799,
+      "import": 10143844.46
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "4314820002",
       "organisme": "Ajuntament de Tarragona",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 18,
-      "import": 683626.82
+      "inscripcions": 19,
+      "import": 706384.48
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "4314820002",
       "organisme": "Ajuntament de Tarragona",
       "procediment": "Obert",
-      "inscripcions": 120,
-      "import": 13700593.77
+      "inscripcions": 123,
+      "import": 13777116.17
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "4314825014",
       "organisme": "EMPRESA MUNICIPAL DE TRANSPORTS PÚBLICS TARRAGONA",
       "procediment": "Basat en acord marc",
-      "inscripcions": 53,
-      "import": 1811215.7
+      "inscripcions": 54,
+      "import": 1814634.97
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -13388,8 +13460,8 @@
       "organisme_codi": "4315360009",
       "organisme": "Ajuntament de Torredembarra",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 13,
-      "import": 226090.6
+      "inscripcions": 14,
+      "import": 260554.6
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -13580,8 +13652,8 @@
       "organisme_codi": "4316130008",
       "organisme": "Ajuntament de Valls",
       "procediment": "Obert",
-      "inscripcions": 23,
-      "import": 2979324.91
+      "inscripcions": 24,
+      "import": 3539743.88
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -13668,8 +13740,8 @@
       "organisme_codi": "4316340003",
       "organisme": "Ajuntament del Vendrell",
       "procediment": "Obert",
-      "inscripcions": 19,
-      "import": 1283786.48
+      "inscripcions": 20,
+      "import": 1298353.48
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -13692,8 +13764,8 @@
       "organisme_codi": "4316650006",
       "organisme": "Ajuntament de Vilallonga del Camp",
       "procediment": "Menor",
-      "inscripcions": 3,
-      "import": 12800
+      "inscripcions": 63,
+      "import": 133433.53
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -13724,7 +13796,7 @@
       "organisme_codi": "4317040003",
       "organisme": "AJUNTAMENT DE VILA-RODONA",
       "procediment": "Obert",
-      "inscripcions": 2,
+      "inscripcions": 3,
       "import": 154921.2
     },
     {
@@ -13972,8 +14044,8 @@
       "organisme_codi": "4390570005",
       "organisme": "Ajuntament de Salou",
       "procediment": "Menor",
-      "inscripcions": 47,
-      "import": 487691.02
+      "inscripcions": 48,
+      "import": 496691.02
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14073,6 +14145,14 @@
     },
     {
       "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "7001250006",
+      "organisme": "Entitat Municipal Descentralitzada d'Aubèrt",
+      "procediment": "Obert",
+      "inscripcions": 1,
+      "import": 5398
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "7001310007",
       "organisme": "Entitat Municipal Descentralitzada de Bagergue",
       "procediment": "Menor",
@@ -14126,6 +14206,14 @@
       "procediment": "Obert",
       "inscripcions": 1,
       "import": 48241.35
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "7004350006",
+      "organisme": "Entitat Municipal Descentralitzada de Sucs",
+      "procediment": "Menor",
+      "inscripcions": 6,
+      "import": 84924.25
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14356,8 +14444,8 @@
       "organisme_codi": "7973100053",
       "organisme": "Fundació Auditori Palau de Congressos de Girona",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 6,
-      "import": 126891.28
+      "inscripcions": 9,
+      "import": 184883.44
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14404,8 +14492,8 @@
       "organisme_codi": "7976100041",
       "organisme": "Associació de municipis per la Mobilitat i el Transport Urbà",
       "procediment": "Obert",
-      "inscripcions": 3,
-      "import": 171589.65
+      "inscripcions": 13,
+      "import": 541603.39
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14476,8 +14564,8 @@
       "organisme_codi": "8000840003",
       "organisme": "Diputació de Barcelona",
       "procediment": "Específic de sistema dinàmic de contractació",
-      "inscripcions": 17,
-      "import": 655508.99
+      "inscripcions": 18,
+      "import": 665508.99
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14492,8 +14580,8 @@
       "organisme_codi": "8000840003",
       "organisme": "Diputació de Barcelona",
       "procediment": "Menor",
-      "inscripcions": 11288,
-      "import": 17981587.67
+      "inscripcions": 11292,
+      "import": 18011905.37
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14508,8 +14596,8 @@
       "organisme_codi": "8000840003",
       "organisme": "Diputació de Barcelona",
       "procediment": "Obert",
-      "inscripcions": 339,
-      "import": 52754656.26
+      "inscripcions": 370,
+      "import": 57207405.49
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14524,48 +14612,48 @@
       "organisme_codi": "8001760009",
       "organisme": "Diputació de Girona",
       "procediment": "Basat en acord marc",
-      "inscripcions": 46,
-      "import": 976197.51
+      "inscripcions": 48,
+      "import": 980586.32
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "8001760009",
       "organisme": "Diputació de Girona",
       "procediment": "Contractes d'emergències",
-      "inscripcions": 11,
-      "import": 4529460.9
+      "inscripcions": 13,
+      "import": 4608500.9
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "8001760009",
       "organisme": "Diputació de Girona",
       "procediment": "Específic de sistema dinàmic de contractació",
-      "inscripcions": 35,
-      "import": 468618.83
+      "inscripcions": 39,
+      "import": 487524.58
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "8001760009",
       "organisme": "Diputació de Girona",
       "procediment": "Menor",
-      "inscripcions": 1793,
-      "import": 2990874.62
+      "inscripcions": 1800,
+      "import": 3061795.18
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "8001760009",
       "organisme": "Diputació de Girona",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 4,
-      "import": 1568222.82
+      "inscripcions": 5,
+      "import": 1586222.82
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "8001760009",
       "organisme": "Diputació de Girona",
       "procediment": "Obert",
-      "inscripcions": 106,
-      "import": 11004721.93
+      "inscripcions": 112,
+      "import": 11364734.82
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14603,6 +14691,14 @@
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "8002550006",
       "organisme": "Diputació de Lleida",
+      "procediment": "Altres adjudicacions segons instruccions internes aprovades",
+      "inscripcions": 2,
+      "import": 43588.05
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "8002550006",
+      "organisme": "Diputació de Lleida",
       "procediment": "Basat en acord marc",
       "inscripcions": 9,
       "import": 831602.63
@@ -14628,24 +14724,24 @@
       "organisme_codi": "8002550006",
       "organisme": "Diputació de Lleida",
       "procediment": "Menor",
-      "inscripcions": 149,
-      "import": 1436335.45
+      "inscripcions": 158,
+      "import": 1536627.69
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "8002550006",
       "organisme": "Diputació de Lleida",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 7,
-      "import": 322293.45
+      "inscripcions": 8,
+      "import": 652871.96
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "8002550006",
       "organisme": "Diputació de Lleida",
       "procediment": "Obert",
-      "inscripcions": 63,
-      "import": 8682413.08
+      "inscripcions": 64,
+      "import": 8719053.08
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14660,24 +14756,24 @@
       "organisme_codi": "8004330008",
       "organisme": "Diputació de Tarragona",
       "procediment": "Menor",
-      "inscripcions": 4047,
-      "import": 3712708.62
+      "inscripcions": 4048,
+      "import": 3713041.12
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "8004330008",
       "organisme": "Diputació de Tarragona",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 11,
-      "import": 680506.02
+      "inscripcions": 13,
+      "import": 3104605.19
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "8004330008",
       "organisme": "Diputació de Tarragona",
       "procediment": "Obert",
-      "inscripcions": 86,
-      "import": 36006681.96
+      "inscripcions": 91,
+      "import": 39193626.5
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14780,7 +14876,7 @@
       "organisme_codi": "8100690004",
       "organisme": "Consell Comarcal de l'Anoia",
       "procediment": "Obert",
-      "inscripcions": 3,
+      "inscripcions": 4,
       "import": 330432.8
     },
     {
@@ -14796,8 +14892,8 @@
       "organisme_codi": "8100750006",
       "organisme": "Consell Comarcal del Bages",
       "procediment": "Menor",
-      "inscripcions": 146,
-      "import": 907871.35
+      "inscripcions": 149,
+      "import": 914381.65
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14812,8 +14908,8 @@
       "organisme_codi": "8100750006",
       "organisme": "Consell Comarcal del Bages",
       "procediment": "Obert",
-      "inscripcions": 33,
-      "import": 983181
+      "inscripcions": 37,
+      "import": 1104136.64
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14836,8 +14932,8 @@
       "organisme_codi": "8100810007",
       "organisme": "Consell Comarcal del Baix Camp",
       "procediment": "Menor",
-      "inscripcions": 2,
-      "import": 14050
+      "inscripcions": 3,
+      "import": 25289.5
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14876,8 +14972,8 @@
       "organisme_codi": "8101080001",
       "organisme": "Consell Comarcal del Baix Empordà",
       "procediment": "Basat en acord marc",
-      "inscripcions": 21,
-      "import": 543711.25
+      "inscripcions": 24,
+      "import": 602709.62
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14900,8 +14996,8 @@
       "organisme_codi": "8101080001",
       "organisme": "Consell Comarcal del Baix Empordà",
       "procediment": "Obert",
-      "inscripcions": 33,
-      "import": 28528148.23
+      "inscripcions": 36,
+      "import": 28551774.03
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -14932,8 +15028,8 @@
       "organisme_codi": "8101200000",
       "organisme": "Consell Comarcal del Baix Penedès",
       "procediment": "Menor",
-      "inscripcions": 82,
-      "import": 164177.66
+      "inscripcions": 85,
+      "import": 182203.14
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -15020,8 +15116,8 @@
       "organisme_codi": "8101730008",
       "organisme": "Consell Comarcal del Garraf",
       "procediment": "Basat en acord marc",
-      "inscripcions": 8,
-      "import": 38639.15
+      "inscripcions": 10,
+      "import": 62209.57
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -15124,16 +15220,16 @@
       "organisme_codi": "8102130008",
       "organisme": "Consell Comarcal del Maresme",
       "procediment": "Menor",
-      "inscripcions": 255,
-      "import": 588089.35
+      "inscripcions": 265,
+      "import": 694412.43
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "8102130008",
       "organisme": "Consell Comarcal del Maresme",
       "procediment": "Obert",
-      "inscripcions": 37,
-      "import": 2607171.25
+      "inscripcions": 38,
+      "import": 2774637.25
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -15156,8 +15252,8 @@
       "organisme_codi": "8102340003",
       "organisme": "Consell Comarcal de la Noguera",
       "procediment": "Obert",
-      "inscripcions": 9,
-      "import": 478134.86
+      "inscripcions": 10,
+      "import": 504156.66
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -15276,16 +15372,16 @@
       "organisme_codi": "8102870005",
       "organisme": "Consell Comarcal del Pla de l'Estany",
       "procediment": "Menor",
-      "inscripcions": 84,
-      "import": 67154.18
+      "inscripcions": 125,
+      "import": 183636.55
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "8102870005",
       "organisme": "Consell Comarcal del Pla de l'Estany",
       "procediment": "Obert",
-      "inscripcions": 46,
-      "import": 782035.61
+      "inscripcions": 48,
+      "import": 826301.61
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -15324,8 +15420,8 @@
       "organisme_codi": "8103040003",
       "organisme": "Consell Comarcal de la  Ribera d'Ebre",
       "procediment": "Menor",
-      "inscripcions": 27,
-      "import": 105250.32
+      "inscripcions": 28,
+      "import": 106903.21
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -15412,7 +15508,7 @@
       "organisme_codi": "8103320002",
       "organisme": "Consell Comarcal del Segrià",
       "procediment": "Obert",
-      "inscripcions": 29,
+      "inscripcions": 30,
       "import": 3228631.43
     },
     {
@@ -15484,8 +15580,8 @@
       "organisme_codi": "8103630008",
       "organisme": "Consell Comarcal del Tarragonès",
       "procediment": "Obert",
-      "inscripcions": 8,
-      "import": 261198.9
+      "inscripcions": 9,
+      "import": 268627.5
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -15510,6 +15606,14 @@
       "procediment": "Obert",
       "inscripcions": 6,
       "import": 1259111.46
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "8103980001",
+      "organisme": "Conselh Generau d'Aran",
+      "procediment": "Menor",
+      "inscripcions": 66,
+      "import": 399652.59
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -15540,16 +15644,16 @@
       "organisme_codi": "8104020002",
       "organisme": "Consell Comarcal del Vallès Occidental",
       "procediment": "Basat en acord marc",
-      "inscripcions": 11,
-      "import": 409925.62
+      "inscripcions": 12,
+      "import": 439673.62
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "8104020002",
       "organisme": "Consell Comarcal del Vallès Occidental",
       "procediment": "Menor",
-      "inscripcions": 10,
-      "import": 103076.94
+      "inscripcions": 11,
+      "import": 117106.28
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -15612,8 +15716,8 @@
       "organisme_codi": "8104240003",
       "organisme": "Consell Comarcal del Moianès",
       "procediment": "Específic de sistema dinàmic de contractació",
-      "inscripcions": 4,
-      "import": 5529.24
+      "inscripcions": 5,
+      "import": 6259.24
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -15692,8 +15796,8 @@
       "organisme_codi": "8200330008",
       "organisme": "Àrea Metropolitana de Barcelona",
       "procediment": "Obert",
-      "inscripcions": 257,
-      "import": 81705784.06
+      "inscripcions": 259,
+      "import": 81707464.06
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -15804,8 +15908,8 @@
       "organisme_codi": "9006200000",
       "organisme": "Mancomunitat d'Abastament d'Aigua del Solsonès",
       "procediment": "Obert",
-      "inscripcions": 1,
-      "import": 0
+      "inscripcions": 2,
+      "import": 174950.08
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -15843,6 +15947,14 @@
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "9007490004",
       "organisme": "Mancomunitat per a la gestió integral de residus urbans",
+      "procediment": "Contractes d'emergències",
+      "inscripcions": 2,
+      "import": 79891.85
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "9007490004",
+      "organisme": "Mancomunitat per a la gestió integral de residus urbans",
       "procediment": "Menor",
       "inscripcions": 66,
       "import": 518368.57
@@ -15852,16 +15964,16 @@
       "organisme_codi": "9007490004",
       "organisme": "Mancomunitat per a la gestió integral de residus urbans",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 2,
-      "import": 208728.54
+      "inscripcions": 3,
+      "import": 238770.54
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "9007490004",
       "organisme": "Mancomunitat per a la gestió integral de residus urbans",
       "procediment": "Obert",
-      "inscripcions": 17,
-      "import": 455972.72
+      "inscripcions": 32,
+      "import": 1219936.65
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -16011,6 +16123,14 @@
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "9656610007",
       "organisme": "Fundació Politècnica de Catalunya",
+      "procediment": "Menor",
+      "inscripcions": 3425,
+      "import": 1975895.99
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "9656610007",
+      "organisme": "Fundació Politècnica de Catalunya",
       "procediment": "Negociat sense publicitat",
       "inscripcions": 3,
       "import": 570000
@@ -16054,6 +16174,14 @@
       "procediment": "Menor",
       "inscripcions": 5,
       "import": 55100
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "9800610007",
+      "organisme": "Consorci per al Tractament de Residus Sòlids Urbans del Maresme",
+      "procediment": "Obert",
+      "inscripcions": 1,
+      "import": 25200
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -16188,8 +16316,8 @@
       "organisme_codi": "9802080001",
       "organisme": "Centre de Cultura Contemporània de Barcelona CCCB",
       "procediment": "Obert",
-      "inscripcions": 16,
-      "import": 1970959.01
+      "inscripcions": 17,
+      "import": 2040187.16
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -16340,7 +16468,7 @@
       "organisme_codi": "9812140003",
       "organisme": "Consorci Localret",
       "procediment": "Obert",
-      "inscripcions": 6,
+      "inscripcions": 7,
       "import": 93226.91
     },
     {
@@ -16372,8 +16500,8 @@
       "organisme_codi": "9812880001",
       "organisme": "Consorci per a la Gestió dels Residus del Vallès Oriental",
       "procediment": "Basat en acord marc",
-      "inscripcions": 3,
-      "import": 195712.62
+      "inscripcions": 5,
+      "import": 197872.62
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -16388,16 +16516,16 @@
       "organisme_codi": "9812880001",
       "organisme": "Consorci per a la Gestió dels Residus del Vallès Oriental",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 6,
-      "import": 1446190.09
+      "inscripcions": 7,
+      "import": 3206681.19
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "9812880001",
       "organisme": "Consorci per a la Gestió dels Residus del Vallès Oriental",
       "procediment": "Obert",
-      "inscripcions": 39,
-      "import": 3840556.51
+      "inscripcions": 42,
+      "import": 3900500.51
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -16532,8 +16660,8 @@
       "organisme_codi": "9819020002",
       "organisme": "Consorci de Medi Ambient i Salut Pública de la Garrotxa (SIGMA)",
       "procediment": "Obert",
-      "inscripcions": 3,
-      "import": 210684.45
+      "inscripcions": 4,
+      "import": 211521.45
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -16628,16 +16756,16 @@
       "organisme_codi": "9821080001",
       "organisme": "Consorci del Bages per a la Gestió de Residus",
       "procediment": "Menor",
-      "inscripcions": 343,
-      "import": 707940.67
+      "inscripcions": 344,
+      "import": 722300.67
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "9821080001",
       "organisme": "Consorci del Bages per a la Gestió de Residus",
       "procediment": "Obert",
-      "inscripcions": 6,
-      "import": 1108964.83
+      "inscripcions": 7,
+      "import": 1193964.83
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -16708,8 +16836,8 @@
       "organisme_codi": "9825160009",
       "organisme": "Consorci de Benestar Social Gironès-Salt",
       "procediment": "Obert",
-      "inscripcions": 4,
-      "import": 401908.74
+      "inscripcions": 5,
+      "import": 410791.08
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -16742,6 +16870,14 @@
       "procediment": "Menor",
       "inscripcions": 2,
       "import": 0
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "9826880001",
+      "organisme": "Consorci Transversal Xarxa d'Activitats Culturals (CTXAC)",
+      "procediment": "Basat en acord marc",
+      "inscripcions": 3,
+      "import": 9448.36
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -16780,8 +16916,8 @@
       "organisme_codi": "9829600000",
       "organisme": "Consorci d'educació especial Montserrat Montero",
       "procediment": "Obert",
-      "inscripcions": 2,
-      "import": 57863.4
+      "inscripcions": 3,
+      "import": 60782.88
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -16924,8 +17060,8 @@
       "organisme_codi": "9902018009",
       "organisme": "Aigües de Blanes, SA",
       "procediment": "Menor",
-      "inscripcions": 16,
-      "import": 34334.84
+      "inscripcions": 71,
+      "import": 145996.8
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -16980,8 +17116,16 @@
       "organisme_codi": "9902768001",
       "organisme": "Empresa Municipal Mixta d'Aigües de Tarragona, SA",
       "procediment": "Obert",
-      "inscripcions": 50,
-      "import": 9533293.69
+      "inscripcions": 68,
+      "import": 11282119.26
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "9909498006",
+      "organisme": "Empresa Mixta de Serveis Fúnebres Municipals de Tarragona, SA",
+      "procediment": "Basat en acord marc",
+      "inscripcions": 1,
+      "import": 120131.91
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -16996,7 +17140,7 @@
       "organisme_codi": "9909498006",
       "organisme": "Empresa Mixta de Serveis Fúnebres Municipals de Tarragona, SA",
       "procediment": "Obert",
-      "inscripcions": 1,
+      "inscripcions": 2,
       "import": 88342.8
     },
     {
@@ -17164,40 +17308,40 @@
       "organisme_codi": "9915105005",
       "organisme": "SUMAR, Serveis Públics d'Acció Social de Catalunya MP, SL",
       "procediment": "Basat en acord marc",
-      "inscripcions": 8,
-      "import": 97477.5
+      "inscripcions": 9,
+      "import": 100573.5
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "9915105005",
       "organisme": "SUMAR, Serveis Públics d'Acció Social de Catalunya MP, SL",
       "procediment": "Específic de sistema dinàmic de contractació",
-      "inscripcions": 9,
-      "import": 200430.65
+      "inscripcions": 12,
+      "import": 459065.72
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "9915105005",
       "organisme": "SUMAR, Serveis Públics d'Acció Social de Catalunya MP, SL",
       "procediment": "Menor",
-      "inscripcions": 125,
-      "import": 641222.41
+      "inscripcions": 147,
+      "import": 907570.58
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "9915105005",
       "organisme": "SUMAR, Serveis Públics d'Acció Social de Catalunya MP, SL",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 6,
-      "import": 519486.2
+      "inscripcions": 10,
+      "import": 690133.4
     },
     {
       "ambit": "Entitats de l'Administració Local",
       "organisme_codi": "9915105005",
       "organisme": "SUMAR, Serveis Públics d'Acció Social de Catalunya MP, SL",
       "procediment": "Obert",
-      "inscripcions": 51,
-      "import": 1598823.65
+      "inscripcions": 82,
+      "import": 3028799.71
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -17212,7 +17356,7 @@
       "organisme_codi": "9915315002",
       "organisme": "Gestió Integral d'Aigües de Catalunya, SA",
       "procediment": "Obert",
-      "inscripcions": 6,
+      "inscripcions": 8,
       "import": 221099.21
     },
     {
@@ -17260,8 +17404,8 @@
       "organisme_codi": "9915625007",
       "organisme": "Serveis Mediambientals de la Selva NORA, SA",
       "procediment": "Obert",
-      "inscripcions": 26,
-      "import": 1220782.85
+      "inscripcions": 32,
+      "import": 1344365.85
     },
     {
       "ambit": "Entitats de l'Administració Local",
@@ -17284,8 +17428,8 @@
       "organisme_codi": "8000",
       "organisme": "UNIVERSITATS",
       "procediment": "Basat en acord marc",
-      "inscripcions": 25663,
-      "import": 21040340.74
+      "inscripcions": 25667,
+      "import": 21312888.19
     },
     {
       "ambit": "Universitats",
@@ -17300,32 +17444,32 @@
       "organisme_codi": "8000",
       "organisme": "UNIVERSITATS",
       "procediment": "Específic de sistema dinàmic de contractació",
-      "inscripcions": 19869,
-      "import": 29700218.38
+      "inscripcions": 19875,
+      "import": 29787201.28
     },
     {
       "ambit": "Universitats",
       "organisme_codi": "8000",
       "organisme": "UNIVERSITATS",
       "procediment": "Menor",
-      "inscripcions": 47226,
-      "import": 51944902.96
+      "inscripcions": 51977,
+      "import": 57769559.28
     },
     {
       "ambit": "Universitats",
       "organisme_codi": "8000",
       "organisme": "UNIVERSITATS",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 87,
-      "import": 9310272.84
+      "inscripcions": 92,
+      "import": 9415386.89
     },
     {
       "ambit": "Universitats",
       "organisme_codi": "8000",
       "organisme": "UNIVERSITATS",
       "procediment": "Obert",
-      "inscripcions": 379,
-      "import": 61964639.14
+      "inscripcions": 386,
+      "import": 62192587.64
     },
     {
       "ambit": "Universitats",
@@ -17340,24 +17484,24 @@
       "organisme_codi": "9612260004",
       "organisme": "DEPARTAMENT DE RECERCA I UNIVERSITATS",
       "procediment": "Basat en acord marc",
-      "inscripcions": 7,
-      "import": 255874.61
+      "inscripcions": 8,
+      "import": 313782.81
     },
     {
       "ambit": "Universitats",
       "organisme_codi": "9612260004",
       "organisme": "DEPARTAMENT DE RECERCA I UNIVERSITATS",
       "procediment": "Específic de sistema dinàmic de contractació",
-      "inscripcions": 57,
-      "import": 52611358.13
+      "inscripcions": 64,
+      "import": 52907240.57
     },
     {
       "ambit": "Universitats",
       "organisme_codi": "9612260004",
       "organisme": "DEPARTAMENT DE RECERCA I UNIVERSITATS",
       "procediment": "Negociat sense publicitat",
-      "inscripcions": 4,
-      "import": 85048.57
+      "inscripcions": 5,
+      "import": 122037.1
     },
     {
       "ambit": "Universitats",

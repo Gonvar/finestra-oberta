@@ -7,12 +7,12 @@
   "agenda": {
     "font": "Dades obertes de Catalunya: Agenda pública amb grups d’interès dels alts càrrecs i personal directiu; subdirectors/es i llocs assimilats de la Generalitat de Catalunya (Direcció General de Govern Obert)",
     "url": "https://analisi.transparenciacatalunya.cat/d/hd8k-y28e",
-    "data_dades": "2026-12-07"
+    "data_dades": "2026-12-09"
   },
   "viatges": {
     "font": "Dades obertes de Catalunya: Viatges a l’estranger dels alts càrrecs i personal directiu de la Generalitat de Catalunya (Direcció General de Govern Obert)",
     "url": "https://analisi.transparenciacatalunya.cat/d/5kte-hque",
-    "data_dades": "2026-12-07"
+    "data_dades": "2026-12-09"
   },
   "nota": "L’agenda i els viatges compten des del nomenament de cada persona en el càrrec actual. Les despeses dels viatges es publiquen quan s’han validat, i sense_despeses diu quants viatges encara no en tenen. Segons la relació, l’import d’un viatge pot incloure el de la comitiva. Qui encara no surt a l’agenda, que es publica per trimestres, no té el camp agenda. darrera_entrada és el dia de la fila més recent de cada persona, també si és «-».",
   "persones": [
@@ -223,7 +223,7 @@
       ],
       "agenda": {
         "darrera_entrada": "2026-11-26",
-        "contactes": 1226,
+        "contactes": 1230,
         "darrers": [
           {
             "data": "2026-11-26",
@@ -238,22 +238,22 @@
             "tema": "CONVIDEN AL CONSELLER A L'ACTE D'INAUGURACIÓ DE LA JORNADA TÈCNICA  ASOPROVAC, EL FUTURO DE LA GANADERÍA EUROPEA: ESTRATEGIA, VISIÓN SECTORIAL Y CLAVES DE COMPETITIVIDAD."
           },
           {
-            "data": "2026-11-14",
-            "grup": "Olis de Santa Bàrbara, SCCL",
+            "data": "2026-11-20",
+            "grup": "FECAPI (Federació d'Associació de Cavall Pirinenc Català)",
             "activitat": "Acte",
-            "tema": "Visitar la cooperativa Olis Santa Bàrbara i conèixer de primera mà la seva activitat en el sector oleícola, els projectes d’innovació en què participa i els reptes actuals de la producció d’oli d’oliva. "
+            "tema": "El Conseller ha estat convidat a l'acte se celebra anualment amb l’objectiu d’exposar els millors exemplars de raça Cavall Pirinenc Català que hagin estat premiats en els diferents concursos comarcals que s’hagin anat celebrant al llarg de l’any. "
           },
           {
-            "data": "2026-11-13",
-            "grup": "Unió de Pagesos de Catalunya",
-            "activitat": "Reunió",
-            "tema": "1.\tPla de xoc de resposta a la crisi agrària provocada per l’augment de costos, la caiguda dels preus, l’emergència climàtica i les crisis sanitàries.\n2.\tEstat de la modificació en tràmit del PEPAC 2023-2027 de l’Estat espanyol."
+            "data": "2026-11-19",
+            "grup": "Bayer Hispania, SL",
+            "activitat": "Acte",
+            "tema": "Visita a les oficines de Bayer CROPSCIENCE ja que no és només una empresa comercialitzadora de fitosanitaris, sinó també un dels principals actors en experimentació agrària i desenvolupament de noves solucions fitosanitàries a Espanya. "
           },
           {
-            "data": "2026-11-13",
-            "grup": "Joves Agricultors i Ramaders de Catalunya-jarc",
+            "data": "2026-11-19",
+            "grup": "Cambra Oficial de Comerç, Indústria i Navegació de Reus",
             "activitat": "Reunió",
-            "tema": "1.\tPla de xoc de resposta a la crisi agrària provocada per l’augment de costos, la caiguda dels preus, l’emergència climàtica i les crisis sanitàries.\n2.\tEstat de la modificació en tràmit del PEPAC 2023-2027 de l’Estat espanyol."
+            "tema": "Reunió amb Jaume Llosas de la Llotja de Reus i Mario Basora, president de la cambra de la Llotja per informar al conseller de les Taules de Preus de l’avellana, l’ametlla i la garrofa."
           }
         ]
       },
@@ -672,10 +672,17 @@
         ]
       },
       "viatges": {
-        "viatges": 6,
+        "viatges": 7,
         "sense_despeses": 0,
-        "despeses": 38008.84,
+        "despeses": 41696.18,
         "darrers": [
+          {
+            "inici": "2026-07-26",
+            "fi": "2026-07-27",
+            "destinacio": "Paris (França)",
+            "motiu": "Tour de França 2026",
+            "despeses": 3687.34
+          },
           {
             "inici": "2025-10-22",
             "fi": "2025-10-23",
@@ -703,13 +710,6 @@
             "destinacio": "Köln (Alemanya)",
             "motiu": "Truckscout24 EHF Champions League",
             "despeses": 3941.97
-          },
-          {
-            "inici": "2025-06-11",
-            "fi": "2025-06-12",
-            "destinacio": "Lausanne (Suïssa)",
-            "motiu": "Visita al Comitè Olímpic Internacional",
-            "despeses": 6478.66
           }
         ]
       }

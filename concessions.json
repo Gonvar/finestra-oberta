@@ -1,8 +1,8 @@
 {
   "font": "Dades obertes de Catalunya: Concessions del RAISC (Registre de subvencions i ajuts de Catalunya) (Departament d'Economia i Finances)",
   "url": "https://analisi.transparenciacatalunya.cat/d/s9xt-n979",
-  "data_dades": "2026-12-08",
-  "data_consulta": "2026-12-09",
+  "data_dades": "2026-12-09",
+  "data_consulta": "2026-12-10",
   "nota": "Les subvencions, els préstecs i els ajuts concedits des de l’1 de gener fins al dia de la consulta, inscrits al RAISC per totes les administracions de Catalunya, comptats i sumats per administració, organisme convocant i beneficiari. La font suma cada mes, i aquí se sumen els mesos. Els imports són els reconeguts en la concessió, en euros. El beneficiari és la raó social tal com l’escriu la font, que no publica les persones físiques que no fan activitat econòmica: surten totes juntes com a «Benef. no publicable». Una mateixa entitat escrita de dues maneres surt en dues files, i si un organisme canvia de nom durant l’any, surt amb cada nom. Les files sense beneficiari tenen beneficiari a null i van al final del seu organisme. L’ordre és el de l’administració, el codi de l’organisme (com a text), el nom i el beneficiari. Les concessions amb una data posterior a la de la consulta, o sense data, no hi són: es compten a concessions_posteriors i concessions_sense_data.",
   "any": 2026,
   "concessions_posteriors": 0,
@@ -204221,8 +204221,8 @@
       "organisme_codi": "CC020",
       "organisme": "Consell Comarcal del Gironès",
       "beneficiari": "Benef. no publicable",
-      "concessions": 56803,
-      "import": 5407390.86
+      "concessions": 62727,
+      "import": 6090563.62
     },
     {
       "administracio": "Local / Comarca",
@@ -207455,6 +207455,14 @@
       "beneficiari": "COLLA DE GEGANTERS I GRALLERS DE BALSARENY",
       "concessions": 1,
       "import": 1889
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ085",
+      "organisme": "Ajuntament de Balsareny",
+      "beneficiari": "Persona fisica",
+      "concessions": 2,
+      "import": 492.75
     },
     {
       "administracio": "Local / Municipi",
@@ -212804,6 +212812,14 @@
       "administracio": "Local / Municipi",
       "organisme_codi": "AJ265",
       "organisme": "Ajuntament de l'Escala",
+      "beneficiari": "AMPA ESCOLA BRESSOL BALLMANETES",
+      "concessions": 1,
+      "import": 1500
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ265",
+      "organisme": "Ajuntament de l'Escala",
       "beneficiari": "ASS.BATUSCALA",
       "concessions": 1,
       "import": 1700
@@ -212831,6 +212847,14 @@
       "beneficiari": "ASSOCIACIO DE VOLUNTARIS DE PROTECCIO CIVIL DE L'ESCALA",
       "concessions": 2,
       "import": 20000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ265",
+      "organisme": "Ajuntament de l'Escala",
+      "beneficiari": "ASSOCIACIO SOTASONS EMPORDA",
+      "concessions": 1,
+      "import": 940
     },
     {
       "administracio": "Local / Municipi",
@@ -212927,6 +212951,14 @@
       "beneficiari": "JUNTS PER L'ESCALA",
       "concessions": 1,
       "import": 2040
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ265",
+      "organisme": "Ajuntament de l'Escala",
+      "beneficiari": "Persona fisica",
+      "concessions": 2,
+      "import": 28000
     },
     {
       "administracio": "Local / Municipi",
@@ -213109,8 +213141,8 @@
       "organisme_codi": "AJ266",
       "organisme": "Ajuntament d'Esparreguera",
       "beneficiari": "Benef. no publicable",
-      "concessions": 168,
-      "import": 115542.68
+      "concessions": 184,
+      "import": 132942.68
     },
     {
       "administracio": "Local / Municipi",
@@ -216068,6 +216100,14 @@
       "administracio": "Local / Municipi",
       "organisme_codi": "AJ341",
       "organisme": "Ajuntament de Granollers",
+      "beneficiari": "AMPA ESCOLA JOAN SOLANS",
+      "concessions": 1,
+      "import": 1500
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ341",
+      "organisme": "Ajuntament de Granollers",
       "beneficiari": "AMPA ESCOLA MESTRES MONTANA",
       "concessions": 1,
       "import": 1000
@@ -216087,6 +216127,14 @@
       "beneficiari": "AMPA ESCOLA SALVADOR ESPRIU",
       "concessions": 1,
       "import": 1000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ341",
+      "organisme": "Ajuntament de Granollers",
+      "beneficiari": "AMPA INSTITUT ANTONI CUMELLA",
+      "concessions": 1,
+      "import": 2000
     },
     {
       "administracio": "Local / Municipi",
@@ -216372,6 +216420,22 @@
       "administracio": "Local / Municipi",
       "organisme_codi": "AJ341",
       "organisme": "Ajuntament de Granollers",
+      "beneficiari": "CASAL DEL MESTRE",
+      "concessions": 1,
+      "import": 1000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ341",
+      "organisme": "Ajuntament de Granollers",
+      "beneficiari": "CASINO DE GRANOLLERS CLUB DE RITME",
+      "concessions": 1,
+      "import": 5100
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ341",
+      "organisme": "Ajuntament de Granollers",
       "beneficiari": "CCOO - COMISSIO OBRERA NACIONAL DE CATALUNYA",
       "concessions": 2,
       "import": 5400
@@ -216431,6 +216495,14 @@
       "beneficiari": "CLUB PETANCA GRANOLLERS",
       "concessions": 1,
       "import": 500
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ341",
+      "organisme": "Ajuntament de Granollers",
+      "beneficiari": "CLUB RUGBY SPARTANS GRANOLLERS",
+      "concessions": 1,
+      "import": 3000
     },
     {
       "administracio": "Local / Municipi",
@@ -216533,6 +216605,22 @@
       "organisme_codi": "AJ341",
       "organisme": "Ajuntament de Granollers",
       "beneficiari": "ESCOLA PEREANTON",
+      "concessions": 1,
+      "import": 1350
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ341",
+      "organisme": "Ajuntament de Granollers",
+      "beneficiari": "ESCOLA SALVADOR ESPRIU",
+      "concessions": 1,
+      "import": 2700
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ341",
+      "organisme": "Ajuntament de Granollers",
+      "beneficiari": "ESCOLA TURO DE CAN GILI",
       "concessions": 1,
       "import": 1350
     },
@@ -221108,6 +221196,14 @@
       "administracio": "Local / Municipi",
       "organisme_codi": "AJ448",
       "organisme": "Ajuntament de Monistrol de Montserrat",
+      "beneficiari": "AMPA CEIP SANT PERE",
+      "concessions": 1,
+      "import": 1200
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ448",
+      "organisme": "Ajuntament de Monistrol de Montserrat",
       "beneficiari": "ART I ESPLAI",
       "concessions": 1,
       "import": 1500
@@ -221167,6 +221263,14 @@
       "beneficiari": "JUNTS-CM",
       "concessions": 1,
       "import": 430
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ448",
+      "organisme": "Ajuntament de Monistrol de Montserrat",
+      "beneficiari": "Persona fisica",
+      "concessions": 5,
+      "import": 170.6
     },
     {
       "administracio": "Local / Municipi",
@@ -225036,6 +225140,14 @@
       "administracio": "Local / Municipi",
       "organisme_codi": "AJ514",
       "organisme": "Ajuntament de Palafrugell",
+      "beneficiari": "CARITAS DIOCESANA DE GIRONA I PALAFRUGELL",
+      "concessions": 1,
+      "import": 1700
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ514",
+      "organisme": "Ajuntament de Palafrugell",
       "beneficiari": "CONSELL DE GENT GRAN DE PALAFRUGELL",
       "concessions": 1,
       "import": 3300
@@ -225517,8 +225629,8 @@
       "organisme_codi": "AJ520",
       "organisme": "Ajuntament de Palau-solità i Plegamans",
       "beneficiari": "AFA ESCOLA FOLCH I TORRES",
-      "concessions": 1,
-      "import": 2377.26
+      "concessions": 2,
+      "import": 4537.26
     },
     {
       "administracio": "Local / Municipi",
@@ -225639,6 +225751,14 @@
       "beneficiari": "ASSOCIACIO CULTURAL QUATREPINS DE PALAU-SOLITA I PLEGAMANS",
       "concessions": 1,
       "import": 1641.51
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ520",
+      "organisme": "Ajuntament de Palau-solità i Plegamans",
+      "beneficiari": "ASSOCIACIO DE COMERCIANTS DE PALAU-SOLITA I PLEGAMANS",
+      "concessions": 1,
+      "import": 25000
     },
     {
       "administracio": "Local / Municipi",
@@ -225765,6 +225885,14 @@
       "organisme_codi": "AJ520",
       "organisme": "Ajuntament de Palau-solità i Plegamans",
       "beneficiari": "EDUKIDSCHOOL SL",
+      "concessions": 1,
+      "import": 8000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ520",
+      "organisme": "Ajuntament de Palau-solità i Plegamans",
+      "beneficiari": "FEDERACIO D`ENTITATS JUVENILS LA DESCOORDINADORA",
       "concessions": 1,
       "import": 8000
     },
@@ -230279,6 +230407,14 @@
       "beneficiari": "PASCUAL ARTS MUSIC,SL UNIPERSONAL",
       "concessions": 1,
       "import": 219050
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ636",
+      "organisme": "Ajuntament de Roses",
+      "beneficiari": "Persona fisica",
+      "concessions": 64,
+      "import": 4006.4
     },
     {
       "administracio": "Local / Municipi",
@@ -237429,8 +237565,8 @@
       "organisme_codi": "AJ694",
       "organisme": "Ajuntament de Sant Joan de Vilatorrada",
       "beneficiari": "Benef. no publicable",
-      "concessions": 83,
-      "import": 29412.46
+      "concessions": 85,
+      "import": 29796.46
     },
     {
       "administracio": "Local / Municipi",
@@ -245230,7 +245366,7 @@
       "organisme": "Ajuntament de Torelló",
       "beneficiari": "ASSOCIACIO D`ESTUDIS TORELLONENCS",
       "concessions": 2,
-      "import": 9000
+      "import": 8745.1
     },
     {
       "administracio": "Local / Municipi",
@@ -246197,8 +246333,8 @@
       "organisme_codi": "AJ877",
       "organisme": "Ajuntament de Valls",
       "beneficiari": "Estranger-Altres",
-      "concessions": 16,
-      "import": 5228.97
+      "concessions": 29,
+      "import": 9070.02
     },
     {
       "administracio": "Local / Municipi",
@@ -246263,6 +246399,14 @@
       "beneficiari": "MINYONS ESCOLTES GUIES SANT JORDI DE CATALUNYA",
       "concessions": 1,
       "import": 1500
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ877",
+      "organisme": "Ajuntament de Valls",
+      "beneficiari": "Persona fisica",
+      "concessions": 19,
+      "import": 2774.53
     },
     {
       "administracio": "Local / Municipi",
@@ -249701,8 +249845,8 @@
       "organisme_codi": "AJ931",
       "organisme": "Ajuntament de Vila-seca",
       "beneficiari": "Persona fisica",
-      "concessions": 1,
-      "import": 425
+      "concessions": 2,
+      "import": 1213
     },
     {
       "administracio": "Local / Municipi",
@@ -250047,6 +250191,14 @@
       "beneficiari": "Benef. no publicable",
       "concessions": 754,
       "import": 183659.46
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "OA048",
+      "organisme": "Institut Municipal de serveis socials de Tarragona",
+      "beneficiari": "CRUZ ROJA ESPANOLA",
+      "concessions": 1,
+      "import": 105000
     },
     {
       "administracio": "Local / Municipi",
@@ -252301,8 +252453,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. GAVA",
-      "concessions": 46,
-      "import": 2181609.87
+      "concessions": 47,
+      "import": 2187140.59
     },
     {
       "administracio": "Local / Província",
@@ -252758,7 +252910,7 @@
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. OLIVELLA",
       "concessions": 25,
-      "import": 701379.07
+      "import": 718050
     },
     {
       "administracio": "Local / Província",
@@ -253078,7 +253230,7 @@
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. SABADELL",
       "concessions": 50,
-      "import": 10546183.26
+      "import": 10843748.57
     },
     {
       "administracio": "Local / Província",
@@ -260318,7 +260470,7 @@
       "organisme": "Diputació de Barcelona",
       "beneficiari": "CEIP CERVANTES",
       "concessions": 1,
-      "import": 4407.45
+      "import": 989.06
     },
     {
       "administracio": "Local / Província",
@@ -260327,22 +260479,6 @@
       "beneficiari": "CEIP JOSE JUAN ORTIZ",
       "concessions": 2,
       "import": 2337.92
-    },
-    {
-      "administracio": "Local / Província",
-      "organisme_codi": "DPBCN",
-      "organisme": "Diputació de Barcelona",
-      "beneficiari": "CEIP LLEBEIG",
-      "concessions": 1,
-      "import": 712.12
-    },
-    {
-      "administracio": "Local / Província",
-      "organisme_codi": "DPBCN",
-      "organisme": "Diputació de Barcelona",
-      "beneficiari": "CEIP MAS CASANOVAS CATALUNA",
-      "concessions": 1,
-      "import": 3128.63
     },
     {
       "administracio": "Local / Província",
@@ -261485,8 +261621,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "CONSELL COM. D'OSONA",
-      "concessions": 30,
-      "import": 885790.9
+      "concessions": 31,
+      "import": 890035.02
     },
     {
       "administracio": "Local / Província",
@@ -262556,14 +262692,6 @@
       "administracio": "Local / Província",
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
-      "beneficiari": "ESC. SEGIMON COMAS",
-      "concessions": 1,
-      "import": 692.34
-    },
-    {
-      "administracio": "Local / Província",
-      "organisme_codi": "DPBCN",
-      "organisme": "Diputació de Barcelona",
       "beneficiari": "ESCOLA ARGENTONA",
       "concessions": 2,
       "import": 3961.57
@@ -262631,14 +262759,6 @@
       "beneficiari": "ESCOLA LAS ARENAS",
       "concessions": 1,
       "import": 1186.87
-    },
-    {
-      "administracio": "Local / Província",
-      "organisme_codi": "DPBCN",
-      "organisme": "Diputació de Barcelona",
-      "beneficiari": "ESCOLA LLUIS VIVES",
-      "concessions": 1,
-      "import": 1015.79
     },
     {
       "administracio": "Local / Província",
@@ -266325,8 +266445,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "INST. VILADOMAT",
-      "concessions": 2,
-      "import": 7881.45
+      "concessions": 1,
+      "import": 3878.17
     },
     {
       "administracio": "Local / Província",
@@ -268797,8 +268917,8 @@
       "organisme_codi": "DPGIR",
       "organisme": "Diputació de Girona",
       "beneficiari": "AJUNTAMENT D ALBANYA",
-      "concessions": 6,
-      "import": 80065.2
+      "concessions": 7,
+      "import": 83965.2
     },
     {
       "administracio": "Local / Província",
@@ -269061,8 +269181,8 @@
       "organisme_codi": "DPGIR",
       "organisme": "Diputació de Girona",
       "beneficiari": "AJUNTAMENT DE BREDA",
-      "concessions": 9,
-      "import": 175512.9
+      "concessions": 10,
+      "import": 180064.59
     },
     {
       "administracio": "Local / Província",
@@ -270373,8 +270493,8 @@
       "organisme_codi": "DPGIR",
       "organisme": "Diputació de Girona",
       "beneficiari": "AJUNTAMENT DE VILAMANISCLE",
-      "concessions": 4,
-      "import": 27492.2
+      "concessions": 5,
+      "import": 35792.2
     },
     {
       "administracio": "Local / Província",
@@ -271383,6 +271503,14 @@
       "beneficiari": "ASSOCIACIO DE COMERCIANTS I EMPTRESES DE VIDRERES",
       "concessions": 1,
       "import": 2500
+    },
+    {
+      "administracio": "Local / Província",
+      "organisme_codi": "DPGIR",
+      "organisme": "Diputació de Girona",
+      "beneficiari": "ASSOCIACIO DE CRIADORS D`EUGUES DE MUNTANYA DEL RIPOLLES",
+      "concessions": 1,
+      "import": 25000
     },
     {
       "administracio": "Local / Província",
@@ -274628,6 +274756,14 @@
       "administracio": "Local / Província",
       "organisme_codi": "DPGIR",
       "organisme": "Diputació de Girona",
+      "beneficiari": "FEDERACIO COORDINADORA D ONG",
+      "concessions": 1,
+      "import": 22250
+    },
+    {
+      "administracio": "Local / Província",
+      "organisme_codi": "DPGIR",
+      "organisme": "Diputació de Girona",
       "beneficiari": "FEDERACIO D AGRUPACIONS DE DEFENSA FORESTAL DE L ALT EMPORDA",
       "concessions": 1,
       "import": 23550
@@ -275463,6 +275599,14 @@
       "beneficiari": "FUNDACIO UNIVERSITAT CATALANA D ESTIU",
       "concessions": 1,
       "import": 10000
+    },
+    {
+      "administracio": "Local / Província",
+      "organisme_codi": "DPGIR",
+      "organisme": "Diputació de Girona",
+      "beneficiari": "FUNDACIO UNIVERSITAT DE GIRONA: INNOVACIO I FORMACIO",
+      "concessions": 1,
+      "import": 150000
     },
     {
       "administracio": "Local / Província",
@@ -276693,8 +276837,8 @@
       "organisme_codi": "DPGIR",
       "organisme": "Diputació de Girona",
       "beneficiari": "UNIVERSITAT DE GIRONA",
-      "concessions": 7,
-      "import": 344500
+      "concessions": 8,
+      "import": 384500
     },
     {
       "administracio": "Local / Província",
@@ -279029,8 +279173,8 @@
       "organisme_codi": "DPTGN",
       "organisme": "Diputació de Tarragona",
       "beneficiari": "Benef. no publicable",
-      "concessions": 2861,
-      "import": 44062166.12
+      "concessions": 2926,
+      "import": 47799290.46
     },
     {
       "administracio": "Local / Província",

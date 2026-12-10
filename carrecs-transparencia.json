@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Càrrecs i llocs inclosos en les obligacions de transparència (Direcció General de Serveis Digitals i Experiència Ciutadana)",
   "url": "https://analisi.transparenciacatalunya.cat/d/37y5-gzur",
-  "data_dades": "2026-12-09",
+  "data_dades": "2026-12-10",
   "nota": "Els càrrecs i llocs de la Generalitat que han de publicar l’agenda, els obsequis i els viatges, amb qui els ocupa, sense retribució. tipologia és la de la font: «ALT CARREC» o «SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA». Quan la font escriu el text «null», aquí és null.",
   "carrecs": [
     {
@@ -1553,6 +1553,24 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
+      "codi": "24141",
+      "departament": "Departament de Salut",
+      "unitat": "Direcció de Gestió (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
+      "responsable": "Xavier Martín Llonch",
+      "tractament": "Sr.",
+      "carrec": "director de Gestió del Consorci Corporació Sanitària Parc Taulí de Sabadell",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "24145",
+      "departament": "Departament de la Presidència",
+      "unitat": "Adjunt/a al Gabinet del President",
+      "responsable": "Marta Moreno Luque",
+      "tractament": "Sra.",
+      "carrec": "Adjunta al Gabinet del President",
+      "tipologia": "ALT CARREC"
+    },
+    {
       "codi": "23850",
       "departament": "Departament d'Economia i Finances",
       "unitat": "Àrea de Mercat de Valors, Projectes Sectorials i Educació Financera",
@@ -1605,24 +1623,6 @@
       "tractament": "Sra.",
       "carrec": "Directora de Comunicació i Talent (Consorci Sanitari del Maresme)",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "24141",
-      "departament": "Departament de Salut",
-      "unitat": "Direcció de Gestió (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
-      "responsable": "Xavier Martín Llonch",
-      "tractament": "Sr.",
-      "carrec": "director de Gestió del Consorci Corporació Sanitària Parc Taulí de Sabadell",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "24145",
-      "departament": "Departament de la Presidència",
-      "unitat": "Adjunt/a al Gabinet del President",
-      "responsable": "Marta Moreno Luque",
-      "tractament": "Sra.",
-      "carrec": "Adjunta al Gabinet del President",
-      "tipologia": "ALT CARREC"
     },
     {
       "codi": "22893",
@@ -2435,6 +2435,15 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
+      "codi": "19610",
+      "departament": "Departament d'Empresa i Treball",
+      "unitat": "Subdirecció General del Talent Humà, Organització i Qualitat",
+      "responsable": "Maria Lourdes Llorente Sendra",
+      "tractament": "Sra.",
+      "carrec": "subdirectora general del Talent Humà, Organització i Qualitat (e.f.)",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
       "codi": "19777",
       "departament": "Departament d'Economia i Finances",
       "unitat": "Secretaria General d'Economia i Finances",
@@ -2469,6 +2478,15 @@
       "tractament": "Sra.",
       "carrec": "directora general de Serveis Digitals i Experiència Ciutadana",
       "tipologia": "ALT CARREC"
+    },
+    {
+      "codi": "19822",
+      "departament": "Departament d'Interior i Seguretat Pública",
+      "unitat": "Subdirecció General d'Estudis Universitaris, Recerca i Desenvolupament",
+      "responsable": "Anna Figueras i Masip",
+      "tractament": "Sra.",
+      "carrec": "subdirectora general d'Estudis Universitaris, Recerca i Innovació",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
       "codi": "19934",
@@ -3164,6 +3182,15 @@
       "tipologia": "ALT CARREC"
     },
     {
+      "codi": "24143",
+      "departament": "Departament de Salut",
+      "unitat": "Direcció Mèdica (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
+      "responsable": "Jordi Gratacós Masmitjà",
+      "tractament": "Sr.",
+      "carrec": "director Mèdic del Consorci Corporació Sanitària Parc Taulí de Sabadell",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
       "codi": "23880",
       "departament": "Departament d'Educació i Formació Professional",
       "unitat": "Subdirecció General de Nòmines i Sistema d'Informació",
@@ -3197,15 +3224,6 @@
       "responsable": "Georgina Ubach Huelin",
       "tractament": "Sra.",
       "carrec": null,
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "24143",
-      "departament": "Departament de Salut",
-      "unitat": "Direcció Mèdica (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
-      "responsable": "Jordi Gratacós Masmitjà",
-      "tractament": "Sr.",
-      "carrec": "director Mèdic del Consorci Corporació Sanitària Parc Taulí de Sabadell",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -3515,6 +3533,15 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
+      "codi": "6528",
+      "departament": "Departament d'Economia i Finances",
+      "unitat": "Àrea de Contractació i Gestió Administrativa",
+      "responsable": "María del Pilar de Juan Diaz",
+      "tractament": "Sra.",
+      "carrec": "cap de l'Àrea de Contractació i Gestió Administrativa",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
       "codi": "9990",
       "departament": "Departament de Territori, Habitatge i Transició Ecològica",
       "unitat": "Consell Assessor per al Desenvolupament Sostenible de Catalunya (CADS)",
@@ -3720,6 +3747,15 @@
       "tractament": "Sra.",
       "carrec": "gerent de la Corporació de Salut del Maresme i la Selva",
       "tipologia": "ALT CARREC"
+    },
+    {
+      "codi": "13585",
+      "departament": "Departament d'Economia i Finances",
+      "unitat": "Subdirecció General de Compra Corporativa Centralitzada",
+      "responsable": "Marta Bruguera Mirones",
+      "tractament": "Sra.",
+      "carrec": "Subdirectora general de Compra Corporativa Centralitzada",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
       "codi": "13751",
@@ -5441,15 +5477,6 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
-      "codi": "19610",
-      "departament": "Departament d'Empresa i Treball",
-      "unitat": "Subdirecció General del Talent Humà, Organització i Qualitat",
-      "responsable": "Esther Brull i Hevia",
-      "tractament": "Sra.",
-      "carrec": "subdirectora general del Talent Humà, Organització i Qualitat",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
       "codi": "19769",
       "departament": "Departament d'Unió Europea i Acció Exterior",
       "unitat": "Departament d'Unió Europea i Acció Exterior",
@@ -6242,21 +6269,21 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
-      "codi": "24021",
-      "departament": "Departament de Salut",
-      "unitat": "Direcció Economicofinancera (Consorci Sanitari del Maresme)",
-      "responsable": "Sara Flores García",
-      "tractament": "Sra.",
-      "carrec": "Directora Economicofinancera del Consorci Sanitari del Maresme",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
       "codi": "24144",
       "departament": "Departament de Salut",
       "unitat": "Direcció de l'Equip d'Infermeria (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
       "responsable": "Noemí Obregón Gutiérrez",
       "tractament": "Sra.",
       "carrec": "directora de l'Equip d'Infermeria del Consorci Corporació Sanitària Parc Taulí de Sabadell",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "24021",
+      "departament": "Departament de Salut",
+      "unitat": "Direcció Economicofinancera (Consorci Sanitari del Maresme)",
+      "responsable": "Sara Flores García",
+      "tractament": "Sra.",
+      "carrec": "Directora Economicofinancera del Consorci Sanitari del Maresme",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -6685,7 +6712,7 @@
     {
       "codi": "12643",
       "departament": "Departament d'Interior i Seguretat Pública",
-      "unitat": "Subdirecció General d'Administració i Suport Acadèmic",
+      "unitat": "Subdirecció General d'Administració i Serveis",
       "responsable": "Eulàlia Puig i Campmany",
       "tractament": "Sra.",
       "carrec": "subdirectora general d'Administració i Suport Acadèmic",
@@ -7076,15 +7103,6 @@
       "responsable": "Belén Jové Martínez",
       "tractament": "Sra.",
       "carrec": "Subdirectora General de Recursos Humans, Prevenció de Riscos i Règim Interior",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "19822",
-      "departament": "Departament d'Interior i Seguretat Pública",
-      "unitat": "Subdirecció General d'Estudis Universitaris, Recerca i Innovació",
-      "responsable": "Anna Figueras i Masip",
-      "tractament": "Sra.",
-      "carrec": "subdirectora general d'Estudis Universitaris, Recerca i Innovació",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -8075,15 +8093,6 @@
       "responsable": "Alba Currià Reynal",
       "tractament": "Sra.",
       "carrec": "subdirectora general de Deute Públic i Operacions Financeres",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "13585",
-      "departament": "Departament d'Economia i Finances",
-      "unitat": "Subdirecció General de Compra Centralitzada",
-      "responsable": "Marta Bruguera Mirones",
-      "tractament": "Sra.",
-      "carrec": "Subdirectora general de Compra Centralitzada",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -9344,15 +9353,6 @@
       "responsable": "Mònica Alabart i Calvó",
       "tractament": "Sra.",
       "carrec": "director dels Serveis Territorials de Drets Socials i Inclusió a Tarragona (e.f.)",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "6528",
-      "departament": "Departament d'Economia i Finances",
-      "unitat": "Secretaria Tècnica de la Comissió Central de Subministraments",
-      "responsable": "María del Pilar de Juan Diaz",
-      "tractament": "Sra.",
-      "carrec": "cap de la Secretaria Tècnica de la Comissió Central de Subministraments",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -12191,6 +12191,15 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
+      "codi": "24142",
+      "departament": "Departament de Salut",
+      "unitat": "Direcció de Gestió de Pacients (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
+      "responsable": "Marta Hurtado Ortuño",
+      "tractament": "Sra.",
+      "carrec": "directora de Gestió de Pacients del Consorci Corporació Sanitària Parc Taulí de Sabadell",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
       "codi": "23966",
       "departament": "Departament d'Interior i Seguretat Pública",
       "unitat": "Subdirecció General d'Assumptes Jurídics i Institucionals",
@@ -12224,15 +12233,6 @@
       "responsable": "M. Paz Martií i González",
       "tractament": "Sra.",
       "carrec": "subdirectora general d'Assistència i Assessorament Jurídic (DGP)",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "24142",
-      "departament": "Departament de Salut",
-      "unitat": "Direcció de Gestió de Pacients (Consorci Corporació Sanitària Parc Taulí de Sabadell)",
-      "responsable": "Marta Hurtado Ortuño",
-      "tractament": "Sra.",
-      "carrec": "directora de Gestió de Pacients del Consorci Corporació Sanitària Parc Taulí de Sabadell",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
