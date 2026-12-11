@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Càrrecs i llocs inclosos en les obligacions de transparència (Direcció General de Serveis Digitals i Experiència Ciutadana)",
   "url": "https://analisi.transparenciacatalunya.cat/d/37y5-gzur",
-  "data_dades": "2026-12-10",
+  "data_dades": "2026-12-11",
   "nota": "Els càrrecs i llocs de la Generalitat que han de publicar l’agenda, els obsequis i els viatges, amb qui els ocupa, sense retribució. tipologia és la de la font: «ALT CARREC» o «SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA». Quan la font escriu el text «null», aquí és null.",
   "carrecs": [
     {
@@ -7199,7 +7199,7 @@
       "codi": "21716",
       "departament": "Departament de Recerca i Universitats",
       "unitat": "Gabinet Tècnic",
-      "responsable": "Maria Elena Ruiz Legasa",
+      "responsable": null,
       "tractament": "Sra.",
       "carrec": "cap del Gabinet Tècnic",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
