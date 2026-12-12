@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Liquidació del pressupost (econòmic i per programes) (Consorci Administració Oberta de Catalunya (AOC))",
   "url": "https://analisi.transparenciacatalunya.cat/d/8squ-bk4r",
-  "data_dades": "2026-12-11",
+  "data_dades": "2026-12-12",
   "nota": "La liquidació del pressupost de cada ajuntament, tal com la presenta al Consorci AOC: el que tenia per gastar a final d’any per a cada política de despesa (`credits_definitius`, amb els canvis fets durant l’any), el que va gastar (`obligacions_reconegudes`) i el que ja va pagar (`pagaments`). De cada ajuntament hi ha l’últim exercici que ha presentat, 2025 o 2024: el diu `exercici`. Un ajuntament que no n’ha presentat cap dels dos no hi surt. `codi` és el codi del municipi de l’INE amb el dígit de control, el mateix que a ajuntaments.json. Els noms són tal com els escriu la font, i els imports són en euros.",
   "exercicis": [
     2025,
