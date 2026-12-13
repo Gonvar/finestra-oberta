@@ -10,7 +10,7 @@
   "description" : "Informació general referent als ens locals de Catalunya, tant d’àmbit territorial com administratiu.",
   "diciBackend" : false,
   "displayType" : "table",
-  "downloadCount" : 34123,
+  "downloadCount" : 34157,
   "hideFromCatalog" : false,
   "hideFromDataJson" : false,
   "licenseId" : "SEE_TERMS_OF_USE",
@@ -23,12 +23,12 @@
   "publicationDate" : 1794298762,
   "publicationGroup" : 1176077,
   "publicationStage" : "published",
-  "rowsUpdatedAt" : 1796967051,
+  "rowsUpdatedAt" : 1797053436,
   "rowsUpdatedBy" : "a4b5-gx6v",
   "tableId" : 2159321,
   "totalTimesRated" : 0,
-  "viewCount" : 31137,
-  "viewLastModified" : 1796967045,
+  "viewCount" : 31154,
+  "viewLastModified" : 1797053429,
   "viewType" : "tabular",
   "approvals" : [ {
     "reviewedAt" : 1605542939,
@@ -187,10 +187,10 @@
         "item" : "0890580000000",
         "count" : "1"
       }, {
-        "item" : "0804250002200",
+        "item" : "0802350010801",
         "count" : "1"
       }, {
-        "item" : "0802350010801",
+        "item" : "0804250002200",
         "count" : "1"
       }, {
         "item" : "2517060000000",
@@ -1981,10 +1981,10 @@
         "item" : "6",
         "count" : "4"
       }, {
-        "item" : "19",
+        "item" : "7",
         "count" : "1"
       }, {
-        "item" : "7",
+        "item" : "19",
         "count" : "1"
       } ],
       "smallest" : "10",
@@ -2355,10 +2355,10 @@
         "item" : "Girona",
         "count" : "52"
       }, {
-        "item" : "Vacarisses",
+        "item" : "Vallirana",
         "count" : "51"
       }, {
-        "item" : "Vallirana",
+        "item" : "Vacarisses",
         "count" : "51"
       }, {
         "item" : "Sant Pere de Ribes",
@@ -3796,7 +3796,7 @@
         "item" : "1405 - 24-MAY-00",
         "count" : "1"
       }, {
-        "item" : "2781 - 30-SEP-13",
+        "item" : "1354 - 23-DEC-99",
         "count" : "1"
       }, {
         "item" : "2435 - 06-MAY-08",
@@ -3805,13 +3805,13 @@
         "item" : "2447 - 20-MAY-08",
         "count" : "1"
       }, {
-        "item" : "2717 - 29-MAR-12",
-        "count" : "1"
-      }, {
         "item" : "397 - 18-MAY-88",
         "count" : "1"
       }, {
-        "item" : "1354 - 23-DEC-99",
+        "item" : "2717 - 29-MAR-12",
+        "count" : "1"
+      }, {
+        "item" : "2781 - 30-SEP-13",
         "count" : "1"
       } ],
       "smallest" : "-",
@@ -3909,7 +3909,7 @@
     "tableColumnId" : 16754262,
     "cachedContents" : {
       "non_null" : "11767",
-      "largest" : "2026-12-11T00:00:00.000",
+      "largest" : "2026-12-12T00:00:00.000",
       "null" : "0",
       "top" : [ {
         "item" : "2013-12-28T00:00:00.000",
@@ -3931,7 +3931,7 @@
         "count" : "30"
       }, {
         "item" : "2026-10-09T00:00:00.000",
-        "count" : "27"
+        "count" : "26"
       }, {
         "item" : "2026-07-18T00:00:00.000",
         "count" : "25"
