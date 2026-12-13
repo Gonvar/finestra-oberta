@@ -19,12 +19,12 @@
     "nova-font": "node plantilla/nova-font.ts"
   },
   "dependencies": {
-    "@modelcontextprotocol/server": "2.4.0",
+    "@modelcontextprotocol/server": "2.5.0",
     "zod": "^4.1.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "typescript": "^7.0.2"
   }
 }
