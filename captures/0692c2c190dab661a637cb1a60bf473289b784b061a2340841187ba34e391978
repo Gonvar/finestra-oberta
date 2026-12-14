@@ -10,7 +10,7 @@
   "description" : "Informació general referent als ens locals de Catalunya, tant d’àmbit territorial com administratiu.",
   "diciBackend" : false,
   "displayType" : "table",
-  "downloadCount" : 34157,
+  "downloadCount" : 34161,
   "hideFromCatalog" : false,
   "hideFromDataJson" : false,
   "licenseId" : "SEE_TERMS_OF_USE",
@@ -23,12 +23,12 @@
   "publicationDate" : 1794298762,
   "publicationGroup" : 1176077,
   "publicationStage" : "published",
-  "rowsUpdatedAt" : 1797053436,
+  "rowsUpdatedAt" : 1797139874,
   "rowsUpdatedBy" : "a4b5-gx6v",
   "tableId" : 2159321,
   "totalTimesRated" : 0,
-  "viewCount" : 31154,
-  "viewLastModified" : 1797053429,
+  "viewCount" : 31168,
+  "viewLastModified" : 1797139862,
   "viewType" : "tabular",
   "approvals" : [ {
     "reviewedAt" : 1605542939,
@@ -187,10 +187,10 @@
         "item" : "0890580000000",
         "count" : "1"
       }, {
-        "item" : "0802350010801",
+        "item" : "0804250002200",
         "count" : "1"
       }, {
-        "item" : "0804250002200",
+        "item" : "0802350010801",
         "count" : "1"
       }, {
         "item" : "2517060000000",
@@ -488,10 +488,10 @@
         "item" : "0829560009",
         "count" : "51"
       }, {
-        "item" : "0829170005",
+        "item" : "1707920002",
         "count" : "51"
       }, {
-        "item" : "1707920002",
+        "item" : "0829170005",
         "count" : "51"
       }, {
         "item" : "2524300000",
@@ -585,7 +585,7 @@
         "item" : "Sort",
         "count" : "44"
       }, {
-        "item" : "Bellver de Cerdanya",
+        "item" : "Lleida",
         "count" : "44"
       } ],
       "smallest" : "Abella de la Conca",
@@ -3805,10 +3805,10 @@
         "item" : "2447 - 20-MAY-08",
         "count" : "1"
       }, {
-        "item" : "397 - 18-MAY-88",
+        "item" : "2717 - 29-MAR-12",
         "count" : "1"
       }, {
-        "item" : "2717 - 29-MAR-12",
+        "item" : "397 - 18-MAY-88",
         "count" : "1"
       }, {
         "item" : "2781 - 30-SEP-13",
@@ -3909,7 +3909,7 @@
     "tableColumnId" : 16754262,
     "cachedContents" : {
       "non_null" : "11767",
-      "largest" : "2026-12-12T00:00:00.000",
+      "largest" : "2026-12-13T00:00:00.000",
       "null" : "0",
       "top" : [ {
         "item" : "2013-12-28T00:00:00.000",
@@ -3934,7 +3934,7 @@
         "count" : "26"
       }, {
         "item" : "2026-07-18T00:00:00.000",
-        "count" : "25"
+        "count" : "24"
       }, {
         "item" : "2023-09-27T00:00:00.000",
         "count" : "21"

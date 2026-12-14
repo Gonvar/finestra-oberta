@@ -1,8 +1,8 @@
 {
   "font": "Dades obertes de Catalunya: Convocatòries del RAISC (Registre de subvencions i ajuts de Catalunya) (Departament d'Economia i Finances)",
   "url": "https://analisi.transparenciacatalunya.cat/d/khxn-nv6a",
-  "data_dades": "2026-12-12",
-  "data_consulta": "2026-12-13",
+  "data_dades": "2026-12-13",
+  "data_consulta": "2026-12-14",
   "nota": "Les convocatòries del RAISC que el dia de la consulta encara no han acabat el termini de presentació de sol·licituds, de totes les administracions. Les que la font no dona amb un final de termini que sigui una data no hi són: finals_no_llegibles en diu els valors i quantes convocatòries en tenen cadascun. Les dates es passen a la forma AAAA-MM-DD; les originals són a inici_font i fi_font, i si la font n’escriu una que no és una data, inici és null. Van ordenades per final de termini i, després, pel codi RAISC. Un camp que la font no dona és null, igual per a totes.",
   "finals_no_llegibles": [
     {
@@ -13059,60 +13059,6 @@
     }
   ],
   "convocatories": [
-    {
-      "codi_raisc": "AJ290-26-071",
-      "codi_bdns": "943157",
-      "titol": "Convocatoria del Primer Concurs de Decoracio de Nadal en balcons i jardins de Figueres",
-      "organisme": "Ajuntament de Figueres",
-      "administracio": "Local / Municipi",
-      "tipus": "Subvenció amb concurrència",
-      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
-      "finalitat": "Cultura",
-      "beneficiaris": "Persones físiques que no desenvolupen activitat econòmica; Persones jurídiques que no desenvolupen activitat econòmica",
-      "import_total": 1500,
-      "inici": "2026-11-27",
-      "fi": "2026-12-13",
-      "inici_font": "27/11/2026",
-      "fi_font": "13/12/2026",
-      "seu_electronica": "figueres.cat",
-      "bases_reguladores": "https://ssl4.ddgi.cat/bopV1/pdf/2026/180/202618008011.pdf"
-    },
-    {
-      "codi_raisc": "AJ310-26-037",
-      "codi_bdns": "937521",
-      "titol": "Concurs de decoracio Nadalenca 2026",
-      "organisme": "Ajuntament de les Franqueses del Vallès",
-      "administracio": "Local / Municipi",
-      "tipus": "Subvenció amb concurrència",
-      "instrument": "Altres instruments d'ajuda",
-      "finalitat": "Altres Prestacions econòmiques",
-      "beneficiaris": "Persones físiques que no desenvolupen activitat econòmica",
-      "import_total": 2250,
-      "inici": "2026-12-01",
-      "fi": "2026-12-13",
-      "inici_font": "01/12/2026",
-      "fi_font": "13/12/2026",
-      "seu_electronica": "Inscripción a través de la app: «Les Franqueses Connecta» - https://www.lesfranqueses.cat/actualitat/noticies/les-franqueses-connecta-la-nova-app-municipal-per-connectar-amb-lajuntament-des-del-mobil.html",
-      "bases_reguladores": "https://seu-e.cat/documents/2663179/21920226/bases+i+convocat%C3%B2ria+concurs+de+decoraci%C3%B3+nadalenca+2026.pdf/06ead058-d581-4724-975c-c4bd9d8291e0"
-    },
-    {
-      "codi_raisc": "AJ515-26-031",
-      "codi_bdns": "939126",
-      "titol": "CONVENI DE SUBVENCIO EN ESPECIE A FORMALITZAR AMB L'ASSOCIACIO CULTURAL PALAMOS CONNECTA, AMB LA FINALITAT COMUNA DE FACILITAR EL DESPLACAMENT I EL CONTACTE DE LA CIUTADANIA DE PALAMOS I SANT JOAN AMB EL MUNICIPI AGERMANAT DE RHEDA-WIEDENBRUeCK",
-      "organisme": "Ajuntament de Palamós",
-      "administracio": "Local / Municipi",
-      "tipus": "Subvenció sense concurrència (directa, nominativa)",
-      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
-      "finalitat": "Cultura",
-      "beneficiaris": "Persones jurídiques que no desenvolupen activitat econòmica",
-      "import_total": 3001,
-      "inici": "2026-12-04",
-      "fi": "2026-12-13",
-      "inici_font": "04/12/2026",
-      "fi_font": "13/12/2026",
-      "seu_electronica": null,
-      "bases_reguladores": "http://www.palamos.cat/"
-    },
     {
       "codi_raisc": "AJ018-26-003",
       "codi_bdns": "911324",
