@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Liquidació del pressupost (econòmic i per programes) (Consorci Administració Oberta de Catalunya (AOC))",
   "url": "https://analisi.transparenciacatalunya.cat/d/8squ-bk4r",
-  "data_dades": "2026-12-15",
+  "data_dades": "2026-12-16",
   "nota": "La liquidació del pressupost de cada ajuntament, tal com la presenta al Consorci AOC: el que tenia per gastar a final d’any per a cada política de despesa (`credits_definitius`, amb els canvis fets durant l’any), el que va gastar (`obligacions_reconegudes`) i el que ja va pagar (`pagaments`). De cada ajuntament hi ha l’últim exercici que ha presentat, 2025 o 2024: el diu `exercici`. Un ajuntament que no n’ha presentat cap dels dos no hi surt. `codi` és el codi del municipi de l’INE amb el dígit de control, el mateix que a ajuntaments.json. Els noms són tal com els escriu la font, i els imports són en euros.",
   "exercicis": [
     2025,
@@ -6388,35 +6388,42 @@
     {
       "codi": "080522",
       "ens": "Ajuntament de Castellar de n'Hug",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 3000,
-          "obligacions_reconegudes": 2958.12,
-          "pagaments": 2958.12
+          "credits_definitius": 3500,
+          "obligacions_reconegudes": 2503.42,
+          "pagaments": 2503.42
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 37193,
-          "obligacions_reconegudes": 24800.27,
-          "pagaments": 23836.09
+          "credits_definitius": 61224.37,
+          "obligacions_reconegudes": 27865.67,
+          "pagaments": 26848.21
+        },
+        {
+          "codi": "21",
+          "politica": "Pensions",
+          "credits_definitius": 1,
+          "obligacions_reconegudes": 0,
+          "pagaments": 0
         },
         {
           "codi": "22",
           "politica": "Altres prestacions econòmiques a favor d'empleats",
-          "credits_definitius": 24000,
-          "obligacions_reconegudes": 20298.36,
-          "pagaments": 20298.36
+          "credits_definitius": 22000,
+          "obligacions_reconegudes": 21334.99,
+          "pagaments": 21334.99
         },
         {
           "codi": "23",
           "politica": "Serveis socials i promoció social",
-          "credits_definitius": 31353.95,
-          "obligacions_reconegudes": 28733.28,
-          "pagaments": 28733.28
+          "credits_definitius": 46753.95,
+          "obligacions_reconegudes": 39894.36,
+          "pagaments": 39894.36
         },
         {
           "codi": "24",
@@ -6428,51 +6435,51 @@
         {
           "codi": "31",
           "politica": "Sanitat",
-          "credits_definitius": 1620,
-          "obligacions_reconegudes": 1032.4,
-          "pagaments": 1032.4
+          "credits_definitius": 11629.21,
+          "obligacions_reconegudes": 11272.19,
+          "pagaments": 11272.19
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 42900,
-          "obligacions_reconegudes": 36554.44,
-          "pagaments": 36554.44
+          "credits_definitius": 64983.68,
+          "obligacions_reconegudes": 62562.41,
+          "pagaments": 62562.41
         },
         {
           "codi": "34",
           "politica": "Esport",
-          "credits_definitius": 86316.6,
-          "obligacions_reconegudes": 84089.43,
-          "pagaments": 84089.43
+          "credits_definitius": 40174.68,
+          "obligacions_reconegudes": 36159.48,
+          "pagaments": 36159.48
         },
         {
           "codi": "43",
           "politica": "Comerç, turisme i petites i mitjanes empreses",
-          "credits_definitius": 10084,
-          "obligacions_reconegudes": 9652.95,
-          "pagaments": 9652.95
+          "credits_definitius": 8673,
+          "obligacions_reconegudes": 9610.95,
+          "pagaments": 9610.95
         },
         {
           "codi": "45",
           "politica": "Infraestructures",
-          "credits_definitius": 607545.9,
-          "obligacions_reconegudes": 326238.19,
-          "pagaments": 222428.34
+          "credits_definitius": 417710.54,
+          "obligacions_reconegudes": 346027.24,
+          "pagaments": 346027.24
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
           "credits_definitius": 11000,
-          "obligacions_reconegudes": 5909.19,
-          "pagaments": 5309.19
+          "obligacions_reconegudes": 7347.27,
+          "pagaments": 6747.27
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 186750,
-          "obligacions_reconegudes": 176916.78,
-          "pagaments": 176703.71
+          "credits_definitius": 174160.04,
+          "obligacions_reconegudes": 140115.13,
+          "pagaments": 139424.93
         }
       ]
     },
@@ -10546,147 +10553,147 @@
     {
       "codi": "080863",
       "ens": "Ajuntament de les Franqueses del Vallès",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "01",
           "politica": "Deute públic",
-          "credits_definitius": 2347717.79,
-          "obligacions_reconegudes": 2315990.61,
-          "pagaments": 2315451.85
+          "credits_definitius": 2021233.97,
+          "obligacions_reconegudes": 2016525.53,
+          "pagaments": 2014513.43
         },
         {
           "codi": "13",
           "politica": "Seguretat i mobilitat ciutadana",
-          "credits_definitius": 3192834.58,
-          "obligacions_reconegudes": 2774850.44,
-          "pagaments": 2666815.23
+          "credits_definitius": 3544087.55,
+          "obligacions_reconegudes": 2654696.25,
+          "pagaments": 2595909.11
         },
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 3763261.62,
-          "obligacions_reconegudes": 1507431.57,
-          "pagaments": 1418141.44
+          "credits_definitius": 4517260.66,
+          "obligacions_reconegudes": 1140739.44,
+          "pagaments": 1122181.11
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 6869051.29,
-          "obligacions_reconegudes": 4418510.18,
-          "pagaments": 4185885.31
+          "credits_definitius": 6210813.07,
+          "obligacions_reconegudes": 3384442.54,
+          "pagaments": 3370321.29
         },
         {
           "codi": "17",
           "politica": "Medi ambient",
-          "credits_definitius": 1577698.52,
-          "obligacions_reconegudes": 641750.07,
-          "pagaments": 585221.19
+          "credits_definitius": 1642856.86,
+          "obligacions_reconegudes": 660821.77,
+          "pagaments": 660673.4
         },
         {
           "codi": "23",
           "politica": "Serveis socials i promoció social",
-          "credits_definitius": 4412489.19,
-          "obligacions_reconegudes": 1857152.05,
-          "pagaments": 1626253.1
+          "credits_definitius": 4558458.04,
+          "obligacions_reconegudes": 2060826.88,
+          "pagaments": 1892334.07
         },
         {
           "codi": "24",
           "politica": "Foment de l'ocupació",
-          "credits_definitius": 2274859.24,
-          "obligacions_reconegudes": 1359893.9,
-          "pagaments": 1330631.52
+          "credits_definitius": 2238428.79,
+          "obligacions_reconegudes": 1206413.51,
+          "pagaments": 1161953.91
         },
         {
           "codi": "31",
           "politica": "Sanitat",
-          "credits_definitius": 454816.34,
-          "obligacions_reconegudes": 261367.22,
-          "pagaments": 111246.85
+          "credits_definitius": 240843.57,
+          "obligacions_reconegudes": 98640.43,
+          "pagaments": 96840.43
         },
         {
           "codi": "32",
           "politica": "Educació",
-          "credits_definitius": 3954632.59,
-          "obligacions_reconegudes": 3102945.69,
-          "pagaments": 2861301.45
+          "credits_definitius": 4067311.87,
+          "obligacions_reconegudes": 3168754.35,
+          "pagaments": 3128151.77
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 2017331.82,
-          "obligacions_reconegudes": 1667500.42,
-          "pagaments": 1546986.83
+          "credits_definitius": 2281528.46,
+          "obligacions_reconegudes": 1458729.09,
+          "pagaments": 1427320.65
         },
         {
           "codi": "34",
           "politica": "Esport",
-          "credits_definitius": 3552168.22,
-          "obligacions_reconegudes": 1964834.4,
-          "pagaments": 1889914.03
+          "credits_definitius": 3971885.1,
+          "obligacions_reconegudes": 1699853.13,
+          "pagaments": 1638980.14
         },
         {
           "codi": "41",
           "politica": "Agricultura, ramaderia i pesca",
-          "credits_definitius": 306342.6,
-          "obligacions_reconegudes": 196246.39,
-          "pagaments": 189125.28
+          "credits_definitius": 387172.58,
+          "obligacions_reconegudes": 249939.31,
+          "pagaments": 247252.7
         },
         {
           "codi": "42",
           "politica": "Indústria i energia",
-          "credits_definitius": 198439.12,
-          "obligacions_reconegudes": 97770.05,
-          "pagaments": 95440.8
+          "credits_definitius": 241316.75,
+          "obligacions_reconegudes": 124199.39,
+          "pagaments": 121973.72
         },
         {
           "codi": "43",
           "politica": "Comerç, turisme i petites i mitjanes empreses",
-          "credits_definitius": 252798.81,
-          "obligacions_reconegudes": 209611.79,
-          "pagaments": 139279.96
+          "credits_definitius": 271318.07,
+          "obligacions_reconegudes": 189237.03,
+          "pagaments": 186860.59
         },
         {
           "codi": "44",
           "politica": "Transport públic",
-          "credits_definitius": 1955707.07,
-          "obligacions_reconegudes": 286333.5,
-          "pagaments": 282301.8
+          "credits_definitius": 1768990.8,
+          "obligacions_reconegudes": 344868.86,
+          "pagaments": 344196.07
         },
         {
           "codi": "45",
           "politica": "Infraestructures",
-          "credits_definitius": 17232807.49,
-          "obligacions_reconegudes": 7787749.53,
-          "pagaments": 5284620.27
+          "credits_definitius": 10375612.57,
+          "obligacions_reconegudes": 5471080.32,
+          "pagaments": 5452602.62
         },
         {
           "codi": "49",
           "politica": "Altres actuacions de caràcter econòmic",
-          "credits_definitius": 341446.61,
-          "obligacions_reconegudes": 291409,
-          "pagaments": 272263.6
+          "credits_definitius": 307893.04,
+          "obligacions_reconegudes": 273032,
+          "pagaments": 267872.25
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
-          "credits_definitius": 1030906.82,
-          "obligacions_reconegudes": 942292.8,
-          "pagaments": 918341.49
+          "credits_definitius": 1028032.52,
+          "obligacions_reconegudes": 992847.19,
+          "pagaments": 970330.17
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 2634359.99,
-          "obligacions_reconegudes": 1845745.65,
-          "pagaments": 1799802.88
+          "credits_definitius": 2638344.94,
+          "obligacions_reconegudes": 1844970.73,
+          "pagaments": 1826673.06
         },
         {
           "codi": "93",
           "politica": "Administració financera i tributària",
-          "credits_definitius": 795227.73,
-          "obligacions_reconegudes": 656949.41,
-          "pagaments": 644017.78
+          "credits_definitius": 763499.39,
+          "obligacions_reconegudes": 586563.08,
+          "pagaments": 578126
         }
       ]
     },
@@ -11120,112 +11127,112 @@
     {
       "codi": "080902",
       "ens": "Ajuntament de Gaià",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "13",
           "politica": "Seguretat i mobilitat ciutadana",
-          "credits_definitius": 4052,
-          "obligacions_reconegudes": 1051.57,
-          "pagaments": 1051.57
+          "credits_definitius": 1685,
+          "obligacions_reconegudes": 433.94,
+          "pagaments": 0
         },
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 16015.56,
-          "obligacions_reconegudes": 16015.56,
-          "pagaments": 16015.56
+          "credits_definitius": 826769.6,
+          "obligacions_reconegudes": 0,
+          "pagaments": 0
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 91049.05,
-          "obligacions_reconegudes": 58118.17,
-          "pagaments": 54768.64
+          "credits_definitius": 324904.15,
+          "obligacions_reconegudes": 86769.93,
+          "pagaments": 77407.16
         },
         {
           "codi": "17",
           "politica": "Medi ambient",
-          "credits_definitius": 21455.55,
-          "obligacions_reconegudes": 17025.53,
-          "pagaments": 11519.08
+          "credits_definitius": 22151.84,
+          "obligacions_reconegudes": 17226.33,
+          "pagaments": 9741.85
         },
         {
           "codi": "23",
           "politica": "Serveis socials i promoció social",
-          "credits_definitius": 22360.5,
-          "obligacions_reconegudes": 18364.11,
-          "pagaments": 18364.11
+          "credits_definitius": 14659.55,
+          "obligacions_reconegudes": 8367.57,
+          "pagaments": 3836.43
         },
         {
           "codi": "24",
           "politica": "Foment de l'ocupació",
-          "credits_definitius": 7350,
-          "obligacions_reconegudes": 7191.81,
-          "pagaments": 6987.81
+          "credits_definitius": 7744.53,
+          "obligacions_reconegudes": 5147,
+          "pagaments": 4762.89
         },
         {
           "codi": "31",
           "politica": "Sanitat",
-          "credits_definitius": 3044,
-          "obligacions_reconegudes": 4093.1,
-          "pagaments": 3884.1
+          "credits_definitius": 3882.5,
+          "obligacions_reconegudes": 302.5,
+          "pagaments": 0
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 11110.12,
-          "obligacions_reconegudes": 9346.42,
-          "pagaments": 8773.94
+          "credits_definitius": 8904,
+          "obligacions_reconegudes": 2000,
+          "pagaments": 2000
         },
         {
           "codi": "34",
           "politica": "Esport",
-          "credits_definitius": 35905.57,
-          "obligacions_reconegudes": 9375.19,
-          "pagaments": 9375.19
+          "credits_definitius": 67629.97,
+          "obligacions_reconegudes": 42904.12,
+          "pagaments": 42516.92
         },
         {
           "codi": "43",
           "politica": "Comerç, turisme i petites i mitjanes empreses",
-          "credits_definitius": 5858.36,
-          "obligacions_reconegudes": 2767.16,
-          "pagaments": 2767.16
+          "credits_definitius": 9299.18,
+          "obligacions_reconegudes": 8257.28,
+          "pagaments": 8257.28
         },
         {
           "codi": "45",
           "politica": "Infraestructures",
-          "credits_definitius": 92834.96,
-          "obligacions_reconegudes": 92361.65,
-          "pagaments": 92361.65
+          "credits_definitius": 61613.39,
+          "obligacions_reconegudes": 22935.99,
+          "pagaments": 0
         },
         {
           "codi": "49",
           "politica": "Altres actuacions de caràcter econòmic",
-          "credits_definitius": 1212,
-          "obligacions_reconegudes": 1211.76,
-          "pagaments": 1211.76
+          "credits_definitius": 2600,
+          "obligacions_reconegudes": 0,
+          "pagaments": 0
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
-          "credits_definitius": 16297.48,
-          "obligacions_reconegudes": 15421.07,
-          "pagaments": 14998.87
+          "credits_definitius": 19297.48,
+          "obligacions_reconegudes": 16263.73,
+          "pagaments": 15800.31
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 355880.77,
-          "obligacions_reconegudes": 247345.89,
-          "pagaments": 233581.46
+          "credits_definitius": 391043.92,
+          "obligacions_reconegudes": 302159.91,
+          "pagaments": 292200.97
         },
         {
           "codi": "93",
           "politica": "Administració financera i tributària",
-          "credits_definitius": 4700,
-          "obligacions_reconegudes": 3534.02,
-          "pagaments": 3533.11
+          "credits_definitius": 7100,
+          "obligacions_reconegudes": 3771.8,
+          "pagaments": 3771.8
         }
       ]
     },
@@ -24726,7 +24733,7 @@
         {
           "codi": "94",
           "politica": "Transferències a altres administracions públiques",
-          "credits_definitius": 0,
+          "credits_definitius": 7000,
           "obligacions_reconegudes": 7000,
           "pagaments": 7000
         }
@@ -34136,126 +34143,126 @@
     {
       "codi": "082747",
       "ens": "Ajuntament de Súria",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "01",
           "politica": "Deute públic",
-          "credits_definitius": 60300,
-          "obligacions_reconegudes": 60000,
-          "pagaments": 60000
+          "credits_definitius": 148524.92,
+          "obligacions_reconegudes": 138307.45,
+          "pagaments": 138307.45
         },
         {
           "codi": "13",
           "politica": "Seguretat i mobilitat ciutadana",
-          "credits_definitius": 665953.19,
-          "obligacions_reconegudes": 568396.85,
-          "pagaments": 568396.85
+          "credits_definitius": 676525.6,
+          "obligacions_reconegudes": 609235.47,
+          "pagaments": 607328.74
         },
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 1728683.77,
-          "obligacions_reconegudes": 1233564.41,
-          "pagaments": 1233564.41
+          "credits_definitius": 1652317.5,
+          "obligacions_reconegudes": 1213298.98,
+          "pagaments": 1194296.52
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 2033516.9,
-          "obligacions_reconegudes": 1529195.91,
-          "pagaments": 1529195.91
+          "credits_definitius": 1889218.14,
+          "obligacions_reconegudes": 1425074.88,
+          "pagaments": 1394111.56
         },
         {
           "codi": "17",
           "politica": "Medi ambient",
-          "credits_definitius": 1599403.45,
-          "obligacions_reconegudes": 227452.44,
-          "pagaments": 227452.44
+          "credits_definitius": 1800889.93,
+          "obligacions_reconegudes": 1273726.11,
+          "pagaments": 1258602.99
         },
         {
           "codi": "23",
           "politica": "Serveis socials i promoció social",
-          "credits_definitius": 506572.39,
-          "obligacions_reconegudes": 441646.1,
-          "pagaments": 438395.38
+          "credits_definitius": 522483.82,
+          "obligacions_reconegudes": 486960.89,
+          "pagaments": 479770.7
         },
         {
           "codi": "24",
           "politica": "Foment de l'ocupació",
-          "credits_definitius": 140627.3,
-          "obligacions_reconegudes": 75685.77,
-          "pagaments": 75685.77
+          "credits_definitius": 127063.2,
+          "obligacions_reconegudes": 73549.39,
+          "pagaments": 73549.39
         },
         {
           "codi": "31",
           "politica": "Sanitat",
-          "credits_definitius": 400416.82,
-          "obligacions_reconegudes": 46324.08,
-          "pagaments": 46324.08
+          "credits_definitius": 171343.5,
+          "obligacions_reconegudes": 61505.01,
+          "pagaments": 60875.81
         },
         {
           "codi": "32",
           "politica": "Educació",
-          "credits_definitius": 727491.37,
-          "obligacions_reconegudes": 648614.33,
-          "pagaments": 648614.33
+          "credits_definitius": 1067304.62,
+          "obligacions_reconegudes": 918038.54,
+          "pagaments": 899642.85
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 3090783.35,
-          "obligacions_reconegudes": 1598833.33,
-          "pagaments": 1598833.33
+          "credits_definitius": 4885402.91,
+          "obligacions_reconegudes": 3412926.21,
+          "pagaments": 3400604.59
         },
         {
           "codi": "34",
           "politica": "Esport",
-          "credits_definitius": 288772.47,
-          "obligacions_reconegudes": 211794.09,
-          "pagaments": 211794.09
+          "credits_definitius": 556408.08,
+          "obligacions_reconegudes": 508298.97,
+          "pagaments": 495254.67
         },
         {
           "codi": "43",
           "politica": "Comerç, turisme i petites i mitjanes empreses",
-          "credits_definitius": 723371.41,
-          "obligacions_reconegudes": 516484.1,
-          "pagaments": 516484.1
+          "credits_definitius": 182433.9,
+          "obligacions_reconegudes": 160279.12,
+          "pagaments": 160260.97
         },
         {
           "codi": "44",
           "politica": "Transport públic",
-          "credits_definitius": 1000,
+          "credits_definitius": 300,
           "obligacions_reconegudes": 0,
           "pagaments": 0
         },
         {
           "codi": "49",
           "politica": "Altres actuacions de caràcter econòmic",
-          "credits_definitius": 8482.79,
-          "obligacions_reconegudes": 7819.17,
-          "pagaments": 7819.17
+          "credits_definitius": 7168.19,
+          "obligacions_reconegudes": 6488.02,
+          "pagaments": 6488.02
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
-          "credits_definitius": 174227.08,
-          "obligacions_reconegudes": 173264.14,
-          "pagaments": 172124.14
+          "credits_definitius": 181691.77,
+          "obligacions_reconegudes": 181200.25,
+          "pagaments": 179567.48
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 1763931.49,
-          "obligacions_reconegudes": 1404134.05,
-          "pagaments": 1404134.05
+          "credits_definitius": 1744467.08,
+          "obligacions_reconegudes": 1302590.34,
+          "pagaments": 1262199.19
         },
         {
           "codi": "93",
           "politica": "Administració financera i tributària",
-          "credits_definitius": 240500,
-          "obligacions_reconegudes": 213154.86,
-          "pagaments": 213136.71
+          "credits_definitius": 579654.26,
+          "obligacions_reconegudes": 304825.5,
+          "pagaments": 238184.5
         },
         {
           "codi": "94",
@@ -36229,119 +36236,119 @@
     {
       "codi": "082900",
       "ens": "Ajuntament d'Ullastrell",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "01",
           "politica": "Deute públic",
-          "credits_definitius": 38755,
-          "obligacions_reconegudes": 30114.61,
-          "pagaments": 30114.61
+          "credits_definitius": 44230.44,
+          "obligacions_reconegudes": 43415.99,
+          "pagaments": 43415.99
         },
         {
           "codi": "13",
           "politica": "Seguretat i mobilitat ciutadana",
-          "credits_definitius": 102574.85,
-          "obligacions_reconegudes": 88242.93,
-          "pagaments": 87577.99
+          "credits_definitius": 102115.4,
+          "obligacions_reconegudes": 93196.38,
+          "pagaments": 91472.82
         },
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 53169.84,
-          "obligacions_reconegudes": 42192.64,
-          "pagaments": 27396.7
+          "credits_definitius": 62492.12,
+          "obligacions_reconegudes": 50145.62,
+          "pagaments": 41374.64
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 430697.06,
-          "obligacions_reconegudes": 314049.47,
-          "pagaments": 270563.54
+          "credits_definitius": 797161.01,
+          "obligacions_reconegudes": 248651.23,
+          "pagaments": 205830.12
         },
         {
           "codi": "17",
           "politica": "Medi ambient",
-          "credits_definitius": 202621.46,
-          "obligacions_reconegudes": 192156.46,
-          "pagaments": 186633.06
+          "credits_definitius": 167182.38,
+          "obligacions_reconegudes": 143104.23,
+          "pagaments": 141273.42
         },
         {
           "codi": "22",
           "politica": "Altres prestacions econòmiques a favor d'empleats",
-          "credits_definitius": 8404.2,
-          "obligacions_reconegudes": 4139.99,
-          "pagaments": 4139.99
+          "credits_definitius": 8664.2,
+          "obligacions_reconegudes": 4264.2,
+          "pagaments": 4264.2
         },
         {
           "codi": "23",
           "politica": "Serveis socials i promoció social",
-          "credits_definitius": 252049.58,
-          "obligacions_reconegudes": 214897.07,
-          "pagaments": 154722.98
+          "credits_definitius": 261888.47,
+          "obligacions_reconegudes": 226020.05,
+          "pagaments": 174872.44
         },
         {
           "codi": "31",
           "politica": "Sanitat",
-          "credits_definitius": 24261.98,
-          "obligacions_reconegudes": 15455.46,
-          "pagaments": 11686.4
+          "credits_definitius": 36743.53,
+          "obligacions_reconegudes": 18500.47,
+          "pagaments": 15500.47
         },
         {
           "codi": "32",
           "politica": "Educació",
-          "credits_definitius": 509235.2,
-          "obligacions_reconegudes": 465177.96,
-          "pagaments": 433030.7
+          "credits_definitius": 497290.17,
+          "obligacions_reconegudes": 433405.07,
+          "pagaments": 422860.15
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 248751.44,
-          "obligacions_reconegudes": 220684.21,
-          "pagaments": 197860.2
+          "credits_definitius": 230660.47,
+          "obligacions_reconegudes": 221546.7,
+          "pagaments": 172607.91
         },
         {
           "codi": "34",
           "politica": "Esport",
-          "credits_definitius": 78027.13,
-          "obligacions_reconegudes": 84770.49,
-          "pagaments": 69492.99
+          "credits_definitius": 484302.45,
+          "obligacions_reconegudes": 136628.07,
+          "pagaments": 124840.44
         },
         {
           "codi": "43",
           "politica": "Comerç, turisme i petites i mitjanes empreses",
-          "credits_definitius": 14656.15,
-          "obligacions_reconegudes": 13496.78,
-          "pagaments": 8175.07
+          "credits_definitius": 23209.42,
+          "obligacions_reconegudes": 20522.35,
+          "pagaments": 19648.95
         },
         {
           "codi": "44",
           "politica": "Transport públic",
-          "credits_definitius": 3309.2,
-          "obligacions_reconegudes": 2605.57,
-          "pagaments": 2457.67
+          "credits_definitius": 3000,
+          "obligacions_reconegudes": 1825.55,
+          "pagaments": 1825.55
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
-          "credits_definitius": 110598.57,
-          "obligacions_reconegudes": 107110.18,
-          "pagaments": 107070.18
+          "credits_definitius": 112789.33,
+          "obligacions_reconegudes": 86924.84,
+          "pagaments": 86924.84
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 1381532.28,
-          "obligacions_reconegudes": 1070988.47,
-          "pagaments": 865043.55
+          "credits_definitius": 999887.41,
+          "obligacions_reconegudes": 831651.04,
+          "pagaments": 802381.43
         },
         {
           "codi": "93",
           "politica": "Administració financera i tributària",
-          "credits_definitius": 32422,
-          "obligacions_reconegudes": 31150.25,
-          "pagaments": 31150.25
+          "credits_definitius": 25000,
+          "obligacions_reconegudes": 28337.63,
+          "pagaments": 28337.63
         }
       ]
     },
@@ -37104,91 +37111,84 @@
     {
       "codi": "082975",
       "ens": "Ajuntament de Veciana",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 124070.77,
-          "obligacions_reconegudes": 125742.19,
-          "pagaments": 106426.54
+          "credits_definitius": 102278,
+          "obligacions_reconegudes": 122997.08,
+          "pagaments": 122990.68
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 162272.08,
-          "obligacions_reconegudes": 139817.89,
-          "pagaments": 114213.61
+          "credits_definitius": 120748.38,
+          "obligacions_reconegudes": 103623.59,
+          "pagaments": 92378.75
         },
         {
           "codi": "17",
           "politica": "Medi ambient",
-          "credits_definitius": 68516,
-          "obligacions_reconegudes": 32268.3,
-          "pagaments": 32268.3
-        },
-        {
-          "codi": "23",
-          "politica": "Serveis socials i promoció social",
-          "credits_definitius": 19000,
-          "obligacions_reconegudes": 11641.42,
-          "pagaments": 11641.42
+          "credits_definitius": 33925.77,
+          "obligacions_reconegudes": 18700.68,
+          "pagaments": 17689.12
         },
         {
           "codi": "31",
           "politica": "Sanitat",
           "credits_definitius": 1000,
-          "obligacions_reconegudes": 0,
-          "pagaments": 0
+          "obligacions_reconegudes": 1300.75,
+          "pagaments": 1300.75
         },
         {
           "codi": "32",
           "politica": "Educació",
-          "credits_definitius": 7200,
-          "obligacions_reconegudes": 3768.99,
-          "pagaments": 3768.99
+          "credits_definitius": 7700,
+          "obligacions_reconegudes": 4458.24,
+          "pagaments": 4439.84
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 241561.54,
-          "obligacions_reconegudes": 100514.72,
-          "pagaments": 57980.72
+          "credits_definitius": 723167.26,
+          "obligacions_reconegudes": 380895.89,
+          "pagaments": 366587.78
         },
         {
           "codi": "45",
           "politica": "Infraestructures",
           "credits_definitius": 53800,
-          "obligacions_reconegudes": 19271.34,
-          "pagaments": 18615.08
+          "obligacions_reconegudes": 47989.15,
+          "pagaments": 29899.65
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
           "credits_definitius": 200,
-          "obligacions_reconegudes": 62.4,
-          "pagaments": 62.4
+          "obligacions_reconegudes": 118.42,
+          "pagaments": 118.42
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 149367.47,
-          "obligacions_reconegudes": 134398.63,
-          "pagaments": 129306.89
+          "credits_definitius": 159398.72,
+          "obligacions_reconegudes": 151223.27,
+          "pagaments": 145108.64
         },
         {
           "codi": "93",
           "politica": "Administració financera i tributària",
           "credits_definitius": 6000,
-          "obligacions_reconegudes": 6219.67,
-          "pagaments": 6219.67
+          "obligacions_reconegudes": 13228.03,
+          "pagaments": 8327.53
         },
         {
           "codi": "94",
           "politica": "Transferències a altres administracions públiques",
-          "credits_definitius": 37156.86,
-          "obligacions_reconegudes": 30730.6,
-          "pagaments": 25127.71
+          "credits_definitius": 24193.62,
+          "obligacions_reconegudes": 23353.44,
+          "pagaments": 21020.52
         }
       ]
     },
@@ -75485,98 +75485,98 @@
     {
       "codi": "251312",
       "ens": "Ajuntament de Massalcoreig",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "01",
           "politica": "Deute públic",
-          "credits_definitius": 1048.56,
-          "obligacions_reconegudes": 1028.56,
-          "pagaments": 1028.56
+          "credits_definitius": 1020,
+          "obligacions_reconegudes": 307.9,
+          "pagaments": 307.9
         },
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 209754.56,
-          "obligacions_reconegudes": 209489.41,
-          "pagaments": 207861.49
+          "credits_definitius": 228004.52,
+          "obligacions_reconegudes": 15470.49,
+          "pagaments": 15219.15
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 419969.21,
-          "obligacions_reconegudes": 419027.26,
-          "pagaments": 407698.82
+          "credits_definitius": 243061.42,
+          "obligacions_reconegudes": 239722.45,
+          "pagaments": 230196.46
         },
         {
           "codi": "17",
           "politica": "Medi ambient",
-          "credits_definitius": 8812.61,
-          "obligacions_reconegudes": 8812.61,
-          "pagaments": 8812.61
+          "credits_definitius": 14533.65,
+          "obligacions_reconegudes": 14433.65,
+          "pagaments": 14433.65
         },
         {
           "codi": "23",
           "politica": "Serveis socials i promoció social",
-          "credits_definitius": 8403,
-          "obligacions_reconegudes": 8402.58,
-          "pagaments": 7002.15
+          "credits_definitius": 13534.6,
+          "obligacions_reconegudes": 13534.6,
+          "pagaments": 10881.73
         },
         {
           "codi": "31",
           "politica": "Sanitat",
-          "credits_definitius": 650.78,
-          "obligacions_reconegudes": 650.78,
-          "pagaments": 157.1
+          "credits_definitius": 7874.92,
+          "obligacions_reconegudes": 7429.17,
+          "pagaments": 6935.49
         },
         {
           "codi": "32",
           "politica": "Educació",
-          "credits_definitius": 14641.47,
-          "obligacions_reconegudes": 14028.77,
-          "pagaments": 14028.77
+          "credits_definitius": 18578.92,
+          "obligacions_reconegudes": 18519.62,
+          "pagaments": 17360.45
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 166689.48,
-          "obligacions_reconegudes": 166015.53,
-          "pagaments": 155546.47
+          "credits_definitius": 115103.62,
+          "obligacions_reconegudes": 113803.62,
+          "pagaments": 111017.16
         },
         {
           "codi": "34",
           "politica": "Esport",
-          "credits_definitius": 66727.29,
-          "obligacions_reconegudes": 65723,
-          "pagaments": 65589.9
+          "credits_definitius": 276368.04,
+          "obligacions_reconegudes": 274579.71,
+          "pagaments": 273800.85
         },
         {
           "codi": "41",
           "politica": "Agricultura, ramaderia i pesca",
-          "credits_definitius": 1764,
-          "obligacions_reconegudes": 917.26,
-          "pagaments": 917.26
+          "credits_definitius": 8520.16,
+          "obligacions_reconegudes": 8129.24,
+          "pagaments": 7784.07
         },
         {
           "codi": "42",
           "politica": "Indústria i energia",
-          "credits_definitius": 800,
-          "obligacions_reconegudes": 196.79,
-          "pagaments": 196.79
+          "credits_definitius": 1400,
+          "obligacions_reconegudes": 1285.92,
+          "pagaments": 1237.87
         },
         {
           "codi": "44",
           "politica": "Transport públic",
-          "credits_definitius": 607,
+          "credits_definitius": 700,
           "obligacions_reconegudes": 596.48,
           "pagaments": 596.48
         },
         {
           "codi": "45",
           "politica": "Infraestructures",
-          "credits_definitius": 159108.33,
-          "obligacions_reconegudes": 101961.64,
-          "pagaments": 100756.07
+          "credits_definitius": 108855.02,
+          "obligacions_reconegudes": 108855.02,
+          "pagaments": 106274.69
         },
         {
           "codi": "49",
@@ -75588,22 +75588,22 @@
         {
           "codi": "91",
           "politica": "Òrgans de govern",
-          "credits_definitius": 12861.89,
-          "obligacions_reconegudes": 12236.43,
-          "pagaments": 12236.43
+          "credits_definitius": 23693.36,
+          "obligacions_reconegudes": 20473.85,
+          "pagaments": 15582.55
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 255570.08,
-          "obligacions_reconegudes": 253669.06,
-          "pagaments": 247259.96
+          "credits_definitius": 253514.27,
+          "obligacions_reconegudes": 246843.51,
+          "pagaments": 243935.26
         },
         {
           "codi": "93",
           "politica": "Administració financera i tributària",
-          "credits_definitius": 8425.75,
-          "obligacions_reconegudes": 8345.41,
+          "credits_definitius": 9000,
+          "obligacions_reconegudes": 7496.57,
           "pagaments": 0
         }
       ]
@@ -76190,9 +76190,9 @@
         {
           "codi": "43",
           "politica": "Comerç, turisme i petites i mitjanes empreses",
-          "credits_definitius": 383177.29,
-          "obligacions_reconegudes": 242929.26,
-          "pagaments": 228207.79
+          "credits_definitius": 1125877.29,
+          "obligacions_reconegudes": 713854.38,
+          "pagaments": 699132.91
         },
         {
           "codi": "44",
@@ -76346,77 +76346,77 @@
     {
       "codi": "251399",
       "ens": "Ajuntament de Montellà i Martinet",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 375650,
-          "obligacions_reconegudes": 194530.01,
-          "pagaments": 194530.01
+          "credits_definitius": 332888.3,
+          "obligacions_reconegudes": 229372.57,
+          "pagaments": 229372.57
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 45000,
-          "obligacions_reconegudes": 20242.2,
-          "pagaments": 20242.2
-        },
-        {
-          "codi": "17",
-          "politica": "Medi ambient",
-          "credits_definitius": 59594.35,
-          "obligacions_reconegudes": 59450.73,
-          "pagaments": 59450.73
+          "credits_definitius": 414140,
+          "obligacions_reconegudes": 10528.04,
+          "pagaments": 10528.04
         },
         {
           "codi": "23",
           "politica": "Serveis socials i promoció social",
-          "credits_definitius": 89420,
-          "obligacions_reconegudes": 69533.05,
-          "pagaments": 69533.05
+          "credits_definitius": 88500,
+          "obligacions_reconegudes": 77377.83,
+          "pagaments": 77377.83
         },
         {
           "codi": "31",
           "politica": "Sanitat",
-          "credits_definitius": 106400,
-          "obligacions_reconegudes": 49428.46,
-          "pagaments": 49428.46
+          "credits_definitius": 36100,
+          "obligacions_reconegudes": 36069.51,
+          "pagaments": 36069.51
         },
         {
           "codi": "32",
           "politica": "Educació",
-          "credits_definitius": 260780,
-          "obligacions_reconegudes": 152963.37,
-          "pagaments": 152963.37
+          "credits_definitius": 154440.35,
+          "obligacions_reconegudes": 177810.21,
+          "pagaments": 177810.21
+        },
+        {
+          "codi": "33",
+          "politica": "Cultura",
+          "credits_definitius": 277500,
+          "obligacions_reconegudes": 76465.02,
+          "pagaments": 76465.02
         },
         {
           "codi": "42",
           "politica": "Indústria i energia",
-          "credits_definitius": 11300,
+          "credits_definitius": 5400,
           "obligacions_reconegudes": 0,
           "pagaments": 0
         },
         {
           "codi": "45",
           "politica": "Infraestructures",
-          "credits_definitius": 156310,
-          "obligacions_reconegudes": 62121.7,
-          "pagaments": 60911.7
+          "credits_definitius": 26720,
+          "obligacions_reconegudes": 20172.96,
+          "pagaments": 20172.96
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
-          "credits_definitius": 13500,
+          "credits_definitius": 13300,
           "obligacions_reconegudes": 13129.32,
           "pagaments": 13129.32
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 697550,
-          "obligacions_reconegudes": 683582.02,
-          "pagaments": 683582.02
+          "credits_definitius": 830150,
+          "obligacions_reconegudes": 821914.23,
+          "pagaments": 821914.23
         }
       ]
     },
@@ -78054,126 +78054,119 @@
     {
       "codi": "251615",
       "ens": "Ajuntament de Conca de Dalt",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "13",
           "politica": "Seguretat i mobilitat ciutadana",
-          "credits_definitius": 9000,
+          "credits_definitius": 1800,
           "obligacions_reconegudes": 1735,
           "pagaments": 1735
         },
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 69575.65,
-          "obligacions_reconegudes": 20817.69,
-          "pagaments": 20817.69
+          "credits_definitius": 48413.12,
+          "obligacions_reconegudes": 27838.15,
+          "pagaments": 27838.15
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 756652.81,
-          "obligacions_reconegudes": 77195.12,
-          "pagaments": 76069.48
+          "credits_definitius": 885410.67,
+          "obligacions_reconegudes": 506196.24,
+          "pagaments": 496278.56
         },
         {
           "codi": "17",
           "politica": "Medi ambient",
-          "credits_definitius": 2500,
-          "obligacions_reconegudes": 1130.1,
-          "pagaments": 1130.1
+          "credits_definitius": 24884.11,
+          "obligacions_reconegudes": 13409.57,
+          "pagaments": 13409.57
         },
         {
           "codi": "22",
           "politica": "Altres prestacions econòmiques a favor d'empleats",
           "credits_definitius": 2750,
-          "obligacions_reconegudes": 1789.8,
-          "pagaments": 1909.12
+          "obligacions_reconegudes": 243.09,
+          "pagaments": 243.09
         },
         {
           "codi": "23",
           "politica": "Serveis socials i promoció social",
-          "credits_definitius": 10000,
-          "obligacions_reconegudes": 8117.59,
-          "pagaments": 8117.59
-        },
-        {
-          "codi": "24",
-          "politica": "Foment de l'ocupació",
-          "credits_definitius": 500,
-          "obligacions_reconegudes": 0,
-          "pagaments": 0
+          "credits_definitius": 9700,
+          "obligacions_reconegudes": 8713.83,
+          "pagaments": 8713.83
         },
         {
           "codi": "31",
           "politica": "Sanitat",
           "credits_definitius": 1600,
-          "obligacions_reconegudes": 900.36,
-          "pagaments": 900.36
+          "obligacions_reconegudes": 1062.41,
+          "pagaments": 1062.41
         },
         {
           "codi": "32",
           "politica": "Educació",
-          "credits_definitius": 2120,
-          "obligacions_reconegudes": 2120,
-          "pagaments": 2120
+          "credits_definitius": 3621.83,
+          "obligacions_reconegudes": 3260.73,
+          "pagaments": 3260.73
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 255525.18,
-          "obligacions_reconegudes": 145288.18,
-          "pagaments": 144683.18
+          "credits_definitius": 187176,
+          "obligacions_reconegudes": 56233.45,
+          "pagaments": 45171.45
         },
         {
           "codi": "34",
           "politica": "Esport",
-          "credits_definitius": 10500,
-          "obligacions_reconegudes": 7342.28,
-          "pagaments": 0
+          "credits_definitius": 750,
+          "obligacions_reconegudes": 650,
+          "pagaments": 650
         },
         {
           "codi": "41",
           "politica": "Agricultura, ramaderia i pesca",
-          "credits_definitius": 12450,
-          "obligacions_reconegudes": 9472.48,
-          "pagaments": 9334.28
+          "credits_definitius": 20713.69,
+          "obligacions_reconegudes": 11312.4,
+          "pagaments": 11312.4
         },
         {
           "codi": "43",
           "politica": "Comerç, turisme i petites i mitjanes empreses",
-          "credits_definitius": 9000,
-          "obligacions_reconegudes": 5706.76,
-          "pagaments": 5706.76
+          "credits_definitius": 8000,
+          "obligacions_reconegudes": 7692.24,
+          "pagaments": 6845.24
         },
         {
           "codi": "45",
           "politica": "Infraestructures",
-          "credits_definitius": 112497.47,
-          "obligacions_reconegudes": 71314.89,
-          "pagaments": 71314.89
+          "credits_definitius": 367677.93,
+          "obligacions_reconegudes": 91061.62,
+          "pagaments": 89974.87
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
-          "credits_definitius": 24880.16,
-          "obligacions_reconegudes": 17903.67,
-          "pagaments": 17903.67
+          "credits_definitius": 23227.13,
+          "obligacions_reconegudes": 17072.17,
+          "pagaments": 17072.17
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 370015.42,
-          "obligacions_reconegudes": 288465.25,
-          "pagaments": 288084.46
+          "credits_definitius": 440102.8,
+          "obligacions_reconegudes": 350313.44,
+          "pagaments": 346053.2
         },
         {
           "codi": "93",
           "politica": "Administració financera i tributària",
           "credits_definitius": 14000,
-          "obligacions_reconegudes": 9670.21,
-          "pagaments": 9670.21
+          "obligacions_reconegudes": 10453.34,
+          "pagaments": 10453.34
         },
         {
           "codi": "94",
@@ -86986,35 +86979,56 @@
     {
       "codi": "259097",
       "ens": "Ajuntament de la Vansa i Fórnols",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "01",
           "politica": "Deute públic",
-          "credits_definitius": 19000,
-          "obligacions_reconegudes": 16522.18,
-          "pagaments": 16522.18
+          "credits_definitius": 21476.46,
+          "obligacions_reconegudes": 20379.48,
+          "pagaments": 20379.48
+        },
+        {
+          "codi": "15",
+          "politica": "Habitatge i urbanisme",
+          "credits_definitius": 343542.33,
+          "obligacions_reconegudes": 86014.28,
+          "pagaments": 55217.15
+        },
+        {
+          "codi": "17",
+          "politica": "Medi ambient",
+          "credits_definitius": 41044.15,
+          "obligacions_reconegudes": 0,
+          "pagaments": 0
         },
         {
           "codi": "45",
           "politica": "Infraestructures",
-          "credits_definitius": 486973.8,
-          "obligacions_reconegudes": 51347.97,
-          "pagaments": 51347.97
+          "credits_definitius": 541813.61,
+          "obligacions_reconegudes": 135631.8,
+          "pagaments": 135631.8
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
           "credits_definitius": 14000,
-          "obligacions_reconegudes": 12522.96,
-          "pagaments": 12522.96
+          "obligacions_reconegudes": 18340.74,
+          "pagaments": 18340.74
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 400150,
-          "obligacions_reconegudes": 294329.76,
-          "pagaments": 278991.26
+          "credits_definitius": 457274.62,
+          "obligacions_reconegudes": 397770.75,
+          "pagaments": 348153.09
+        },
+        {
+          "codi": "94",
+          "politica": "Transferències a altres administracions públiques",
+          "credits_definitius": 22361.48,
+          "obligacions_reconegudes": 12661.48,
+          "pagaments": 12661.48
         }
       ]
     },
@@ -89513,133 +89527,133 @@
     {
       "codi": "430206",
       "ens": "Ajuntament de Banyeres del Penedès",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "13",
           "politica": "Seguretat i mobilitat ciutadana",
-          "credits_definitius": 65518.62,
-          "obligacions_reconegudes": 83726.91,
-          "pagaments": 70770.91
+          "credits_definitius": 195017.68,
+          "obligacions_reconegudes": 10823.82,
+          "pagaments": 10823.82
         },
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 591576.72,
-          "obligacions_reconegudes": 331414.75,
-          "pagaments": 326648.4
+          "credits_definitius": 1599393.37,
+          "obligacions_reconegudes": 598619.25,
+          "pagaments": 591634.86
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 1534441.39,
-          "obligacions_reconegudes": 1169058.12,
-          "pagaments": 1169058.12
+          "credits_definitius": 2244687.42,
+          "obligacions_reconegudes": 1291624.11,
+          "pagaments": 1291562.21
         },
         {
           "codi": "17",
           "politica": "Medi ambient",
-          "credits_definitius": 31122.54,
-          "obligacions_reconegudes": 102391.91,
-          "pagaments": 102231.91
+          "credits_definitius": 349077.44,
+          "obligacions_reconegudes": 284662.55,
+          "pagaments": 284432.55
         },
         {
           "codi": "23",
           "politica": "Serveis socials i promoció social",
-          "credits_definitius": 134803.22,
-          "obligacions_reconegudes": 83043.94,
-          "pagaments": 82193.94
+          "credits_definitius": 1153673.01,
+          "obligacions_reconegudes": 119588.49,
+          "pagaments": 113628.29
         },
         {
           "codi": "24",
           "politica": "Foment de l'ocupació",
-          "credits_definitius": 56111.47,
-          "obligacions_reconegudes": 47231.5,
-          "pagaments": 46355.59
+          "credits_definitius": 102664.5,
+          "obligacions_reconegudes": 59939.03,
+          "pagaments": 58044.49
         },
         {
           "codi": "31",
           "politica": "Sanitat",
-          "credits_definitius": 23618,
-          "obligacions_reconegudes": 17175.82,
-          "pagaments": 16975.82
+          "credits_definitius": 39369.45,
+          "obligacions_reconegudes": 30715.63,
+          "pagaments": 29968.43
         },
         {
           "codi": "32",
           "politica": "Educació",
-          "credits_definitius": 390770.5,
-          "obligacions_reconegudes": 371786.82,
-          "pagaments": 365168.1
+          "credits_definitius": 379152.41,
+          "obligacions_reconegudes": 345547.7,
+          "pagaments": 341409.75
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 1527983.05,
-          "obligacions_reconegudes": 579124.17,
-          "pagaments": 574401.11
+          "credits_definitius": 1386395.7,
+          "obligacions_reconegudes": 990231.52,
+          "pagaments": 848003.24
         },
         {
           "codi": "34",
           "politica": "Esport",
-          "credits_definitius": 131046.81,
-          "obligacions_reconegudes": 89122.02,
-          "pagaments": 85222.02
+          "credits_definitius": 145979.44,
+          "obligacions_reconegudes": 74596.67,
+          "pagaments": 71356.67
         },
         {
           "codi": "41",
           "politica": "Agricultura, ramaderia i pesca",
           "credits_definitius": 800,
           "obligacions_reconegudes": 795.13,
-          "pagaments": 0
+          "pagaments": 795.13
         },
         {
           "codi": "42",
           "politica": "Indústria i energia",
-          "credits_definitius": 50820,
-          "obligacions_reconegudes": 50820,
-          "pagaments": 50820
+          "credits_definitius": 56703.93,
+          "obligacions_reconegudes": 40685.16,
+          "pagaments": 40685.16
         },
         {
           "codi": "43",
           "politica": "Comerç, turisme i petites i mitjanes empreses",
-          "credits_definitius": 700,
-          "obligacions_reconegudes": 1379.88,
-          "pagaments": 1379.88
+          "credits_definitius": 240035.31,
+          "obligacions_reconegudes": 137397.56,
+          "pagaments": 137397.56
         },
         {
           "codi": "44",
           "politica": "Transport públic",
-          "credits_definitius": 6441.57,
-          "obligacions_reconegudes": 4624.71,
-          "pagaments": 4624.71
+          "credits_definitius": 4900,
+          "obligacions_reconegudes": 4624.7,
+          "pagaments": 4624.7
         },
         {
           "codi": "45",
           "politica": "Infraestructures",
-          "credits_definitius": 50749.02,
-          "obligacions_reconegudes": 47623.18,
-          "pagaments": 47623.18
+          "credits_definitius": 74198.83,
+          "obligacions_reconegudes": 38231.16,
+          "pagaments": 38231.16
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
-          "credits_definitius": 123107.64,
-          "obligacions_reconegudes": 121253.44,
-          "pagaments": 118683.12
+          "credits_definitius": 127084.87,
+          "obligacions_reconegudes": 125041.73,
+          "pagaments": 122675.03
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 728279.62,
-          "obligacions_reconegudes": 654471.22,
-          "pagaments": 648010.16
+          "credits_definitius": 843305.8,
+          "obligacions_reconegudes": 716785.16,
+          "pagaments": 709932.59
         },
         {
           "codi": "93",
           "politica": "Administració financera i tributària",
-          "credits_definitius": 298465.74,
-          "obligacions_reconegudes": 77401.61,
-          "pagaments": 77401.61
+          "credits_definitius": 231481.79,
+          "obligacions_reconegudes": 216932.52,
+          "pagaments": 216932.52
         }
       ]
     },
@@ -91270,105 +91284,98 @@
     {
       "codi": "430363",
       "ens": "Ajuntament de Cabra del Camp",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "01",
           "politica": "Deute públic",
-          "credits_definitius": 3000,
-          "obligacions_reconegudes": 2114.14,
-          "pagaments": 2114.14
+          "credits_definitius": 9000,
+          "obligacions_reconegudes": 8703.86,
+          "pagaments": 8703.86
         },
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 978860,
-          "obligacions_reconegudes": 94052.94,
-          "pagaments": 89999.44
+          "credits_definitius": 984763.06,
+          "obligacions_reconegudes": 477153.17,
+          "pagaments": 228260.94
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 442098.79,
-          "obligacions_reconegudes": 426207.88,
-          "pagaments": 404108.28
+          "credits_definitius": 451363.23,
+          "obligacions_reconegudes": 462824.5,
+          "pagaments": 408142.66
         },
         {
           "codi": "17",
           "politica": "Medi ambient",
-          "credits_definitius": 99000,
-          "obligacions_reconegudes": 95398.88,
-          "pagaments": 87742.81
-        },
-        {
-          "codi": "23",
-          "politica": "Serveis socials i promoció social",
-          "credits_definitius": 6870,
-          "obligacions_reconegudes": 793.5,
-          "pagaments": 793.5
+          "credits_definitius": 104500,
+          "obligacions_reconegudes": 102234.69,
+          "pagaments": 100873.44
         },
         {
           "codi": "31",
           "politica": "Sanitat",
-          "credits_definitius": 18500,
-          "obligacions_reconegudes": 19048.63,
-          "pagaments": 14704.01
+          "credits_definitius": 57600,
+          "obligacions_reconegudes": 60165.27,
+          "pagaments": 59605.56
         },
         {
           "codi": "32",
           "politica": "Educació",
-          "credits_definitius": 24277.79,
-          "obligacions_reconegudes": 22713.81,
-          "pagaments": 21659.9
+          "credits_definitius": 20531.1,
+          "obligacions_reconegudes": 12003.2,
+          "pagaments": 12003.2
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 198285.16,
-          "obligacions_reconegudes": 114862.04,
-          "pagaments": 108973.46
+          "credits_definitius": 179583.51,
+          "obligacions_reconegudes": 181658.49,
+          "pagaments": 180631.85
         },
         {
           "codi": "34",
           "politica": "Esport",
-          "credits_definitius": 22998.35,
-          "obligacions_reconegudes": 18070.63,
-          "pagaments": 18070.63
+          "credits_definitius": 30100,
+          "obligacions_reconegudes": 30989.21,
+          "pagaments": 30989.21
         },
         {
           "codi": "43",
           "politica": "Comerç, turisme i petites i mitjanes empreses",
-          "credits_definitius": 500,
-          "obligacions_reconegudes": 450,
-          "pagaments": 450
+          "credits_definitius": 450,
+          "obligacions_reconegudes": 0,
+          "pagaments": 0
         },
         {
           "codi": "45",
           "politica": "Infraestructures",
-          "credits_definitius": 4900,
-          "obligacions_reconegudes": 4419.53,
-          "pagaments": 4419.53
+          "credits_definitius": 28000,
+          "obligacions_reconegudes": 28345.46,
+          "pagaments": 4871.46
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
-          "credits_definitius": 83960,
-          "obligacions_reconegudes": 81982.93,
-          "pagaments": 81851.63
+          "credits_definitius": 82400,
+          "obligacions_reconegudes": 93642.69,
+          "pagaments": 91181.69
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 513534.5,
-          "obligacions_reconegudes": 543184.32,
-          "pagaments": 522077.39
+          "credits_definitius": 524558.1,
+          "obligacions_reconegudes": 534742.93,
+          "pagaments": 503656.61
         },
         {
           "codi": "93",
           "politica": "Administració financera i tributària",
-          "credits_definitius": 50000,
-          "obligacions_reconegudes": 9684.07,
-          "pagaments": 9684.07
+          "credits_definitius": 62955.75,
+          "obligacions_reconegudes": 31968.44,
+          "pagaments": 31968.44
         }
       ]
     },
@@ -92705,133 +92712,133 @@
     {
       "codi": "430496",
       "ens": "Ajuntament de Cornudella de Montsant",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "01",
           "politica": "Deute públic",
-          "credits_definitius": 215918,
-          "obligacions_reconegudes": 215573.27,
-          "pagaments": 215573.27
+          "credits_definitius": 50372.91,
+          "obligacions_reconegudes": 34071.19,
+          "pagaments": 34033.71
         },
         {
           "codi": "13",
           "politica": "Seguretat i mobilitat ciutadana",
-          "credits_definitius": 184243.14,
-          "obligacions_reconegudes": 170235.55,
-          "pagaments": 164778.71
+          "credits_definitius": 113924.67,
+          "obligacions_reconegudes": 83125.13,
+          "pagaments": 81148.85
         },
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 84298,
-          "obligacions_reconegudes": 82433.95,
-          "pagaments": 79775
+          "credits_definitius": 132509.96,
+          "obligacions_reconegudes": 61413.1,
+          "pagaments": 56385.38
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 328382.8,
-          "obligacions_reconegudes": 303702.41,
-          "pagaments": 295604.66
+          "credits_definitius": 623459.86,
+          "obligacions_reconegudes": 470409.81,
+          "pagaments": 423978.83
         },
         {
           "codi": "17",
           "politica": "Medi ambient",
-          "credits_definitius": 36586.18,
-          "obligacions_reconegudes": 35132.64,
-          "pagaments": 34321.24
+          "credits_definitius": 238328.85,
+          "obligacions_reconegudes": 77520.23,
+          "pagaments": 76601.67
         },
         {
           "codi": "22",
           "politica": "Altres prestacions econòmiques a favor d'empleats",
-          "credits_definitius": 3520,
-          "obligacions_reconegudes": 2452.85,
-          "pagaments": 2452.85
+          "credits_definitius": 20115,
+          "obligacions_reconegudes": 17370.09,
+          "pagaments": 17370.09
         },
         {
           "codi": "23",
           "politica": "Serveis socials i promoció social",
-          "credits_definitius": 21350,
-          "obligacions_reconegudes": 18000.29,
-          "pagaments": 18000.29
+          "credits_definitius": 25300,
+          "obligacions_reconegudes": 24923.7,
+          "pagaments": 24923.7
         },
         {
           "codi": "31",
           "politica": "Sanitat",
-          "credits_definitius": 6705,
-          "obligacions_reconegudes": 3892.33,
-          "pagaments": 3706.84
+          "credits_definitius": 8147,
+          "obligacions_reconegudes": 5503.2,
+          "pagaments": 5503.2
         },
         {
           "codi": "32",
           "politica": "Educació",
-          "credits_definitius": 245931,
-          "obligacions_reconegudes": 235948.51,
-          "pagaments": 218051.44
+          "credits_definitius": 249485,
+          "obligacions_reconegudes": 230474.26,
+          "pagaments": 226129.45
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 76822,
-          "obligacions_reconegudes": 73153.24,
-          "pagaments": 68570.18
+          "credits_definitius": 123205.8,
+          "obligacions_reconegudes": 110465.04,
+          "pagaments": 104408.4
         },
         {
           "codi": "34",
           "politica": "Esport",
-          "credits_definitius": 226430.22,
-          "obligacions_reconegudes": 173784.67,
-          "pagaments": 165922.01
+          "credits_definitius": 174603.89,
+          "obligacions_reconegudes": 156941.14,
+          "pagaments": 153774.01
         },
         {
           "codi": "41",
           "politica": "Agricultura, ramaderia i pesca",
-          "credits_definitius": 900,
-          "obligacions_reconegudes": 636.12,
-          "pagaments": 636.12
+          "credits_definitius": 10,
+          "obligacions_reconegudes": 0,
+          "pagaments": 0
         },
         {
           "codi": "43",
           "politica": "Comerç, turisme i petites i mitjanes empreses",
-          "credits_definitius": 7260,
-          "obligacions_reconegudes": 5940.31,
-          "pagaments": 5766.67
+          "credits_definitius": 5585,
+          "obligacions_reconegudes": 1910.91,
+          "pagaments": 1910.91
         },
         {
           "codi": "45",
           "politica": "Infraestructures",
-          "credits_definitius": 145545.78,
-          "obligacions_reconegudes": 142473.09,
-          "pagaments": 139147.71
+          "credits_definitius": 142325.93,
+          "obligacions_reconegudes": 137289.93,
+          "pagaments": 131980.78
         },
         {
           "codi": "49",
           "politica": "Altres actuacions de caràcter econòmic",
-          "credits_definitius": 1005,
-          "obligacions_reconegudes": 935.98,
-          "pagaments": 935.98
+          "credits_definitius": 505,
+          "obligacions_reconegudes": 168.08,
+          "pagaments": 168.08
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
-          "credits_definitius": 50799.12,
-          "obligacions_reconegudes": 48297.61,
-          "pagaments": 47400.6
+          "credits_definitius": 48431.16,
+          "obligacions_reconegudes": 46729.89,
+          "pagaments": 45848.48
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 348974.87,
-          "obligacions_reconegudes": 301582.02,
-          "pagaments": 291229.19
+          "credits_definitius": 386344,
+          "obligacions_reconegudes": 312003.32,
+          "pagaments": 303735.7
         },
         {
           "codi": "93",
           "politica": "Administració financera i tributària",
-          "credits_definitius": 96772.76,
-          "obligacions_reconegudes": 94271.93,
-          "pagaments": 94271.93
+          "credits_definitius": 288069.86,
+          "obligacions_reconegudes": 57046.73,
+          "pagaments": 57046.73
         }
       ]
     },
@@ -95568,42 +95575,91 @@
     {
       "codi": "430751",
       "ens": "Ajuntament de Margalef",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
+        {
+          "codi": "01",
+          "politica": "Deute públic",
+          "credits_definitius": 6816.92,
+          "obligacions_reconegudes": 1360.89,
+          "pagaments": 1311.66
+        },
+        {
+          "codi": "13",
+          "politica": "Seguretat i mobilitat ciutadana",
+          "credits_definitius": 4000,
+          "obligacions_reconegudes": 0,
+          "pagaments": 0
+        },
+        {
+          "codi": "15",
+          "politica": "Habitatge i urbanisme",
+          "credits_definitius": 59766.35,
+          "obligacions_reconegudes": 52087.86,
+          "pagaments": 45157.02
+        },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 12000,
-          "obligacions_reconegudes": 11652.99,
-          "pagaments": 11652.99
+          "credits_definitius": 371999.29,
+          "obligacions_reconegudes": 105403.29,
+          "pagaments": 35637.74
+        },
+        {
+          "codi": "23",
+          "politica": "Serveis socials i promoció social",
+          "credits_definitius": 800,
+          "obligacions_reconegudes": 648,
+          "pagaments": 486
+        },
+        {
+          "codi": "31",
+          "politica": "Sanitat",
+          "credits_definitius": 10001,
+          "obligacions_reconegudes": 21238.87,
+          "pagaments": 20870.51
+        },
+        {
+          "codi": "32",
+          "politica": "Educació",
+          "credits_definitius": 1000,
+          "obligacions_reconegudes": 0,
+          "pagaments": 0
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 19000,
-          "obligacions_reconegudes": 1100,
-          "pagaments": 1100
+          "credits_definitius": 732333.24,
+          "obligacions_reconegudes": 39695.68,
+          "pagaments": 36700.39
         },
         {
-          "codi": "42",
-          "politica": "Indústria i energia",
-          "credits_definitius": 6000.95,
-          "obligacions_reconegudes": 3681.99,
-          "pagaments": 3681.99
+          "codi": "34",
+          "politica": "Esport",
+          "credits_definitius": 1200,
+          "obligacions_reconegudes": 3207.5,
+          "pagaments": 2478.46
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
-          "credits_definitius": 23000,
-          "obligacions_reconegudes": 18790.11,
-          "pagaments": 18790.11
+          "credits_definitius": 42001,
+          "obligacions_reconegudes": 28007.14,
+          "pagaments": 26403.15
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 509989.83,
-          "obligacions_reconegudes": 213539.53,
-          "pagaments": 213539.53
+          "credits_definitius": 137039.2,
+          "obligacions_reconegudes": 107933.85,
+          "pagaments": 97767.5
+        },
+        {
+          "codi": "93",
+          "politica": "Administració financera i tributària",
+          "credits_definitius": 5000,
+          "obligacions_reconegudes": 4964.71,
+          "pagaments": 4866.64
         }
       ]
     },
@@ -99824,70 +99880,49 @@
     {
       "codi": "431172",
       "ens": "Ajuntament de Prat de Comte",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "01",
           "politica": "Deute públic",
-          "credits_definitius": 110663.95,
-          "obligacions_reconegudes": 110188.99,
-          "pagaments": 110188.99
-        },
-        {
-          "codi": "13",
-          "politica": "Seguretat i mobilitat ciutadana",
-          "credits_definitius": 44200,
-          "obligacions_reconegudes": 40439.96,
-          "pagaments": 40439.96
+          "credits_definitius": 22350,
+          "obligacions_reconegudes": 22348.87,
+          "pagaments": 22348.87
         },
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 205856.18,
-          "obligacions_reconegudes": 130416.32,
-          "pagaments": 121892.66
+          "credits_definitius": 114543.28,
+          "obligacions_reconegudes": 110983.61,
+          "pagaments": 66628.8
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 132915.95,
-          "obligacions_reconegudes": 130530.8,
-          "pagaments": 120941.61
+          "credits_definitius": 256212.29,
+          "obligacions_reconegudes": 125120.89,
+          "pagaments": 88903.22
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 82312.59,
-          "obligacions_reconegudes": 75360.49,
-          "pagaments": 68006.39
-        },
-        {
-          "codi": "34",
-          "politica": "Esport",
-          "credits_definitius": 18747.64,
-          "obligacions_reconegudes": 21914.67,
-          "pagaments": 21914.67
-        },
-        {
-          "codi": "41",
-          "politica": "Agricultura, ramaderia i pesca",
-          "credits_definitius": 10000,
-          "obligacions_reconegudes": 9923.89,
-          "pagaments": 9923.89
+          "credits_definitius": 55670,
+          "obligacions_reconegudes": 54317.22,
+          "pagaments": 41309.72
         },
         {
           "codi": "43",
           "politica": "Comerç, turisme i petites i mitjanes empreses",
-          "credits_definitius": 50000,
-          "obligacions_reconegudes": 18037.71,
-          "pagaments": 6878.85
+          "credits_definitius": 60461.22,
+          "obligacions_reconegudes": 29299.97,
+          "pagaments": 25700.92
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 266306.95,
-          "obligacions_reconegudes": 259560.19,
-          "pagaments": 219408.95
+          "credits_definitius": 288017.18,
+          "obligacions_reconegudes": 286990.95,
+          "pagaments": 251411.99
         }
       ]
     },
@@ -100629,105 +100664,105 @@
     {
       "codi": "431251",
       "ens": "Ajuntament de Riba-roja d'Ebre",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "01",
           "politica": "Deute públic",
-          "credits_definitius": 34200,
-          "obligacions_reconegudes": 31271.89,
-          "pagaments": 31271.89
+          "credits_definitius": 128410.1,
+          "obligacions_reconegudes": 128342.29,
+          "pagaments": 128342.29
         },
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 410179.2,
-          "obligacions_reconegudes": 365190.87,
-          "pagaments": 365190.87
+          "credits_definitius": 283721.58,
+          "obligacions_reconegudes": 273425.74,
+          "pagaments": 267797.48
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 376086.63,
-          "obligacions_reconegudes": 329976.05,
-          "pagaments": 288772.44
+          "credits_definitius": 348500,
+          "obligacions_reconegudes": 353231.43,
+          "pagaments": 300083.43
         },
         {
           "codi": "17",
           "politica": "Medi ambient",
-          "credits_definitius": 5461.8,
-          "obligacions_reconegudes": 10002.26,
-          "pagaments": 6899.6
+          "credits_definitius": 7100,
+          "obligacions_reconegudes": 4090.82,
+          "pagaments": 4090.82
         },
         {
           "codi": "22",
           "politica": "Altres prestacions econòmiques a favor d'empleats",
-          "credits_definitius": 197799.6,
-          "obligacions_reconegudes": 174118.02,
-          "pagaments": 161713.08
+          "credits_definitius": 188160,
+          "obligacions_reconegudes": 171831.91,
+          "pagaments": 159213.86
         },
         {
           "codi": "23",
           "politica": "Serveis socials i promoció social",
           "credits_definitius": 3800,
-          "obligacions_reconegudes": 2224.43,
-          "pagaments": 2224.43
+          "obligacions_reconegudes": 3198.72,
+          "pagaments": 3037.72
         },
         {
           "codi": "32",
           "politica": "Educació",
-          "credits_definitius": 33200,
-          "obligacions_reconegudes": 29809.3,
-          "pagaments": 22174.2
+          "credits_definitius": 26471.3,
+          "obligacions_reconegudes": 12561.9,
+          "pagaments": 10931.7
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 229918.55,
-          "obligacions_reconegudes": 224634.21,
-          "pagaments": 217407.21
+          "credits_definitius": 279932.5,
+          "obligacions_reconegudes": 283923.13,
+          "pagaments": 262681.54
         },
         {
           "codi": "34",
           "politica": "Esport",
-          "credits_definitius": 109848,
-          "obligacions_reconegudes": 94909.6,
-          "pagaments": 91758.91
+          "credits_definitius": 171218.11,
+          "obligacions_reconegudes": 156777.91,
+          "pagaments": 153276.28
         },
         {
           "codi": "43",
           "politica": "Comerç, turisme i petites i mitjanes empreses",
-          "credits_definitius": 9000,
-          "obligacions_reconegudes": 7752.69,
-          "pagaments": 7752.69
+          "credits_definitius": 10000,
+          "obligacions_reconegudes": 7421.53,
+          "pagaments": 5904.53
         },
         {
           "codi": "45",
           "politica": "Infraestructures",
-          "credits_definitius": 29200,
-          "obligacions_reconegudes": 25045.19,
-          "pagaments": 25045.19
+          "credits_definitius": 28000,
+          "obligacions_reconegudes": 29781.33,
+          "pagaments": 26214.59
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
-          "credits_definitius": 27420,
-          "obligacions_reconegudes": 25736.66,
-          "pagaments": 25736.66
+          "credits_definitius": 10500,
+          "obligacions_reconegudes": 10336.71,
+          "pagaments": 10336.71
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 1527573.35,
-          "obligacions_reconegudes": 873064.62,
-          "pagaments": 796389.92
+          "credits_definitius": 3886549.29,
+          "obligacions_reconegudes": 2104481.38,
+          "pagaments": 1793737.53
         },
         {
           "codi": "94",
           "politica": "Transferències a altres administracions públiques",
-          "credits_definitius": 158073,
-          "obligacions_reconegudes": 148108,
-          "pagaments": 78819.34
+          "credits_definitius": 147694.25,
+          "obligacions_reconegudes": 142082.73,
+          "pagaments": 73931.07
         }
       ]
     },
@@ -107251,140 +107286,140 @@
     {
       "codi": "439039",
       "ens": "Ajuntament de Camarles",
-      "exercici": 2024,
+      "exercici": 2025,
       "politiques": [
         {
           "codi": "01",
           "politica": "Deute públic",
-          "credits_definitius": 130500,
-          "obligacions_reconegudes": 128710.79,
-          "pagaments": 128710.79
+          "credits_definitius": 193502.24,
+          "obligacions_reconegudes": 182550.24,
+          "pagaments": 182550.24
         },
         {
           "codi": "13",
           "politica": "Seguretat i mobilitat ciutadana",
-          "credits_definitius": 392350,
-          "obligacions_reconegudes": 376731.74,
-          "pagaments": 366142.43
+          "credits_definitius": 357889.29,
+          "obligacions_reconegudes": 319920.83,
+          "pagaments": 299425.71
         },
         {
           "codi": "15",
           "politica": "Habitatge i urbanisme",
-          "credits_definitius": 2224526.4,
-          "obligacions_reconegudes": 761404.85,
-          "pagaments": 718679.68
+          "credits_definitius": 2161632.71,
+          "obligacions_reconegudes": 865404.6,
+          "pagaments": 784928.26
         },
         {
           "codi": "16",
           "politica": "Benestar comunitari",
-          "credits_definitius": 653983.31,
-          "obligacions_reconegudes": 427517.27,
-          "pagaments": 408345.35
+          "credits_definitius": 816044.96,
+          "obligacions_reconegudes": 641593.7,
+          "pagaments": 555492.57
         },
         {
           "codi": "17",
           "politica": "Medi ambient",
-          "credits_definitius": 89471.36,
-          "obligacions_reconegudes": 27775.81,
-          "pagaments": 8636.31
+          "credits_definitius": 149294.49,
+          "obligacions_reconegudes": 121791.48,
+          "pagaments": 92738.9
         },
         {
           "codi": "22",
           "politica": "Altres prestacions econòmiques a favor d'empleats",
-          "credits_definitius": 18000,
-          "obligacions_reconegudes": 18386.54,
-          "pagaments": 18386.54
+          "credits_definitius": 9000,
+          "obligacions_reconegudes": 3753.24,
+          "pagaments": 3753.24
         },
         {
           "codi": "23",
           "politica": "Serveis socials i promoció social",
-          "credits_definitius": 277900,
-          "obligacions_reconegudes": 238885.65,
-          "pagaments": 231652.6
+          "credits_definitius": 374014.1,
+          "obligacions_reconegudes": 308333.87,
+          "pagaments": 206687.75
         },
         {
           "codi": "31",
           "politica": "Sanitat",
-          "credits_definitius": 27500,
-          "obligacions_reconegudes": 15154.08,
-          "pagaments": 14393.01
+          "credits_definitius": 16488.25,
+          "obligacions_reconegudes": 10148.05,
+          "pagaments": 9527.62
         },
         {
           "codi": "32",
           "politica": "Educació",
-          "credits_definitius": 390538.44,
-          "obligacions_reconegudes": 144004.35,
-          "pagaments": 138037.93
+          "credits_definitius": 521839.04,
+          "obligacions_reconegudes": 454563.62,
+          "pagaments": 446087.19
         },
         {
           "codi": "33",
           "politica": "Cultura",
-          "credits_definitius": 387677,
-          "obligacions_reconegudes": 402076.2,
-          "pagaments": 297378.43
+          "credits_definitius": 491266.37,
+          "obligacions_reconegudes": 449914.04,
+          "pagaments": 354025.94
         },
         {
           "codi": "34",
           "politica": "Esport",
-          "credits_definitius": 476655.04,
-          "obligacions_reconegudes": 124260.26,
-          "pagaments": 113852.14
+          "credits_definitius": 468019.04,
+          "obligacions_reconegudes": 113912.99,
+          "pagaments": 95448.82
         },
         {
           "codi": "42",
           "politica": "Indústria i energia",
-          "credits_definitius": 945,
+          "credits_definitius": 5000,
           "obligacions_reconegudes": 0,
           "pagaments": 0
         },
         {
           "codi": "43",
           "politica": "Comerç, turisme i petites i mitjanes empreses",
-          "credits_definitius": 61500,
-          "obligacions_reconegudes": 62319.71,
-          "pagaments": 36943.66
+          "credits_definitius": 468695.09,
+          "obligacions_reconegudes": 455580.3,
+          "pagaments": 432292.12
         },
         {
           "codi": "45",
           "politica": "Infraestructures",
-          "credits_definitius": 70217.96,
-          "obligacions_reconegudes": 64592.91,
-          "pagaments": 51351.12
+          "credits_definitius": 95467.61,
+          "obligacions_reconegudes": 95495,
+          "pagaments": 28277.77
         },
         {
           "codi": "49",
           "politica": "Altres actuacions de caràcter econòmic",
-          "credits_definitius": 12722.55,
-          "obligacions_reconegudes": 9698.11,
-          "pagaments": 5392.3
+          "credits_definitius": 12440,
+          "obligacions_reconegudes": 11346.74,
+          "pagaments": 10344.06
         },
         {
           "codi": "91",
           "politica": "Òrgans de govern",
-          "credits_definitius": 77800,
-          "obligacions_reconegudes": 79669.64,
-          "pagaments": 78164.39
+          "credits_definitius": 74340.48,
+          "obligacions_reconegudes": 71025.87,
+          "pagaments": 69312.98
         },
         {
           "codi": "92",
           "politica": "Serveis de caràcter general",
-          "credits_definitius": 647211.67,
-          "obligacions_reconegudes": 574163.38,
-          "pagaments": 540033.53
+          "credits_definitius": 649354.11,
+          "obligacions_reconegudes": 599613.01,
+          "pagaments": 539107.92
         },
         {
           "codi": "93",
           "politica": "Administració financera i tributària",
           "credits_definitius": 61000,
-          "obligacions_reconegudes": 66467.93,
-          "pagaments": 66467.93
+          "obligacions_reconegudes": 16643.62,
+          "pagaments": 16643.62
         },
         {
           "codi": "94",
           "politica": "Transferències a altres administracions públiques",
-          "credits_definitius": 32706,
-          "obligacions_reconegudes": 32197.09,
-          "pagaments": 30842.15
+          "credits_definitius": 31617.82,
+          "obligacions_reconegudes": 30763.7,
+          "pagaments": 28073.95
         }
       ]
     },

@@ -2,7 +2,7 @@
   "govern": {
     "font": "Dades obertes de Catalunya: Actes del Govern (Direcció General de Comunicació)",
     "url": "https://analisi.transparenciacatalunya.cat/d/wf87-e34n",
-    "data_dades": "2026-12-15",
+    "data_dades": "2026-12-16",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "autoritats": [
@@ -6713,13 +6713,46 @@
         "municipi": "Barcelona",
         "autoritat": "Consellers",
         "departament": "Direcció General de Comunicació"
+      },
+      {
+        "id": "1034424",
+        "data": "2026-12-15",
+        "hora": "09:30",
+        "titol": "Reunió del Consell Executiu",
+        "descripcio": "El president de la Generalitat, Salvador Illa, encapçalarà la reunió setmanal del Consell Executiu. Els mitjans gràfics en podran prendre imatges a l'inici.Nota: Els mitjans que vulguin cobrir la reunió hauran de presentar l'acreditació de Palau o bé el carnet del mitjà, acompanyat del DNI. En cas de no disposar de cap d'aquests documents, caldrà enviar un correu electrònic a l'adreça premsa.president@gencat.cat indicant nom, cognoms, DNI, mitjà pel qual es treballa i tasca que s'hi realitza.",
+        "adreca": "Palau de la Generalitat (Entrada per c. Sant Sever)",
+        "municipi": "Barcelona",
+        "autoritat": "President",
+        "departament": "President"
+      },
+      {
+        "id": "1034372",
+        "data": "2026-12-15",
+        "hora": "12:30",
+        "titol": "La consellera i portaveu Paneque informa dels acords del Govern",
+        "descripcio": "La consellera de Territori, Habitatge i Transició Ecològica, i portaveu del Govern, Sílvia Paneque, informarà dels acords que ha adoptat el Consell Executiu després de la reunió celebrada al matí. La compareixença es podrà seguir en directe des de la web i les xarxes socials de Govern.",
+        "adreca": "Palau de la Generalitat",
+        "municipi": "Barcelona",
+        "autoritat": "Portaveu del Govern",
+        "departament": "Direcció General de Comunicació"
+      },
+      {
+        "id": "1034632",
+        "data": "2026-12-15",
+        "hora": "18:15",
+        "titol": "Cerimònia de rebuda del fèretre del M. Hble. Sr. Pasqual Maragall i Mira, 127è president de la Generalitat de Catalunya",
+        "descripcio": "El president de la Generalitat, Salvador Illa, presidirà la cerimònia de rebuda del fèretre del M. Hble. Sr. Pasqual Maragall i Mira, 127è president de la Generalitat de Catalunya (2003-2006), al Palau de la Generalitat de Catalunya.L'acte serà retransmès en directe per TV3 i pel canal 3CatInfo, així com pel web govern.cat i les xarxes socials del Govern.Cobertura mediàticaPer limitacions d'espai, TV3 donarà senyal institucional de l'acte, que facilitarà a la resta de televisions a través de Collserola i FORTA des de 10 minuts abans de l'inici de l'acte.Tots els mitjans hauran de tramitar les sol·licituds a través d'aquest formulari el més aviat possible.",
+        "adreca": "Palau de la Generalitat",
+        "municipi": "Barcelona",
+        "autoritat": "President",
+        "departament": "President"
       }
     ]
   },
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-15",
+    "data_consulta": "2026-12-16",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [
@@ -9743,6 +9776,10 @@
         ],
         "enllacos": [
           {
+            "text": "Video",
+            "url": "https://www.parlament.cat/ext/f?p=CP19:DETALL_VIDEO:0:::15:P15_ID_VIDEO:17936553"
+          },
+          {
             "text": "Ordre del dia",
             "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0006515009"
           }
@@ -9763,6 +9800,57 @@
         "categoria": "Actes institucionals"
       },
       {
+        "data": "2026-12-15",
+        "hora": "18:00",
+        "titol": "La Mesa, encapçalada pel president, Josep Rull, assisteix a la cerimònia de rebuda del fèretre de Pasqual Maragall al Palau de la Generalitat",
+        "detalls": [
+          "Palau de la Generalitat"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-15",
+        "categoria": "Actes institucionals"
+      },
+      {
+        "data": "2026-12-18",
+        "hora": "09:00",
+        "titol": "Ple del Parlament",
+        "detalls": [
+          "Sessió ordinària",
+          "Saló de sessions",
+          "Emissió en directe"
+        ],
+        "enllacos": [
+          {
+            "text": "Ordre del dia",
+            "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0004615064"
+          },
+          {
+            "text": "Previsió de desenvolupament del ple - previsió horària orientativa, subjecta al desenvolupament del ple",
+            "url": "https://www.parlament.cat/document/agenda/458418104.pdf"
+          }
+        ],
+        "publicat": "2026-12-15",
+        "categoria": "Sessions dels òrgans"
+      },
+      {
+        "data": "2026-12-18",
+        "titol": "Ple del Parlament",
+        "detalls": [
+          "11:45 o en acabar la sessió plenària anterior",
+          "Sessió específica",
+          "Saló de sessions",
+          "Emissió en directe"
+        ],
+        "enllacos": [
+          {
+            "text": "Ordre del dia",
+            "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0004615067"
+          }
+        ],
+        "publicat": "2026-12-11",
+        "categoria": "Sessions dels òrgans"
+      },
+      {
         "data": "2026-12-22",
         "hora": "10:00",
         "titol": "Comissió d'Esports",
@@ -9778,6 +9866,24 @@
           }
         ],
         "publicat": "2026-12-09",
+        "categoria": "Sessions dels òrgans"
+      },
+      {
+        "data": "2026-12-22",
+        "hora": "15:00",
+        "titol": "Comissió d'Agricultura, Ramaderia, Pesca i Alimentació",
+        "detalls": [
+          "Sessió ordinària",
+          "Sala de grups",
+          "Emissió en directe"
+        ],
+        "enllacos": [
+          {
+            "text": "Ordre del dia",
+            "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0084215029"
+          }
+        ],
+        "publicat": "2026-12-15",
         "categoria": "Sessions dels òrgans"
       },
       {
