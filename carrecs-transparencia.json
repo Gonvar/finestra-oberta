@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Càrrecs i llocs inclosos en les obligacions de transparència (Direcció General de Serveis Digitals i Experiència Ciutadana)",
   "url": "https://analisi.transparenciacatalunya.cat/d/37y5-gzur",
-  "data_dades": "2026-12-15",
+  "data_dades": "2026-12-17",
   "nota": "Els càrrecs i llocs de la Generalitat que han de publicar l’agenda, els obsequis i els viatges, amb qui els ocupa, sense retribució. tipologia és la de la font: «ALT CARREC» o «SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA». Quan la font escriu el text «null», aquí és null.",
   "carrecs": [
     {
@@ -2192,6 +2192,15 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
+      "codi": "16349",
+      "departament": "Departament d'Interior i Seguretat Pública",
+      "unitat": "Subdirecció General Tècnica",
+      "responsable": "Francesc Xavier Boya i Gascón",
+      "tractament": "Sr.",
+      "carrec": "subdirecció general de Suport Tècnic, Avaluació i Prevenció",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
       "codi": "16461",
       "departament": "Departament d'Economia i Finances",
       "unitat": "Àrea de Recursos Humans i Organització (ATC)",
@@ -2478,15 +2487,6 @@
       "tractament": "Sra.",
       "carrec": "directora general de Serveis Digitals i Experiència Ciutadana",
       "tipologia": "ALT CARREC"
-    },
-    {
-      "codi": "19822",
-      "departament": "Departament d'Interior i Seguretat Pública",
-      "unitat": "Subdirecció General d'Estudis Universitaris, Recerca i Desenvolupament",
-      "responsable": "Anna Figueras i Masip",
-      "tractament": "Sra.",
-      "carrec": "subdirectora general d'Estudis Universitaris, Recerca i Innovació",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
       "codi": "19934",
@@ -4136,6 +4136,15 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
+      "codi": "19822",
+      "departament": "Departament d'Interior i Seguretat Pública",
+      "unitat": "Subdirecció General d'Estudis Universitaris, Recerca i Desenvolupament",
+      "responsable": "Anna Figueras i Masip",
+      "tractament": "Sra.",
+      "carrec": "subdirectora general d'Estudis Universitaris, Recerca i Desenvolupament",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
       "codi": "19992",
       "departament": "Departament d'Unió Europea i Acció Exterior",
       "unitat": "Delegació del Govern de la Generalitat de Catalunya a Suïssa",
@@ -5060,6 +5069,15 @@
       "responsable": "Maria Antònia Garcia Pastó",
       "tractament": "Sra.",
       "carrec": "Directora dels Serveis Territorials d'Administració Local a les Terres de l'Ebre",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "12643",
+      "departament": "Departament d'Interior i Seguretat Pública",
+      "unitat": "Subdirecció General d'Administració i Serveis",
+      "responsable": "Eulàlia Puig i Campmany",
+      "tractament": "Sra.",
+      "carrec": "subdirectora general d'Administració i Serveis",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -6278,6 +6296,15 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
+      "codi": "23852",
+      "departament": "Departament d'Economia i Finances",
+      "unitat": "Subdirecció General d'Anàlisi i Seguiment del Finançament Europeu",
+      "responsable": "Gemma Jané Viñas",
+      "tractament": "Sra.",
+      "carrec": "Subdirectora general d'Anàlisi i Seguiment del Finançament Europeu",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
       "codi": "24021",
       "departament": "Departament de Salut",
       "unitat": "Direcció Economicofinancera (Consorci Sanitari del Maresme)",
@@ -6710,15 +6737,6 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
-      "codi": "12643",
-      "departament": "Departament d'Interior i Seguretat Pública",
-      "unitat": "Subdirecció General d'Administració i Serveis",
-      "responsable": "Eulàlia Puig i Campmany",
-      "tractament": "Sra.",
-      "carrec": "subdirectora general d'Administració i Suport Acadèmic",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
       "codi": "12660",
       "departament": "Departament de Territori, Habitatge i Transició Ecològica",
       "unitat": "Secretaria de Mobilitat i Infraestructures",
@@ -6896,15 +6914,6 @@
       "responsable": "Maria Teresa Forner Delaygua",
       "tractament": "Sra.",
       "carrec": "cap de l'Àrea de les Cambres Oficials de Comerç, Indústria, Serveis i Navegació de Catalunya",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "16349",
-      "departament": "Departament d'Interior i Seguretat Pública",
-      "unitat": "Subdirecció General de Suport Tècnic, Avaluació i Prevenció",
-      "responsable": "Francesc Xavier Boya i Gascón",
-      "tractament": "Sr.",
-      "carrec": "subdirecció general de Suport Tècnic, Avaluació i Prevenció",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -7212,15 +7221,6 @@
       "tractament": "Sra.",
       "carrec": "Cap de l'Àrea",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "21728",
-      "departament": "Departament de Drets Socials i Inclusió",
-      "unitat": "Direcció General d'Acreditació i Provisió de Serveis",
-      "responsable": "Laia Traveset Solé",
-      "tractament": "Sra.",
-      "carrec": "directora general d'Acreditació i Provisió de Serveis",
-      "tipologia": "ALT CARREC"
     },
     {
       "codi": "22050",
@@ -7697,6 +7697,15 @@
       "responsable": "Marta Carbonell Cobo",
       "tractament": "Sra.",
       "carrec": "Directora de Sistemes d'Informació (Consorci Mar Parc de Salut de Barcelona)",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "23925",
+      "departament": "Departament de Cultura",
+      "unitat": "Subdirecció General de Museus i Béns Mobles",
+      "responsable": "Sònia Blasco Andaluz",
+      "tractament": "Sra.",
+      "carrec": "Subdirector/a General de Museus i Béns Mobles",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -12197,6 +12206,15 @@
       "responsable": "Marta Hurtado Ortuño",
       "tractament": "Sra.",
       "carrec": "directora de Gestió de Pacients del Consorci Corporació Sanitària Parc Taulí de Sabadell",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "23926",
+      "departament": "Departament de Cultura",
+      "unitat": "Subdirecció General de Gestió i Suport Jurídic",
+      "responsable": "Jordi Domeque Arayo",
+      "tractament": "Sr.",
+      "carrec": "Subdiretor/a General de de Gestió i Suport Jurídic",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {

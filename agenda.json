@@ -6752,7 +6752,7 @@
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-16",
+    "data_consulta": "2026-12-17",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [
@@ -9811,6 +9811,17 @@
         "categoria": "Actes institucionals"
       },
       {
+        "data": "2026-12-17",
+        "hora": "13:00",
+        "titol": "El president, Josep Rull, i els membres de la Mesa assisteixen a la cerimònia de comiat de Pasqual Maragall, 127è president de la Generalitat",
+        "detalls": [
+          "Palau de la Generalitat"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-16",
+        "categoria": "Actes institucionals"
+      },
+      {
         "data": "2026-12-18",
         "hora": "09:00",
         "titol": "Ple del Parlament",
@@ -9851,6 +9862,36 @@
         "categoria": "Sessions dels òrgans"
       },
       {
+        "data": "2026-12-21",
+        "hora": "10:00",
+        "titol": "Comissió d'Investigació sobre la Repressió Exercida contra Dones Menors d'Edat pel Patronato de Protección a la Mujer entre el 1941 i el 1981",
+        "detalls": [
+          "Sessió ordinària",
+          "Sala 2",
+          "Emissió en directe"
+        ],
+        "enllacos": [
+          {
+            "text": "Ordre del dia",
+            "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0139615007"
+          }
+        ],
+        "publicat": "2026-12-16",
+        "categoria": "Sessions dels òrgans"
+      },
+      {
+        "data": "2026-12-21",
+        "hora": "18:00",
+        "titol": "Acte de lliurament del Premi Guillem Agulló 2026",
+        "detalls": [
+          "Auditori President Lluís Companys",
+          "Emissió en directe"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-16",
+        "categoria": "Actes institucionals"
+      },
+      {
         "data": "2026-12-22",
         "hora": "10:00",
         "titol": "Comissió d'Esports",
@@ -9874,7 +9915,7 @@
         "titol": "Comissió d'Agricultura, Ramaderia, Pesca i Alimentació",
         "detalls": [
           "Sessió ordinària",
-          "Sala de grups",
+          "Sala 1",
           "Emissió en directe"
         ],
         "enllacos": [
@@ -9884,6 +9925,24 @@
           }
         ],
         "publicat": "2026-12-15",
+        "categoria": "Sessions dels òrgans"
+      },
+      {
+        "data": "2026-12-22",
+        "hora": "15:00",
+        "titol": "Comissió d'Investigació sobre la Infiltració de Policies dels Cossos de l'Estat en els Moviments Socials, Polítics i Populars dels Països Catalans i sobre l'Espionatge amb Programari Espia per part del Regne d'Espanya",
+        "detalls": [
+          "Sessió ordinària",
+          "Sala de grups",
+          "Emissió en directe"
+        ],
+        "enllacos": [
+          {
+            "text": "Ordre del dia",
+            "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0135515020"
+          }
+        ],
+        "publicat": "2026-12-16",
         "categoria": "Sessions dels òrgans"
       },
       {
@@ -9902,6 +9961,23 @@
           }
         ],
         "publicat": "2026-12-14",
+        "categoria": "Sessions dels òrgans"
+      },
+      {
+        "data": "2027-01-18",
+        "hora": "10:30",
+        "titol": "Ponència: Proposició de llei de modificació de la Llei 14/2010, de 27 de maig, dels drets i les oportunitats en la infància i l'adolescència, per a garantir els drets dels menors en acolliment",
+        "detalls": [
+          "Sessió ordinària",
+          "Sala 2"
+        ],
+        "enllacos": [
+          {
+            "text": "Ordre del dia",
+            "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0137315006"
+          }
+        ],
+        "publicat": "2026-12-16",
         "categoria": "Sessions dels òrgans"
       }
     ]
