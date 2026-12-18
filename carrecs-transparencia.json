@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Càrrecs i llocs inclosos en les obligacions de transparència (Direcció General de Serveis Digitals i Experiència Ciutadana)",
   "url": "https://analisi.transparenciacatalunya.cat/d/37y5-gzur",
-  "data_dades": "2026-12-17",
+  "data_dades": "2026-12-18",
   "nota": "Els càrrecs i llocs de la Generalitat que han de publicar l’agenda, els obsequis i els viatges, amb qui els ocupa, sense retribució. tipologia és la de la font: «ALT CARREC» o «SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA». Quan la font escriu el text «null», aquí és null.",
   "carrecs": [
     {
@@ -2189,15 +2189,6 @@
       "responsable": "Xavier Garrós i Jové",
       "tractament": "Sr.",
       "carrec": "director del Serveis Territorials d'Interior i Seguretat Pública a l'Alt Pirineu i Aran",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "16349",
-      "departament": "Departament d'Interior i Seguretat Pública",
-      "unitat": "Subdirecció General Tècnica",
-      "responsable": "Francesc Xavier Boya i Gascón",
-      "tractament": "Sr.",
-      "carrec": "subdirecció general de Suport Tècnic, Avaluació i Prevenció",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -6914,6 +6905,15 @@
       "responsable": "Maria Teresa Forner Delaygua",
       "tractament": "Sra.",
       "carrec": "cap de l'Àrea de les Cambres Oficials de Comerç, Indústria, Serveis i Navegació de Catalunya",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "16349",
+      "departament": "Departament d'Interior i Seguretat Pública",
+      "unitat": "Subdirecció General Tècnica",
+      "responsable": "Francesc Xavier Boya i Gascón",
+      "tractament": "Sr.",
+      "carrec": "subdirecció general Tècnic",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {

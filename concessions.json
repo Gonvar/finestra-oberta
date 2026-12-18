@@ -1,8 +1,8 @@
 {
   "font": "Dades obertes de Catalunya: Concessions del RAISC (Registre de subvencions i ajuts de Catalunya) (Departament d'Economia i Finances)",
   "url": "https://analisi.transparenciacatalunya.cat/d/s9xt-n979",
-  "data_dades": "2026-12-16",
-  "data_consulta": "2026-12-17",
+  "data_dades": "2026-12-17",
+  "data_consulta": "2026-12-18",
   "nota": "Les subvencions, els préstecs i els ajuts concedits des de l’1 de gener fins al dia de la consulta, inscrits al RAISC per totes les administracions de Catalunya, comptats i sumats per administració, organisme convocant i beneficiari. La font suma cada mes, i aquí se sumen els mesos. Els imports són els reconeguts en la concessió, en euros. El beneficiari és la raó social tal com l’escriu la font, que no publica les persones físiques que no fan activitat econòmica: surten totes juntes com a «Benef. no publicable». Una mateixa entitat escrita de dues maneres surt en dues files, i si un organisme canvia de nom durant l’any, surt amb cada nom. Les files sense beneficiari tenen beneficiari a null i van al final del seu organisme. L’ordre és el de l’administració, el codi de l’organisme (com a text), el nom i el beneficiari. Les concessions amb una data posterior a la de la consulta, o sense data, no hi són: es compten a concessions_posteriors i concessions_sense_data.",
   "any": 2026,
   "concessions_posteriors": 0,
@@ -52541,8 +52541,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "APUNTA TEATRE",
-      "concessions": 4,
-      "import": 34512.67
+      "concessions": 3,
+      "import": 33192.67
     },
     {
       "administracio": "Autonòmica",
@@ -53957,8 +53957,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "Associació MECAL",
-      "concessions": 4,
-      "import": 45193.7
+      "concessions": 3,
+      "import": 44233.7
     },
     {
       "administracio": "Autonòmica",
@@ -55124,25 +55124,17 @@
       "administracio": "Autonòmica",
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
-      "beneficiari": "CINEMA GIRONA, SL",
-      "concessions": 1,
-      "import": 816
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6760",
-      "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "CINES BALA/A SA CINE TIVOLI",
-      "concessions": 2,
-      "import": 195621.51
+      "concessions": 1,
+      "import": 194373.51
     },
     {
       "administracio": "Autonòmica",
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "Circo EIA S.L.",
-      "concessions": 2,
-      "import": 18846.62
+      "concessions": 1,
+      "import": 17526.62
     },
     {
       "administracio": "Autonòmica",
@@ -56037,8 +56029,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "EDICIONS BROMERA EMPRESA EDIT., SL",
-      "concessions": 6,
-      "import": 18062.75
+      "concessions": 5,
+      "import": 16766.75
     },
     {
       "administracio": "Autonòmica",
@@ -56949,8 +56941,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "FLYHARD PRODUCCIONS, SL",
-      "concessions": 11,
-      "import": 72379.26
+      "concessions": 10,
+      "import": 71059.26
     },
     {
       "administracio": "Autonòmica",
@@ -57247,14 +57239,6 @@
       "beneficiari": "FUNDACIÓ PRIV.CULTURA GRANOLLERS AC",
       "concessions": 3,
       "import": 28516.18
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6760",
-      "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
-      "beneficiari": "FUNDACIÓ PRIVADA DEL CÒMIC I LA IL·",
-      "concessions": 1,
-      "import": 1320
     },
     {
       "administracio": "Autonòmica",
@@ -59165,8 +59149,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "MARFÚRIUS SL",
-      "concessions": 5,
-      "import": 76438.35
+      "concessions": 4,
+      "import": 75118.35
     },
     {
       "administracio": "Autonòmica",
@@ -59301,8 +59285,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "Metropolitan, S.A.",
-      "concessions": 3,
-      "import": 4293.5
+      "concessions": 2,
+      "import": 3045.5
     },
     {
       "administracio": "Autonòmica",
@@ -59524,14 +59508,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
-      "beneficiari": "Mun Films Produccions S.L.U.",
-      "concessions": 1,
-      "import": 1320
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6760",
-      "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "MUNDO CERO AIE",
       "concessions": 1,
       "import": 225000
@@ -59613,8 +59589,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "NANOUK FILMS, S.L.L.",
-      "concessions": 6,
-      "import": 133615.99
+      "concessions": 5,
+      "import": 132295.99
     },
     {
       "administracio": "Autonòmica",
@@ -60341,8 +60317,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "Porta4 Teatro y sociedad SCP",
-      "concessions": 5,
-      "import": 37295.96
+      "concessions": 4,
+      "import": 35975.96
     },
     {
       "administracio": "Autonòmica",
@@ -60357,8 +60333,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "PRATS NOGUERASBLANCHARD, S.L.",
-      "concessions": 5,
-      "import": 45821.61
+      "concessions": 4,
+      "import": 44501.61
     },
     {
       "administracio": "Autonòmica",
@@ -60373,8 +60349,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "PRINCIPAL 2 FILMS SL",
-      "concessions": 2,
-      "import": 12240
+      "concessions": 1,
+      "import": 9600
     },
     {
       "administracio": "Autonòmica",
@@ -60781,8 +60757,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "Roc Produccions BCN SL",
-      "concessions": 4,
-      "import": 28274.15
+      "concessions": 2,
+      "import": 26054.15
     },
     {
       "administracio": "Autonòmica",
@@ -60869,8 +60845,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "SALA RAZMATAZZ",
-      "concessions": 3,
-      "import": 20419.71
+      "concessions": 2,
+      "import": 19555.71
     },
     {
       "administracio": "Autonòmica",
@@ -61109,8 +61085,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "SMALL WORLD MEDIA SL",
-      "concessions": 2,
-      "import": 3172.66
+      "concessions": 1,
+      "import": 2116.66
     },
     {
       "administracio": "Autonòmica",
@@ -62031,6 +62007,14 @@
       "beneficiari": "ZUM ZUM TEATRE SL",
       "concessions": 1,
       "import": 43528.72
+    },
+    {
+      "administracio": "Autonòmica",
+      "organisme_codi": "6760",
+      "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
+      "beneficiari": null,
+      "concessions": 27,
+      "import": 33621.6
     },
     {
       "administracio": "Autonòmica",
@@ -180572,14 +180556,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "CU",
       "organisme": "DEPARTAMENT DE CULTURA",
-      "beneficiari": "Consorci Mercat de les Flors",
-      "concessions": 4,
-      "import": 2295000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "CU",
-      "organisme": "DEPARTAMENT DE CULTURA",
       "beneficiari": "CONSORCI PATRIMONI ROMA DE TARRACO",
       "concessions": 1,
       "import": 336264.9
@@ -180629,8 +180605,8 @@
       "organisme_codi": "CU",
       "organisme": "DEPARTAMENT DE CULTURA",
       "beneficiari": "FUNDACIO PRIVADA ANTONI TÀPIES",
-      "concessions": 5,
-      "import": 878733.47
+      "concessions": 1,
+      "import": 150000
     },
     {
       "administracio": "Autonòmica",
@@ -180655,6 +180631,14 @@
       "beneficiari": "PRIVADA PAU CASALS FUNDACIÓ",
       "concessions": 4,
       "import": 260000
+    },
+    {
+      "administracio": "Autonòmica",
+      "organisme_codi": "CU",
+      "organisme": "DEPARTAMENT DE CULTURA",
+      "beneficiari": null,
+      "concessions": 8,
+      "import": 3023733.47
     },
     {
       "administracio": "Autonòmica",
@@ -219250,6 +219234,14 @@
     },
     {
       "administracio": "Local / Comarca",
+      "organisme_codi": "CC002",
+      "organisme": "Consell Comarcal de l'Alt Empordà",
+      "beneficiari": null,
+      "concessions": 10,
+      "import": 3558.61
+    },
+    {
+      "administracio": "Local / Comarca",
       "organisme_codi": "CC003",
       "organisme": "Consell Comarcal de l'Alt Penedès",
       "beneficiari": "ACADEMIA TASTAVINS DEL PENEDES ST. HUMBERT",
@@ -219586,6 +219578,14 @@
     },
     {
       "administracio": "Local / Comarca",
+      "organisme_codi": "CC004",
+      "organisme": "Consell Comarcal de l'Alt Urgell",
+      "beneficiari": null,
+      "concessions": 5,
+      "import": 10560.84
+    },
+    {
+      "administracio": "Local / Comarca",
       "organisme_codi": "CC007",
       "organisme": "Consell Comarcal del Bages",
       "beneficiari": "AJUNTAMENT MANRESA",
@@ -219655,6 +219655,14 @@
       "beneficiari": "Persona física",
       "concessions": 1,
       "import": 7000
+    },
+    {
+      "administracio": "Local / Comarca",
+      "organisme_codi": "CC010",
+      "organisme": "Consell Comarcal del Baix Empordà",
+      "beneficiari": null,
+      "concessions": 247,
+      "import": 141467.34
     },
     {
       "administracio": "Local / Comarca",
@@ -219802,6 +219810,14 @@
     },
     {
       "administracio": "Local / Comarca",
+      "organisme_codi": "CC028",
+      "organisme": "Consell Comarcal del Pla de l'Estany",
+      "beneficiari": null,
+      "concessions": 2,
+      "import": 990.8
+    },
+    {
+      "administracio": "Local / Comarca",
       "organisme_codi": "CC030",
       "organisme": "Consell Comarcal de la Ribera d'Ebre",
       "beneficiari": "Estranger-Altres",
@@ -219839,6 +219855,14 @@
       "beneficiari": "Persona física",
       "concessions": 487,
       "import": 473821.15
+    },
+    {
+      "administracio": "Local / Comarca",
+      "organisme_codi": "CC031",
+      "organisme": "Consell Comarcal del Ripollès",
+      "beneficiari": null,
+      "concessions": 6,
+      "import": 6473.98
     },
     {
       "administracio": "Local / Comarca",
@@ -221535,6 +221559,14 @@
       "beneficiari": "COMUNITAT DE REGANTS DEL REC DE SANT JULIA - AMER",
       "concessions": 1,
       "import": 900
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ048",
+      "organisme": "Ajuntament d'Amer",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 100
     },
     {
       "administracio": "Local / Municipi",
@@ -224538,6 +224570,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ122",
+      "organisme": "Ajuntament de la Bisbal d'Empordà",
+      "beneficiari": null,
+      "concessions": 8,
+      "import": 28500
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ131",
       "organisme": "Ajuntament de les Borges Blanques",
       "beneficiari": "AGROQUIMICS LES BORGES SL",
@@ -225063,6 +225103,14 @@
       "beneficiari": "SERVICIOS INMOBILIARIOS CALAFELL AIE",
       "concessions": 1,
       "import": 10000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ156",
+      "organisme": "Ajuntament de Calafell",
+      "beneficiari": null,
+      "concessions": 68,
+      "import": 90680
     },
     {
       "administracio": "Local / Municipi",
@@ -225623,6 +225671,14 @@
       "beneficiari": "INSTITUT IES MOLI DE LA VILA DE CAPELLADES",
       "concessions": 1,
       "import": 4000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ185",
+      "organisme": "Ajuntament de Capellades",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 4500
     },
     {
       "administracio": "Local / Municipi",
@@ -228458,6 +228514,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ238",
+      "organisme": "Ajuntament de Collbató",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 1500
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ245",
       "organisme": "Ajuntament de Constantí",
       "beneficiari": "APA COL LEGI M RAMON BERGADA",
@@ -228708,14 +228772,6 @@
       "administracio": "Local / Municipi",
       "organisme_codi": "AJ257",
       "organisme": "Ajuntament de Cubelles",
-      "beneficiari": "ASSOCIACIO COLLA GLOW",
-      "concessions": 1,
-      "import": 250
-    },
-    {
-      "administracio": "Local / Municipi",
-      "organisme_codi": "AJ257",
-      "organisme": "Ajuntament de Cubelles",
       "beneficiari": "ASSOCIACIO DE MARES I PARES D'ALUMNES INSTITUT PLA DEL BOSC",
       "concessions": 1,
       "import": 250
@@ -228815,6 +228871,14 @@
       "beneficiari": "SENSACION ACTIVA, SOCIEDAD LIMITADA",
       "concessions": 1,
       "import": 250
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ257",
+      "organisme": "Ajuntament de Cubelles",
+      "beneficiari": null,
+      "concessions": 4,
+      "import": 1000
     },
     {
       "administracio": "Local / Municipi",
@@ -231015,6 +231079,14 @@
       "beneficiari": "USHIRO CLUB ESPORTIU",
       "concessions": 1,
       "import": 2290.62
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ320",
+      "organisme": "Ajuntament de la Garriga",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 2000
     },
     {
       "administracio": "Local / Municipi",
@@ -234370,6 +234442,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ383",
+      "organisme": "Ajuntament de Llançà",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 2100
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ386",
       "organisme": "Ajuntament de Lleida",
       "beneficiari": "AREMI - ASSOCIACIO REHABILITACIO MINUSVALIDS",
@@ -235487,6 +235567,14 @@
       "beneficiari": "TALLER D'HISTORIA DE MACANET DE LA SELVA",
       "concessions": 1,
       "import": 4000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ402",
+      "organisme": "Ajuntament de Maçanet de la Selva",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 1000
     },
     {
       "administracio": "Local / Municipi",
@@ -236938,6 +237026,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ439",
+      "organisme": "Ajuntament de Moià",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 254.02
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ443",
       "organisme": "Ajuntament de Mollet de Peralada",
       "beneficiari": "ASSOCIACIO AMICS DE MOLLET",
@@ -237599,6 +237695,22 @@
       "beneficiari": "Persona física",
       "concessions": 31,
       "import": 8044.59
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ448",
+      "organisme": "Ajuntament de Monistrol de Montserrat",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 800
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ450",
+      "organisme": "Ajuntament de Montblanc",
+      "beneficiari": null,
+      "concessions": 12,
+      "import": 7525
     },
     {
       "administracio": "Local / Municipi",
@@ -238359,6 +238471,14 @@
       "beneficiari": "VIDA EMPRENDE CONECTA PLUS SL",
       "concessions": 1,
       "import": 3000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ452",
+      "organisme": "Ajuntament de Montcada i Reixac",
+      "beneficiari": null,
+      "concessions": 20,
+      "import": 139355.33
     },
     {
       "administracio": "Local / Municipi",
@@ -239127,6 +239247,14 @@
       "beneficiari": "SOCIETAT PRINCIPAL LA UNIO",
       "concessions": 1,
       "import": 7434.16
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ490",
+      "organisme": "Ajuntament d'Olèrdola",
+      "beneficiari": null,
+      "concessions": 4,
+      "import": 534
     },
     {
       "administracio": "Local / Municipi",
@@ -241722,6 +241850,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ514",
+      "organisme": "Ajuntament de Palafrugell",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 1158.07
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ515",
       "organisme": "Ajuntament de Palamós",
       "beneficiari": "AGRUPACIO ESPORTIVA MICFOOTBALL",
@@ -242471,6 +242607,14 @@
       "beneficiari": "TU SI (K) CIRC",
       "concessions": 2,
       "import": 2952.8
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ520",
+      "organisme": "Ajuntament de Palau-solità i Plegamans",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 5000
     },
     {
       "administracio": "Local / Municipi",
@@ -245026,6 +245170,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ589",
+      "organisme": "Ajuntament de Premià de Mar",
+      "beneficiari": null,
+      "concessions": 12,
+      "import": 312000
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ590",
       "organisme": "Ajuntament de les Preses",
       "beneficiari": "AMPA LA BOBILA",
@@ -246490,6 +246642,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ630",
+      "organisme": "Ajuntament de la Roca del Vallès",
+      "beneficiari": null,
+      "concessions": 7,
+      "import": 7000
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ633",
       "organisme": "Ajuntament de Roda de Ter",
       "beneficiari": "AFA LA LLAVOR",
@@ -247335,6 +247495,14 @@
       "beneficiari": "UNIVERSITAT ROVIRA I VIRGILI",
       "concessions": 1,
       "import": 40000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ636",
+      "organisme": "Ajuntament de Roses",
+      "beneficiari": null,
+      "concessions": 64,
+      "import": 62599.21
     },
     {
       "administracio": "Local / Municipi",
@@ -249386,6 +249554,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ648",
+      "organisme": "Ajuntament de Sallent",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 5000
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ650",
       "organisme": "Ajuntament de Salou",
       "beneficiari": "A.M.P. A. IES JAUME I",
@@ -249759,6 +249935,14 @@
       "beneficiari": "S.PLAZA, N.RAFOLS I M.ROVIRA, UTE (LLAR D`INFANTS LA BALENA BLAVA)",
       "concessions": 2,
       "import": 1230
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ650",
+      "organisme": "Ajuntament de Salou",
+      "beneficiari": null,
+      "concessions": 121,
+      "import": 222926.01
     },
     {
       "administracio": "Local / Municipi",
@@ -251346,6 +251530,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ663",
+      "organisme": "Ajuntament de Sant Carles de la Ràpita",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 60000
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ664",
       "organisme": "Ajuntament de Sant Cebrià de Vallalta",
       "beneficiari": "AFA INSTITUT ESCOLA EL PI GROS",
@@ -252927,6 +253119,14 @@
       "beneficiari": "SOCIETAT CORAL LA PONCELLA",
       "concessions": 1,
       "import": 1400
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ674",
+      "organisme": "Ajuntament de Sant Feliu de Codines",
+      "beneficiari": null,
+      "concessions": 5,
+      "import": 9717
     },
     {
       "administracio": "Local / Municipi",
@@ -254738,6 +254938,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ694",
+      "organisme": "Ajuntament de Sant Joan de Vilatorrada",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 7512.42
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ700",
       "organisme": "Ajuntament de Sant Julià de Vilatorta",
       "beneficiari": "ACORD PER VILATORTA I VILALLEONS",
@@ -255911,6 +256119,14 @@
       "beneficiari": "SOCIEDAD RECREATIVA SANTA COLOMA DE CERVELLO",
       "concessions": 1,
       "import": 2000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ742",
+      "organisme": "Ajuntament de Santa Coloma de Farners",
+      "beneficiari": null,
+      "concessions": 10,
+      "import": 19440
     },
     {
       "administracio": "Local / Municipi",
@@ -257114,6 +257330,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ743",
+      "organisme": "Ajuntament de Santa Coloma de Gramenet",
+      "beneficiari": null,
+      "concessions": 5,
+      "import": 250579.16
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ746",
       "organisme": "Ajuntament de Santa Eugènia de Berga",
       "beneficiari": "AFA INSTITUT TARADELL",
@@ -257607,6 +257831,14 @@
       "beneficiari": "XERINOLA MARTINENCA",
       "concessions": 1,
       "import": 110
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ752",
+      "organisme": "Ajuntament de Santa Margarida i els Monjos",
+      "beneficiari": null,
+      "concessions": 4,
+      "import": 5850
     },
     {
       "administracio": "Local / Municipi",
@@ -259175,6 +259407,14 @@
       "beneficiari": "SOCIETAT RECREATIVA EL RETIRO",
       "concessions": 1,
       "import": 18700
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ786",
+      "organisme": "Ajuntament de Sitges",
+      "beneficiari": null,
+      "concessions": 9,
+      "import": 161760
     },
     {
       "administracio": "Local / Municipi",
@@ -262346,6 +262586,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ816",
+      "organisme": "Ajuntament de Terrassa",
+      "beneficiari": null,
+      "concessions": 141,
+      "import": 429836.19
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ822",
       "organisme": "Ajuntament de Tona",
       "beneficiari": "AGRUPACIO DE DEFENSA FORESTAL DE FONTFREDA (ADF FONTFREDA)",
@@ -262991,6 +263239,14 @@
       "beneficiari": "XARXA TORELLO",
       "concessions": 1,
       "import": 3055
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ825",
+      "organisme": "Ajuntament de Torelló",
+      "beneficiari": null,
+      "concessions": 38,
+      "import": 13517.91
     },
     {
       "administracio": "Local / Municipi",
@@ -263810,6 +264066,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ877",
+      "organisme": "Ajuntament de Valls",
+      "beneficiari": null,
+      "concessions": 10,
+      "import": 65037.04
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ880",
       "organisme": "Ajuntament de Vandellòs i l'Hospitalet de l'Infant",
       "beneficiari": "AS RESTAURACIO I HOSTELERIA DE LA VALL DE LLORS",
@@ -264183,6 +264447,14 @@
       "beneficiari": "VIJOXI, SL",
       "concessions": 1,
       "import": 1119.13
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ880",
+      "organisme": "Ajuntament de Vandellòs i l'Hospitalet de l'Infant",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 3200
     },
     {
       "administracio": "Local / Municipi",
@@ -267098,6 +267370,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ905",
+      "organisme": "Ajuntament de Vilajuïga",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 5000
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ924",
       "organisme": "Ajuntament de Vilanova del Vallès",
       "beneficiari": "CASAL D`AVIS ANGEL DE LA GUARDA",
@@ -267287,6 +267567,14 @@
       "beneficiari": "Persona física",
       "concessions": 3,
       "import": 1799.37
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ931",
+      "organisme": "Ajuntament de Vila-seca",
+      "beneficiari": null,
+      "concessions": 18,
+      "import": 64067.19
     },
     {
       "administracio": "Local / Municipi",
@@ -270013,8 +270301,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. HOSPITALET DE LLOBREGAT, L'",
-      "concessions": 34,
-      "import": 5985598.81
+      "concessions": 33,
+      "import": 4735598.81
     },
     {
       "administracio": "Local / Província",
@@ -270069,8 +270357,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. LLICA DE VALL",
-      "concessions": 31,
-      "import": 976079.88
+      "concessions": 30,
+      "import": 937359.88
     },
     {
       "administracio": "Local / Província",
@@ -270189,8 +270477,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. MATARO",
-      "concessions": 61,
-      "import": 8253544.81
+      "concessions": 60,
+      "import": 6336868.1
     },
     {
       "administracio": "Local / Província",
@@ -270509,8 +270797,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. PIERA",
-      "concessions": 28,
-      "import": 2136975.01
+      "concessions": 27,
+      "import": 1016133.92
     },
     {
       "administracio": "Local / Província",
@@ -270541,8 +270829,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. POBLA DE LILLET, LA",
-      "concessions": 32,
-      "import": 1144788.19
+      "concessions": 31,
+      "import": 902684.28
     },
     {
       "administracio": "Local / Província",
@@ -271509,8 +271797,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. VALLCEBRE",
-      "concessions": 33,
-      "import": 654972.35
+      "concessions": 32,
+      "import": 574972.35
     },
     {
       "administracio": "Local / Província",
@@ -271605,8 +271893,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. VILANOVA DEL CAMI",
-      "concessions": 34,
-      "import": 1087512.25
+      "concessions": 33,
+      "import": 976716.48
     },
     {
       "administracio": "Local / Província",
@@ -278207,14 +278495,6 @@
       "beneficiari": "CLUB DE BALL ESPORTIU DANCELAB",
       "concessions": 1,
       "import": 1029.27
-    },
-    {
-      "administracio": "Local / Província",
-      "organisme_codi": "DPBCN",
-      "organisme": "Diputació de Barcelona",
-      "beneficiari": "CLUB DE FUTBOL JUNIOR",
-      "concessions": 1,
-      "import": 150000
     },
     {
       "administracio": "Local / Província",
@@ -286023,6 +286303,14 @@
       "beneficiari": "YOUZ TALENT SL",
       "concessions": 1,
       "import": 4150
+    },
+    {
+      "administracio": "Local / Província",
+      "organisme_codi": "DPBCN",
+      "organisme": "Diputació de Barcelona",
+      "beneficiari": null,
+      "concessions": 55,
+      "import": 8457704.7
     },
     {
       "administracio": "Local / Província",
@@ -294586,6 +294874,14 @@
     },
     {
       "administracio": "Local / Província",
+      "organisme_codi": "DPGIR",
+      "organisme": "Diputació de Girona",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 131988.38
+    },
+    {
+      "administracio": "Local / Província",
       "organisme_codi": "DPLLD",
       "organisme": "Diputació de Lleida",
       "beneficiari": "ACAF-ASSOCIACIO CATALANA D AFECTADES I AFECTATS DE FIBROMIALGIA I ALTRES SSC",
@@ -296938,11 +297234,27 @@
     },
     {
       "administracio": "Local / Província",
+      "organisme_codi": "DPLLD",
+      "organisme": "Diputació de Lleida",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 70000
+    },
+    {
+      "administracio": "Local / Província",
       "organisme_codi": "DPTGN",
       "organisme": "Diputació de Tarragona",
       "beneficiari": "Benef. no publicable",
       "concessions": 2943,
       "import": 48369163.64
+    },
+    {
+      "administracio": "Local / Província",
+      "organisme_codi": "DPTGN",
+      "organisme": "Diputació de Tarragona",
+      "beneficiari": null,
+      "concessions": 6,
+      "import": 301559.25
     },
     {
       "administracio": "Local / Província",

@@ -7,12 +7,12 @@
   "agenda": {
     "font": "Dades obertes de Catalunya: Agenda pública amb grups d’interès dels alts càrrecs i personal directiu; subdirectors/es i llocs assimilats de la Generalitat de Catalunya (Direcció General de Govern Obert)",
     "url": "https://analisi.transparenciacatalunya.cat/d/hd8k-y28e",
-    "data_dades": "2026-12-16"
+    "data_dades": "2026-12-17"
   },
   "viatges": {
     "font": "Dades obertes de Catalunya: Viatges a l’estranger dels alts càrrecs i personal directiu de la Generalitat de Catalunya (Direcció General de Govern Obert)",
     "url": "https://analisi.transparenciacatalunya.cat/d/5kte-hque",
-    "data_dades": "2026-12-16"
+    "data_dades": "2026-12-17"
   },
   "nota": "L’agenda i els viatges compten des del nomenament de cada persona en el càrrec actual. Les despeses dels viatges es publiquen quan s’han validat, i sense_despeses diu quants viatges encara no en tenen. Segons la relació, l’import d’un viatge pot incloure el de la comitiva. Qui encara no surt a l’agenda, que es publica per trimestres, no té el camp agenda. darrera_entrada és el dia de la fila més recent de cada persona, també si és «-».",
   "persones": [
@@ -260,14 +260,14 @@
       "viatges": {
         "viatges": 13,
         "sense_despeses": 0,
-        "despeses": 124426.63,
+        "despeses": 124492.63,
         "darrers": [
           {
             "inici": "2026-09-08",
             "fi": "2026-09-17",
             "destinacio": "Haikou (Xina)",
             "motiu": "Viatge institucional a Xina",
-            "despeses": 22653
+            "despeses": 22719
           },
           {
             "inici": "2026-09-02",
@@ -751,9 +751,21 @@
         }
       ],
       "agenda": {
-        "darrera_entrada": "2026-11-19",
-        "contactes": 233,
+        "darrera_entrada": "2026-12-13",
+        "contactes": 235,
         "darrers": [
+          {
+            "data": "2026-12-13",
+            "grup": "Fundació la Marató de TV3",
+            "activitat": "Acte",
+            "tema": "La Marató 2026 - Lema: Les malalties neurodegeneratives i neuromusculars (Atenció de trucades per la recaptació de diners)"
+          },
+          {
+            "data": "2026-12-09",
+            "grup": "Federacio Catalana de Basquetbol",
+            "activitat": "Reunió",
+            "tema": "Explicar i presentar l'edició d'un llibre en clau femenina i gironina, que s'està realitzant des de la Federació Catalana de Basquetbol."
+          },
           {
             "data": "2026-11-19",
             "grup": "ADE VALLÈS, ASSOCIACIÓ DE DONES DIRECTIVES I EMPRESARIES DEL VALLÈS",
@@ -771,18 +783,6 @@
             "grup": "La Confederació, Patronal del Tercer Sector Social de Catalunya",
             "activitat": "Reunió",
             "tema": "Reunió amb la Taula del Tercer Sector i La Confederació per tractar temes d'interès comú amb el Departament d'Igualtat i Feminisme."
-          },
-          {
-            "data": "2026-11-18",
-            "grup": "Fundació Privada Internacional de la Dona Emprenedora (FIDEM)",
-            "activitat": "Acte",
-            "tema": "Lliurament XXVIII Edició Premis FIDEM a la Dona Emprenedora, la consellera participa a la taula rodona: Institucions que inspiren lideratge femení"
-          },
-          {
-            "data": "2026-11-06",
-            "grup": "Comitè Català de Representants de Persones amb Discapacitat - COCARMI",
-            "activitat": "Reunió",
-            "tema": "Presentar institucionalment a l’entitat i compartir les principals prioritats i línies de treball d’aquesta nova etapa com a nou president de l’entitat. "
           }
         ]
       },
@@ -1690,10 +1690,24 @@
         ]
       },
       "viatges": {
-        "viatges": 6,
+        "viatges": 8,
         "sense_despeses": 0,
-        "despeses": 86366.94,
+        "despeses": 131574.51,
         "darrers": [
+          {
+            "inici": "2026-10-02",
+            "fi": "2026-10-06",
+            "destinacio": "Kyoto (Japó)/Osaka (Japó)",
+            "motiu": "Visita institucional",
+            "despeses": 39618.49
+          },
+          {
+            "inici": "2026-09-13",
+            "fi": "2026-09-14",
+            "destinacio": "Leuven (Bèlgica)",
+            "motiu": "Viatge oficial a Leuen ",
+            "despeses": 5589.08
+          },
           {
             "inici": "2026-01-24",
             "fi": "2026-01-28",
@@ -1714,20 +1728,6 @@
             "destinacio": "Osaka (Japó)",
             "motiu": "Viatge institucional KYOTO-OSAKA ",
             "despeses": 33317.48
-          },
-          {
-            "inici": "2025-03-24",
-            "fi": "2025-03-27",
-            "destinacio": "Brussels (Bèlgica)",
-            "motiu": "Viatge a Brussel·les 24 al 27 de març de 2025",
-            "despeses": 5307.03
-          },
-          {
-            "inici": "2025-03-03",
-            "fi": "2025-03-07",
-            "destinacio": "Kobe (Japó)",
-            "motiu": "Viatge a Kobe (Japó)",
-            "despeses": 22038.82
           }
         ]
       }

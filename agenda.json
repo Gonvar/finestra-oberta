@@ -2,7 +2,7 @@
   "govern": {
     "font": "Dades obertes de Catalunya: Actes del Govern (Direcció General de Comunicació)",
     "url": "https://analisi.transparenciacatalunya.cat/d/wf87-e34n",
-    "data_dades": "2026-12-16",
+    "data_dades": "2026-12-18",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "autoritats": [
@@ -6746,13 +6746,24 @@
         "municipi": "Barcelona",
         "autoritat": "President",
         "departament": "President"
+      },
+      {
+        "id": "1034996",
+        "data": "2026-12-17",
+        "hora": "10:00",
+        "titol": "Cerimònia de comiat del fèretre del M. Hble. Sr. Pasqual Maragall i Mira, 127è president de la Generalitat de Catalunya",
+        "descripcio": "El president de la Generalitat, Salvador Illa, assistirà a la cerimònia de comiat i de sortida del fèretre del M. Hble. Sr. Pasqual Maragall i Mira, 127è president de la Generalitat de Catalunya (2003-2006), al Palau de la Generalitat de Catalunya. Durant l'acte, l'historiador Josep Maria Muñoz farà una glossa de la seva figura.L'acte serà retransmès en directe per TV3 i pel canal 3CatInfo, així com pels webs president.cat, govern.cat i les xarxes socials del Govern.Cobertura mediàticaPer limitacions d'espai, TV3 donarà senyal institucional de l'acte, que facilitarà a la resta de televisions a través de Collserola i FORTA des de 10 minuts abans de l'inici de l'acte.Tots els mitjans hauran d'haver-se acreditat prèviament.",
+        "adreca": "Palau de la Generalitat",
+        "municipi": "Barcelona",
+        "autoritat": "President",
+        "departament": "President"
       }
     ]
   },
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-17",
+    "data_consulta": "2026-12-18",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [
@@ -9812,7 +9823,7 @@
       },
       {
         "data": "2026-12-17",
-        "hora": "13:00",
+        "hora": "10:00",
         "titol": "El president, Josep Rull, i els membres de la Mesa assisteixen a la cerimònia de comiat de Pasqual Maragall, 127è president de la Generalitat",
         "detalls": [
           "Palau de la Generalitat"
@@ -9820,6 +9831,18 @@
         "enllacos": [],
         "publicat": "2026-12-16",
         "categoria": "Actes institucionals"
+      },
+      {
+        "data": "2026-12-18",
+        "hora": "08:45",
+        "titol": "Junta de Portaveus",
+        "detalls": [
+          "Sessió ordinària",
+          "Sala 1"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-17",
+        "categoria": "Sessions dels òrgans"
       },
       {
         "data": "2026-12-18",
@@ -9837,7 +9860,7 @@
           },
           {
             "text": "Previsió de desenvolupament del ple - previsió horària orientativa, subjecta al desenvolupament del ple",
-            "url": "https://www.parlament.cat/document/agenda/458418104.pdf"
+            "url": "https://www.parlament.cat/document/agenda/458477495.pdf"
           }
         ],
         "publicat": "2026-12-15",
@@ -9862,6 +9885,29 @@
         "categoria": "Sessions dels òrgans"
       },
       {
+        "data": "2026-12-18",
+        "hora": "12:45",
+        "titol": "Conferència de premsa dels grups de Junts, ERC, els Comuns i la CUP-DT amb una representació d'Amnistia Internacional per valorar la sentència del cas de Roger Español",
+        "detalls": [
+          "Sala de conferències de premsa",
+          "Emissió en directe"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-17",
+        "categoria": "Conferències de premsa"
+      },
+      {
+        "data": "2026-12-18",
+        "hora": "19:00",
+        "titol": "El president, Josep Rull, assisteix a l'acte de presa de possessió d'Octavi Vilà com a nou arquebisbe de Barcelona",
+        "detalls": [
+          "Barcelona"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-17",
+        "categoria": "Actes institucionals"
+      },
+      {
         "data": "2026-12-21",
         "hora": "10:00",
         "titol": "Comissió d'Investigació sobre la Repressió Exercida contra Dones Menors d'Edat pel Patronato de Protección a la Mujer entre el 1941 i el 1981",
@@ -9878,6 +9924,76 @@
         ],
         "publicat": "2026-12-16",
         "categoria": "Sessions dels òrgans"
+      },
+      {
+        "data": "2026-12-21",
+        "hora": "10:00",
+        "titol": "Comissió de Salut",
+        "detalls": [
+          "Sessió ordinària",
+          "Sala 1",
+          "Emissió en directe"
+        ],
+        "enllacos": [
+          {
+            "text": "Ordre del dia",
+            "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0048015046"
+          }
+        ],
+        "publicat": "2026-12-17",
+        "categoria": "Sessions dels òrgans"
+      },
+      {
+        "data": "2026-12-21",
+        "hora": "10:00",
+        "titol": "Ponència: Projecte de llei de l'ocupació pública catalana",
+        "detalls": [
+          "Sessió ordinària",
+          "Sala 4",
+          "Emissió en directe"
+        ],
+        "enllacos": [
+          {
+            "text": "Ordre del dia",
+            "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0141815002"
+          }
+        ],
+        "publicat": "2026-12-17",
+        "categoria": "Sessions dels òrgans"
+      },
+      {
+        "data": "2026-12-21",
+        "hora": "12:00",
+        "titol": "Grup de Treball en Equitat de Gènere, Antiracisme i No-discriminació (GEGAN)",
+        "detalls": [
+          "sessió ordinària",
+          "Sala 2"
+        ],
+        "enllacos": [
+          {
+            "text": "Ordre del dia",
+            "url": "https://www.parlament.cat/document/agenda/458478308.pdf"
+          }
+        ],
+        "publicat": "2026-12-17",
+        "categoria": "Reunions de treball"
+      },
+      {
+        "data": "2026-12-21",
+        "hora": "12:00",
+        "titol": "Presentació de l'estudi sobre l'impacte de la Unió Europea en la legislació catalana els darrers quaranta anys",
+        "detalls": [
+          "Palau del Parlament",
+          "Emissió en directe"
+        ],
+        "enllacos": [
+          {
+            "text": "Programa",
+            "url": "https://www.parlament.cat/document/agenda/458487909.pdf"
+          }
+        ],
+        "publicat": "2026-12-17",
+        "categoria": "Actes institucionals"
       },
       {
         "data": "2026-12-21",
