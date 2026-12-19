@@ -1,10 +1,10 @@
 {
   "font": "Dades obertes de Catalunya: Contractació pública a Catalunya: inscripcions al Registre públic de contractes (Departament d'Economia i Finances)",
   "url": "https://analisi.transparenciacatalunya.cat/d/hb6v-jcbf",
-  "data_dades": "2026-12-16",
+  "data_dades": "2026-12-18",
   "nota": "Les adjudicacions des de l’1 de gener fins al dia de l’última actualització de la font, inscrites al Registre públic de contractes, comptades i sumades per àmbit, departament o ens i procediment d’adjudicació; les sumes les fa l’API de la font. Cada inscripció és un contracte o un lot d’un contracte. Només es compten les inscripcions d’adjudicació i les de contractes menors: les liquidacions que s’han comparat repeteixen el contracte amb el mateix import, i les pròrrogues i les modificacions no porten l’import del contracte. Els imports són els d’adjudicació, en euros, tal com els dona la font, que no diu si porten IVA. Els noms i els àmbits són tal com els escriu la font; si un organisme els canvia durant l’any, surt en una fila per a cada nom. L’ordre és el de l’àmbit, el codi de l’organisme (com a text), el nom i el procediment, i les files sense procediment van al final del seu organisme. Les inscripcions amb una data d’adjudicació posterior a la de les dades, o sense data, no hi són: es compten a adjudicacions_posteriors i adjudicacions_sense_data.",
   "any": 2026,
-  "adjudicacions_posteriors": 1879,
+  "adjudicacions_posteriors": 1878,
   "adjudicacions_sense_data": 0,
   "files": [
     {
@@ -3524,8 +3524,8 @@
       "organisme_codi": "0812650006",
       "organisme": "Ajuntament de Montgat",
       "procediment": "Menor",
-      "inscripcions": 13,
-      "import": 125898.95
+      "inscripcions": 14,
+      "import": 125977.65
     },
     {
       "ambit": "Entitats de l'Administració Local",

@@ -2,7 +2,7 @@
   "govern": {
     "font": "Dades obertes de Catalunya: Actes del Govern (Direcció General de Comunicació)",
     "url": "https://analisi.transparenciacatalunya.cat/d/wf87-e34n",
-    "data_dades": "2026-12-18",
+    "data_dades": "2026-12-19",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "autoritats": [
@@ -6757,13 +6757,165 @@
         "municipi": "Barcelona",
         "autoritat": "President",
         "departament": "President"
+      },
+      {
+        "id": "1035660",
+        "data": "2026-12-18",
+        "hora": "09:00",
+        "titol": "Ple del Parlament",
+        "descripcio": "El president de la Generalitat, Salvador Illa, assistirà al ple del Parlament, on respondrà les preguntes dels grups parlamentaris a la sessió de control.",
+        "adreca": "Parlament de Catalunya (Parc de la Ciutadella, s/n)",
+        "municipi": "Barcelona",
+        "autoritat": "President",
+        "departament": "President"
+      },
+      {
+        "id": "1036176",
+        "data": "2026-12-18",
+        "hora": "10:00",
+        "titol": "El Govern respon preguntes orals al Ple del Parlament",
+        "descripcio": "Els membres del Govern respondran preguntes orals al Ple del Parlament durant la sessió de control.",
+        "autoritat": "Consellers",
+        "departament": "Direcció General de Comunicació"
+      },
+      {
+        "id": "1028792",
+        "data": "2026-12-18",
+        "hora": "11:00",
+        "titol": "Les conselleres Montserrat i Pané encapçalen una jornada sobre teràpies avançades",
+        "descripcio": "La consellera de Recerca i Universitats, Núria Montserrat, i la consellera de Salut, Olga Pané, encapçalaran la jornada Teràpies avançades: de la recerca al pacient per presentar una estratègia compartida que connecta la recerca, el desenvolupament i la fabricació de teràpies avançades amb les necessitats dels pacients. També hi assistiran el director del Servei Català de la Salut, Alfredo García Díaz; i el director general de Recerca i Innovació en Salut, Antoni Plasencia Taradach.",
+        "adreca": "Palau de Pedralbes (av. Diagonal, 686)",
+        "municipi": "Barcelona",
+        "autoritat": "Consellers",
+        "departament": "Recerca i Universitats"
+      },
+      {
+        "id": "1035412",
+        "data": "2026-12-18",
+        "hora": "12:30",
+        "titol": "El conseller Duch intervé en la reunió del Consell d'Acció Exterior i de Relacions amb la Unió Europea",
+        "descripcio": "El conseller d'Unió Europea i Acció Exterior, Jaume Duch, intervindrà en la reunió del Consell d'Acció Exterior i de Relacions amb la Unió Europea i clourà la sessió. La reunió comptarà amb les intervencions de la secretària general d'Unió Europea i Acció Exterior, Lorena Elvira, i del secretari d'Afers Europeus, Multilaterals i Cooperació al Desenvolupament, Agustí Fernández de Losada.",
+        "adreca": "Museu d'Història de Barcelona (pl. del Rei, s/n)",
+        "municipi": "Barcelona",
+        "autoritat": "Consellers",
+        "departament": "Unió Europea i Acció Exterior"
+      },
+      {
+        "id": "1035504",
+        "data": "2026-12-18",
+        "hora": "12:30",
+        "titol": "La consellera Niubó clou la presentació dels resultats de les avaluacions educatives",
+        "descripcio": "La consellera d'Educació i Formació Professional, Esther Niubó, clourà l'acte de presentació dels resultats de les avaluacions educatives del darrer curs escolar, a càrrec de l'Agència d'Avaluació i Prospectiva de l'Educació.",
+        "adreca": "Recinte Modernista Sant Pau Barcelona (c. de Sant Antoni Maria Claret, 167)",
+        "municipi": "Barcelona",
+        "autoritat": "Consellers",
+        "departament": "Educació i Formació Professional"
+      },
+      {
+        "id": "1035048",
+        "data": "2026-12-18",
+        "hora": "13:00",
+        "titol": "El conseller Álvarez assisteix a la presentació de l'acord de col·laboració entre el Club Natació Sabadell i les federacions catalana i espanyola de natació",
+        "descripcio": "El conseller d'Esports, Berni Álvarez, assistirà a la presentació de l'acord de col·laboració entre el Club Natació Sabadell i les federacions catalana i espanyola de natació.",
+        "adreca": "Casa Duran (c. del Pedregar, 7)",
+        "municipi": "Sabadell",
+        "autoritat": "Consellers",
+        "departament": "Esports"
+      },
+      {
+        "id": "1035608",
+        "data": "2026-12-18",
+        "hora": "13:00",
+        "titol": "La consellera Paneque visita l'emplaçament de la futura potabilitzadora de Montcada i Reixac",
+        "descripcio": "La consellera de Territori, Habitatge i Transició Ecològica, Sílvia Paneque i Sureda, visitarà la zona on es construirà l'estació potabilitzadora d'aigües residuals (ETAP) de Montcada i Reixac.",
+        "adreca": "C. de Francesc Layret, s/n",
+        "municipi": "Montcada i Reixac",
+        "autoritat": "Consellers",
+        "departament": "Territori, Habitatge i Transició Ecològica"
+      },
+      {
+        "id": "1035765",
+        "data": "2026-12-18",
+        "hora": "13:00",
+        "titol": "El conseller Vila participa en el lliurament del Premi Agustí Juandó i Royo",
+        "descripcio": "El conseller de Política Lingüística, F. Xavier Vila, participarà en l'acte de lliurament del XXè Premi Agustí Juandó i Royo a l'associació Àgora Judicial, organitzat pel Consell de l'Advocacia Catalana (CICAC).",
+        "adreca": "Can Rius (c. del Pont, 13)",
+        "municipi": "Caldes de Montbui",
+        "autoritat": "Consellers",
+        "departament": "Política Lingüística"
+      },
+      {
+        "id": "1035920",
+        "data": "2026-12-18",
+        "hora": "14:00",
+        "titol": "Reunió amb l'expresident Carles Puigdemont",
+        "descripcio": "El president de la Generalitat, Salvador Illa, es reunirà amb l'expresident Carles Puigdemont al Palau de la Generalitat. Els mitjans gràfics en podran prendre imatges a l'inici.Nota: Els mitjans que vulguin cobrir la reunió hauran de presentar l'acreditació de Palau o bé el carnet del mitjà, acompanyat del DNI. En cas de no disposar de cap d'aquests documents, caldrà enviar un correu electrònic a l'adreça premsa.president@gencat.cat indicant nom, cognoms, DNI, mitjà pel qual es treballa i tasca que s'hi realitza.",
+        "adreca": "Palau de la Generalitat (entrada pel c. Sant Sever)",
+        "municipi": "Barcelona",
+        "autoritat": "President",
+        "departament": "President"
+      },
+      {
+        "id": "1036156",
+        "data": "2026-12-18",
+        "hora": "16:00",
+        "titol": "El conseller Moreno i la consellera Paneque inauguren la Residència Sant Daniel",
+        "descripcio": "El conseller de Drets Socials i Inclusió, Raúl Moreno, i la consellera de Territori, Habitatge i Transició Ecològica, Sílvia Paneque, inauguraran la nova Residència Sant Daniel, de la Fundació Ramon Noguera.",
+        "adreca": "Residència Sant Daniel (c. de les Monges, 3)",
+        "municipi": "Girona",
+        "autoritat": "Consellers",
+        "departament": "Drets Socials"
+      },
+      {
+        "id": "1036136",
+        "data": "2026-12-18",
+        "hora": "17:00",
+        "titol": "Inauguració de la nova seu de Casa Asia",
+        "descripcio": "El president de la Generalitat, Salvador Illa, participarà en l'acte d'inauguració de la nova seu de Casa Asia, ubicada als pavellons 3 i 4 del recinte del Palau de Pedralbes. Prèviament, el cap de l'Executiu visitarà les noves instal·lacions. L'acte comptarà amb les intervencions del director general de Casa Asia, José Pintor; l'alcalde de Barcelona, Jaume Collboni, i el ministre d'Assumptes Exteriors, Unió Europea i Cooperació, José Manuel Albares. El president Illa clourà l'acte amb un parlament. També hi assistiran el conseller d'Unió Europea i Acció Exterior, Jaume Duch, i la delegada del Govern al Japó, Mònica Castellà.Nota: Els mitjans que vulguin cobrir l'acte s'hauran d'acreditar enviant un correu electrònic a l'adreçajcasaus@casaasia.es.",
+        "adreca": "Palau de Pedralbes (av. Diagonal, 686)",
+        "municipi": "Barcelona",
+        "autoritat": "President",
+        "departament": "President"
+      },
+      {
+        "id": "1034892",
+        "data": "2026-12-18",
+        "hora": "18:30",
+        "titol": "El conseller Álvarez assisteix al lliurament del Guardó Princesa de Girona als Valors de Joves Esportistes 2026",
+        "descripcio": "El conseller d'Esports, Berni Álvarez, assistirà a la cerimònia de lliurament del Guardó Princesa de Girona als Valors de Joves Esportistes 2026.",
+        "adreca": "Seu de la Generalitat de Catalunya a Girona - Auditori Josep Irla (pl. Pompeu Fabra, 1)",
+        "municipi": "Girona",
+        "autoritat": "Consellers",
+        "departament": "Esports"
+      },
+      {
+        "id": "1036268",
+        "data": "2026-12-18",
+        "hora": "18:30",
+        "titol": "La consellera Paneque participa en la presentació del llibre 'La Plaça de Catalunya, connexió urbana sobre l'Onyar'",
+        "descripcio": "La consellera de Territori, Habitatge i Transició Ecològica, Sílvia Paneque, participarà en la presentació del llibre La Plaça de Catalunya, connexió urbana sobre l'Onyar a càrrec del seu autor, Joan Gayà, a la Llibreria 22 de Girona.",
+        "adreca": "C. de les Hortes, 22 (entresòl B2)",
+        "municipi": "Girona",
+        "autoritat": "Consellers",
+        "departament": "Territori, Habitatge i Transició Ecològica"
+      },
+      {
+        "id": "1036300",
+        "data": "2026-12-18",
+        "hora": "19:00",
+        "titol": "Presa de possessió del nou arquebisbe de Barcelona",
+        "descripcio": "El president de la Generalitat, Salvador Illa, assistirà a la cerimònia de presa de possessió de fra Octavi Vilà com a nou arquebisbe de Barcelona. L'acompanyarà el conseller de Justícia i Qualitat Democràtica, Ramon Espadaler.",
+        "adreca": "Catedral de Barcelona (Pla de la Seu)",
+        "municipi": "Barcelona",
+        "autoritat": "President",
+        "departament": "President"
       }
     ]
   },
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-18",
+    "data_consulta": "2026-12-19",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [
@@ -9855,6 +10007,10 @@
         ],
         "enllacos": [
           {
+            "text": "Video",
+            "url": "https://www.parlament.cat/ext/f?p=CP19:DETALL_VIDEO:0:::15:P15_ID_VIDEO:17941270"
+          },
+          {
             "text": "Ordre del dia",
             "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0004615064"
           },
@@ -9886,6 +10042,18 @@
       },
       {
         "data": "2026-12-18",
+        "hora": "12:00",
+        "titol": "Minut de silenci en record de la darrera víctima de violència masclista",
+        "detalls": [
+          "(En acabar la sessió plenària al migdia)",
+          "Façana del Palau del Parlament"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-18",
+        "categoria": "Actes institucionals"
+      },
+      {
+        "data": "2026-12-18",
         "hora": "12:45",
         "titol": "Conferència de premsa dels grups de Junts, ERC, els Comuns i la CUP-DT amb una representació d'Amnistia Internacional per valorar la sentència del cas de Roger Español",
         "detalls": [
@@ -9905,6 +10073,17 @@
         ],
         "enllacos": [],
         "publicat": "2026-12-17",
+        "categoria": "Actes institucionals"
+      },
+      {
+        "data": "2026-12-19",
+        "hora": "19:00",
+        "titol": "El president, Josep Rull, assisteix al concert «Un Quart de Banda», amb motiu del 25è aniversari de la Banda de Terrassa",
+        "detalls": [
+          "Terrassa"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-18",
         "categoria": "Actes institucionals"
       },
       {
@@ -9963,6 +10142,23 @@
       },
       {
         "data": "2026-12-21",
+        "titol": "Ponència: Proposició de llei sobre la regulació i simplificació de la donació del cos a la ciència",
+        "detalls": [
+          "En acabar la sessió de la Comissió de Salut",
+          "Sessió constitutiva",
+          "Sala 1"
+        ],
+        "enllacos": [
+          {
+            "text": "Ordre del dia",
+            "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0142015001"
+          }
+        ],
+        "publicat": "2026-12-18",
+        "categoria": "Sessions dels òrgans"
+      },
+      {
+        "data": "2026-12-21",
         "hora": "12:00",
         "titol": "Grup de Treball en Equitat de Gènere, Antiracisme i No-discriminació (GEGAN)",
         "detalls": [
@@ -9997,14 +10193,47 @@
       },
       {
         "data": "2026-12-21",
+        "hora": "15:30",
+        "titol": "Ponència: Proposició de llei de modificació de la Llei 5/2008, del dret de les dones a erradicar la violència masclista",
+        "detalls": [
+          "Sessió ordinària",
+          "Sala 5"
+        ],
+        "enllacos": [
+          {
+            "text": "Ordre del dia",
+            "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0138515015"
+          }
+        ],
+        "publicat": "2026-12-18",
+        "categoria": "Sessions dels òrgans"
+      },
+      {
+        "data": "2026-12-21",
         "hora": "18:00",
         "titol": "Acte de lliurament del Premi Guillem Agulló 2026",
         "detalls": [
           "Auditori President Lluís Companys",
           "Emissió en directe"
         ],
-        "enllacos": [],
+        "enllacos": [
+          {
+            "text": "Programa de l'acte",
+            "url": "https://www.parlament.cat/document/agenda/458522013.pdf"
+          }
+        ],
         "publicat": "2026-12-16",
+        "categoria": "Actes institucionals"
+      },
+      {
+        "data": "2026-12-21",
+        "hora": "20:00",
+        "titol": "El president, Josep Rull, fa la cloenda de la gala del 12è Premi Ramon Barnils de Periodisme d'Investigació",
+        "detalls": [
+          "Barcelona"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-18",
         "categoria": "Actes institucionals"
       },
       {
@@ -10023,6 +10252,18 @@
           }
         ],
         "publicat": "2026-12-09",
+        "categoria": "Sessions dels òrgans"
+      },
+      {
+        "data": "2026-12-22",
+        "hora": "10:00",
+        "titol": "Mesa del Parlament",
+        "detalls": [
+          "Sessió ordinària",
+          "Sala de mesa"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-18",
         "categoria": "Sessions dels òrgans"
       },
       {
@@ -10077,6 +10318,24 @@
           }
         ],
         "publicat": "2026-12-14",
+        "categoria": "Sessions dels òrgans"
+      },
+      {
+        "data": "2026-12-23",
+        "hora": "10:00",
+        "titol": "Comissió de Territori i Habitatge",
+        "detalls": [
+          "Sessió ordinària",
+          "Sala de grups",
+          "Emissió en directe"
+        ],
+        "enllacos": [
+          {
+            "text": "Ordre del dia",
+            "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0131815044"
+          }
+        ],
+        "publicat": "2026-12-18",
         "categoria": "Sessions dels òrgans"
       },
       {

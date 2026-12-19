@@ -1,10 +1,244 @@
 {
   "font": "Parlament de Catalunya: sessions tingudes i acords del Ple",
   "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/index.html?p_legislatura=15&p_codi=46",
-  "data_consulta": "2026-12-18",
+  "data_consulta": "2026-12-19",
   "nota": "El Parlament no publica qui ha votat què ni l’assistència de cada persona diputada, i el recompte de vots només surt al Diari de Sessions, en PDF. Per això aquí hi ha el resultat de cada punt, però no els vots. `acord` és el text del Parlament; `resultat` només hi és quan l’acord diu que la iniciativa s’aprova, es convalida, es deroga o es rebutja (vegeu RESULTATS a src/activitat.ts). Quan el mateix acord de convalidació surt al punt del decret llei i al del projecte de llei que en neix, només compta al del decret llei. Les normes són les lleis i els decrets llei publicats al DOGC des de la sessió constitutiva de la legislatura.",
   "legislatura": 15,
   "sessions": [
+    {
+      "numero": 59,
+      "caracter": "específica",
+      "data": "2026-12-18",
+      "hora": "11:45",
+      "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=59",
+      "punts": [
+        {
+          "ordre": 1,
+          "titol": "Procediment per a designar un senador o senadora que ha de representar la Generalitat al Senat",
+          "expedient": "280-00005/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:280-00005/15",
+          "acord": "S'adopta la Resolució. CED",
+          "resultat": "aprovat"
+        },
+        {
+          "ordre": 2,
+          "titol": "Procediment per a designar un senador o senadora que ha de representar la Generalitat al Senat",
+          "expedient": "280-00006/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:280-00006/15",
+          "acord": "S'adopta la Resolució. CED",
+          "resultat": "aprovat"
+        }
+      ]
+    },
+    {
+      "numero": 58,
+      "caracter": "ordinària",
+      "data": "2026-12-18",
+      "hora": "09:00",
+      "url": "https://www.parlament.cat/web/activitat-parlamentaria/sessions-organs/sessions-tingudes/acords-sessions/index.html?p_legislatura=15&p_codi=46&p_sessio=58",
+      "punts": [
+        {
+          "ordre": 1,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre els darrers esdeveniments polítics",
+          "expedient": "317-00345/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00345/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 2,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre els darrers esdeveniments polítics",
+          "expedient": "317-00344/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00344/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 3,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre la situació política",
+          "expedient": "317-00343/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00343/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 4,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre la situació política",
+          "expedient": "317-00341/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00341/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 5,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre la situació política",
+          "expedient": "317-00340/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00340/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 6,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre la situació política",
+          "expedient": "317-00342/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00342/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 7,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre la situació política",
+          "expedient": "317-00338/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00338/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 8,
+          "titol": "Pregunta al president de la Generalitat a respondre oralment en el Ple sobre la situació política",
+          "expedient": "317-00339/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:317-00339/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 9,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre la prioritat en la promoció del comerç alimentari",
+          "expedient": "310-00558/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00558/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 10,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre la nova etapa del Carnet Jove",
+          "expedient": "310-00554/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00554/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 11,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre l'Observatori de la Salut Mental",
+          "expedient": "310-00555/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00555/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 12,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre el desplegament de la Llei de memòria democràtica",
+          "expedient": "310-00556/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00556/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 13,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre les polítiques mediambientals a Catalunya",
+          "expedient": "310-00567/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00567/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 14,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre els criteris per a atorgar la Medalla d'Or de la Generalitat a Isidre Fainé",
+          "expedient": "310-00557/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00557/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 15,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre la situació de la llengua catalana",
+          "expedient": "310-00564/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00564/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 16,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre les polítiques de seguretat",
+          "expedient": "310-00565/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00565/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 17,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre la gestió del Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
+          "expedient": "310-00566/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00566/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 18,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre l'impuls de les seleccions catalanes i la creació de l'oficina per a llur projecció",
+          "expedient": "310-00562/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00562/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 19,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre la previsió amb relació al nou hospital de Vilanova i la Geltrú",
+          "expedient": "310-00563/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00563/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 20,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre la planificació de les activitats escolars",
+          "expedient": "310-00560/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00560/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 21,
+          "titol": "Pregunta al Govern a respondre oralment en el Ple sobre el cost de la vida de les famílies a Catalunya",
+          "expedient": "310-00561/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:310-00561/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        },
+        {
+          "ordre": 22,
+          "titol": "Proposició de llei de modificació de la Llei 13/2026, de 3 d'agost, de modificació del Codi civil de Catalunya en matèria de suports a l'exercici de la capacitat jurídica de les persones, i de la Llei 21/2000 en matèria de formalització del document de voluntats anticipades",
+          "expedient": "202-00100/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00100/15",
+          "acord": "S'acorda la tramitació en lectura única davant el Ple.",
+          "resultat": null
+        },
+        {
+          "ordre": 23,
+          "titol": "Proposició de llei de modificació de la Llei 13/2026, de 3 d'agost, de modificació del Codi civil de Catalunya en matèria de suports a l'exercici de la capacitat jurídica de les persones, i de la Llei 21/2000 en matèria de formalització del document de voluntats anticipades",
+          "expedient": "202-00100/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:202-00100/15",
+          "acord": "S'acorda l'obertura del termini de presentació d'esmenes a la totalitat i articulat en lectura única.",
+          "resultat": null
+        },
+        {
+          "ordre": 24,
+          "titol": "Procediment per a elegir quatre membres de la Junta de Govern de l'Institut Català Internacional per la Pau",
+          "expedient": "284-00022/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:284-00022/15",
+          "acord": "S'adopta la Resolució.",
+          "resultat": "aprovat"
+        },
+        {
+          "ordre": 25,
+          "titol": "Declaració del Parlament de Catalunya de suport al sector pesquer",
+          "expedient": "401-00096/15",
+          "url_expedient": "https://www.parlament.cat/ext/f?p=siap-cerca:expedient:::::p15_num_expedient:401-00096/15",
+          "acord": "Se substancia.",
+          "resultat": null
+        }
+      ]
+    },
     {
       "numero": 57,
       "caracter": "ordinària",
@@ -20394,7 +20628,7 @@
   "normes": {
     "font": "Dades obertes de Catalunya: Normativa del DOGC i del Portal Jurídic de Catalunya (Entitat Autònoma del Diari Oficial i de Publicacions de la Generalitat de Catalunya (EADOP))",
     "url": "https://analisi.transparenciacatalunya.cat/d/n6hn-rmy7",
-    "data_dades": "2026-12-18",
+    "data_dades": "2026-12-19",
     "normes": [
       {
         "titol": "Decret llei 8/2026, d'1 de desembre, de mesures urgents d'aplicació en matèria d'autoritzacions per a l'exercici de l'activitat de lloguer de vehicles amb conductor",

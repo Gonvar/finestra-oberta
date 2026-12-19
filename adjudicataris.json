@@ -1,10 +1,10 @@
 {
   "font": "Dades obertes de Catalunya: Contractació pública a Catalunya: inscripcions al Registre públic de contractes (Departament d'Economia i Finances)",
   "url": "https://analisi.transparenciacatalunya.cat/d/hb6v-jcbf",
-  "data_dades": "2026-12-16",
+  "data_dades": "2026-12-18",
   "nota": "Les mateixes adjudicacions que contractes.json, comptades i sumades per àmbit, departament o ens i adjudicatari; les sumes les fa l’API de la font. L’adjudicatari és el nom tal com l’escriu la font, que no en publica el NIF: una mateixa empresa escrita de dues maneres surt en dues files, i dues amb el mateix nom surten en una. En els contractes menors hi pot haver persones físiques; el nom es publica com el publica la font, sense creuar-lo amb cap altra dada. Les inscripcions sense adjudicatari tenen adjudicatari a null i van al final del seu organisme. L’ordre és el de l’àmbit, el codi de l’organisme (com a text), el nom de l’organisme i l’adjudicatari. La resta de criteris (quines inscripcions es compten, imports i dates) són els de contractes.json.",
   "any": 2026,
-  "adjudicacions_posteriors": 1879,
+  "adjudicacions_posteriors": 1878,
   "adjudicacions_sense_data": 0,
   "files": [
     {
@@ -393150,6 +393150,14 @@
       "adjudicatari": "TALLERES PALAUTORDERA, SA",
       "inscripcions": 1,
       "import": 42910
+    },
+    {
+      "ambit": "Entitats de l'Administració Local",
+      "organisme_codi": "0812650006",
+      "organisme": "Ajuntament de Montgat",
+      "adjudicatari": "VIZOR PERLA, S.L.",
+      "inscripcions": 1,
+      "import": 78.7
     },
     {
       "ambit": "Entitats de l'Administració Local",

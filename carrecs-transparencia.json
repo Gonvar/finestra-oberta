@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Càrrecs i llocs inclosos en les obligacions de transparència (Direcció General de Serveis Digitals i Experiència Ciutadana)",
   "url": "https://analisi.transparenciacatalunya.cat/d/37y5-gzur",
-  "data_dades": "2026-12-18",
+  "data_dades": "2026-12-19",
   "nota": "Els càrrecs i llocs de la Generalitat que han de publicar l’agenda, els obsequis i els viatges, amb qui els ocupa, sense retribució. tipologia és la de la font: «ALT CARREC» o «SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA». Quan la font escriu el text «null», aquí és null.",
   "carrecs": [
     {
@@ -74,15 +74,6 @@
       "responsable": "Josep M. Sánchez Pascual",
       "tractament": "Sr.",
       "carrec": "Director general de Política Financera, Assegurances i Tresor",
-      "tipologia": "ALT CARREC"
-    },
-    {
-      "codi": "1293",
-      "departament": "Institut Català de Finances (ICF)",
-      "unitat": "Institut Català de Finances (ICF)",
-      "responsable": "Vanessa Servera i Planas",
-      "tractament": "Sra.",
-      "carrec": "Consellera delegada de l'Institut Català de Finances (ICF)",
       "tipologia": "ALT CARREC"
     },
     {
@@ -7797,6 +7788,15 @@
       "tractament": "Sr.",
       "carrec": "responsable de Planificació i Infraestructures",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "1293",
+      "departament": "Departament d'Economia i Finances",
+      "unitat": "Institut Català de Finances (ICF)",
+      "responsable": "Vanessa Servera i Planas",
+      "tractament": "Sra.",
+      "carrec": "Consellera delegada de l'Institut Català de Finances (ICF)",
+      "tipologia": "ALT CARREC"
     },
     {
       "codi": "1309",
