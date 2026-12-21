@@ -2,7 +2,7 @@
   "govern": {
     "font": "Dades obertes de Catalunya: Actes del Govern (Direcció General de Comunicació)",
     "url": "https://analisi.transparenciacatalunya.cat/d/wf87-e34n",
-    "data_dades": "2026-12-20",
+    "data_dades": "2026-12-21",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "autoritats": [
@@ -6997,13 +6997,35 @@
         "municipi": "Barcelona",
         "autoritat": "Consellers",
         "departament": "Esports"
+      },
+      {
+        "id": "1036896",
+        "data": "2026-12-20",
+        "hora": "12:45",
+        "titol": "La consellera Menor assisteix a la Missa en honor de Maria Santíssima de l'Esperança Macarena de Barcelona",
+        "descripcio": "La consellera d'Igualtat i Feminisme, Eva Menor Cantador, assistirà a la Missa i el besamans en honor de Maria Santíssima de l'Esperança Macarena de Barcelona.",
+        "adreca": "Parròquia de Sant Agustí de Barcelona (pl. de Sant Agustí, 2)",
+        "municipi": "Barcelona",
+        "autoritat": "Consellers",
+        "departament": "Igualtat i Feminisme"
+      },
+      {
+        "id": "1035784",
+        "data": "2026-12-20",
+        "hora": "18:30",
+        "titol": "La consellera Hernández assisteix al pessebre vivent de Sant Fost de Campsentelles",
+        "descripcio": "La consellera de Cultura, Sònia Hernández Almodóvar, assistirà al pessebre vivent de Sant Fost de Campsentelles. Abans, farà una visita institucional a l'Ajuntament del municipi.",
+        "adreca": "Pessebre Vivent de Sant Fost (c. Sant Jaume)",
+        "municipi": "Sant Fost de Campsentelles",
+        "autoritat": "Consellers",
+        "departament": "Cultura"
       }
     ]
   },
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-20",
+    "data_consulta": "2026-12-21",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [
