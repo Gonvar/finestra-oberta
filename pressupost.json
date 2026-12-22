@@ -1,14 +1,14 @@
 {
   "font_despeses": "Dades obertes de Catalunya: Execució mensual del pressupost de la Generalitat de Catalunya. Despeses (Departament d'Economia i Finances)",
   "url_despeses": "https://analisi.transparenciacatalunya.cat/d/ajns-4mi7",
-  "data_despeses": "2026-11-18",
+  "data_despeses": "2026-12-21",
   "font_ingressos": "Dades obertes de Catalunya: Execució mensual del pressupost de la Generalitat de Catalunya. Ingressos (Departament d'Economia i Finances)",
   "url_ingressos": "https://analisi.transparenciacatalunya.cat/d/42am-vra2",
-  "data_ingressos": "2026-11-18",
+  "data_ingressos": "2026-12-21",
   "nota": "L’execució del pressupost de la Generalitat i del seu sector públic a l’últim mes publicat. Segons la font, els imports són els acumulats des de l’1 de gener fins a l’últim dia del mes. Les despeses se sumen per entitat i secció, i els ingressos per entitat i capítol; les sumes les fa l’API de la font. No hi ha cap total de totes les entitats, perquè les transferències d’una entitat a una altra hi serien dues vegades. Els noms són tal com els escriu la font. L’ordre és el dels seus codis: el de l’entitat i, després, l’ordre de protocol de la secció o el número del capítol. Quan la font no dona l’ordre de protocol o el nom del capítol, són null, i les seccions sense ordre van al final de la seva entitat. Només hi surten les entitats que tenen files en aquell mes: a l’octubre del 2026 n’eren 82, i d’un mes a l’altre en varien una o dues. Els imports són en euros.",
   "despeses": {
     "exercici": 2026,
-    "mes": "10 Octubre",
+    "mes": "11 Novembre",
     "seccions": [
       {
         "entitat_codi": "1000",
@@ -18,8 +18,8 @@
         "ordre_protocol": "1",
         "credit_inicial": 73085283.93,
         "pressupost_definitiu": 73085283.93,
-        "obligacions_reconegudes": 49058964.93,
-        "obligacions_pagades": 37769053.27
+        "obligacions_reconegudes": 48326537.08,
+        "obligacions_pagades": 43528183.51
       },
       {
         "entitat_codi": "1000",
@@ -29,8 +29,8 @@
         "ordre_protocol": "2",
         "credit_inicial": 3646330.63,
         "pressupost_definitiu": 3646330.63,
-        "obligacions_reconegudes": 2594541.81,
-        "obligacions_pagades": 1329988.21
+        "obligacions_reconegudes": 2520055.81,
+        "obligacions_pagades": 1613740.39
       },
       {
         "entitat_codi": "1000",
@@ -40,7 +40,7 @@
         "ordre_protocol": "3",
         "credit_inicial": 16212197.62,
         "pressupost_definitiu": 16212197.62,
-        "obligacions_reconegudes": 10262365.89,
+        "obligacions_reconegudes": 10109240.89,
         "obligacions_pagades": 0
       },
       {
@@ -51,8 +51,8 @@
         "ordre_protocol": "4",
         "credit_inicial": 10718431.04,
         "pressupost_definitiu": 10718431.04,
-        "obligacions_reconegudes": 5217912.45,
-        "obligacions_pagades": 3639393.9
+        "obligacions_reconegudes": 5127362.45,
+        "obligacions_pagades": 4170245.13
       },
       {
         "entitat_codi": "1000",
@@ -62,8 +62,8 @@
         "ordre_protocol": "5",
         "credit_inicial": 4249131.86,
         "pressupost_definitiu": 4170228.61,
-        "obligacions_reconegudes": 2793082.02,
-        "obligacions_pagades": 2749544.79
+        "obligacions_reconegudes": 3082910.2,
+        "obligacions_pagades": 2996367.27
       },
       {
         "entitat_codi": "1000",
@@ -72,9 +72,9 @@
         "seccio": "Presidència",
         "ordre_protocol": "6",
         "credit_inicial": 1012823787.5,
-        "pressupost_definitiu": 1049260876.7,
-        "obligacions_reconegudes": 835645252.39,
-        "obligacions_pagades": 784124259.03
+        "pressupost_definitiu": 1049955833.28,
+        "obligacions_reconegudes": 914144758.29,
+        "obligacions_pagades": 880871378.17
       },
       {
         "entitat_codi": "1000",
@@ -83,9 +83,9 @@
         "seccio": "Economia i Finances",
         "ordre_protocol": "7",
         "credit_inicial": 239598294.66,
-        "pressupost_definitiu": 274605857.15,
-        "obligacions_reconegudes": 207453498.08,
-        "obligacions_pagades": 201629959.31
+        "pressupost_definitiu": 270198983.35,
+        "obligacions_reconegudes": 215084065.69,
+        "obligacions_pagades": 214460874.03
       },
       {
         "entitat_codi": "1000",
@@ -94,9 +94,9 @@
         "seccio": "Interior i Seguretat Pública",
         "ordre_protocol": "8",
         "credit_inicial": 2276066619.77,
-        "pressupost_definitiu": 2438772704.32,
-        "obligacions_reconegudes": 1792764506.7,
-        "obligacions_pagades": 1775945262.46
+        "pressupost_definitiu": 2435371430.72,
+        "obligacions_reconegudes": 1992703267.76,
+        "obligacions_pagades": 1961023558.94
       },
       {
         "entitat_codi": "1000",
@@ -105,9 +105,9 @@
         "seccio": "Justícia i Qualitat Democràtica",
         "ordre_protocol": "9",
         "credit_inicial": 1348373187.47,
-        "pressupost_definitiu": 1383046970.02,
-        "obligacions_reconegudes": 1039303798.25,
-        "obligacions_pagades": 1024440340.73
+        "pressupost_definitiu": 1383047465.28,
+        "obligacions_reconegudes": 1140772843.61,
+        "obligacions_pagades": 1118687286.42
       },
       {
         "entitat_codi": "1000",
@@ -116,9 +116,9 @@
         "seccio": "Territori, Habitatge i Transició Ecol.",
         "ordre_protocol": "10",
         "credit_inicial": 3398059455.19,
-        "pressupost_definitiu": 4169486891.34,
-        "obligacions_reconegudes": 2465549002.72,
-        "obligacions_pagades": 1904268221.71
+        "pressupost_definitiu": 4230712850.12,
+        "obligacions_reconegudes": 2740707359.52,
+        "obligacions_pagades": 2221204138.08
       },
       {
         "entitat_codi": "1000",
@@ -127,9 +127,9 @@
         "seccio": "Salut",
         "ordre_protocol": "11",
         "credit_inicial": 13383620376.03,
-        "pressupost_definitiu": 16916344677.4,
-        "obligacions_reconegudes": 13683272847.98,
-        "obligacions_pagades": 13662082177.82
+        "pressupost_definitiu": 16983547124.21,
+        "obligacions_reconegudes": 15587846186.25,
+        "obligacions_pagades": 14879502202.45
       },
       {
         "entitat_codi": "1000",
@@ -138,9 +138,9 @@
         "seccio": "Educació i Formació Professional",
         "ordre_protocol": "12",
         "credit_inicial": 7954837242.66,
-        "pressupost_definitiu": 8927982976.39,
-        "obligacions_reconegudes": 6948914706.35,
-        "obligacions_pagades": 6897397179.52
+        "pressupost_definitiu": 8922340456.11,
+        "obligacions_reconegudes": 7594673989.52,
+        "obligacions_pagades": 7530829803.55
       },
       {
         "entitat_codi": "1000",
@@ -149,9 +149,9 @@
         "seccio": "Drets Socials i Inclusió",
         "ordre_protocol": "13",
         "credit_inicial": 4044082982.4,
-        "pressupost_definitiu": 4536359789.08,
-        "obligacions_reconegudes": 3098605687.37,
-        "obligacions_pagades": 2986981552.21
+        "pressupost_definitiu": 4535897734.87,
+        "obligacions_reconegudes": 3402571826.12,
+        "obligacions_pagades": 3309018980.21
       },
       {
         "entitat_codi": "1000",
@@ -160,9 +160,9 @@
         "seccio": "Empresa i Treball",
         "ordre_protocol": "14",
         "credit_inicial": 1498143366.32,
-        "pressupost_definitiu": 1728141219.48,
-        "obligacions_reconegudes": 1002195672.41,
-        "obligacions_pagades": 441588863.75
+        "pressupost_definitiu": 1510750303.32,
+        "obligacions_reconegudes": 1036185891.7,
+        "obligacions_pagades": 573027962.03
       },
       {
         "entitat_codi": "1000",
@@ -171,9 +171,9 @@
         "seccio": "Igualtat i Feminisme",
         "ordre_protocol": "15",
         "credit_inicial": 112231733.65,
-        "pressupost_definitiu": 129565626.2,
-        "obligacions_reconegudes": 46019410.68,
-        "obligacions_pagades": 42864268.08
+        "pressupost_definitiu": 128256410.57,
+        "obligacions_reconegudes": 97005537.21,
+        "obligacions_pagades": 70774841.26
       },
       {
         "entitat_codi": "1000",
@@ -183,8 +183,8 @@
         "ordre_protocol": "16",
         "credit_inicial": 142766711.75,
         "pressupost_definitiu": 143215218.46,
-        "obligacions_reconegudes": 85462452.05,
-        "obligacions_pagades": 82329661.33
+        "obligacions_reconegudes": 97946231.02,
+        "obligacions_pagades": 96847005.76
       },
       {
         "entitat_codi": "1000",
@@ -193,9 +193,9 @@
         "seccio": "Recerca i Universitats",
         "ordre_protocol": "17",
         "credit_inicial": 1873126455.79,
-        "pressupost_definitiu": 2206096000.4,
-        "obligacions_reconegudes": 1459134477.93,
-        "obligacions_pagades": 1209247169.49
+        "pressupost_definitiu": 2231634764.9,
+        "obligacions_reconegudes": 1817726132.81,
+        "obligacions_pagades": 1332230931.44
       },
       {
         "entitat_codi": "1000",
@@ -204,9 +204,9 @@
         "seccio": "Agricultura, Ramad., Pesca i Alim.",
         "ordre_protocol": "18",
         "credit_inicial": 994355189.02,
-        "pressupost_definitiu": 1274669150.2,
-        "obligacions_reconegudes": 481707862.47,
-        "obligacions_pagades": 451482399.92
+        "pressupost_definitiu": 1274696694.14,
+        "obligacions_reconegudes": 732907954.72,
+        "obligacions_pagades": 513623599.82
       },
       {
         "entitat_codi": "1000",
@@ -215,9 +215,9 @@
         "seccio": "Esports",
         "ordre_protocol": "19",
         "credit_inicial": 127740513.06,
-        "pressupost_definitiu": 133823465.25,
-        "obligacions_reconegudes": 120381474.08,
-        "obligacions_pagades": 120374365.97
+        "pressupost_definitiu": 134812742.58,
+        "obligacions_reconegudes": 128727675.15,
+        "obligacions_pagades": 128594734.34
       },
       {
         "entitat_codi": "1000",
@@ -226,9 +226,9 @@
         "seccio": "Cultura",
         "ordre_protocol": "20",
         "credit_inicial": 521695956.15,
-        "pressupost_definitiu": 565267226.65,
-        "obligacions_reconegudes": 394493619.31,
-        "obligacions_pagades": 352170762.98
+        "pressupost_definitiu": 562824225.9,
+        "obligacions_reconegudes": 437630972.97,
+        "obligacions_pagades": 401122653.26
       },
       {
         "entitat_codi": "1000",
@@ -237,9 +237,9 @@
         "seccio": "Política Lingüística",
         "ordre_protocol": "21",
         "credit_inicial": 84568192.61,
-        "pressupost_definitiu": 98115138.09,
-        "obligacions_reconegudes": 74926716.39,
-        "obligacions_pagades": 64664699.44
+        "pressupost_definitiu": 97295573.55,
+        "obligacions_reconegudes": 85318058.99,
+        "obligacions_pagades": 73407810.24
       },
       {
         "entitat_codi": "1000",
@@ -248,9 +248,9 @@
         "seccio": "Despeses Diversos Departaments",
         "ordre_protocol": "22",
         "credit_inicial": 3129045082.29,
-        "pressupost_definitiu": 2022208801.87,
-        "obligacions_reconegudes": 835088543.66,
-        "obligacions_pagades": 822588474.33
+        "pressupost_definitiu": 1977385878.1,
+        "obligacions_reconegudes": 935909402.05,
+        "obligacions_pagades": 932405895.54
       },
       {
         "entitat_codi": "1000",
@@ -259,9 +259,9 @@
         "seccio": "Deute",
         "ordre_protocol": "23",
         "credit_inicial": 9395107299.5,
-        "pressupost_definitiu": 11375107299.51,
-        "obligacions_reconegudes": 10506973834.18,
-        "obligacions_pagades": 10506722072.62
+        "pressupost_definitiu": 11390107299.51,
+        "obligacions_reconegudes": 11254589251.34,
+        "obligacions_pagades": 11254406708.84
       },
       {
         "entitat_codi": "1000",
@@ -282,8 +282,8 @@
         "ordre_protocol": "25",
         "credit_inicial": 400000,
         "pressupost_definitiu": 400000,
-        "obligacions_reconegudes": 220324.65,
-        "obligacions_pagades": 220324.65
+        "obligacions_reconegudes": 239254.98,
+        "obligacions_pagades": 239254.98
       },
       {
         "entitat_codi": "1000",
@@ -293,8 +293,8 @@
         "ordre_protocol": "26",
         "credit_inicial": 4992457588,
         "pressupost_definitiu": 4996295201.13,
-        "obligacions_reconegudes": 4554955341.35,
-        "obligacions_pagades": 4554955341.35
+        "obligacions_reconegudes": 4934959761.7,
+        "obligacions_pagades": 4934959761.7
       },
       {
         "entitat_codi": "5100",
@@ -303,9 +303,9 @@
         "seccio": "Servei Català de la Salut",
         "ordre_protocol": "0",
         "credit_inicial": 12977257318.56,
-        "pressupost_definitiu": 16550638626.38,
-        "obligacions_reconegudes": 14439512064.78,
-        "obligacions_pagades": 13626137373.15
+        "pressupost_definitiu": 16616670026.03,
+        "obligacions_reconegudes": 15904707798.82,
+        "obligacions_pagades": 15022708504.55
       },
       {
         "entitat_codi": "5200",
@@ -314,9 +314,9 @@
         "seccio": "Institut Català de la Salut",
         "ordre_protocol": "0",
         "credit_inicial": 4227891321.91,
-        "pressupost_definitiu": 5233391351.23,
-        "obligacions_reconegudes": 4458491688.57,
-        "obligacions_pagades": 4286145953.81
+        "pressupost_definitiu": 5411951616.57,
+        "obligacions_reconegudes": 4890969037.39,
+        "obligacions_pagades": 4838235613.99
       },
       {
         "entitat_codi": "6000",
@@ -326,8 +326,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 5235000,
         "pressupost_definitiu": 5700785.23,
-        "obligacions_reconegudes": 2715177.2,
-        "obligacions_pagades": 2706819.9
+        "obligacions_reconegudes": 4260125.99,
+        "obligacions_pagades": 3199858.98
       },
       {
         "entitat_codi": "6010",
@@ -337,8 +337,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 5392525.79,
         "pressupost_definitiu": 5450398.39,
-        "obligacions_reconegudes": 2136994.52,
-        "obligacions_pagades": 2091310.62
+        "obligacions_reconegudes": 2355438.9,
+        "obligacions_pagades": 2307806.87
       },
       {
         "entitat_codi": "6030",
@@ -348,8 +348,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 16379139.35,
         "pressupost_definitiu": 22852783.33,
-        "obligacions_reconegudes": 14181044.77,
-        "obligacions_pagades": 14166428.61
+        "obligacions_reconegudes": 16039072.93,
+        "obligacions_pagades": 15257202.14
       },
       {
         "entitat_codi": "6040",
@@ -359,8 +359,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 10781890.75,
         "pressupost_definitiu": 10904846.39,
-        "obligacions_reconegudes": 7336972.66,
-        "obligacions_pagades": 7311112.95
+        "obligacions_reconegudes": 7966177.63,
+        "obligacions_pagades": 7957645.38
       },
       {
         "entitat_codi": "6050",
@@ -370,8 +370,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 5554840.3,
         "pressupost_definitiu": 5182509.56,
-        "obligacions_reconegudes": 3806757.55,
-        "obligacions_pagades": 3792371.06
+        "obligacions_reconegudes": 4285851.14,
+        "obligacions_pagades": 4280968.76
       },
       {
         "entitat_codi": "6080",
@@ -381,8 +381,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 13817653.43,
         "pressupost_definitiu": 12765511.22,
-        "obligacions_reconegudes": 7959264.42,
-        "obligacions_pagades": 7902325.51
+        "obligacions_reconegudes": 9535355.42,
+        "obligacions_pagades": 8707948.03
       },
       {
         "entitat_codi": "6090",
@@ -392,8 +392,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 19766818.57,
         "pressupost_definitiu": 20693004.32,
-        "obligacions_reconegudes": 14893532.82,
-        "obligacions_pagades": 14539273.33
+        "obligacions_reconegudes": 16426492.9,
+        "obligacions_pagades": 16222152.41
       },
       {
         "entitat_codi": "6100",
@@ -403,8 +403,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 95091080.49,
         "pressupost_definitiu": 118714712.71,
-        "obligacions_reconegudes": 40644931.57,
-        "obligacions_pagades": 35766016.21
+        "obligacions_reconegudes": 46542411.58,
+        "obligacions_pagades": 43917113.68
       },
       {
         "entitat_codi": "6120",
@@ -414,8 +414,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 2372212.78,
         "pressupost_definitiu": 2376972.87,
-        "obligacions_reconegudes": 1058807.9,
-        "obligacions_pagades": 1058450.41
+        "obligacions_reconegudes": 1186670.57,
+        "obligacions_pagades": 1186651.54
       },
       {
         "entitat_codi": "6130",
@@ -425,8 +425,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 4188460.68,
         "pressupost_definitiu": 4648748.36,
-        "obligacions_reconegudes": 2626000.47,
-        "obligacions_pagades": 2601043.86
+        "obligacions_reconegudes": 2897838.03,
+        "obligacions_pagades": 2834996.13
       },
       {
         "entitat_codi": "6150",
@@ -436,8 +436,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 7347345.94,
         "pressupost_definitiu": 7941772.28,
-        "obligacions_reconegudes": 5142048.01,
-        "obligacions_pagades": 5046414.02
+        "obligacions_reconegudes": 5886568.91,
+        "obligacions_pagades": 5721930.77
       },
       {
         "entitat_codi": "6160",
@@ -447,8 +447,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 21671379.44,
         "pressupost_definitiu": 21753409.16,
-        "obligacions_reconegudes": 16540933.42,
-        "obligacions_pagades": 16540043.42
+        "obligacions_reconegudes": 18298474.06,
+        "obligacions_pagades": 18269610.48
       },
       {
         "entitat_codi": "6170",
@@ -458,8 +458,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 12361013.24,
         "pressupost_definitiu": 14098241.17,
-        "obligacions_reconegudes": 10271792.9,
-        "obligacions_pagades": 9610922.94
+        "obligacions_reconegudes": 11337379.63,
+        "obligacions_pagades": 11312629.82
       },
       {
         "entitat_codi": "6175",
@@ -469,8 +469,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 2696286.08,
         "pressupost_definitiu": 16492659.04,
-        "obligacions_reconegudes": 4671710.9,
-        "obligacions_pagades": 4664103.92
+        "obligacions_reconegudes": 7586480.49,
+        "obligacions_pagades": 5689420.49
       },
       {
         "entitat_codi": "6200",
@@ -480,8 +480,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 183185813.81,
         "pressupost_definitiu": 201132277.76,
-        "obligacions_reconegudes": 128067855.32,
-        "obligacions_pagades": 107950092.59
+        "obligacions_reconegudes": 132663051.57,
+        "obligacions_pagades": 122570950.59
       },
       {
         "entitat_codi": "6201",
@@ -491,8 +491,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 1370441.45,
         "pressupost_definitiu": 1373239.73,
-        "obligacions_reconegudes": 419120.16,
-        "obligacions_pagades": 410045.16
+        "obligacions_reconegudes": 509227.15,
+        "obligacions_pagades": 489059.94
       },
       {
         "entitat_codi": "6204",
@@ -501,9 +501,9 @@
         "seccio": "Servei Públic d'Ocupació de Catalunya",
         "ordre_protocol": "0",
         "credit_inicial": 569915494.19,
-        "pressupost_definitiu": 845266719.66,
-        "obligacions_reconegudes": 241484991.54,
-        "obligacions_pagades": 234972675.56
+        "pressupost_definitiu": 955041856.57,
+        "obligacions_reconegudes": 413844121.35,
+        "obligacions_pagades": 305834057.16
       },
       {
         "entitat_codi": "6207",
@@ -513,8 +513,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 2198000,
         "pressupost_definitiu": 2221948.78,
-        "obligacions_reconegudes": 1145073.97,
-        "obligacions_pagades": 1145073.97
+        "obligacions_reconegudes": 1231090.1,
+        "obligacions_pagades": 1231090.1
       },
       {
         "entitat_codi": "6208",
@@ -524,8 +524,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 44590545.42,
         "pressupost_definitiu": 45624095.2,
-        "obligacions_reconegudes": 22757434.7,
-        "obligacions_pagades": 22505941.22
+        "obligacions_reconegudes": 24800235.45,
+        "obligacions_pagades": 24216613.29
       },
       {
         "entitat_codi": "6209",
@@ -535,8 +535,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 2728186.64,
         "pressupost_definitiu": 2756335.16,
-        "obligacions_reconegudes": 1506277.13,
-        "obligacions_pagades": 1506277.13
+        "obligacions_reconegudes": 1695305.14,
+        "obligacions_pagades": 1682163.15
       },
       {
         "entitat_codi": "6210",
@@ -546,8 +546,8 @@
         "ordre_protocol": null,
         "credit_inicial": 7450192.3,
         "pressupost_definitiu": 7450192.3,
-        "obligacions_reconegudes": 6062614.87,
-        "obligacions_pagades": 5937885.43
+        "obligacions_reconegudes": 6455749.45,
+        "obligacions_pagades": 6455749.45
       },
       {
         "entitat_codi": "6500",
@@ -556,9 +556,9 @@
         "seccio": "Institut Català d'Energia",
         "ordre_protocol": null,
         "credit_inicial": 12106637.26,
-        "pressupost_definitiu": 660339746.25,
-        "obligacions_reconegudes": 269884751,
-        "obligacions_pagades": 269876104.95
+        "pressupost_definitiu": 771784128.14,
+        "obligacions_reconegudes": 284866304.31,
+        "obligacions_pagades": 284846871.76
       },
       {
         "entitat_codi": "6550",
@@ -568,8 +568,8 @@
         "ordre_protocol": null,
         "credit_inicial": 240688026.03,
         "pressupost_definitiu": 741874249.55,
-        "obligacions_reconegudes": 151627068.9,
-        "obligacions_pagades": 149847794.48
+        "obligacions_reconegudes": 157660791.37,
+        "obligacions_pagades": 155404734.45
       },
       {
         "entitat_codi": "6570",
@@ -579,8 +579,8 @@
         "ordre_protocol": null,
         "credit_inicial": 13436056.94,
         "pressupost_definitiu": 13436056.94,
-        "obligacions_reconegudes": 9862060.59,
-        "obligacions_pagades": 7940232.72
+        "obligacions_reconegudes": 9958043.7,
+        "obligacions_pagades": 8013214.94
       },
       {
         "entitat_codi": "6720",
@@ -590,8 +590,8 @@
         "ordre_protocol": null,
         "credit_inicial": 20126000,
         "pressupost_definitiu": 28344712.23,
-        "obligacions_reconegudes": 13955899.29,
-        "obligacions_pagades": 13809309.87
+        "obligacions_reconegudes": 15370955.32,
+        "obligacions_pagades": 15189340.76
       },
       {
         "entitat_codi": "6800",
@@ -600,9 +600,9 @@
         "seccio": "Agència de Gestió d'Ajuts Universitaris i de Recerca",
         "ordre_protocol": null,
         "credit_inicial": 247630849.3,
-        "pressupost_definitiu": 423235996.71,
-        "obligacions_reconegudes": 135236450.29,
-        "obligacions_pagades": 135037270.99
+        "pressupost_definitiu": 444574970.4,
+        "obligacions_reconegudes": 144139449.73,
+        "obligacions_pagades": 143253761.1
       },
       {
         "entitat_codi": "6810",
@@ -611,9 +611,9 @@
         "seccio": "Servei Meteorològic de Catalunya",
         "ordre_protocol": null,
         "credit_inicial": 11519500.69,
-        "pressupost_definitiu": 16146524.77,
-        "obligacions_reconegudes": 7550574.04,
-        "obligacions_pagades": 7451325.38
+        "pressupost_definitiu": 16147091.81,
+        "obligacions_reconegudes": 10528508.44,
+        "obligacions_pagades": 10427834.18
       },
       {
         "entitat_codi": "6830",
@@ -622,9 +622,9 @@
         "seccio": "Infraestructures Ferroviàries de Catalunya (IFERCAT)",
         "ordre_protocol": null,
         "credit_inicial": 561883851.02,
-        "pressupost_definitiu": 646412029.51,
-        "obligacions_reconegudes": 569692374.25,
-        "obligacions_pagades": 510612795.66
+        "pressupost_definitiu": 662412029.51,
+        "obligacions_reconegudes": 627387838.35,
+        "obligacions_pagades": 572253837.41
       },
       {
         "entitat_codi": "6880",
@@ -633,9 +633,9 @@
         "seccio": "Agència Catalana de Cooperació al Desenvolupament",
         "ordre_protocol": null,
         "credit_inicial": 85993513.1,
-        "pressupost_definitiu": 87322348.83,
-        "obligacions_reconegudes": 18210972.09,
-        "obligacions_pagades": 15546985.91
+        "pressupost_definitiu": 92322348.83,
+        "obligacions_reconegudes": 19733572.6,
+        "obligacions_pagades": 18617210.1
       },
       {
         "entitat_codi": "6890",
@@ -645,8 +645,8 @@
         "ordre_protocol": null,
         "credit_inicial": 5857273.71,
         "pressupost_definitiu": 6234042.42,
-        "obligacions_reconegudes": 4476304.24,
-        "obligacions_pagades": 4398765.06
+        "obligacions_reconegudes": 4907408.33,
+        "obligacions_pagades": 4842071.33
       },
       {
         "entitat_codi": "6930",
@@ -655,9 +655,9 @@
         "seccio": "Autoritat del Transport Metropolità (ATM)",
         "ordre_protocol": null,
         "credit_inicial": 1960457442.25,
-        "pressupost_definitiu": 2317024673.33,
-        "obligacions_reconegudes": 1533776777.26,
-        "obligacions_pagades": 1409898052.48
+        "pressupost_definitiu": 2336141141.67,
+        "obligacions_reconegudes": 1659916675.9,
+        "obligacions_pagades": 1539360837.45
       },
       {
         "entitat_codi": "6970",
@@ -666,9 +666,9 @@
         "seccio": "Consorci Sanitari de Barcelona",
         "ordre_protocol": null,
         "credit_inicial": 5042483.35,
-        "pressupost_definitiu": 5270524.48,
-        "obligacions_reconegudes": 3694259.58,
-        "obligacions_pagades": 3421679.36
+        "pressupost_definitiu": 5275524.48,
+        "obligacions_reconegudes": 4039666.34,
+        "obligacions_pagades": 3825844.98
       },
       {
         "entitat_codi": "7055",
@@ -678,8 +678,8 @@
         "ordre_protocol": null,
         "credit_inicial": 3521958.31,
         "pressupost_definitiu": 3521958.31,
-        "obligacions_reconegudes": 1372068.12,
-        "obligacions_pagades": 1348538.46
+        "obligacions_reconegudes": 1542077.05,
+        "obligacions_pagades": 1518213.57
       },
       {
         "entitat_codi": "7095",
@@ -689,8 +689,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 4139158.48,
         "pressupost_definitiu": 4379381.28,
-        "obligacions_reconegudes": 3333818.57,
-        "obligacions_pagades": 3204993.32
+        "obligacions_reconegudes": 3629017.84,
+        "obligacions_pagades": 3559728.86
       },
       {
         "entitat_codi": "7150",
@@ -699,9 +699,9 @@
         "seccio": "Consorci Sant Gregori de Girona",
         "ordre_protocol": null,
         "credit_inicial": 11161661.19,
-        "pressupost_definitiu": 12218627.27,
-        "obligacions_reconegudes": 8587244.45,
-        "obligacions_pagades": 8300618.33
+        "pressupost_definitiu": 12590704.61,
+        "obligacions_reconegudes": 9875495.9,
+        "obligacions_pagades": 9415006.59
       },
       {
         "entitat_codi": "7180",
@@ -722,8 +722,8 @@
         "ordre_protocol": null,
         "credit_inicial": 2119000,
         "pressupost_definitiu": 2252928.27,
-        "obligacions_reconegudes": 1676755.86,
-        "obligacions_pagades": 1643820.39
+        "obligacions_reconegudes": 1810927.68,
+        "obligacions_pagades": 1779665.25
       },
       {
         "entitat_codi": "7430",
@@ -732,9 +732,9 @@
         "seccio": "Consorci per a la reforma de la Granvia i del Samontà a l'Hospitalet de Llobregat",
         "ordre_protocol": null,
         "credit_inicial": 5425956.91,
-        "pressupost_definitiu": 5425956.91,
-        "obligacions_reconegudes": 918354.38,
-        "obligacions_pagades": 899703.8
+        "pressupost_definitiu": 19475798.94,
+        "obligacions_reconegudes": 964305.69,
+        "obligacions_pagades": 925125.78
       },
       {
         "entitat_codi": "7435",
@@ -744,8 +744,8 @@
         "ordre_protocol": null,
         "credit_inicial": 18467336.67,
         "pressupost_definitiu": 18917336.67,
-        "obligacions_reconegudes": 11148644.95,
-        "obligacions_pagades": 9466430.78
+        "obligacions_reconegudes": 12800825.96,
+        "obligacions_pagades": 10529179.97
       },
       {
         "entitat_codi": "7490",
@@ -754,9 +754,9 @@
         "seccio": "Museu Nacional d'Art de Catalunya",
         "ordre_protocol": null,
         "credit_inicial": 26703166.96,
-        "pressupost_definitiu": 29418166.96,
-        "obligacions_reconegudes": 17252320.56,
-        "obligacions_pagades": 16981758.38
+        "pressupost_definitiu": 28918166.96,
+        "obligacions_reconegudes": 19662864.15,
+        "obligacions_pagades": 19120779.97
       },
       {
         "entitat_codi": "7495",
@@ -765,9 +765,9 @@
         "seccio": "Oficina de Suport a la Iniciativa Cultur",
         "ordre_protocol": "0",
         "credit_inicial": 142192958.56,
-        "pressupost_definitiu": 164629628.42,
-        "obligacions_reconegudes": 86227397.01,
-        "obligacions_pagades": 79591929.31
+        "pressupost_definitiu": 167493369.27,
+        "obligacions_reconegudes": 108433207.08,
+        "obligacions_pagades": 100843396.28
       },
       {
         "entitat_codi": "7520",
@@ -776,9 +776,9 @@
         "seccio": "Consorci per a la Normalització Lingüística",
         "ordre_protocol": null,
         "credit_inicial": 54233454.11,
-        "pressupost_definitiu": 54640380.59,
-        "obligacions_reconegudes": 47386548.36,
-        "obligacions_pagades": 46326475.81
+        "pressupost_definitiu": 59706020.84,
+        "obligacions_reconegudes": 51880065.28,
+        "obligacions_pagades": 50861289.59
       },
       {
         "entitat_codi": "7530",
@@ -788,8 +788,8 @@
         "ordre_protocol": null,
         "credit_inicial": 14908960.2,
         "pressupost_definitiu": 54324619.41,
-        "obligacions_reconegudes": 14044232.87,
-        "obligacions_pagades": 14123016.67
+        "obligacions_reconegudes": 17294439.42,
+        "obligacions_pagades": 15498278.36
       },
       {
         "entitat_codi": "7540",
@@ -799,8 +799,8 @@
         "ordre_protocol": null,
         "credit_inicial": 9526158.58,
         "pressupost_definitiu": 9526158.58,
-        "obligacions_reconegudes": 7006892.82,
-        "obligacions_pagades": 6807517.27
+        "obligacions_reconegudes": 7766598.77,
+        "obligacions_pagades": 7726760.08
       },
       {
         "entitat_codi": "7545",
@@ -810,8 +810,8 @@
         "ordre_protocol": null,
         "credit_inicial": 6586268.02,
         "pressupost_definitiu": 14334786,
-        "obligacions_reconegudes": 9364427.34,
-        "obligacions_pagades": 8999401.65
+        "obligacions_reconegudes": 9998055.97,
+        "obligacions_pagades": 9870311.82
       },
       {
         "entitat_codi": "7550",
@@ -821,8 +821,8 @@
         "ordre_protocol": null,
         "credit_inicial": 446800,
         "pressupost_definitiu": 446800,
-        "obligacions_reconegudes": 271499.9,
-        "obligacions_pagades": 271499.9
+        "obligacions_reconegudes": 308049.59,
+        "obligacions_pagades": 292670.57
       },
       {
         "entitat_codi": "7560",
@@ -832,8 +832,8 @@
         "ordre_protocol": null,
         "credit_inicial": 45867057.68,
         "pressupost_definitiu": 45867057.68,
-        "obligacions_reconegudes": 17815635.11,
-        "obligacions_pagades": 17793022.28
+        "obligacions_reconegudes": 18445700.01,
+        "obligacions_pagades": 18445700.01
       },
       {
         "entitat_codi": "7575",
@@ -842,9 +842,9 @@
         "seccio": "Agència Catalana de Patrimoni Cultural",
         "ordre_protocol": "0",
         "credit_inicial": 56107961.26,
-        "pressupost_definitiu": 56788443.69,
-        "obligacions_reconegudes": 27725199.65,
-        "obligacions_pagades": 27668650.26
+        "pressupost_definitiu": 57321244.36,
+        "obligacions_reconegudes": 32324687.53,
+        "obligacions_pagades": 32306574.75
       },
       {
         "entitat_codi": "7585",
@@ -854,8 +854,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 3255540.72,
         "pressupost_definitiu": 3399351.5,
-        "obligacions_reconegudes": 2039162.7,
-        "obligacions_pagades": 2019274.27
+        "obligacions_reconegudes": 2373385.04,
+        "obligacions_pagades": 2370499.33
       },
       {
         "entitat_codi": "7625",
@@ -865,8 +865,8 @@
         "ordre_protocol": null,
         "credit_inicial": 2499940.54,
         "pressupost_definitiu": 2600330.65,
-        "obligacions_reconegudes": 1973882.1,
-        "obligacions_pagades": 1920094.93
+        "obligacions_reconegudes": 2271282.3,
+        "obligacions_pagades": 2256886.67
       },
       {
         "entitat_codi": "7705",
@@ -876,8 +876,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 6430708.52,
         "pressupost_definitiu": 6430708.52,
-        "obligacions_reconegudes": 4620822.15,
-        "obligacions_pagades": 4617262.36
+        "obligacions_reconegudes": 5038095.95,
+        "obligacions_pagades": 5013062.8
       },
       {
         "entitat_codi": "7730",
@@ -887,8 +887,8 @@
         "ordre_protocol": null,
         "credit_inicial": 23253539.79,
         "pressupost_definitiu": 23253539.79,
-        "obligacions_reconegudes": 13520847.1,
-        "obligacions_pagades": 13202399.4
+        "obligacions_reconegudes": 14512610.98,
+        "obligacions_pagades": 14505801.43
       },
       {
         "entitat_codi": "7900",
@@ -898,8 +898,8 @@
         "ordre_protocol": null,
         "credit_inicial": 594221.52,
         "pressupost_definitiu": 594221.52,
-        "obligacions_reconegudes": 394391.69,
-        "obligacions_pagades": 394102.26
+        "obligacions_reconegudes": 425849.78,
+        "obligacions_pagades": 425560.35
       },
       {
         "entitat_codi": "7960",
@@ -909,8 +909,8 @@
         "ordre_protocol": null,
         "credit_inicial": 403014.86,
         "pressupost_definitiu": 565607.32,
-        "obligacions_reconegudes": 282849.83,
-        "obligacions_pagades": 278407.83
+        "obligacions_reconegudes": 314163.31,
+        "obligacions_pagades": 297433.5
       },
       {
         "entitat_codi": "7970",
@@ -920,8 +920,8 @@
         "ordre_protocol": null,
         "credit_inicial": 1675399.13,
         "pressupost_definitiu": 1675399.13,
-        "obligacions_reconegudes": 1228845.68,
-        "obligacions_pagades": 1196768.04
+        "obligacions_reconegudes": 1309467.58,
+        "obligacions_pagades": 1303174.9
       },
       {
         "entitat_codi": "8030",
@@ -930,9 +930,9 @@
         "seccio": "Centre de Terminologia TERMCAT",
         "ordre_protocol": null,
         "credit_inicial": 2114741.15,
-        "pressupost_definitiu": 2135433.98,
-        "obligacions_reconegudes": 1655532.19,
-        "obligacions_pagades": 1655532.19
+        "pressupost_definitiu": 2136460.28,
+        "obligacions_reconegudes": 1831617.6,
+        "obligacions_pagades": 1822428.12
       },
       {
         "entitat_codi": "8060",
@@ -942,8 +942,8 @@
         "ordre_protocol": null,
         "credit_inicial": 2694500.99,
         "pressupost_definitiu": 2694500.99,
-        "obligacions_reconegudes": 1717735.29,
-        "obligacions_pagades": 1748143.8
+        "obligacions_reconegudes": 1844039.66,
+        "obligacions_pagades": 1874798.17
       },
       {
         "entitat_codi": "8140",
@@ -953,8 +953,8 @@
         "ordre_protocol": null,
         "credit_inicial": 1842100,
         "pressupost_definitiu": 1988184.66,
-        "obligacions_reconegudes": 1421025.67,
-        "obligacions_pagades": 1399681.87
+        "obligacions_reconegudes": 1577215.29,
+        "obligacions_pagades": 1550760.99
       },
       {
         "entitat_codi": "8150",
@@ -964,8 +964,8 @@
         "ordre_protocol": null,
         "credit_inicial": 541421.8,
         "pressupost_definitiu": 541421.8,
-        "obligacions_reconegudes": 417208.1,
-        "obligacions_pagades": 400549.21
+        "obligacions_reconegudes": 419176.86,
+        "obligacions_pagades": 409918.6
       },
       {
         "entitat_codi": "8170",
@@ -975,8 +975,8 @@
         "ordre_protocol": null,
         "credit_inicial": 38059957.54,
         "pressupost_definitiu": 39080986.67,
-        "obligacions_reconegudes": 23118652.93,
-        "obligacions_pagades": 22929714.95
+        "obligacions_reconegudes": 30011174.07,
+        "obligacions_pagades": 23861907.45
       },
       {
         "entitat_codi": "8180",
@@ -985,9 +985,9 @@
         "seccio": "Consorci del Transport Públic de l'Àrea de Girona",
         "ordre_protocol": null,
         "credit_inicial": 30313032.41,
-        "pressupost_definitiu": 30313032.41,
-        "obligacions_reconegudes": 16622718.38,
-        "obligacions_pagades": 12357025.07
+        "pressupost_definitiu": 26865560.41,
+        "obligacions_reconegudes": 21231368.59,
+        "obligacions_pagades": 20389135.6
       },
       {
         "entitat_codi": "8190",
@@ -996,9 +996,9 @@
         "seccio": "Consorci del Transport Públic de l'Àrea de Lleida",
         "ordre_protocol": null,
         "credit_inicial": 10075839.8,
-        "pressupost_definitiu": 10075839.8,
-        "obligacions_reconegudes": 8695887.15,
-        "obligacions_pagades": 8477413.02
+        "pressupost_definitiu": 10836131.88,
+        "obligacions_reconegudes": 9685184.26,
+        "obligacions_pagades": 9315605.83
       },
       {
         "entitat_codi": "8390",
@@ -1007,9 +1007,9 @@
         "seccio": "Consorci per a la Formació Contínua de Catalunya",
         "ordre_protocol": null,
         "credit_inicial": 71368002.74,
-        "pressupost_definitiu": 97721764.85,
-        "obligacions_reconegudes": 13930023.77,
-        "obligacions_pagades": 4696422.69
+        "pressupost_definitiu": 101721764.85,
+        "obligacions_reconegudes": 16719761.08,
+        "obligacions_pagades": 14460058.5
       },
       {
         "entitat_codi": "8630",
@@ -1019,8 +1019,8 @@
         "ordre_protocol": null,
         "credit_inicial": 20854830.37,
         "pressupost_definitiu": 20854830.37,
-        "obligacions_reconegudes": 14734692.69,
-        "obligacions_pagades": 14304537.91
+        "obligacions_reconegudes": 16327128.47,
+        "obligacions_pagades": 15895023.75
       },
       {
         "entitat_codi": "8775",
@@ -1029,9 +1029,9 @@
         "seccio": "Consorci de Comerç, Artesania i Moda de Catalunya",
         "ordre_protocol": null,
         "credit_inicial": 17346512.83,
-        "pressupost_definitiu": 26071512.83,
-        "obligacions_reconegudes": 13669249.02,
-        "obligacions_pagades": 13567671.49
+        "pressupost_definitiu": 26071652.83,
+        "obligacions_reconegudes": 16489703.6,
+        "obligacions_pagades": 16495680.44
       },
       {
         "entitat_codi": "8930",
@@ -1041,8 +1041,8 @@
         "ordre_protocol": null,
         "credit_inicial": 530800,
         "pressupost_definitiu": 530800,
-        "obligacions_reconegudes": 427411.59,
-        "obligacions_pagades": 418413.76
+        "obligacions_reconegudes": 477786.27,
+        "obligacions_pagades": 458329.77
       },
       {
         "entitat_codi": "8950",
@@ -1052,8 +1052,8 @@
         "ordre_protocol": null,
         "credit_inicial": 1013064.05,
         "pressupost_definitiu": 1159564.05,
-        "obligacions_reconegudes": 678759.82,
-        "obligacions_pagades": 643199.76
+        "obligacions_reconegudes": 771264.76,
+        "obligacions_pagades": 743421.23
       },
       {
         "entitat_codi": "8980",
@@ -1063,8 +1063,8 @@
         "ordre_protocol": null,
         "credit_inicial": 617000,
         "pressupost_definitiu": 617000,
-        "obligacions_reconegudes": 362133.61,
-        "obligacions_pagades": 357713.47
+        "obligacions_reconegudes": 408690.92,
+        "obligacions_pagades": 391804.66
       },
       {
         "entitat_codi": "9214",
@@ -1074,8 +1074,8 @@
         "ordre_protocol": null,
         "credit_inicial": 3100652.66,
         "pressupost_definitiu": 3100652.66,
-        "obligacions_reconegudes": 1070960.54,
-        "obligacions_pagades": 908772.14
+        "obligacions_reconegudes": 1129501.14,
+        "obligacions_pagades": 967312.74
       },
       {
         "entitat_codi": "9285",
@@ -1085,8 +1085,8 @@
         "ordre_protocol": null,
         "credit_inicial": 531775.95,
         "pressupost_definitiu": 531775.95,
-        "obligacions_reconegudes": 267480.22,
-        "obligacions_pagades": 259486.93
+        "obligacions_reconegudes": 318315.07,
+        "obligacions_pagades": 310218.07
       },
       {
         "entitat_codi": "9288",
@@ -1095,9 +1095,9 @@
         "seccio": "Consorci per a la Protecció i la Gestió dels Espais d'Interès Natural del Ripollès",
         "ordre_protocol": null,
         "credit_inicial": 476870.13,
-        "pressupost_definitiu": 481136.64,
-        "obligacions_reconegudes": 354824.26,
-        "obligacions_pagades": 351218.89
+        "pressupost_definitiu": 488666.64,
+        "obligacions_reconegudes": 388339.05,
+        "obligacions_pagades": 387476.47
       },
       {
         "entitat_codi": "9327",
@@ -1107,8 +1107,8 @@
         "ordre_protocol": null,
         "credit_inicial": 13076818.56,
         "pressupost_definitiu": 18043477.02,
-        "obligacions_reconegudes": 13890558.76,
-        "obligacions_pagades": 11791940.45
+        "obligacions_reconegudes": 14411152.22,
+        "obligacions_pagades": 12296676.7
       },
       {
         "entitat_codi": "9333",
@@ -1118,8 +1118,8 @@
         "ordre_protocol": null,
         "credit_inicial": 786973.03,
         "pressupost_definitiu": 786973.03,
-        "obligacions_reconegudes": 98835.93,
-        "obligacions_pagades": 97957.38
+        "obligacions_reconegudes": 102340.66,
+        "obligacions_pagades": 101462.11
       },
       {
         "entitat_codi": "9339",
@@ -1139,9 +1139,9 @@
         "seccio": "Consorci d'Educació de Barcelona",
         "ordre_protocol": "0",
         "credit_inicial": 305141356.73,
-        "pressupost_definitiu": 326314191.47,
-        "obligacions_reconegudes": 250956753.16,
-        "obligacions_pagades": 237195976.07
+        "pressupost_definitiu": 327934681.47,
+        "obligacions_reconegudes": 274777114.88,
+        "obligacions_pagades": 262427804.52
       },
       {
         "entitat_codi": "A300",
@@ -1151,8 +1151,8 @@
         "ordre_protocol": "0",
         "credit_inicial": 23280202.17,
         "pressupost_definitiu": 24808248.2,
-        "obligacions_reconegudes": 16546739.69,
-        "obligacions_pagades": 16357954.96
+        "obligacions_reconegudes": 18482374.14,
+        "obligacions_pagades": 18068378.82
       },
       {
         "entitat_codi": "A600",
@@ -1161,9 +1161,9 @@
         "seccio": "Institut Català Empreses Culturals",
         "ordre_protocol": "0",
         "credit_inicial": 132194758.2,
-        "pressupost_definitiu": 143558051.97,
-        "obligacions_reconegudes": 68665223.82,
-        "obligacions_pagades": 65223539.73
+        "pressupost_definitiu": 148141478.31,
+        "obligacions_reconegudes": 89292769.99,
+        "obligacions_pagades": 85291482.4
       },
       {
         "entitat_codi": "A700",
@@ -1172,9 +1172,9 @@
         "seccio": "Agència Tributària de Catalunya",
         "ordre_protocol": "0",
         "credit_inicial": 121755597.48,
-        "pressupost_definitiu": 121796956.6,
-        "obligacions_reconegudes": 90586587.71,
-        "obligacions_pagades": 54783537.53
+        "pressupost_definitiu": 109817656.61,
+        "obligacions_reconegudes": 95985976.01,
+        "obligacions_pagades": 60149999.89
       },
       {
         "entitat_codi": "A800",
@@ -1183,15 +1183,15 @@
         "seccio": "Cons. Serv. Soc. BCN",
         "ordre_protocol": "0",
         "credit_inicial": 113915650.1,
-        "pressupost_definitiu": 113915650.1,
-        "obligacions_reconegudes": 87649109.13,
-        "obligacions_pagades": 85366852.42
+        "pressupost_definitiu": 113915493.21,
+        "obligacions_reconegudes": 95041661.94,
+        "obligacions_pagades": 94846119.05
       }
     ]
   },
   "ingressos": {
     "exercici": 2026,
-    "mes": "10 Octubre",
+    "mes": "11 Novembre",
     "capitols": [
       {
         "entitat_codi": "1000",
@@ -1200,8 +1200,8 @@
         "capitol": "Impostos directes",
         "previsio_inicial": 20803506666.05,
         "previsio_final": 21153506666.05,
-        "drets_reconeguts_nets": 18053507885.14,
-        "recaptacio_neta": 17656143593
+        "drets_reconeguts_nets": 19628439832.57,
+        "recaptacio_neta": 19235397437.67
       },
       {
         "entitat_codi": "1000",
@@ -1210,8 +1210,8 @@
         "capitol": "Impostos indirectes",
         "previsio_inicial": 17653556647.44,
         "previsio_final": 17678556647.44,
-        "drets_reconeguts_nets": 14722209111.69,
-        "recaptacio_neta": 14638554691.25
+        "drets_reconeguts_nets": 16110892208.5,
+        "recaptacio_neta": 16037122548.4
       },
       {
         "entitat_codi": "1000",
@@ -1219,9 +1219,9 @@
         "capitol_codi": "3",
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 751451921.53,
-        "previsio_final": 846961983.39,
-        "drets_reconeguts_nets": 906924028.74,
-        "recaptacio_neta": 734106164.94
+        "previsio_final": 847611338.24,
+        "drets_reconeguts_nets": 956508515.21,
+        "recaptacio_neta": 781436901.74
       },
       {
         "entitat_codi": "1000",
@@ -1229,9 +1229,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 8625994305.18,
-        "previsio_final": 8932167422.7,
-        "drets_reconeguts_nets": 7798758715.13,
-        "recaptacio_neta": 7304411280.96
+        "previsio_final": 8965973091.12,
+        "drets_reconeguts_nets": 8747082360.75,
+        "recaptacio_neta": 8656189505.33
       },
       {
         "entitat_codi": "1000",
@@ -1240,8 +1240,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 19195060.92,
         "previsio_final": 19782910.92,
-        "drets_reconeguts_nets": 42324355.78,
-        "recaptacio_neta": 41721412.2
+        "drets_reconeguts_nets": 55915986.39,
+        "recaptacio_neta": 49273231.78
       },
       {
         "entitat_codi": "1000",
@@ -1250,8 +1250,8 @@
         "capitol": "Alienació d'inversions reals",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 118439.64,
-        "recaptacio_neta": 96371.41
+        "drets_reconeguts_nets": 247666.9,
+        "recaptacio_neta": 217985.04
       },
       {
         "entitat_codi": "1000",
@@ -1259,9 +1259,9 @@
         "capitol_codi": "7",
         "capitol": "Transferències de capital",
         "previsio_inicial": 377653091.2,
-        "previsio_final": 459840401.28,
-        "drets_reconeguts_nets": 481346483.52,
-        "recaptacio_neta": 469347641.15
+        "previsio_final": 520026283.21,
+        "drets_reconeguts_nets": 488513422.1,
+        "recaptacio_neta": 478013910.11
       },
       {
         "entitat_codi": "1000",
@@ -1269,9 +1269,9 @@
         "capitol_codi": "8",
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 88906544.12,
-        "previsio_final": 208496190.79,
-        "drets_reconeguts_nets": 257151898.62,
-        "recaptacio_neta": 221928015.04
+        "previsio_final": 225799828.68,
+        "drets_reconeguts_nets": 268598792.6,
+        "recaptacio_neta": 223141446.07
       },
       {
         "entitat_codi": "1000",
@@ -1280,8 +1280,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 8616747172.46,
         "previsio_final": 10561747172.47,
-        "drets_reconeguts_nets": 11449261458.09,
-        "recaptacio_neta": 11449261458.09
+        "drets_reconeguts_nets": 11459566147.01,
+        "recaptacio_neta": 11459566147.01
       },
       {
         "entitat_codi": "5100",
@@ -1290,8 +1290,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 4930991.32,
         "previsio_final": 9208772.12,
-        "drets_reconeguts_nets": 15541872.23,
-        "recaptacio_neta": 7548695.45
+        "drets_reconeguts_nets": 15941467.49,
+        "recaptacio_neta": 7999337.98
       },
       {
         "entitat_codi": "5100",
@@ -1299,9 +1299,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 12567236415.25,
-        "previsio_final": 16072122833.58,
-        "drets_reconeguts_nets": 13138758127.18,
-        "recaptacio_neta": 13138422566.85
+        "previsio_final": 16137420326.71,
+        "drets_reconeguts_nets": 14949028704.19,
+        "recaptacio_neta": 14261852256.33
       },
       {
         "entitat_codi": "5100",
@@ -1310,8 +1310,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 3000000,
         "previsio_final": 3000000,
-        "drets_reconeguts_nets": 1748198.6,
-        "recaptacio_neta": 1748198.6
+        "drets_reconeguts_nets": 1941119.58,
+        "recaptacio_neta": 1941119.58
       },
       {
         "entitat_codi": "5100",
@@ -1319,9 +1319,9 @@
         "capitol_codi": "7",
         "capitol": "Transferències de capital",
         "previsio_inicial": 42313169.34,
-        "previsio_final": 44956261.44,
-        "drets_reconeguts_nets": 35702346.96,
-        "recaptacio_neta": 35702346.96
+        "previsio_final": 45690167.96,
+        "drets_reconeguts_nets": 40081824.07,
+        "recaptacio_neta": 39228444.4
       },
       {
         "entitat_codi": "5100",
@@ -1330,8 +1330,8 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 359776742.65,
         "previsio_final": 421030884.45,
-        "drets_reconeguts_nets": 285948457.02,
-        "recaptacio_neta": 285948457.02
+        "drets_reconeguts_nets": 322900625.57,
+        "recaptacio_neta": 322570354.69
       },
       {
         "entitat_codi": "5200",
@@ -1339,9 +1339,9 @@
         "capitol_codi": "3",
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 378231955.89,
-        "previsio_final": 1094293104.96,
-        "drets_reconeguts_nets": 1227132281.83,
-        "recaptacio_neta": 385357972.66
+        "previsio_final": 1221699479.24,
+        "drets_reconeguts_nets": 1239853380.23,
+        "recaptacio_neta": 401012407.56
       },
       {
         "entitat_codi": "5200",
@@ -1349,9 +1349,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 3821523759.02,
-        "previsio_final": 4061077503.13,
-        "drets_reconeguts_nets": 3313696126.3,
-        "recaptacio_neta": 3301129926.37
+        "previsio_final": 4112227451.9,
+        "drets_reconeguts_nets": 3735927080.32,
+        "recaptacio_neta": 3684081331.7
       },
       {
         "entitat_codi": "5200",
@@ -1360,8 +1360,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 100,
         "previsio_final": 100,
-        "drets_reconeguts_nets": 3696.63,
-        "recaptacio_neta": 3696.63
+        "drets_reconeguts_nets": 3797.61,
+        "recaptacio_neta": 3797.61
       },
       {
         "entitat_codi": "5200",
@@ -1369,9 +1369,9 @@
         "capitol_codi": "7",
         "capitol": "Transferències de capital",
         "previsio_inicial": 0,
-        "previsio_final": 11263165.91,
-        "drets_reconeguts_nets": 12324081.34,
-        "recaptacio_neta": 11843361.34
+        "previsio_final": 11267108.2,
+        "drets_reconeguts_nets": 12332322.34,
+        "recaptacio_neta": 12329193.34
       },
       {
         "entitat_codi": "5200",
@@ -1380,7 +1380,7 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 28135507,
         "previsio_final": 66757477.23,
-        "drets_reconeguts_nets": 23025000,
+        "drets_reconeguts_nets": 30525000,
         "recaptacio_neta": 23025000
       },
       {
@@ -1390,8 +1390,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 2890575,
         "previsio_final": 2890575,
-        "drets_reconeguts_nets": 1974236.44,
-        "recaptacio_neta": 1942826.44
+        "drets_reconeguts_nets": 2238556.57,
+        "recaptacio_neta": 2204236.57
       },
       {
         "entitat_codi": "6000",
@@ -1400,8 +1400,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 2344115,
         "previsio_final": 2809900.23,
-        "drets_reconeguts_nets": 1607291.78,
-        "recaptacio_neta": 1607291.78
+        "drets_reconeguts_nets": 2180828.43,
+        "recaptacio_neta": 2180828.43
       },
       {
         "entitat_codi": "6000",
@@ -1430,8 +1430,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 38729.68,
-        "recaptacio_neta": 17423.98
+        "drets_reconeguts_nets": 40995.96,
+        "recaptacio_neta": 19690.26
       },
       {
         "entitat_codi": "6010",
@@ -1441,7 +1441,17 @@
         "previsio_inicial": 5293525.79,
         "previsio_final": 3426429.84,
         "drets_reconeguts_nets": 2348634.85,
-        "recaptacio_neta": 1831175.24
+        "recaptacio_neta": 2348634.85
+      },
+      {
+        "entitat_codi": "6010",
+        "entitat": "ICD",
+        "capitol_codi": "5",
+        "capitol": "Ingressos patrimonials",
+        "previsio_inicial": 0,
+        "previsio_final": 0,
+        "drets_reconeguts_nets": 176.99,
+        "recaptacio_neta": 176.99
       },
       {
         "entitat_codi": "6010",
@@ -1451,7 +1461,7 @@
         "previsio_inicial": 99000,
         "previsio_final": 2023968.55,
         "drets_reconeguts_nets": 99200,
-        "recaptacio_neta": 64763.29
+        "recaptacio_neta": 99200
       },
       {
         "entitat_codi": "6030",
@@ -1460,8 +1470,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 221100,
         "previsio_final": 221100,
-        "drets_reconeguts_nets": 95691.47,
-        "recaptacio_neta": 91967.16
+        "drets_reconeguts_nets": 97141.35,
+        "recaptacio_neta": 95691.47
       },
       {
         "entitat_codi": "6030",
@@ -1470,8 +1480,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 16087989.35,
         "previsio_final": 20615214.1,
-        "drets_reconeguts_nets": 14613711.9,
-        "recaptacio_neta": 14613711.9
+        "drets_reconeguts_nets": 16095550.18,
+        "recaptacio_neta": 16095550.18
       },
       {
         "entitat_codi": "6030",
@@ -1490,8 +1500,8 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 70000,
         "previsio_final": 2016419.23,
-        "drets_reconeguts_nets": 1000,
-        "recaptacio_neta": 1000
+        "drets_reconeguts_nets": 65166.67,
+        "recaptacio_neta": 65166.67
       },
       {
         "entitat_codi": "6040",
@@ -1500,8 +1510,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 17090,
         "previsio_final": 17090,
-        "drets_reconeguts_nets": 82204.91,
-        "recaptacio_neta": 47524.23
+        "drets_reconeguts_nets": 113965.68,
+        "recaptacio_neta": 50388.83
       },
       {
         "entitat_codi": "6040",
@@ -1510,8 +1520,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 9973790.75,
         "previsio_final": 8869107.56,
-        "drets_reconeguts_nets": 6769177.81,
-        "recaptacio_neta": 6769177.81
+        "drets_reconeguts_nets": 7794142.68,
+        "recaptacio_neta": 7794142.68
       },
       {
         "entitat_codi": "6040",
@@ -1540,8 +1550,8 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 716000,
         "previsio_final": 1943638.83,
-        "drets_reconeguts_nets": 510162.31,
-        "recaptacio_neta": 510162.31
+        "drets_reconeguts_nets": 643302.12,
+        "recaptacio_neta": 643302.12
       },
       {
         "entitat_codi": "6050",
@@ -1560,8 +1570,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 5548240.3,
         "previsio_final": 5003607.84,
-        "drets_reconeguts_nets": 4241870.58,
-        "recaptacio_neta": 4241870.58
+        "drets_reconeguts_nets": 4622739.19,
+        "recaptacio_neta": 4622739.19
       },
       {
         "entitat_codi": "6050",
@@ -1570,8 +1580,8 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 6500,
         "previsio_final": 173315.56,
-        "drets_reconeguts_nets": 3333.3,
-        "recaptacio_neta": 3333.3
+        "drets_reconeguts_nets": 3666.63,
+        "recaptacio_neta": 3666.63
       },
       {
         "entitat_codi": "6080",
@@ -1580,8 +1590,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 42000,
         "previsio_final": 42000,
-        "drets_reconeguts_nets": 20961.87,
-        "recaptacio_neta": 18021
+        "drets_reconeguts_nets": 20823.33,
+        "recaptacio_neta": 19413.7
       },
       {
         "entitat_codi": "6080",
@@ -1590,8 +1600,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 10128862.44,
         "previsio_final": 9913206.27,
-        "drets_reconeguts_nets": 8200419.57,
-        "recaptacio_neta": 8200419.57
+        "drets_reconeguts_nets": 9056812.92,
+        "recaptacio_neta": 9056812.92
       },
       {
         "entitat_codi": "6080",
@@ -1600,8 +1610,8 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 3646790.99,
         "previsio_final": 2810304.95,
-        "drets_reconeguts_nets": 2039042.43,
-        "recaptacio_neta": 2039042.43
+        "drets_reconeguts_nets": 2243158.1,
+        "recaptacio_neta": 2243158.1
       },
       {
         "entitat_codi": "6090",
@@ -1610,8 +1620,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 2510000,
         "previsio_final": 2510000,
-        "drets_reconeguts_nets": 1591337.42,
-        "recaptacio_neta": 1321324.32
+        "drets_reconeguts_nets": 1754355.87,
+        "recaptacio_neta": 1738680.82
       },
       {
         "entitat_codi": "6090",
@@ -1620,8 +1630,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 15731818.57,
         "previsio_final": 15873992.46,
-        "drets_reconeguts_nets": 13287176.52,
-        "recaptacio_neta": 13224154.64
+        "drets_reconeguts_nets": 14375376.79,
+        "recaptacio_neta": 14297354.91
       },
       {
         "entitat_codi": "6090",
@@ -1640,8 +1650,8 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 1516000,
         "previsio_final": 2198988.9,
-        "drets_reconeguts_nets": 1401184.2,
-        "recaptacio_neta": 1401184.2
+        "drets_reconeguts_nets": 1452950.86,
+        "recaptacio_neta": 1452950.86
       },
       {
         "entitat_codi": "6100",
@@ -1650,8 +1660,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 567486,
         "previsio_final": 567486,
-        "drets_reconeguts_nets": 767781.71,
-        "recaptacio_neta": 578186.88
+        "drets_reconeguts_nets": 905657.53,
+        "recaptacio_neta": 683247.02
       },
       {
         "entitat_codi": "6100",
@@ -1660,7 +1670,7 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 51563831.45,
         "previsio_final": 79365459.26,
-        "drets_reconeguts_nets": 85062368.96,
+        "drets_reconeguts_nets": 85077368.96,
         "recaptacio_neta": 85062368.96
       },
       {
@@ -1670,8 +1680,8 @@
         "capitol": "Transferències de capital",
         "previsio_inicial": 31214625.79,
         "previsio_final": 8885492.72,
-        "drets_reconeguts_nets": 2063422.68,
-        "recaptacio_neta": 2063422.68
+        "drets_reconeguts_nets": 7069112.84,
+        "recaptacio_neta": 7069112.84
       },
       {
         "entitat_codi": "6100",
@@ -1680,8 +1690,8 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 11745137.25,
         "previsio_final": 29896274.73,
-        "drets_reconeguts_nets": 5819798.81,
-        "recaptacio_neta": 5819798.81
+        "drets_reconeguts_nets": 6272478.64,
+        "recaptacio_neta": 6272478.64
       },
       {
         "entitat_codi": "6120",
@@ -1689,9 +1699,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 1696352.18,
-        "previsio_final": 1701112.27,
-        "drets_reconeguts_nets": 1069298.85,
-        "recaptacio_neta": 1069298.85
+        "previsio_final": 1119298.85,
+        "drets_reconeguts_nets": 1174680.85,
+        "recaptacio_neta": 1174680.85
       },
       {
         "entitat_codi": "6120",
@@ -1709,9 +1719,9 @@
         "capitol_codi": "8",
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 675860.6,
-        "previsio_final": 675860.6,
-        "drets_reconeguts_nets": 552976.83,
-        "recaptacio_neta": 552976.83
+        "previsio_final": 1257674.02,
+        "drets_reconeguts_nets": 614418.7,
+        "recaptacio_neta": 614418.7
       },
       {
         "entitat_codi": "6130",
@@ -1720,8 +1730,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 460030,
         "previsio_final": 460030,
-        "drets_reconeguts_nets": 264908.21,
-        "recaptacio_neta": 264908.21
+        "drets_reconeguts_nets": 282306.67,
+        "recaptacio_neta": 282306.67
       },
       {
         "entitat_codi": "6130",
@@ -1730,8 +1740,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 3473430.68,
         "previsio_final": 3404047.86,
-        "drets_reconeguts_nets": 2914666.01,
-        "recaptacio_neta": 2914666.01
+        "drets_reconeguts_nets": 2927030.35,
+        "recaptacio_neta": 2927030.35
       },
       {
         "entitat_codi": "6130",
@@ -1750,8 +1760,8 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 250000,
         "previsio_final": 779670.5,
-        "drets_reconeguts_nets": 200000,
-        "recaptacio_neta": 200000
+        "drets_reconeguts_nets": 220000,
+        "recaptacio_neta": 220000
       },
       {
         "entitat_codi": "6150",
@@ -1760,8 +1770,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 80050,
         "previsio_final": 80050,
-        "drets_reconeguts_nets": 114314.58,
-        "recaptacio_neta": 114103.31
+        "drets_reconeguts_nets": 128138.58,
+        "recaptacio_neta": 127904.85
       },
       {
         "entitat_codi": "6150",
@@ -1770,8 +1780,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 7229794.94,
         "previsio_final": 7274407.38,
-        "drets_reconeguts_nets": 5875368.71,
-        "recaptacio_neta": 5760118.69
+        "drets_reconeguts_nets": 6559893.71,
+        "recaptacio_neta": 6559893.71
       },
       {
         "entitat_codi": "6150",
@@ -1790,8 +1800,8 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 37501,
         "previsio_final": 587314.9,
-        "drets_reconeguts_nets": 28055.52,
-        "recaptacio_neta": 28055.52
+        "drets_reconeguts_nets": 30763.93,
+        "recaptacio_neta": 30763.93
       },
       {
         "entitat_codi": "6160",
@@ -1810,8 +1820,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 21668379.44,
         "previsio_final": 21311421.58,
-        "drets_reconeguts_nets": 17700024.97,
-        "recaptacio_neta": 17700024.97
+        "drets_reconeguts_nets": 19505723.25,
+        "recaptacio_neta": 19505723.25
       },
       {
         "entitat_codi": "6160",
@@ -1820,7 +1830,7 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 3000,
         "previsio_final": 441987.58,
-        "drets_reconeguts_nets": 0,
+        "drets_reconeguts_nets": 1350,
         "recaptacio_neta": 0
       },
       {
@@ -1830,8 +1840,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 2300060,
         "previsio_final": 2422378.27,
-        "drets_reconeguts_nets": 4303204.73,
-        "recaptacio_neta": 3415203.48
+        "drets_reconeguts_nets": 4454480.03,
+        "recaptacio_neta": 3784763.48
       },
       {
         "entitat_codi": "6170",
@@ -1840,8 +1850,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 10055853.24,
         "previsio_final": 7289439.62,
-        "drets_reconeguts_nets": 7289399.62,
-        "recaptacio_neta": 7289399.62
+        "drets_reconeguts_nets": 7452647.94,
+        "recaptacio_neta": 7452647.94
       },
       {
         "entitat_codi": "6170",
@@ -1850,8 +1860,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 2000,
         "previsio_final": 2000,
-        "drets_reconeguts_nets": 3756.47,
-        "recaptacio_neta": 3756.47
+        "drets_reconeguts_nets": 3842.58,
+        "recaptacio_neta": 3842.58
       },
       {
         "entitat_codi": "6170",
@@ -1870,7 +1880,7 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 2686286.08,
         "previsio_final": 15057833.15,
-        "drets_reconeguts_nets": 14618097.4,
+        "drets_reconeguts_nets": 14765086.5,
         "recaptacio_neta": 567681.37
       },
       {
@@ -1890,8 +1900,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 180780813.81,
         "previsio_final": 180780813.81,
-        "drets_reconeguts_nets": 138456544.1,
-        "recaptacio_neta": 57903063
+        "drets_reconeguts_nets": 150603132.75,
+        "recaptacio_neta": 59284630.76
       },
       {
         "entitat_codi": "6200",
@@ -1910,8 +1920,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 2400000,
         "previsio_final": 2400000,
-        "drets_reconeguts_nets": 1127715.34,
-        "recaptacio_neta": 1127715.34
+        "drets_reconeguts_nets": 1260623.21,
+        "recaptacio_neta": 1260623.21
       },
       {
         "entitat_codi": "6200",
@@ -1920,8 +1930,8 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 5000,
         "previsio_final": 17607473.93,
-        "drets_reconeguts_nets": 5084.94,
-        "recaptacio_neta": 5084.94
+        "drets_reconeguts_nets": 5688.8,
+        "recaptacio_neta": 5688.8
       },
       {
         "entitat_codi": "6201",
@@ -1940,8 +1950,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 1370441.45,
         "previsio_final": 988188.61,
-        "drets_reconeguts_nets": 802222.44,
-        "recaptacio_neta": 802222.44
+        "drets_reconeguts_nets": 873985.12,
+        "recaptacio_neta": 873985.12
       },
       {
         "entitat_codi": "6201",
@@ -1960,8 +1970,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 29164916.12,
-        "recaptacio_neta": 26524419.07
+        "drets_reconeguts_nets": 31156052.99,
+        "recaptacio_neta": 28064622.34
       },
       {
         "entitat_codi": "6204",
@@ -1969,9 +1979,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 566416709.78,
-        "previsio_final": 609451205.21,
-        "drets_reconeguts_nets": 446552262.68,
-        "recaptacio_neta": 86735735.32
+        "previsio_final": 622533770.86,
+        "drets_reconeguts_nets": 459801237.25,
+        "recaptacio_neta": 103872230.42
       },
       {
         "entitat_codi": "6204",
@@ -1980,8 +1990,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 150000,
         "previsio_final": 150000,
-        "drets_reconeguts_nets": 199587.42,
-        "recaptacio_neta": 199587.42
+        "drets_reconeguts_nets": 199870.11,
+        "recaptacio_neta": 199870.11
       },
       {
         "entitat_codi": "6204",
@@ -1989,9 +1999,9 @@
         "capitol_codi": "8",
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 3348784.41,
-        "previsio_final": 230221939.69,
-        "drets_reconeguts_nets": 2778420.68,
-        "recaptacio_neta": 21100.33
+        "previsio_final": 327214710.95,
+        "drets_reconeguts_nets": 3055815.62,
+        "recaptacio_neta": 22763.24
       },
       {
         "entitat_codi": "6207",
@@ -2010,7 +2020,7 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 2188000,
         "previsio_final": 2039387.44,
-        "drets_reconeguts_nets": 1326412.9,
+        "drets_reconeguts_nets": 1473915.44,
         "recaptacio_neta": 1326412.9
       },
       {
@@ -2030,8 +2040,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 2430745.61,
         "previsio_final": 2430745.61,
-        "drets_reconeguts_nets": 1017177.54,
-        "recaptacio_neta": 847695.92
+        "drets_reconeguts_nets": 1218850.59,
+        "recaptacio_neta": 1055406.77
       },
       {
         "entitat_codi": "6208",
@@ -2040,8 +2050,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 29649791.3,
         "previsio_final": 28668740.4,
-        "drets_reconeguts_nets": 14734205.68,
-        "recaptacio_neta": 13567803.89
+        "drets_reconeguts_nets": 24185497.58,
+        "recaptacio_neta": 13594681.17
       },
       {
         "entitat_codi": "6208",
@@ -2050,8 +2060,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 294.99,
-        "recaptacio_neta": 294.99
+        "drets_reconeguts_nets": 368.61,
+        "recaptacio_neta": 368.61
       },
       {
         "entitat_codi": "6208",
@@ -2060,7 +2070,7 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 12510008.51,
         "previsio_final": 14524609.19,
-        "drets_reconeguts_nets": 9243096.4,
+        "drets_reconeguts_nets": 10100008.51,
         "recaptacio_neta": 9243096.4
       },
       {
@@ -2079,7 +2089,7 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 2027186.64,
-        "previsio_final": 2055335.16,
+        "previsio_final": 1212352.8,
         "drets_reconeguts_nets": 1212352.8,
         "recaptacio_neta": 1212352.8
       },
@@ -2089,8 +2099,8 @@
         "capitol_codi": "8",
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 151000,
-        "previsio_final": 151000,
-        "drets_reconeguts_nets": 93166.67,
+        "previsio_final": 993982.36,
+        "drets_reconeguts_nets": 122083.33,
         "recaptacio_neta": 93166.67
       },
       {
@@ -2100,8 +2110,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 3553285.34,
         "previsio_final": 3553285.34,
-        "drets_reconeguts_nets": 3560889.53,
-        "recaptacio_neta": 3224493.99
+        "drets_reconeguts_nets": 3905548.13,
+        "recaptacio_neta": 3570153.21
       },
       {
         "entitat_codi": "6210",
@@ -2110,8 +2120,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 3160061.7,
         "previsio_final": 3160061.7,
-        "drets_reconeguts_nets": 2311560.53,
-        "recaptacio_neta": 2280740.06
+        "drets_reconeguts_nets": 2488756.3,
+        "recaptacio_neta": 2488756.3
       },
       {
         "entitat_codi": "6210",
@@ -2120,8 +2130,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 216845.26,
         "previsio_final": 216845.26,
-        "drets_reconeguts_nets": 173170.63,
-        "recaptacio_neta": 155403.16
+        "drets_reconeguts_nets": 191142.95,
+        "recaptacio_neta": 191142.95
       },
       {
         "entitat_codi": "6210",
@@ -2130,8 +2140,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 520000,
         "previsio_final": 520000,
-        "drets_reconeguts_nets": 511302.77,
-        "recaptacio_neta": 511302.77
+        "drets_reconeguts_nets": 513012.49,
+        "recaptacio_neta": 513012.49
       },
       {
         "entitat_codi": "6500",
@@ -2140,8 +2150,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 4022265.52,
-        "recaptacio_neta": 4022260.47
+        "drets_reconeguts_nets": 4023584.85,
+        "recaptacio_neta": 4023579.8
       },
       {
         "entitat_codi": "6500",
@@ -2149,9 +2159,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 10106637.26,
-        "previsio_final": 12106637.26,
-        "drets_reconeguts_nets": 9689021,
-        "recaptacio_neta": 4423187.15
+        "previsio_final": 12339573.22,
+        "drets_reconeguts_nets": 11560974.87,
+        "recaptacio_neta": 4444034.81
       },
       {
         "entitat_codi": "6500",
@@ -2170,7 +2180,7 @@
         "capitol": "Transferències de capital",
         "previsio_inicial": 2000000,
         "previsio_final": 75500000,
-        "drets_reconeguts_nets": 62750000.03,
+        "drets_reconeguts_nets": 69208333.37,
         "recaptacio_neta": 0
       },
       {
@@ -2179,7 +2189,7 @@
         "capitol_codi": "8",
         "capitol": "Variació de passius financers",
         "previsio_inicial": 0,
-        "previsio_final": 572733108.99,
+        "previsio_final": 683944554.92,
         "drets_reconeguts_nets": 0,
         "recaptacio_neta": 0
       },
@@ -2190,8 +2200,8 @@
         "capitol": "Impostos indirectes",
         "previsio_inicial": 124660637.3,
         "previsio_final": 124660637.3,
-        "drets_reconeguts_nets": 85637705.61,
-        "recaptacio_neta": 85637705.61
+        "drets_reconeguts_nets": 117746316.23,
+        "recaptacio_neta": 117746316.23
       },
       {
         "entitat_codi": "6550",
@@ -2200,8 +2210,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 2342330.58,
         "previsio_final": 4716376.5,
-        "drets_reconeguts_nets": 9178991.57,
-        "recaptacio_neta": 5887729.41
+        "drets_reconeguts_nets": 9871043.34,
+        "recaptacio_neta": 6265051.74
       },
       {
         "entitat_codi": "6550",
@@ -2210,8 +2220,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 74231476.53,
         "previsio_final": 39880434.86,
-        "drets_reconeguts_nets": 500639.05,
-        "recaptacio_neta": 265053.67
+        "drets_reconeguts_nets": 532124.23,
+        "recaptacio_neta": 298884.27
       },
       {
         "entitat_codi": "6550",
@@ -2220,8 +2230,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 1120000,
         "previsio_final": 1120000,
-        "drets_reconeguts_nets": 216011.79,
-        "recaptacio_neta": 216011.79
+        "drets_reconeguts_nets": 216251.73,
+        "recaptacio_neta": 216251.73
       },
       {
         "entitat_codi": "6550",
@@ -2290,8 +2300,8 @@
         "capitol": "TAXES, VENDES DE BÉNS I SERVEIS I ALTRES INGRESSOS",
         "previsio_inicial": 7976000,
         "previsio_final": 7976000,
-        "drets_reconeguts_nets": 7487195.82,
-        "recaptacio_neta": 6539170.8
+        "drets_reconeguts_nets": 7807110.71,
+        "recaptacio_neta": 7250952.66
       },
       {
         "entitat_codi": "6720",
@@ -2300,8 +2310,8 @@
         "capitol": "TRANSFERÈNCIES CORRENTS",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 87700,
-        "recaptacio_neta": 0
+        "drets_reconeguts_nets": 4666.59,
+        "recaptacio_neta": 4666.59
       },
       {
         "entitat_codi": "6720",
@@ -2310,8 +2320,8 @@
         "capitol": "INGRESSOS PATRIMONIALS",
         "previsio_inicial": 12150000,
         "previsio_final": 12150000,
-        "drets_reconeguts_nets": 11709129.75,
-        "recaptacio_neta": 10080810.86
+        "drets_reconeguts_nets": 11841858.92,
+        "recaptacio_neta": 10758282.16
       },
       {
         "entitat_codi": "6720",
@@ -2339,9 +2349,9 @@
         "capitol_codi": "3",
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 55000,
-        "previsio_final": 4706366.71,
-        "drets_reconeguts_nets": 5332627.18,
-        "recaptacio_neta": 5166227.18
+        "previsio_final": 5561530.58,
+        "drets_reconeguts_nets": 5646381.19,
+        "recaptacio_neta": 5561181.19
       },
       {
         "entitat_codi": "6800",
@@ -2349,9 +2359,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 246743773.2,
-        "previsio_final": 274481449.3,
-        "drets_reconeguts_nets": 236271192.85,
-        "recaptacio_neta": 235291154.52
+        "previsio_final": 294965094.84,
+        "drets_reconeguts_nets": 277873645.33,
+        "recaptacio_neta": 235827315.4
       },
       {
         "entitat_codi": "6800",
@@ -2359,7 +2369,7 @@
         "capitol_codi": "5",
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 0,
-        "previsio_final": 7312.79,
+        "previsio_final": 7477.07,
         "drets_reconeguts_nets": 7477.07,
         "recaptacio_neta": 7477.07
       },
@@ -2381,7 +2391,7 @@
         "previsio_inicial": 366076.1,
         "previsio_final": 143574867.91,
         "drets_reconeguts_nets": 338500.93,
-        "recaptacio_neta": 300280.79
+        "recaptacio_neta": 306037.12
       },
       {
         "entitat_codi": "6810",
@@ -2390,8 +2400,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 586000,
         "previsio_final": 586000,
-        "drets_reconeguts_nets": 488182.6,
-        "recaptacio_neta": 269535.61
+        "drets_reconeguts_nets": 538096.86,
+        "recaptacio_neta": 281999.99
       },
       {
         "entitat_codi": "6810",
@@ -2400,8 +2410,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 8350362.5,
         "previsio_final": 8350362.5,
-        "drets_reconeguts_nets": 4525344.28,
-        "recaptacio_neta": 4525344.28
+        "drets_reconeguts_nets": 4543933.31,
+        "recaptacio_neta": 4543933.31
       },
       {
         "entitat_codi": "6810",
@@ -2410,8 +2420,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 37.85,
-        "recaptacio_neta": 37.85
+        "drets_reconeguts_nets": 377.69,
+        "recaptacio_neta": 377.69
       },
       {
         "entitat_codi": "6810",
@@ -2430,8 +2440,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 2583138.19,
         "previsio_final": 7210162.27,
-        "drets_reconeguts_nets": 7298337.22,
-        "recaptacio_neta": 7298337.22
+        "drets_reconeguts_nets": 8773977.22,
+        "recaptacio_neta": 8773977.22
       },
       {
         "entitat_codi": "6830",
@@ -2439,9 +2449,9 @@
         "capitol_codi": "3",
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 95966637.4,
-        "previsio_final": 95966637.4,
-        "drets_reconeguts_nets": 83433852.71,
-        "recaptacio_neta": 66452894.39
+        "previsio_final": 111966637.4,
+        "drets_reconeguts_nets": 104837479.91,
+        "recaptacio_neta": 88437512.24
       },
       {
         "entitat_codi": "6830",
@@ -2450,8 +2460,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 183707600.84,
         "previsio_final": 183707600.84,
-        "drets_reconeguts_nets": 153089667.36,
-        "recaptacio_neta": 153089667.36
+        "drets_reconeguts_nets": 168398634.1,
+        "recaptacio_neta": 168398634.1
       },
       {
         "entitat_codi": "6830",
@@ -2460,8 +2470,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 164385.06,
         "previsio_final": 164385.06,
-        "drets_reconeguts_nets": 186539.98,
-        "recaptacio_neta": 186539.98
+        "drets_reconeguts_nets": 216750.04,
+        "recaptacio_neta": 216750.04
       },
       {
         "entitat_codi": "6830",
@@ -2470,8 +2480,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 282045227.72,
         "previsio_final": 366573406.21,
-        "drets_reconeguts_nets": 319565868.23,
-        "recaptacio_neta": 319565868.23
+        "drets_reconeguts_nets": 343069637.2,
+        "recaptacio_neta": 343069637.2
       },
       {
         "entitat_codi": "6880",
@@ -2480,8 +2490,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 355000,
         "previsio_final": 355000,
-        "drets_reconeguts_nets": 18809.24,
-        "recaptacio_neta": 18809.24
+        "drets_reconeguts_nets": 19328.17,
+        "recaptacio_neta": 19328.17
       },
       {
         "entitat_codi": "6880",
@@ -2489,7 +2499,7 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 82006250.89,
-        "previsio_final": 82006250.89,
+        "previsio_final": 87006250.89,
         "drets_reconeguts_nets": 18433775.18,
         "recaptacio_neta": 18433775.18
       },
@@ -2520,8 +2530,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 55000,
         "previsio_final": 1383835.73,
-        "drets_reconeguts_nets": 23152.29,
-        "recaptacio_neta": 23152.29
+        "drets_reconeguts_nets": 26527.92,
+        "recaptacio_neta": 26527.92
       },
       {
         "entitat_codi": "6890",
@@ -2530,8 +2540,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 301885,
         "previsio_final": 301885,
-        "drets_reconeguts_nets": 281603.09,
-        "recaptacio_neta": 281603.09
+        "drets_reconeguts_nets": 290233.24,
+        "recaptacio_neta": 290233.24
       },
       {
         "entitat_codi": "6890",
@@ -2540,8 +2550,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 5418075.21,
         "previsio_final": 5382584.94,
-        "drets_reconeguts_nets": 4375058.57,
-        "recaptacio_neta": 4192589.39
+        "drets_reconeguts_nets": 4877821.74,
+        "recaptacio_neta": 4877821.74
       },
       {
         "entitat_codi": "6890",
@@ -2560,8 +2570,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 136713.5,
         "previsio_final": 548972.48,
-        "drets_reconeguts_nets": 110288.4,
-        "recaptacio_neta": 110288.4
+        "drets_reconeguts_nets": 121317.24,
+        "recaptacio_neta": 121317.24
       },
       {
         "entitat_codi": "6930",
@@ -2569,9 +2579,9 @@
         "capitol_codi": "3",
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 750874841,
-        "previsio_final": 750874841,
-        "drets_reconeguts_nets": 418937004.21,
-        "recaptacio_neta": 416375414.39
+        "previsio_final": 753991309.34,
+        "drets_reconeguts_nets": 500739770.73,
+        "recaptacio_neta": 497388774.46
       },
       {
         "entitat_codi": "6930",
@@ -2579,9 +2589,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 1175228845,
-        "previsio_final": 1257885831.18,
-        "drets_reconeguts_nets": 930872168.11,
-        "recaptacio_neta": 802843786.99
+        "previsio_final": 1273885831.18,
+        "drets_reconeguts_nets": 1057892539.06,
+        "recaptacio_neta": 855270295
       },
       {
         "entitat_codi": "6930",
@@ -2590,8 +2600,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 500000,
         "previsio_final": 500000,
-        "drets_reconeguts_nets": 465905.02,
-        "recaptacio_neta": 465905.02
+        "drets_reconeguts_nets": 479193.39,
+        "recaptacio_neta": 479193.39
       },
       {
         "entitat_codi": "6930",
@@ -2609,9 +2619,9 @@
         "capitol_codi": "8",
         "capitol": "Variació de passius financers",
         "previsio_inicial": 26353540.55,
-        "previsio_final": 333780819.85,
-        "drets_reconeguts_nets": 18243650.65,
-        "recaptacio_neta": 5396988.88
+        "previsio_final": 301376674.47,
+        "drets_reconeguts_nets": 8009350.53,
+        "recaptacio_neta": 8009350.53
       },
       {
         "entitat_codi": "6970",
@@ -2629,9 +2639,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 5027483.35,
-        "previsio_final": 5087483.35,
-        "drets_reconeguts_nets": 4790108.02,
-        "recaptacio_neta": 3585365.1
+        "previsio_final": 5092483.35,
+        "drets_reconeguts_nets": 4290904.41,
+        "recaptacio_neta": 4099245.84
       },
       {
         "entitat_codi": "6970",
@@ -2640,8 +2650,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 15000,
         "previsio_final": 183041.13,
-        "drets_reconeguts_nets": 7196.71,
-        "recaptacio_neta": 7196.71
+        "drets_reconeguts_nets": 7496.71,
+        "recaptacio_neta": 7496.71
       },
       {
         "entitat_codi": "7055",
@@ -2651,7 +2661,7 @@
         "previsio_inicial": 156310.99,
         "previsio_final": 156310.99,
         "drets_reconeguts_nets": 11424.9,
-        "recaptacio_neta": 2508.9
+        "recaptacio_neta": 11424.9
       },
       {
         "entitat_codi": "7055",
@@ -2660,8 +2670,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 3365647.32,
         "previsio_final": 3365647.32,
-        "drets_reconeguts_nets": 2371024.64,
-        "recaptacio_neta": 1054202.71
+        "drets_reconeguts_nets": 2388898.64,
+        "recaptacio_neta": 1104040.68
       },
       {
         "entitat_codi": "7055",
@@ -2670,8 +2680,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 14.26,
-        "recaptacio_neta": 14.26
+        "drets_reconeguts_nets": 62.9,
+        "recaptacio_neta": 62.9
       },
       {
         "entitat_codi": "7095",
@@ -2680,8 +2690,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 60000,
         "previsio_final": 137310,
-        "drets_reconeguts_nets": 0,
-        "recaptacio_neta": 0
+        "drets_reconeguts_nets": 168935.6,
+        "recaptacio_neta": 151435.6
       },
       {
         "entitat_codi": "7095",
@@ -2690,8 +2700,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 4024158.48,
         "previsio_final": 3833089.86,
-        "drets_reconeguts_nets": 0,
-        "recaptacio_neta": 0
+        "drets_reconeguts_nets": 3833089.86,
+        "recaptacio_neta": 3833089.86
       },
       {
         "entitat_codi": "7095",
@@ -2700,8 +2710,8 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 55000,
         "previsio_final": 55000,
-        "drets_reconeguts_nets": 0,
-        "recaptacio_neta": 0
+        "drets_reconeguts_nets": 50002.26,
+        "recaptacio_neta": 50002.26
       },
       {
         "entitat_codi": "7150",
@@ -2709,9 +2719,9 @@
         "capitol_codi": "3",
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 10164049.49,
-        "previsio_final": 10270179.35,
-        "drets_reconeguts_nets": 7486750.44,
-        "recaptacio_neta": 6863274.16
+        "previsio_final": 10284923.35,
+        "drets_reconeguts_nets": 8373083.89,
+        "recaptacio_neta": 8326510.84
       },
       {
         "entitat_codi": "7150",
@@ -2719,9 +2729,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 997611.7,
-        "previsio_final": 1454101.21,
-        "drets_reconeguts_nets": 1290195.84,
-        "recaptacio_neta": 1187424.02
+        "previsio_final": 1463063.66,
+        "drets_reconeguts_nets": 1407695.23,
+        "recaptacio_neta": 1328778.61
       },
       {
         "entitat_codi": "7150",
@@ -2739,7 +2749,7 @@
         "capitol_codi": "8",
         "capitol": "Variació de passius financers",
         "previsio_inicial": 0,
-        "previsio_final": 318263.88,
+        "previsio_final": 666634.77,
         "drets_reconeguts_nets": 0,
         "recaptacio_neta": 0
       },
@@ -2750,8 +2760,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 65446.09,
         "previsio_final": 65446.09,
-        "drets_reconeguts_nets": 38176.88,
-        "recaptacio_neta": 38176.88
+        "drets_reconeguts_nets": 59992.24,
+        "recaptacio_neta": 59992.24
       },
       {
         "entitat_codi": "7230",
@@ -2770,8 +2780,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 2104000,
         "previsio_final": 1943465.3,
-        "drets_reconeguts_nets": 1612810.53,
-        "recaptacio_neta": 1571239.08
+        "drets_reconeguts_nets": 1778137.88,
+        "recaptacio_neta": 1755852.14
       },
       {
         "entitat_codi": "7230",
@@ -2780,8 +2790,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 15000,
         "previsio_final": 309462.97,
-        "drets_reconeguts_nets": 12500,
-        "recaptacio_neta": 12500
+        "drets_reconeguts_nets": 13750,
+        "recaptacio_neta": 13750
       },
       {
         "entitat_codi": "7430",
@@ -2810,8 +2820,18 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 517700,
         "previsio_final": 517700,
-        "drets_reconeguts_nets": 623248.41,
-        "recaptacio_neta": 623248.41
+        "drets_reconeguts_nets": 712146.92,
+        "recaptacio_neta": 712146.92
+      },
+      {
+        "entitat_codi": "7430",
+        "entitat": "Consorci per a la reforma de la Granvia i del Samontà a l'Hospitalet de Llobregat",
+        "capitol_codi": "8",
+        "capitol": "Variació de passius financers",
+        "previsio_inicial": 0,
+        "previsio_final": 14049842.03,
+        "drets_reconeguts_nets": 0,
+        "recaptacio_neta": 0
       },
       {
         "entitat_codi": "7435",
@@ -2820,8 +2840,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 106500,
         "previsio_final": 106500,
-        "drets_reconeguts_nets": 92541.62,
-        "recaptacio_neta": 63702.08
+        "drets_reconeguts_nets": 92816.62,
+        "recaptacio_neta": 63977.08
       },
       {
         "entitat_codi": "7435",
@@ -2830,8 +2850,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 18191447.77,
         "previsio_final": 16882607.51,
-        "drets_reconeguts_nets": 15122028.05,
-        "recaptacio_neta": 13104835.67
+        "drets_reconeguts_nets": 15291168.76,
+        "recaptacio_neta": 15009528.05
       },
       {
         "entitat_codi": "7435",
@@ -2840,8 +2860,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 2000,
         "previsio_final": 2000,
-        "drets_reconeguts_nets": 30509.36,
-        "recaptacio_neta": 28292.24
+        "drets_reconeguts_nets": 36097.29,
+        "recaptacio_neta": 33880.17
       },
       {
         "entitat_codi": "7435",
@@ -2850,7 +2870,7 @@
         "capitol": "Alienació d'inversions reals",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 3975,
+        "drets_reconeguts_nets": 4575,
         "recaptacio_neta": 3975
       },
       {
@@ -2860,8 +2880,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 167388.9,
         "previsio_final": 1926229.16,
-        "drets_reconeguts_nets": 139490.7,
-        "recaptacio_neta": 125541.63
+        "drets_reconeguts_nets": 153439.77,
+        "recaptacio_neta": 139490.7
       },
       {
         "entitat_codi": "7490",
@@ -2869,9 +2889,9 @@
         "capitol_codi": "3",
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 2240757.45,
-        "previsio_final": 3660757.45,
-        "drets_reconeguts_nets": 1978293.81,
-        "recaptacio_neta": 1918139.39
+        "previsio_final": 3160757.45,
+        "drets_reconeguts_nets": 2133126.56,
+        "recaptacio_neta": 2107001.15
       },
       {
         "entitat_codi": "7490",
@@ -2880,8 +2900,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 18414679.65,
         "previsio_final": 18414679.65,
-        "drets_reconeguts_nets": 17748285.61,
-        "recaptacio_neta": 15490610.38
+        "drets_reconeguts_nets": 18193285.61,
+        "recaptacio_neta": 16669447.95
       },
       {
         "entitat_codi": "7490",
@@ -2890,8 +2910,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 2300000,
         "previsio_final": 2300000,
-        "drets_reconeguts_nets": 1726372.05,
-        "recaptacio_neta": 1482039.9
+        "drets_reconeguts_nets": 1829071.23,
+        "recaptacio_neta": 1825322.87
       },
       {
         "entitat_codi": "7490",
@@ -2910,8 +2930,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 3747729.86,
         "previsio_final": 4997729.86,
-        "drets_reconeguts_nets": 3735801.23,
-        "recaptacio_neta": 3114179.53
+        "drets_reconeguts_nets": 3736651.23,
+        "recaptacio_neta": 3425840.34
       },
       {
         "entitat_codi": "7495",
@@ -2919,9 +2939,9 @@
         "capitol_codi": "3",
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 0,
-        "previsio_final": 3499094.01,
-        "drets_reconeguts_nets": 3770124.34,
-        "recaptacio_neta": 3770124.34
+        "previsio_final": 3745770.74,
+        "drets_reconeguts_nets": 4236488.75,
+        "recaptacio_neta": 4236488.75
       },
       {
         "entitat_codi": "7495",
@@ -2929,9 +2949,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 91729375.87,
-        "previsio_final": 106325271.87,
-        "drets_reconeguts_nets": 82928462.71,
-        "recaptacio_neta": 49360265.65
+        "previsio_final": 106805271.87,
+        "drets_reconeguts_nets": 91764615.66,
+        "recaptacio_neta": 67345971.4
       },
       {
         "entitat_codi": "7495",
@@ -2940,8 +2960,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 2797.62,
-        "recaptacio_neta": 2797.62
+        "drets_reconeguts_nets": 2893.33,
+        "recaptacio_neta": 2893.33
       },
       {
         "entitat_codi": "7495",
@@ -2949,9 +2969,9 @@
         "capitol_codi": "7",
         "capitol": "Transferències de capital",
         "previsio_inicial": 50409582.69,
-        "previsio_final": 54214375.96,
-        "drets_reconeguts_nets": 44239151.07,
-        "recaptacio_neta": 35596207.03
+        "previsio_final": 56307335.22,
+        "drets_reconeguts_nets": 51821270.63,
+        "recaptacio_neta": 40152249.96
       },
       {
         "entitat_codi": "7495",
@@ -2959,9 +2979,9 @@
         "capitol_codi": "8",
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 54000,
-        "previsio_final": 634620.01,
-        "drets_reconeguts_nets": 46197.65,
-        "recaptacio_neta": 37530.99
+        "previsio_final": 634991.45,
+        "drets_reconeguts_nets": 50902.42,
+        "recaptacio_neta": 42235.76
       },
       {
         "entitat_codi": "7520",
@@ -2970,8 +2990,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 2275000.01,
         "previsio_final": 2385645.01,
-        "drets_reconeguts_nets": 1905150.98,
-        "recaptacio_neta": 1816985.34
+        "drets_reconeguts_nets": 1936913.35,
+        "recaptacio_neta": 1847418.17
       },
       {
         "entitat_codi": "7520",
@@ -2979,9 +2999,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 51723254.1,
-        "previsio_final": 50794908.85,
-        "drets_reconeguts_nets": 49898611.93,
-        "recaptacio_neta": 49612618.61
+        "previsio_final": 55860549.1,
+        "drets_reconeguts_nets": 54542115.5,
+        "recaptacio_neta": 54415622.84
       },
       {
         "entitat_codi": "7520",
@@ -3000,8 +3020,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 235000,
         "previsio_final": 1459626.73,
-        "drets_reconeguts_nets": 188457.59,
-        "recaptacio_neta": 188457.59
+        "drets_reconeguts_nets": 207207.59,
+        "recaptacio_neta": 207207.59
       },
       {
         "entitat_codi": "7530",
@@ -3010,8 +3030,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 5878301.24,
         "previsio_final": 5878301.24,
-        "drets_reconeguts_nets": 4535356.86,
-        "recaptacio_neta": 4182396.66
+        "drets_reconeguts_nets": 4828309.78,
+        "recaptacio_neta": 4650568.72
       },
       {
         "entitat_codi": "7530",
@@ -3030,8 +3050,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 9023658.96,
         "previsio_final": 9232646.16,
-        "drets_reconeguts_nets": 7735290.9,
-        "recaptacio_neta": 7694623.02
+        "drets_reconeguts_nets": 8382051.92,
+        "recaptacio_neta": 8265471.78
       },
       {
         "entitat_codi": "7530",
@@ -3060,8 +3080,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 9526158.58,
         "previsio_final": 9526158.58,
-        "drets_reconeguts_nets": 8660152.37,
-        "recaptacio_neta": 6940935.86
+        "drets_reconeguts_nets": 9477558.69,
+        "recaptacio_neta": 7834865.95
       },
       {
         "entitat_codi": "7540",
@@ -3070,8 +3090,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 10639.52,
-        "recaptacio_neta": 10639.52
+        "drets_reconeguts_nets": 17471,
+        "recaptacio_neta": 17471
       },
       {
         "entitat_codi": "7545",
@@ -3080,8 +3100,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 129146.36,
         "previsio_final": 129146.36,
-        "drets_reconeguts_nets": 2591.71,
-        "recaptacio_neta": 2591.71
+        "drets_reconeguts_nets": 14748.19,
+        "recaptacio_neta": 7091.71
       },
       {
         "entitat_codi": "7545",
@@ -3090,8 +3110,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 6457121.66,
         "previsio_final": 6432338.84,
-        "drets_reconeguts_nets": 6862557.15,
-        "recaptacio_neta": 5776326.12
+        "drets_reconeguts_nets": 7348861.76,
+        "recaptacio_neta": 6805746.23
       },
       {
         "entitat_codi": "7545",
@@ -3100,8 +3120,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 95.77,
-        "recaptacio_neta": 95.77
+        "drets_reconeguts_nets": 209.84,
+        "recaptacio_neta": 209.84
       },
       {
         "entitat_codi": "7545",
@@ -3120,8 +3140,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 67000,
         "previsio_final": 67000,
-        "drets_reconeguts_nets": 43071.7,
-        "recaptacio_neta": 43071.7
+        "drets_reconeguts_nets": 45258.92,
+        "recaptacio_neta": 45258.92
       },
       {
         "entitat_codi": "7550",
@@ -3130,8 +3150,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 345800,
         "previsio_final": 345800,
-        "drets_reconeguts_nets": 230790.93,
-        "recaptacio_neta": 230790.93
+        "drets_reconeguts_nets": 249865.9,
+        "recaptacio_neta": 249865.9
       },
       {
         "entitat_codi": "7550",
@@ -3140,8 +3160,8 @@
         "capitol": null,
         "previsio_inicial": 34000,
         "previsio_final": 34000,
-        "drets_reconeguts_nets": 20866.1,
-        "recaptacio_neta": 20866.1
+        "drets_reconeguts_nets": 21416.6,
+        "recaptacio_neta": 21416.6
       },
       {
         "entitat_codi": "7560",
@@ -3180,8 +3200,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 2820162.69,
         "previsio_final": 2824162.69,
-        "drets_reconeguts_nets": 2473214.12,
-        "recaptacio_neta": 1972578.9
+        "drets_reconeguts_nets": 2660815.43,
+        "recaptacio_neta": 2215327.01
       },
       {
         "entitat_codi": "7575",
@@ -3189,9 +3209,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 36216936.05,
-        "previsio_final": 36255933.54,
-        "drets_reconeguts_nets": 29652272.13,
-        "recaptacio_neta": 29651453.84
+        "previsio_final": 35903463.4,
+        "drets_reconeguts_nets": 32923961.18,
+        "recaptacio_neta": 32923961.18
       },
       {
         "entitat_codi": "7575",
@@ -3200,8 +3220,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 2478.51,
-        "recaptacio_neta": 2477.12
+        "drets_reconeguts_nets": 2552.83,
+        "recaptacio_neta": 2552.37
       },
       {
         "entitat_codi": "7575",
@@ -3219,9 +3239,9 @@
         "capitol_codi": "8",
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 14679947.24,
-        "previsio_final": 14679947.24,
-        "drets_reconeguts_nets": 12011010.05,
-        "recaptacio_neta": 12011010.05
+        "previsio_final": 15565218.05,
+        "drets_reconeguts_nets": 13400413.89,
+        "recaptacio_neta": 13400413.89
       },
       {
         "entitat_codi": "7585",
@@ -3230,8 +3250,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 2705540.72,
         "previsio_final": 2705540.72,
-        "drets_reconeguts_nets": 1959001.3,
-        "recaptacio_neta": 1939822.76
+        "drets_reconeguts_nets": 2705540.72,
+        "recaptacio_neta": 2705540.72
       },
       {
         "entitat_codi": "7585",
@@ -3240,8 +3260,8 @@
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 550000,
         "previsio_final": 550000,
-        "drets_reconeguts_nets": 366985.97,
-        "recaptacio_neta": 366985.97
+        "drets_reconeguts_nets": 368631.57,
+        "recaptacio_neta": 368631.57
       },
       {
         "entitat_codi": "7625",
@@ -3250,8 +3270,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 22000,
         "previsio_final": 22000,
-        "drets_reconeguts_nets": 16874.59,
-        "recaptacio_neta": 16772.09
+        "drets_reconeguts_nets": 18186.65,
+        "recaptacio_neta": 17836.65
       },
       {
         "entitat_codi": "7625",
@@ -3259,9 +3279,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 2233730.58,
-        "previsio_final": 2233730.58,
-        "drets_reconeguts_nets": 2233730.58,
-        "recaptacio_neta": 1839817.67
+        "previsio_final": 2213170.88,
+        "drets_reconeguts_nets": 2213170.88,
+        "recaptacio_neta": 2028556.34
       },
       {
         "entitat_codi": "7625",
@@ -3270,8 +3290,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 14520,
         "previsio_final": 14520,
-        "drets_reconeguts_nets": 12400,
-        "recaptacio_neta": 12400
+        "drets_reconeguts_nets": 13924.05,
+        "recaptacio_neta": 13924.05
       },
       {
         "entitat_codi": "7625",
@@ -3279,9 +3299,9 @@
         "capitol_codi": "8",
         "capitol": null,
         "previsio_inicial": 229689.96,
-        "previsio_final": 330080.07,
-        "drets_reconeguts_nets": 229689.96,
-        "recaptacio_neta": 191408.29
+        "previsio_final": 350639.77,
+        "drets_reconeguts_nets": 330080.07,
+        "recaptacio_neta": 302573.39
       },
       {
         "entitat_codi": "7705",
@@ -3290,8 +3310,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 151000,
         "previsio_final": 151000,
-        "drets_reconeguts_nets": 2860.65,
-        "recaptacio_neta": 2860.65
+        "drets_reconeguts_nets": 191088.52,
+        "recaptacio_neta": 146923.72
       },
       {
         "entitat_codi": "7705",
@@ -3299,8 +3319,8 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 6126708.52,
-        "previsio_final": 6126708.52,
-        "drets_reconeguts_nets": 6126708.52,
+        "previsio_final": 5550299.04,
+        "drets_reconeguts_nets": 5550299.04,
         "recaptacio_neta": 5550299.04
       },
       {
@@ -3309,9 +3329,9 @@
         "capitol_codi": "8",
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 153000,
-        "previsio_final": 153000,
-        "drets_reconeguts_nets": 4000,
-        "recaptacio_neta": 4000
+        "previsio_final": 729409.48,
+        "drets_reconeguts_nets": 153000,
+        "recaptacio_neta": 153000
       },
       {
         "entitat_codi": "7730",
@@ -3320,8 +3340,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 8340.6,
         "previsio_final": 8340.6,
-        "drets_reconeguts_nets": 9136.03,
-        "recaptacio_neta": 8577.14
+        "drets_reconeguts_nets": 9931.09,
+        "recaptacio_neta": 9305.13
       },
       {
         "entitat_codi": "7730",
@@ -3330,8 +3350,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 6604496.42,
         "previsio_final": 6604496.42,
-        "drets_reconeguts_nets": 5164246.9,
-        "recaptacio_neta": 5164246.9
+        "drets_reconeguts_nets": 5614246.9,
+        "recaptacio_neta": 5614246.9
       },
       {
         "entitat_codi": "7730",
@@ -3340,8 +3360,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 1617713.52,
         "previsio_final": 1617713.52,
-        "drets_reconeguts_nets": 1206571.15,
-        "recaptacio_neta": 1057285.14
+        "drets_reconeguts_nets": 1315667.69,
+        "recaptacio_neta": 1184428.25
       },
       {
         "entitat_codi": "7730",
@@ -3370,8 +3390,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 2000000,
         "previsio_final": 2000000,
-        "drets_reconeguts_nets": 730222,
-        "recaptacio_neta": 730222
+        "drets_reconeguts_nets": 1500000,
+        "recaptacio_neta": 1500000
       },
       {
         "entitat_codi": "7900",
@@ -3381,7 +3401,7 @@
         "previsio_inicial": 11000,
         "previsio_final": 11000,
         "drets_reconeguts_nets": 11260,
-        "recaptacio_neta": 10890
+        "recaptacio_neta": 11240
       },
       {
         "entitat_codi": "7900",
@@ -3390,8 +3410,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 568221.52,
         "previsio_final": 568221.52,
-        "drets_reconeguts_nets": 439066.46,
-        "recaptacio_neta": 439066.46
+        "drets_reconeguts_nets": 483286.2,
+        "recaptacio_neta": 483286.2
       },
       {
         "entitat_codi": "7900",
@@ -3420,8 +3440,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 382014.86,
         "previsio_final": 508981.36,
-        "drets_reconeguts_nets": 403820.23,
-        "recaptacio_neta": 399533.06
+        "drets_reconeguts_nets": 414033.45,
+        "recaptacio_neta": 409746.28
       },
       {
         "entitat_codi": "7960",
@@ -3460,8 +3480,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 1670389.13,
         "previsio_final": 1581466.69,
-        "drets_reconeguts_nets": 1317888.86,
-        "recaptacio_neta": 1317888.86
+        "drets_reconeguts_nets": 1449677.75,
+        "recaptacio_neta": 1449677.75
       },
       {
         "entitat_codi": "7970",
@@ -3470,8 +3490,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 5000,
         "previsio_final": 93922.44,
-        "drets_reconeguts_nets": 4166.6,
-        "recaptacio_neta": 4166.6
+        "drets_reconeguts_nets": 4583.26,
+        "recaptacio_neta": 4583.26
       },
       {
         "entitat_codi": "8030",
@@ -3480,7 +3500,7 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 3050,
         "previsio_final": 20350,
-        "drets_reconeguts_nets": 13414.97,
+        "drets_reconeguts_nets": 20414.97,
         "recaptacio_neta": 13414.97
       },
       {
@@ -3491,7 +3511,7 @@
         "previsio_inicial": 2054561.15,
         "previsio_final": 2057953.98,
         "drets_reconeguts_nets": 2058980.28,
-        "recaptacio_neta": 1421339.65
+        "recaptacio_neta": 1830830.29
       },
       {
         "entitat_codi": "8030",
@@ -3511,7 +3531,7 @@
         "previsio_inicial": 57120,
         "previsio_final": 57120,
         "drets_reconeguts_nets": 57120,
-        "recaptacio_neta": 28079.96
+        "recaptacio_neta": 52359.97
       },
       {
         "entitat_codi": "8060",
@@ -3579,9 +3599,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 1836100,
-        "previsio_final": 1884650.83,
-        "drets_reconeguts_nets": 1496134.13,
-        "recaptacio_neta": 1496134.13
+        "previsio_final": 1881650.83,
+        "drets_reconeguts_nets": 1648892.46,
+        "recaptacio_neta": 1648892.46
       },
       {
         "entitat_codi": "8140",
@@ -3599,9 +3619,9 @@
         "capitol_codi": "8",
         "capitol": "Variació de passius financers",
         "previsio_inicial": 3000,
-        "previsio_final": 95727.72,
-        "drets_reconeguts_nets": 5000,
-        "recaptacio_neta": 5000
+        "previsio_final": 98727.72,
+        "drets_reconeguts_nets": 5500,
+        "recaptacio_neta": 5500
       },
       {
         "entitat_codi": "8150",
@@ -3619,9 +3639,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 538921.8,
-        "previsio_final": 538921.8,
-        "drets_reconeguts_nets": 371614.46,
-        "recaptacio_neta": 371614.46
+        "previsio_final": 491585.72,
+        "drets_reconeguts_nets": 372447.79,
+        "recaptacio_neta": 372447.79
       },
       {
         "entitat_codi": "8150",
@@ -3634,14 +3654,24 @@
         "recaptacio_neta": 1666.68
       },
       {
+        "entitat_codi": "8150",
+        "entitat": "Consorci de l'Observatori del Paisatge",
+        "capitol_codi": "8",
+        "capitol": "Variació de passius financers",
+        "previsio_inicial": 0,
+        "previsio_final": 47336.08,
+        "drets_reconeguts_nets": 0,
+        "recaptacio_neta": 0
+      },
+      {
         "entitat_codi": "8170",
         "entitat": "ATM Camp de Tarragona",
         "capitol_codi": "3",
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 15273368.93,
         "previsio_final": 15273368.93,
-        "drets_reconeguts_nets": 7615847.01,
-        "recaptacio_neta": 7335187.43
+        "drets_reconeguts_nets": 8378076.84,
+        "recaptacio_neta": 7872522.7
       },
       {
         "entitat_codi": "8170",
@@ -3650,8 +3680,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 22786388.61,
         "previsio_final": 23807417.74,
-        "drets_reconeguts_nets": 13862137.63,
-        "recaptacio_neta": 13862137.63
+        "drets_reconeguts_nets": 18169776.03,
+        "recaptacio_neta": 18169776.03
       },
       {
         "entitat_codi": "8170",
@@ -3660,8 +3690,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 200,
         "previsio_final": 200,
-        "drets_reconeguts_nets": 5926.59,
-        "recaptacio_neta": 5926.59
+        "drets_reconeguts_nets": 6950.26,
+        "recaptacio_neta": 6950.26
       },
       {
         "entitat_codi": "8180",
@@ -3670,8 +3700,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 10151124.61,
         "previsio_final": 10151124.61,
-        "drets_reconeguts_nets": 4804567.36,
-        "recaptacio_neta": 2989258.78
+        "drets_reconeguts_nets": 5630167.98,
+        "recaptacio_neta": 3351173.63
       },
       {
         "entitat_codi": "8180",
@@ -3679,9 +3709,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 20161907.8,
-        "previsio_final": 20161907.8,
-        "drets_reconeguts_nets": 5965470.05,
-        "recaptacio_neta": 5508818.3
+        "previsio_final": 16714435.8,
+        "drets_reconeguts_nets": 14028424.73,
+        "recaptacio_neta": 13567438.27
       },
       {
         "entitat_codi": "8190",
@@ -3689,9 +3719,9 @@
         "capitol_codi": "3",
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 3275400,
-        "previsio_final": 3275400,
-        "drets_reconeguts_nets": 3224864.4,
-        "recaptacio_neta": 2696806.07
+        "previsio_final": 3540182.72,
+        "drets_reconeguts_nets": 3396784.64,
+        "recaptacio_neta": 3277490.65
       },
       {
         "entitat_codi": "8190",
@@ -3699,9 +3729,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 6800439.8,
-        "previsio_final": 6800439.8,
-        "drets_reconeguts_nets": 6818059.06,
-        "recaptacio_neta": 5572066.48
+        "previsio_final": 7295949.16,
+        "drets_reconeguts_nets": 5592180.09,
+        "recaptacio_neta": 5592180.09
       },
       {
         "entitat_codi": "8390",
@@ -3710,8 +3740,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 1399732.25,
-        "recaptacio_neta": 270600.42
+        "drets_reconeguts_nets": 1468296.18,
+        "recaptacio_neta": 284661.47
       },
       {
         "entitat_codi": "8390",
@@ -3719,8 +3749,8 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 71358002.74,
-        "previsio_final": 71406865.6,
-        "drets_reconeguts_nets": 49302595.01,
+        "previsio_final": 75406865.6,
+        "drets_reconeguts_nets": 64157060.8,
         "recaptacio_neta": 1557051.46
       },
       {
@@ -3746,12 +3776,22 @@
       {
         "entitat_codi": "8630",
         "entitat": "Centre d'Atenció i Gestió de Trucades d'Urgència 112 Catalunya",
+        "capitol_codi": "3",
+        "capitol": "Taxes, venda de béns i serveis i altres ingressos",
+        "previsio_inicial": 0,
+        "previsio_final": 0,
+        "drets_reconeguts_nets": 72.05,
+        "recaptacio_neta": 72.05
+      },
+      {
+        "entitat_codi": "8630",
+        "entitat": "Centre d'Atenció i Gestió de Trucades d'Urgència 112 Catalunya",
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 20110455.27,
         "previsio_final": 20110455.27,
-        "drets_reconeguts_nets": 16402454.86,
-        "recaptacio_neta": 16402454.86
+        "drets_reconeguts_nets": 18256454.99,
+        "recaptacio_neta": 18256454.99
       },
       {
         "entitat_codi": "8630",
@@ -3760,8 +3800,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 744375.1,
         "previsio_final": 744375.1,
-        "drets_reconeguts_nets": 622062.73,
-        "recaptacio_neta": 622062.73
+        "drets_reconeguts_nets": 684202.98,
+        "recaptacio_neta": 684202.98
       },
       {
         "entitat_codi": "8775",
@@ -3770,8 +3810,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 200000,
         "previsio_final": 200000,
-        "drets_reconeguts_nets": 78728.21,
-        "recaptacio_neta": 77472.67
+        "drets_reconeguts_nets": 121469.47,
+        "recaptacio_neta": 100255.25
       },
       {
         "entitat_codi": "8775",
@@ -3781,7 +3821,7 @@
         "previsio_inicial": 14146512.83,
         "previsio_final": 15595832.58,
         "drets_reconeguts_nets": 15595832.58,
-        "recaptacio_neta": 10189399.18
+        "recaptacio_neta": 14956070.09
       },
       {
         "entitat_codi": "8775",
@@ -3800,8 +3840,8 @@
         "capitol": "Transferències de capital",
         "previsio_inicial": 3000000,
         "previsio_final": 9100000,
-        "drets_reconeguts_nets": 4100000,
-        "recaptacio_neta": 2483333.32
+        "drets_reconeguts_nets": 9100000,
+        "recaptacio_neta": 8583333.3
       },
       {
         "entitat_codi": "8775",
@@ -3811,7 +3851,7 @@
         "previsio_inicial": 0,
         "previsio_final": 1175680.25,
         "drets_reconeguts_nets": 34000,
-        "recaptacio_neta": 22666.68
+        "recaptacio_neta": 31166.67
       },
       {
         "entitat_codi": "8930",
@@ -3819,9 +3859,9 @@
         "capitol_codi": "3",
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 111750,
-        "previsio_final": 111750,
-        "drets_reconeguts_nets": 110646.08,
-        "recaptacio_neta": 110366.08
+        "previsio_final": 118507.91,
+        "drets_reconeguts_nets": 116573.54,
+        "recaptacio_neta": 116161.04
       },
       {
         "entitat_codi": "8930",
@@ -3829,8 +3869,8 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 419050,
-        "previsio_final": 419050,
-        "drets_reconeguts_nets": 341395.66,
+        "previsio_final": 412292.09,
+        "drets_reconeguts_nets": 369795.66,
         "recaptacio_neta": 341395.66
       },
       {
@@ -3840,8 +3880,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 386598.97,
         "previsio_final": 386598.97,
-        "drets_reconeguts_nets": 411491.52,
-        "recaptacio_neta": 410727.92
+        "drets_reconeguts_nets": 447788.59,
+        "recaptacio_neta": 446859.28
       },
       {
         "entitat_codi": "8950",
@@ -3870,8 +3910,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 12900,
         "previsio_final": 12900,
-        "drets_reconeguts_nets": 5543,
-        "recaptacio_neta": 5203
+        "drets_reconeguts_nets": 5733,
+        "recaptacio_neta": 5243
       },
       {
         "entitat_codi": "8980",
@@ -3880,8 +3920,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 604100,
         "previsio_final": 604100,
-        "drets_reconeguts_nets": 503100,
-        "recaptacio_neta": 367324.97
+        "drets_reconeguts_nets": 684219.67,
+        "recaptacio_neta": 568702.97
       },
       {
         "entitat_codi": "9214",
@@ -3910,8 +3950,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 46000,
         "previsio_final": 46000,
-        "drets_reconeguts_nets": 71320.63,
-        "recaptacio_neta": 71320.63
+        "drets_reconeguts_nets": 71374.34,
+        "recaptacio_neta": 71374.34
       },
       {
         "entitat_codi": "9285",
@@ -3920,8 +3960,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 474774.95,
         "previsio_final": 474774.95,
-        "drets_reconeguts_nets": 390245.36,
-        "recaptacio_neta": 390245.36
+        "drets_reconeguts_nets": 421012.03,
+        "recaptacio_neta": 421012.03
       },
       {
         "entitat_codi": "9285",
@@ -3940,8 +3980,8 @@
         "capitol": "Transferències de capital",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 32445.97,
-        "recaptacio_neta": 32445.97
+        "drets_reconeguts_nets": 33029.3,
+        "recaptacio_neta": 33029.3
       },
       {
         "entitat_codi": "9285",
@@ -3959,19 +3999,19 @@
         "capitol_codi": "3",
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 66785.13,
-        "previsio_final": 71081.64,
-        "drets_reconeguts_nets": 67985,
-        "recaptacio_neta": 66972.38
+        "previsio_final": 78581.64,
+        "drets_reconeguts_nets": 82078.15,
+        "recaptacio_neta": 77119.48
       },
       {
         "entitat_codi": "9288",
         "entitat": "Consorci per a la Protecció i la Gestió dels Espais d'Interès Natural del Ripollès",
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
-        "previsio_inicial": 346369.4,
-        "previsio_final": 346369.4,
-        "drets_reconeguts_nets": 319460.04,
-        "recaptacio_neta": 269660.04
+        "previsio_inicial": 346399.4,
+        "previsio_final": 305085,
+        "drets_reconeguts_nets": 298810,
+        "recaptacio_neta": 271610
       },
       {
         "entitat_codi": "9288",
@@ -3979,7 +4019,7 @@
         "capitol_codi": "7",
         "capitol": "Transferències de capital",
         "previsio_inicial": 23685.6,
-        "previsio_final": 23685.6,
+        "previsio_final": 65000,
         "drets_reconeguts_nets": 65619.37,
         "recaptacio_neta": 65619.37
       },
@@ -3990,8 +4030,8 @@
         "capitol": "Variació de passius financers",
         "previsio_inicial": 40000,
         "previsio_final": 40000,
-        "drets_reconeguts_nets": 19132.21,
-        "recaptacio_neta": 19132.21
+        "drets_reconeguts_nets": 19132.25,
+        "recaptacio_neta": 19132.25
       },
       {
         "entitat_codi": "9327",
@@ -4000,8 +4040,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 1544120.85,
         "previsio_final": 1544120.85,
-        "drets_reconeguts_nets": 2319456.34,
-        "recaptacio_neta": 2319456.34
+        "drets_reconeguts_nets": 2319584.64,
+        "recaptacio_neta": 2319584.64
       },
       {
         "entitat_codi": "9327",
@@ -4021,7 +4061,7 @@
         "previsio_inicial": 9913023.51,
         "previsio_final": 14879681.97,
         "drets_reconeguts_nets": 7078754.95,
-        "recaptacio_neta": 6424875.19
+        "recaptacio_neta": 6508208.52
       },
       {
         "entitat_codi": "9333",
@@ -4059,9 +4099,9 @@
         "capitol_codi": "3",
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 2000000,
-        "previsio_final": 2253172.85,
-        "drets_reconeguts_nets": 4291640.1,
-        "recaptacio_neta": 4291640.1
+        "previsio_final": 2253662.85,
+        "drets_reconeguts_nets": 4720084.34,
+        "recaptacio_neta": 4720084.34
       },
       {
         "entitat_codi": "A100",
@@ -4070,8 +4110,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 251481933.73,
         "previsio_final": 252423946.77,
-        "drets_reconeguts_nets": 185522617.32,
-        "recaptacio_neta": 185337867.32
+        "drets_reconeguts_nets": 211040788.81,
+        "recaptacio_neta": 210940788.81
       },
       {
         "entitat_codi": "A100",
@@ -4079,9 +4119,9 @@
         "capitol_codi": "6",
         "capitol": "Alienació d'inversions reals",
         "previsio_inicial": 51659423,
-        "previsio_final": 71495610.53,
-        "drets_reconeguts_nets": 66377696.89,
-        "recaptacio_neta": 44729541.42
+        "previsio_final": 73115610.53,
+        "drets_reconeguts_nets": 68975359.81,
+        "recaptacio_neta": 45707204.34
       },
       {
         "entitat_codi": "A100",
@@ -4110,8 +4150,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 1630000,
         "previsio_final": 1630000,
-        "drets_reconeguts_nets": 1079980.84,
-        "recaptacio_neta": 910740.52
+        "drets_reconeguts_nets": 1297862.87,
+        "recaptacio_neta": 1131188.3
       },
       {
         "entitat_codi": "A300",
@@ -4120,8 +4160,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 19189461.38,
         "previsio_final": 19189461.38,
-        "drets_reconeguts_nets": 15436699.5,
-        "recaptacio_neta": 13312080.67
+        "drets_reconeguts_nets": 16940369.45,
+        "recaptacio_neta": 16940369.45
       },
       {
         "entitat_codi": "A300",
@@ -4141,7 +4181,7 @@
         "previsio_inicial": 2460740.79,
         "previsio_final": 3988786.82,
         "drets_reconeguts_nets": 1891490.51,
-        "recaptacio_neta": 1845555.57
+        "recaptacio_neta": 1891490.51
       },
       {
         "entitat_codi": "A600",
@@ -4150,8 +4190,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 1184665.5,
         "previsio_final": 1634665.5,
-        "drets_reconeguts_nets": 1920553.1,
-        "recaptacio_neta": 1830117.92
+        "drets_reconeguts_nets": 2336815.83,
+        "recaptacio_neta": 2237298.45
       },
       {
         "entitat_codi": "A600",
@@ -4160,8 +4200,8 @@
         "capitol": "Transferències corrents",
         "previsio_inicial": 113745242.47,
         "previsio_final": 124658536.24,
-        "drets_reconeguts_nets": 99204924.59,
-        "recaptacio_neta": 98380716.36
+        "drets_reconeguts_nets": 108672606.67,
+        "recaptacio_neta": 107848398.45
       },
       {
         "entitat_codi": "A600",
@@ -4170,8 +4210,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 0,
         "previsio_final": 0,
-        "drets_reconeguts_nets": 9019.33,
-        "recaptacio_neta": 8871.33
+        "drets_reconeguts_nets": 15459.47,
+        "recaptacio_neta": 15311.47
       },
       {
         "entitat_codi": "A600",
@@ -4179,9 +4219,9 @@
         "capitol_codi": "7",
         "capitol": "Transferències de capital",
         "previsio_inicial": 6338621,
-        "previsio_final": 6338621,
-        "drets_reconeguts_nets": 5819684.1,
-        "recaptacio_neta": 5819684.1
+        "previsio_final": 7188621,
+        "drets_reconeguts_nets": 6566652.51,
+        "recaptacio_neta": 6566652.51
       },
       {
         "entitat_codi": "A600",
@@ -4189,9 +4229,9 @@
         "capitol_codi": "8",
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 10926229.23,
-        "previsio_final": 10926229.23,
-        "drets_reconeguts_nets": 8451122.83,
-        "recaptacio_neta": 8353805.96
+        "previsio_final": 14659655.57,
+        "drets_reconeguts_nets": 10609144.93,
+        "recaptacio_neta": 10511828.06
       },
       {
         "entitat_codi": "A700",
@@ -4200,8 +4240,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 11280817.02,
         "previsio_final": 13459009.5,
-        "drets_reconeguts_nets": 12881227.81,
-        "recaptacio_neta": 12881227.81
+        "drets_reconeguts_nets": 12888076.94,
+        "recaptacio_neta": 12888076.94
       },
       {
         "entitat_codi": "A700",
@@ -4209,9 +4249,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 106022780.46,
-        "previsio_final": 106022780.46,
-        "drets_reconeguts_nets": 84522554.34,
-        "recaptacio_neta": 78043137.36
+        "previsio_final": 88893486.78,
+        "drets_reconeguts_nets": 86708020.56,
+        "recaptacio_neta": 82358142.12
       },
       {
         "entitat_codi": "A700",
@@ -4220,8 +4260,8 @@
         "capitol": "Ingressos patrimonials",
         "previsio_inicial": 30000,
         "previsio_final": 30000,
-        "drets_reconeguts_nets": 5384.2,
-        "recaptacio_neta": 5384.2
+        "drets_reconeguts_nets": 5437.66,
+        "recaptacio_neta": 5437.66
       },
       {
         "entitat_codi": "A700",
@@ -4229,9 +4269,9 @@
         "capitol_codi": "8",
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 4422000,
-        "previsio_final": 2285166.64,
-        "drets_reconeguts_nets": 2278675.42,
-        "recaptacio_neta": 2278675.42
+        "previsio_final": 7435160.33,
+        "drets_reconeguts_nets": 2279805.82,
+        "recaptacio_neta": 2279805.82
       },
       {
         "entitat_codi": "A800",
@@ -4240,8 +4280,8 @@
         "capitol": "Taxes, venda de béns i serveis i altres ingressos",
         "previsio_inicial": 4644854.97,
         "previsio_final": 4644854.97,
-        "drets_reconeguts_nets": 3521757.05,
-        "recaptacio_neta": 3406083.47
+        "drets_reconeguts_nets": 3793472.34,
+        "recaptacio_neta": 3782835.03
       },
       {
         "entitat_codi": "A800",
@@ -4249,9 +4289,9 @@
         "capitol_codi": "4",
         "capitol": "Transferències corrents",
         "previsio_inicial": 108928999.73,
-        "previsio_final": 108928999.73,
-        "drets_reconeguts_nets": 102662027.62,
-        "recaptacio_neta": 102662027.62
+        "previsio_final": 107392292.66,
+        "drets_reconeguts_nets": 104146116.12,
+        "recaptacio_neta": 103162027.62
       },
       {
         "entitat_codi": "A800",
@@ -4269,7 +4309,7 @@
         "capitol_codi": "8",
         "capitol": "Variació d'actius financers",
         "previsio_inicial": 341795.4,
-        "previsio_final": 341795.4,
+        "previsio_final": 1878345.58,
         "drets_reconeguts_nets": 0,
         "recaptacio_neta": 0
       }

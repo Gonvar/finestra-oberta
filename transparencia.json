@@ -7,7 +7,7 @@
   "agenda": {
     "font": "Dades obertes de Catalunya: Agenda pública amb grups d’interès dels alts càrrecs i personal directiu; subdirectors/es i llocs assimilats de la Generalitat de Catalunya (Direcció General de Govern Obert)",
     "url": "https://analisi.transparenciacatalunya.cat/d/hd8k-y28e",
-    "data_dades": "2026-12-18"
+    "data_dades": "2026-12-21"
   },
   "viatges": {
     "font": "Dades obertes de Catalunya: Viatges a l’estranger dels alts càrrecs i personal directiu de la Generalitat de Catalunya (Direcció General de Govern Obert)",
@@ -223,7 +223,7 @@
       ],
       "agenda": {
         "darrera_entrada": "2026-11-26",
-        "contactes": 1230,
+        "contactes": 1231,
         "darrers": [
           {
             "data": "2026-11-26",
@@ -433,38 +433,38 @@
         }
       ],
       "agenda": {
-        "darrera_entrada": "2026-10-23",
-        "contactes": 162,
+        "darrera_entrada": "2026-11-26",
+        "contactes": 172,
         "darrers": [
           {
-            "data": "2026-07-30",
-            "grup": "Fundació El Llindar",
+            "data": "2026-11-26",
+            "grup": "Associacions Federades de Famílies d'Alumnes de Catalunya (aFFaC)",
             "activitat": "Reunió",
-            "tema": "Reunió per tractar temes d'interès comú entre les dues institucions, el Departament i la Fundació El Llindar."
+            "tema": "Reunió de treball per tractar els principals temes d'interès comú que comparteixen les dues entitats"
           },
           {
-            "data": "2026-07-30",
-            "grup": "Arquebisbat de Tarragona",
+            "data": "2026-11-10",
+            "grup": "Associació Catalana d'Escoles de Música",
             "activitat": "Reunió",
-            "tema": "Reunió entre el Departament i l'Arquebisbat  per tractar temes d'interès sobre la Religió a les Escoles."
+            "tema": "Reunió de treball per tractar els principals temes d'interès comú que comparteixen les dues entitats"
           },
           {
-            "data": "2026-07-23",
-            "grup": "Associació Catalana de Psicopedagogia i Orientació",
+            "data": "2026-11-03",
+            "grup": "Associació de Mestres Rosa Sensat",
             "activitat": "Reunió",
-            "tema": "Reunió per tractar temes d'interès Relacionats amb la Associació Catalana de Psicopedagogia i Orientació"
+            "tema": "Reunió de treball per tractar els principals temes d'interès comú que comparteixen les dues entitats"
           },
           {
-            "data": "2026-07-23",
-            "grup": "AIEC(Associació d'inspectors d'Educació de Catalunya)",
+            "data": "2026-11-03",
+            "grup": "Fundació Jaume Bofill",
             "activitat": "Reunió",
-            "tema": "Reunió per tractar temes d'interès en relació a l'Associació d'Inspectores i Inspectors d'Educació de Catalunya"
+            "tema": "Reunió de treball per tractar els principals temes d'interès comú que comparteixen les dues entitats"
           },
           {
-            "data": "2026-07-22",
-            "grup": "Innovamat Education, S.L.",
+            "data": "2026-10-07",
+            "grup": "Col·legi Oficial de Doctors i Llicenciats en Filosofia i Lletres i en Ciències de Catalunya",
             "activitat": "Reunió",
-            "tema": "Reunió per tractar temes d'interès de les dues institucions comú sobre les matemàtiques amb Innovamat"
+            "tema": "Reunió de treball per tractar els principals temes d'interès comú que comparteixen les dues entitats"
           }
         ]
       },
@@ -856,13 +856,13 @@
           },
           {
             "data": "2026-11-15",
-            "grup": "Stop Accidentes",
+            "grup": "Prevenció d'Accidents de Trànsit",
             "activitat": "Acte",
             "tema": "Participa a l'ofrena floral amb motiu del Dia Mundial en memòria de les víctimes de trànsit que organitzen les associacions P(A)T i Stop Accidents."
           },
           {
             "data": "2026-11-15",
-            "grup": "Prevenció d'Accidents de Trànsit",
+            "grup": "Stop Accidentes",
             "activitat": "Acte",
             "tema": "Participa a l'ofrena floral amb motiu del Dia Mundial en memòria de les víctimes de trànsit que organitzen les associacions P(A)T i Stop Accidents."
           },
@@ -1241,9 +1241,9 @@
           },
           {
             "data": "2026-11-26",
-            "grup": "Fundació Salut Mental Catalunya",
+            "grup": "Orde Hospitalaria Sant Joan de Déu",
             "activitat": "Reunió",
-            "tema": "Reunió per  compartir les principals prioritats i propostes del moviment associatiu de salut mental, així com abordar alguns dels reptes que afecten les persones amb problemes de salut mental i les seves famílies"
+            "tema": "Presentació per part de Sant Joan de Déu de la seva activitat i dels projectes que desenvolupa al territori"
           }
         ]
       },
@@ -1907,13 +1907,7 @@
         "darrers": [
           {
             "data": "2026-03-04",
-            "grup": "Plataforma d'usuaris Avant Catalunya",
-            "activitat": "Reunió",
-            "tema": "Reunió, per Teams, informativa i de seguiment sobre la situació de Rodalies amb diferents plataformes d'usuaris de Rodalies i Renfe"
-          },
-          {
-            "data": "2026-03-04",
-            "grup": "Associació per a la Promoció del Transport Públic",
+            "grup": "Grup Perquè no ens fotin el tren",
             "activitat": "Reunió",
             "tema": "Reunió, per Teams, informativa i de seguiment sobre la situació de Rodalies amb diferents plataformes d'usuaris de Rodalies i Renfe"
           },
@@ -1925,7 +1919,13 @@
           },
           {
             "data": "2026-03-04",
-            "grup": "Grup Perquè no ens fotin el tren",
+            "grup": "Associació per a la Promoció del Transport Públic",
+            "activitat": "Reunió",
+            "tema": "Reunió, per Teams, informativa i de seguiment sobre la situació de Rodalies amb diferents plataformes d'usuaris de Rodalies i Renfe"
+          },
+          {
+            "data": "2026-03-04",
+            "grup": "Plataforma d'usuaris Avant Catalunya",
             "activitat": "Reunió",
             "tema": "Reunió, per Teams, informativa i de seguiment sobre la situació de Rodalies amb diferents plataformes d'usuaris de Rodalies i Renfe"
           },

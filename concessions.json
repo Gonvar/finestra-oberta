@@ -1,8 +1,8 @@
 {
   "font": "Dades obertes de Catalunya: Concessions del RAISC (Registre de subvencions i ajuts de Catalunya) (Departament d'Economia i Finances)",
   "url": "https://analisi.transparenciacatalunya.cat/d/s9xt-n979",
-  "data_dades": "2026-12-20",
-  "data_consulta": "2026-12-21",
+  "data_dades": "2026-12-21",
+  "data_consulta": "2026-12-22",
   "nota": "Les subvencions, els préstecs i els ajuts concedits des de l’1 de gener fins al dia de la consulta, inscrits al RAISC per totes les administracions de Catalunya, comptats i sumats per administració, organisme convocant i beneficiari. La font suma cada mes, i aquí se sumen els mesos. Els imports són els reconeguts en la concessió, en euros. El beneficiari és la raó social tal com l’escriu la font, que no publica les persones físiques que no fan activitat econòmica: surten totes juntes com a «Benef. no publicable». Una mateixa entitat escrita de dues maneres surt en dues files, i si un organisme canvia de nom durant l’any, surt amb cada nom. Les files sense beneficiari tenen beneficiari a null i van al final del seu organisme. L’ordre és el de l’administració, el codi de l’organisme (com a text), el nom i el beneficiari. Les concessions amb una data posterior a la de la consulta, o sense data, no hi són: es compten a concessions_posteriors i concessions_sense_data.",
   "any": 2026,
   "concessions_posteriors": 0,
@@ -282,6 +282,14 @@
     },
     {
       "administracio": "Autonòmica",
+      "organisme_codi": "5100",
+      "organisme": "SERVEI CATALÀ DE LA SALUT (CATSALUT)",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 81671.85
+    },
+    {
+      "administracio": "Autonòmica",
       "organisme_codi": "6000",
       "organisme": "PATRONAT DE LA MUNTANYA DE MONTSERRAT",
       "beneficiari": "ABADIA DE MONTSERRAT",
@@ -319,6 +327,14 @@
       "beneficiari": "AJUNTAMENT DEL BRUC",
       "concessions": 1,
       "import": 52000
+    },
+    {
+      "administracio": "Autonòmica",
+      "organisme_codi": "6000",
+      "organisme": "PATRONAT DE LA MUNTANYA DE MONTSERRAT",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 30000
     },
     {
       "administracio": "Autonòmica",
@@ -9202,6 +9218,14 @@
     },
     {
       "administracio": "Autonòmica",
+      "organisme_codi": "6100",
+      "organisme": "CONSELL CATALÀ DE L'ESPORT",
+      "beneficiari": null,
+      "concessions": 355,
+      "import": 17540967.33
+    },
+    {
+      "administracio": "Autonòmica",
       "organisme_codi": "6120",
       "organisme": "INSTITUT PER AL DESENVOLUPAMENT DE LES COMARQUES DE L'EBRE (IDECE)",
       "beneficiari": "Persona física",
@@ -9261,8 +9285,8 @@
       "organisme_codi": "6160",
       "organisme": "INSTITUT CATALÀ DE L'ACOLLIMENT I DE L'ADOPCIÓ",
       "beneficiari": "Benef. no publicable",
-      "concessions": 7861,
-      "import": 7766940.7
+      "concessions": 931,
+      "import": 940180.69
     },
     {
       "administracio": "Autonòmica",
@@ -9274,11 +9298,11 @@
     },
     {
       "administracio": "Autonòmica",
-      "organisme_codi": "6170",
-      "organisme": "AGÈNCIA CATALANA DEL CONSUM",
-      "beneficiari": "AICEC-ASSOC.IMPOSITORS BANC/CAIXES",
-      "concessions": 1,
-      "import": 3055
+      "organisme_codi": "6160",
+      "organisme": "INSTITUT CATALÀ DE L'ACOLLIMENT I DE L'ADOPCIÓ",
+      "beneficiari": null,
+      "concessions": 7620,
+      "import": 7506296.44
     },
     {
       "administracio": "Autonòmica",
@@ -9287,14 +9311,6 @@
       "beneficiari": "COORDINADORA USUARIS DE LA SANITAT",
       "concessions": 1,
       "import": 18978.82
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6170",
-      "organisme": "AGÈNCIA CATALANA DEL CONSUM",
-      "beneficiari": "FED.UN.CIV.CON.MES.C.CATALUNYA",
-      "concessions": 1,
-      "import": 14605.03
     },
     {
       "administracio": "Autonòmica",
@@ -9311,6 +9327,14 @@
       "beneficiari": "UNIO CONSUM.CATALUNYA-UCC",
       "concessions": 1,
       "import": 31238
+    },
+    {
+      "administracio": "Autonòmica",
+      "organisme_codi": "6170",
+      "organisme": "AGÈNCIA CATALANA DEL CONSUM",
+      "beneficiari": null,
+      "concessions": 4,
+      "import": 35320.05
     },
     {
       "administracio": "Autonòmica",
@@ -9759,14 +9783,6 @@
       "beneficiari": "ADMIFINQUES STATE SL",
       "concessions": 1,
       "import": 9944.78
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "ADOLFO CONSTRUCTORS DEL MONTSIA SL",
-      "concessions": 1,
-      "import": 1783.37
     },
     {
       "administracio": "Autonòmica",
@@ -10901,8 +10917,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "AJUNTAMENT DE GAVA",
-      "concessions": 2,
-      "import": 62483.99
+      "concessions": 1,
+      "import": 57174.42
     },
     {
       "administracio": "Autonòmica",
@@ -11021,8 +11037,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "AJUNTAMENT DE MANRESA",
-      "concessions": 9,
-      "import": 1609900.19
+      "concessions": 8,
+      "import": 1593753.95
     },
     {
       "administracio": "Autonòmica",
@@ -11397,8 +11413,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "AJUNTAMENT DE SOLSONA",
-      "concessions": 5,
-      "import": 281448.78
+      "concessions": 4,
+      "import": 253032.78
     },
     {
       "administracio": "Autonòmica",
@@ -11429,8 +11445,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "AJUNTAMENT DE TARREGA",
-      "concessions": 6,
-      "import": 200500.08
+      "concessions": 5,
+      "import": 182558.01
     },
     {
       "administracio": "Autonòmica",
@@ -12140,14 +12156,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "ALTAIR SERVI SL",
-      "concessions": 1,
-      "import": 1831.21
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "ALTAYO Y RODRIGUEZ SCP",
       "concessions": 2,
       "import": 783.7
@@ -12223,14 +12231,6 @@
       "beneficiari": "ALTPACK SOLUTIONS, S.L.",
       "concessions": 1,
       "import": 29834.35
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "ALTRAD PLETTAC IBERICA, SL",
-      "concessions": 1,
-      "import": 833.1
     },
     {
       "administracio": "Autonòmica",
@@ -12567,14 +12567,6 @@
       "beneficiari": "AQUILES SOLUTIONS",
       "concessions": 1,
       "import": 1974.74
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "ARABIKA SERV HOSTELERIA 2017 SL",
-      "concessions": 1,
-      "import": 793.8
     },
     {
       "administracio": "Autonòmica",
@@ -14052,14 +14044,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "ATI PATRIMONIAL SL",
-      "concessions": 1,
-      "import": 2331.92
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "ATIC COWORKING BUSINESS CENTER SL",
       "concessions": 1,
       "import": 1264.04
@@ -15319,14 +15303,6 @@
       "beneficiari": "CAE,FORMACIO I SERV.SOCIO-CUL.",
       "concessions": 1,
       "import": 25062.54
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "CAELUTION SL CAELUTION SL",
-      "concessions": 1,
-      "import": 1626.64
     },
     {
       "administracio": "Autonòmica",
@@ -17453,8 +17429,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "CONSELL COMARCAL DE L'URGELL",
-      "concessions": 9,
-      "import": 384039.5
+      "concessions": 8,
+      "import": 378667.47
     },
     {
       "administracio": "Autonòmica",
@@ -17477,8 +17453,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "CONSELL COMARCAL DE LA NOGUERA",
-      "concessions": 6,
-      "import": 196280
+      "concessions": 5,
+      "import": 184973.76
     },
     {
       "administracio": "Autonòmica",
@@ -17501,8 +17477,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "CONSELL COMARCAL DEL BAGES",
-      "concessions": 6,
-      "import": 1690352.07
+      "concessions": 5,
+      "import": 1652561.35
     },
     {
       "administracio": "Autonòmica",
@@ -18540,14 +18516,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "DAPIBUS TECH, S.L.",
-      "concessions": 1,
-      "import": 413.94
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "DAURO RENT SL",
       "concessions": 1,
       "import": 2381.4
@@ -19125,8 +19093,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "DOMO 21 INGENIERIA E INSTALACIONES",
-      "concessions": 3,
-      "import": 51856.94
+      "concessions": 2,
+      "import": 49723.9
     },
     {
       "administracio": "Autonòmica",
@@ -19383,14 +19351,6 @@
       "beneficiari": "ECOCLIMA BARCELONA, SL",
       "concessions": 2,
       "import": 5218.27
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "ECODELIVER SL",
-      "concessions": 1,
-      "import": 2381.4
     },
     {
       "administracio": "Autonòmica",
@@ -20893,8 +20853,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "F.P SERV.SOCIALS MONTSIA (FUSSMONT)",
-      "concessions": 4,
-      "import": 76894.45
+      "concessions": 3,
+      "import": 74732.12
     },
     {
       "administracio": "Autonòmica",
@@ -21063,14 +21023,6 @@
       "beneficiari": "FARMABIOPER INTERNACIONAL SL",
       "concessions": 1,
       "import": 4579
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "FARMADOS GESTION SL",
-      "concessions": 1,
-      "import": 2363.54
     },
     {
       "administracio": "Autonòmica",
@@ -21869,8 +21821,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "FORN RIPOLLES SL",
-      "concessions": 2,
-      "import": 5531.63
+      "concessions": 1,
+      "import": 3375.72
     },
     {
       "administracio": "Autonòmica",
@@ -21925,8 +21877,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "FREELAB SL",
-      "concessions": 3,
-      "import": 24020.25
+      "concessions": 2,
+      "import": 21484.87
     },
     {
       "administracio": "Autonòmica",
@@ -22277,8 +22229,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "FUNDACIO ADSIS",
-      "concessions": 2,
-      "import": 119125.58
+      "concessions": 1,
+      "import": 61019.21
     },
     {
       "administracio": "Autonòmica",
@@ -22381,8 +22333,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "FUNDACIO CATALANA DE L'ESPLAI",
-      "concessions": 7,
-      "import": 776878.6
+      "concessions": 6,
+      "import": 708649.07
     },
     {
       "administracio": "Autonòmica",
@@ -22927,14 +22879,6 @@
       "beneficiari": "FUNDACIÓ PRIVADA PER A L'ATENCIÓ A",
       "concessions": 2,
       "import": 37378.93
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "FUNDACIO PRIVADA PRO DISMINUITS PSI",
-      "concessions": 1,
-      "import": 2354.61
     },
     {
       "administracio": "Autonòmica",
@@ -24084,14 +24028,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "GRUP TERAPIAS MARESMA SL",
-      "concessions": 1,
-      "import": 2136.71
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "GRUP UNIO SCCL",
       "concessions": 1,
       "import": 9944.78
@@ -24157,8 +24093,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "GRUPO MORROALTO SL",
-      "concessions": 4,
-      "import": 43317.54
+      "concessions": 2,
+      "import": 37710.64
     },
     {
       "administracio": "Autonòmica",
@@ -24311,14 +24247,6 @@
       "beneficiari": "HELIOPLOS IMPORT EXPORT SLU",
       "concessions": 1,
       "import": 9944.78
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "HELLMANN WORLDWIDE LOGISTICS SA HELLMANN WORLDWIDE LOGISTICS SA",
-      "concessions": 1,
-      "import": 1789.49
     },
     {
       "administracio": "Autonòmica",
@@ -24901,8 +24829,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "IMPROTEC SL",
-      "concessions": 2,
-      "import": 8476.82
+      "concessions": 1,
+      "import": 4209.14
     },
     {
       "administracio": "Autonòmica",
@@ -25140,14 +25068,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "INNOVACIO I TECNICAS DE CONSERVACIO",
-      "concessions": 2,
-      "import": 5104.92
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "INNOVACIÓ I TÉCNICAS DE CONSERVACIÓ",
       "concessions": 1,
       "import": 19889.57
@@ -25311,14 +25231,6 @@
       "beneficiari": "INST.MUNIC.DESENV.LOCAL-VALLSGENERA",
       "concessions": 10,
       "import": 665889.8
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "INSTAL LACIONS CUTRINA SL",
-      "concessions": 1,
-      "import": 2350.44
     },
     {
       "administracio": "Autonòmica",
@@ -25597,8 +25509,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "INTERBOME 19, SL",
-      "concessions": 2,
-      "import": 11532.68
+      "concessions": 1,
+      "import": 9944.78
     },
     {
       "administracio": "Autonòmica",
@@ -26580,14 +26492,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "LA PUNTUAL DE GIRONA SL",
-      "concessions": 1,
-      "import": 2354.61
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "LA RAPOSA DEL POBLE SEC SCCL",
       "concessions": 1,
       "import": 5556.76
@@ -27197,8 +27101,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "LTCLITECO OBRES EN GENERAL S L",
-      "concessions": 4,
-      "import": 56501.57
+      "concessions": 3,
+      "import": 56299.34
     },
     {
       "administracio": "Autonòmica",
@@ -27381,8 +27285,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "manipulados y envasados corona, sll",
-      "concessions": 2,
-      "import": 32593.25
+      "concessions": 1,
+      "import": 31302.53
     },
     {
       "administracio": "Autonòmica",
@@ -27916,14 +27820,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "MELGAMON, SL",
-      "concessions": 2,
-      "import": 3784.22
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "MELIMATO PROJECTS SL",
       "concessions": 1,
       "import": 13882.93
@@ -28213,8 +28109,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "MISTRAL BONSAI, SL",
-      "concessions": 3,
-      "import": 30392.73
+      "concessions": 2,
+      "import": 24517.21
     },
     {
       "administracio": "Autonòmica",
@@ -29421,8 +29317,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "ORG.AUTON.DESENV.CONCA BARBERA",
-      "concessions": 6,
-      "import": 372979.94
+      "concessions": 5,
+      "import": 361363.94
     },
     {
       "administracio": "Autonòmica",
@@ -29661,8 +29557,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "PalletCat SL",
-      "concessions": 4,
-      "import": 19341.16
+      "concessions": 2,
+      "import": 15016.54
     },
     {
       "administracio": "Autonòmica",
@@ -29957,16 +29853,16 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "Persona fisica",
-      "concessions": 689,
-      "import": 1376753.23
+      "concessions": 627,
+      "import": 1357046.85
     },
     {
       "administracio": "Autonòmica",
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "Persona física",
-      "concessions": 2879,
-      "import": 2738130.12
+      "concessions": 2858,
+      "import": 2727061.54
     },
     {
       "administracio": "Autonòmica",
@@ -30151,14 +30047,6 @@
       "beneficiari": "PLANELL VEGA INSTAL LACIONS SL",
       "concessions": 1,
       "import": 27765.86
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "PLANTERS ESTORACH, SL",
-      "concessions": 1,
-      "import": 2142.4
     },
     {
       "administracio": "Autonòmica",
@@ -30615,14 +30503,6 @@
       "beneficiari": "PROMOCIO ECONOMICA DE SABADELL SL",
       "concessions": 2,
       "import": 13506.9
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "PROMOCIONES CALAFAT, SA",
-      "concessions": 1,
-      "import": 1360.31
     },
     {
       "administracio": "Autonòmica",
@@ -31909,8 +31789,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "SANTIVERI TURISME SL",
-      "concessions": 4,
-      "import": 57305.91
+      "concessions": 3,
+      "import": 54958.44
     },
     {
       "administracio": "Autonòmica",
@@ -32325,8 +32205,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "SERVI-CRIS SL",
-      "concessions": 2,
-      "import": 489.53
+      "concessions": 1,
+      "import": 106.82
     },
     {
       "administracio": "Autonòmica",
@@ -32463,14 +32343,6 @@
       "beneficiari": "SIFEBOT SL",
       "concessions": 2,
       "import": 3154.14
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "SIIM AND CO SL",
-      "concessions": 1,
-      "import": 2358.78
     },
     {
       "administracio": "Autonòmica",
@@ -33613,8 +33485,8 @@
       "organisme_codi": "6204",
       "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
       "beneficiari": "TAXIS I MICROBUSOS BALLIU, SL",
-      "concessions": 3,
-      "import": 22058.98
+      "concessions": 2,
+      "import": 20488.84
     },
     {
       "administracio": "Autonòmica",
@@ -34367,14 +34239,6 @@
       "beneficiari": "TRES PUNTS CONSULTORS SL",
       "concessions": 3,
       "import": 21370.94
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6204",
-      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
-      "beneficiari": "TRESEMSMOCIO HOLDING SL",
-      "concessions": 1,
-      "import": 2026.19
     },
     {
       "administracio": "Autonòmica",
@@ -35322,11 +35186,19 @@
     },
     {
       "administracio": "Autonòmica",
+      "organisme_codi": "6204",
+      "organisme": "SERVEI D'OCUPACIÓ DE CATALUNYA (SOC)",
+      "beneficiari": null,
+      "concessions": 931,
+      "import": 25936344.85
+    },
+    {
+      "administracio": "Autonòmica",
       "organisme_codi": "6208",
       "organisme": "INSTITUT DE SEGURETAT PÚBLICA DE CATALUNYA",
       "beneficiari": "Persona fisica",
-      "concessions": 64,
-      "import": 76439.97
+      "concessions": 10,
+      "import": 11700
     },
     {
       "administracio": "Autonòmica",
@@ -35343,6 +35215,14 @@
       "beneficiari": "TRESORERIA GRAL.SEGURETAT SOCIAL",
       "concessions": 1,
       "import": 10.52
+    },
+    {
+      "administracio": "Autonòmica",
+      "organisme_codi": "6208",
+      "organisme": "INSTITUT DE SEGURETAT PÚBLICA DE CATALUNYA",
+      "beneficiari": null,
+      "concessions": 63,
+      "import": 75139.93
     },
     {
       "administracio": "Autonòmica",
@@ -51986,6 +51866,14 @@
     },
     {
       "administracio": "Autonòmica",
+      "organisme_codi": "6550",
+      "organisme": "AGÈNCIA DE RESIDUS DE CATALUNYA",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 200
+    },
+    {
+      "administracio": "Autonòmica",
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "14 SITAMBARA, SL",
@@ -52381,8 +52269,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "ALHENA PRODUCTION SL",
-      "concessions": 3,
-      "import": 278321.55
+      "concessions": 2,
+      "import": 170321.55
     },
     {
       "administracio": "Autonòmica",
@@ -54300,14 +54188,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
-      "beneficiari": "ATENEU D'HISTÒRIA I ART",
-      "concessions": 1,
-      "import": 148000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6760",
-      "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "ATENEU IGUALADI DE LA CLASSE OBRERA",
       "concessions": 2,
       "import": 6170.08
@@ -54325,8 +54205,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "ATHLETIC PROMOTIONS 2005, SL",
-      "concessions": 5,
-      "import": 48704.23
+      "concessions": 4,
+      "import": 46274.23
     },
     {
       "administracio": "Autonòmica",
@@ -57052,14 +56932,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
-      "beneficiari": "FUND.PRIV.ESC.SUP.CIN.AUD.CAT.",
-      "concessions": 1,
-      "import": 267300
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "6760",
-      "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "Fund.Priv.Musica Simfonica i Cambra",
       "concessions": 2,
       "import": 61101.64
@@ -57077,8 +56949,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "FUNDACIO BARCELONA OLIMPICA",
-      "concessions": 3,
-      "import": 46064.97
+      "concessions": 1,
+      "import": 8100
     },
     {
       "administracio": "Autonòmica",
@@ -59197,8 +59069,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "MC GUFFIN ESTUDIO AUDIOVISUAL, S.L.",
-      "concessions": 3,
-      "import": 162213.54
+      "concessions": 2,
+      "import": 161793.54
     },
     {
       "administracio": "Autonòmica",
@@ -59933,8 +59805,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "Orodis Investment, SL",
-      "concessions": 2,
-      "import": 38700
+      "concessions": 1,
+      "import": 36000
     },
     {
       "administracio": "Autonòmica",
@@ -60101,8 +59973,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "PEEKABOO ANIMATION, SL",
-      "concessions": 3,
-      "import": 438251.34
+      "concessions": 2,
+      "import": 366156.44
     },
     {
       "administracio": "Autonòmica",
@@ -60133,8 +60005,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "Persona física",
-      "concessions": 211,
-      "import": 765706.8
+      "concessions": 209,
+      "import": 759968.51
     },
     {
       "administracio": "Autonòmica",
@@ -61589,8 +61461,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": "TOSKA FILMS AIE",
-      "concessions": 4,
-      "import": 205743.52
+      "concessions": 1,
+      "import": 135000
     },
     {
       "administracio": "Autonòmica",
@@ -62013,8 +61885,8 @@
       "organisme_codi": "6760",
       "organisme": "INSTITUT CATALÀ DE LES EMPRESES CULTURALS (ICEC)",
       "beneficiari": null,
-      "concessions": 27,
-      "import": 33621.6
+      "concessions": 204,
+      "import": 8615334.31
     },
     {
       "administracio": "Autonòmica",
@@ -66645,8 +66517,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "ACCIO CULTURAL DEL PAIS VALENCIA",
-      "concessions": 3,
-      "import": 242218.8
+      "concessions": 1,
+      "import": 2218.8
     },
     {
       "administracio": "Autonòmica",
@@ -66671,14 +66543,6 @@
       "beneficiari": "ACT.ART.LA FURA DELS BAUS,S.A.",
       "concessions": 2,
       "import": 58219.4
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "ACTUA PRODUCCIONS ARTISTIQUES SL",
-      "concessions": 4,
-      "import": 8077.38
     },
     {
       "administracio": "Autonòmica",
@@ -69701,8 +69565,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "AJUNTAMENT DE LLEIDA",
-      "concessions": 23,
-      "import": 451363.15
+      "concessions": 22,
+      "import": 371363.15
     },
     {
       "administracio": "Autonòmica",
@@ -69821,8 +69685,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "AJUNTAMENT DE MANRESA",
-      "concessions": 19,
-      "import": 634516.3
+      "concessions": 18,
+      "import": 490516.3
     },
     {
       "administracio": "Autonòmica",
@@ -70325,8 +70189,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "AJUNTAMENT DE PONT DE SUERT",
-      "concessions": 12,
-      "import": 61492.03
+      "concessions": 11,
+      "import": 35877.5
     },
     {
       "administracio": "Autonòmica",
@@ -72893,8 +72757,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "ANIMALLIBRES EDITORIAL, SL",
-      "concessions": 7,
-      "import": 8051.92
+      "concessions": 5,
+      "import": 3863.44
     },
     {
       "administracio": "Autonòmica",
@@ -73133,8 +72997,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "As Fanàtics i Amics Super Teatreros",
-      "concessions": 2,
-      "import": 9191
+      "concessions": 1,
+      "import": 8423.4
     },
     {
       "administracio": "Autonòmica",
@@ -73511,14 +73375,6 @@
       "beneficiari": "ASOCIACION DEPORTIVA, EDUCATIVA ...",
       "concessions": 1,
       "import": 3998.4
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "ASOCIACION EL BOMBIN ESPAI CULTURAL",
-      "concessions": 3,
-      "import": 3608.07
     },
     {
       "administracio": "Autonòmica",
@@ -74311,14 +74167,6 @@
       "beneficiari": "ASS.MUSICAL CAN ROIG I TORRES DE SA",
       "concessions": 1,
       "import": 939
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "ASS.MUSICAL DE LA CATALUNYA CENTRAL",
-      "concessions": 3,
-      "import": 11242.59
     },
     {
       "administracio": "Autonòmica",
@@ -75725,8 +75573,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "Associació Cia. Les Pinyes",
-      "concessions": 5,
-      "import": 22121.62
+      "concessions": 2,
+      "import": 18964
     },
     {
       "administracio": "Autonòmica",
@@ -75972,14 +75820,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "ASSOCIACIO CULT.DOS PER QUATRE",
-      "concessions": 12,
-      "import": 24346
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "ASSOCIACIÓ CULTURA IAU",
       "concessions": 1,
       "import": 14506.4
@@ -76143,14 +75983,6 @@
       "beneficiari": "ASSOCIACIÓ CULTURAL DEESSA DEL FOC",
       "concessions": 2,
       "import": 10329.6
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "Associacio Cultural del Matarranya",
-      "concessions": 2,
-      "import": 40000
     },
     {
       "administracio": "Autonòmica",
@@ -76621,8 +76453,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "ASSOCIACIO CULTURAL TRAM",
-      "concessions": 7,
-      "import": 82564.8
+      "concessions": 6,
+      "import": 32564.8
     },
     {
       "administracio": "Autonòmica",
@@ -76661,8 +76493,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "Associació cultural, de circ i arts",
-      "concessions": 10,
-      "import": 21964.95
+      "concessions": 3,
+      "import": 6773.4
     },
     {
       "administracio": "Autonòmica",
@@ -78732,14 +78564,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "ASSOCIACIÓ UNESCO D'IGUALADA",
-      "concessions": 1,
-      "import": 30400
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "ASSOCIACIÓ UTOPIA BARCELONA",
       "concessions": 1,
       "import": 2000
@@ -78877,8 +78701,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "ATENEU BARCELONES",
-      "concessions": 3,
-      "import": 311734.85
+      "concessions": 2,
+      "import": 146134.85
     },
     {
       "administracio": "Autonòmica",
@@ -79140,14 +78964,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "Bàcum produccions SL",
-      "concessions": 2,
-      "import": 4114.61
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "Badalona Cultura SL",
       "concessions": 1,
       "import": 146394.83
@@ -79364,14 +79180,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "BATALL PRODUCCIONS, S.L.",
-      "concessions": 23,
-      "import": 60192.42
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "BAUZA & JOU, SL BAUZA & JOU, SL",
       "concessions": 1,
       "import": 2528.9
@@ -79453,8 +79261,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "BISBAT DE SOLSONA",
-      "concessions": 13,
-      "import": 298316.96
+      "concessions": 12,
+      "import": 154316.96
     },
     {
       "administracio": "Autonòmica",
@@ -79469,8 +79277,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "BISBAT DE VIC",
-      "concessions": 14,
-      "import": 626063.1
+      "concessions": 12,
+      "import": 222063.1
     },
     {
       "administracio": "Autonòmica",
@@ -79479,22 +79287,6 @@
       "beneficiari": "BIT LAB CULTURAL SCCL",
       "concessions": 6,
       "import": 80049.4
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "BITO PRODUCCIONS SL",
-      "concessions": 2,
-      "import": 800000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "BITO PRODUCCIONS,S.L.",
-      "concessions": 11,
-      "import": 63581.3
     },
     {
       "administracio": "Autonòmica",
@@ -79732,25 +79524,9 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "CAL TET PRODUCCIONS",
-      "concessions": 16,
-      "import": 43884.49
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "CALAF GRUP 1964, SL",
       "concessions": 2,
       "import": 24292.1
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "CAMERATA GRANADOS",
-      "concessions": 2,
-      "import": 6388.8
     },
     {
       "administracio": "Autonòmica",
@@ -79799,14 +79575,6 @@
       "beneficiari": "CAN VALLERIÀ",
       "concessions": 2,
       "import": 4353.2
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "CANASTA ESCENICA SL",
-      "concessions": 3,
-      "import": 4378.99
     },
     {
       "administracio": "Autonòmica",
@@ -80108,14 +79876,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "CASCAI TEATRE, SL",
-      "concessions": 13,
-      "import": 26250.66
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "CASINO DE CALDES FUNDACIO PRIVADA",
       "concessions": 2,
       "import": 23053.01
@@ -80351,14 +80111,6 @@
       "beneficiari": "CENT.ESTUDIS COM.BAIX LLOBREG.",
       "concessions": 1,
       "import": 3252
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "CENTAWPRODUC, SLU",
-      "concessions": 1,
-      "import": 998.25
     },
     {
       "administracio": "Autonòmica",
@@ -80788,33 +80540,9 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "CIA. PASSABARRET, S.L.",
-      "concessions": 8,
-      "import": 6516.16
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "CIA. PEPA PLANA SCCL",
-      "concessions": 6,
-      "import": 7574
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "CIA. PREMIUM DE VIDEO Y TV, SL",
       "concessions": 3,
       "import": 61371.2
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "Cia. U.R.M.A.H",
-      "concessions": 5,
-      "import": 6606.6
     },
     {
       "administracio": "Autonòmica",
@@ -80844,14 +80572,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "CINC CENTIMS TEATRE SL CINC CENTIMS TEATRE SL",
-      "concessions": 12,
-      "import": 18373.85
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "Cine Club Utiye",
       "concessions": 2,
       "import": 3101.4
@@ -80861,8 +80581,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "CINEMA ILLA MESINA SL",
-      "concessions": 4,
-      "import": 11293.78
+      "concessions": 2,
+      "import": 3660.3
     },
     {
       "administracio": "Autonòmica",
@@ -81452,14 +81172,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "COLLES CASTELLERES CAT. COORD.DE",
-      "concessions": 1,
-      "import": 264000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "COLUMNA EDI.LLIBRE I COMUNICACIÓ,SA",
       "concessions": 7,
       "import": 32727.05
@@ -81599,14 +81311,6 @@
       "beneficiari": "Confed.Juventudes Musicales España",
       "concessions": 1,
       "import": 11008.1
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "CONFEDERACIO SARDANISTA CATALUNYA",
-      "concessions": 1,
-      "import": 240000
     },
     {
       "administracio": "Autonòmica",
@@ -81836,22 +81540,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "CONSORCI TRANSVERSAL XARXA D'ACTIVI",
-      "concessions": 2,
-      "import": 168000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "CONTRAPRODUCCIONS SL",
-      "concessions": 2,
-      "import": 9480.35
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "CONTRAPUNT ASSOCIACIO PORTAL D'ACCI",
       "concessions": 1,
       "import": 3194.4
@@ -81996,14 +81684,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "COORD.CTRES.D'ESTUDIS PARLA CAT.",
-      "concessions": 1,
-      "import": 88000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "COORD.DE COLLES CASTELLERES CAT.",
       "concessions": 3,
       "import": 68095.4
@@ -82140,14 +81820,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "CORAL MIXTA D'IGUALADA",
-      "concessions": 2,
-      "import": 9559
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "CORAL SANT JORDI",
       "concessions": 3,
       "import": 4773.4
@@ -82255,14 +81927,6 @@
       "beneficiari": "CTRE.CATALA DEL PEN CLUB",
       "concessions": 5,
       "import": 177440
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "CTRE.CULT.CONTEMPORANIA BARNA.",
-      "concessions": 2,
-      "import": 160000
     },
     {
       "administracio": "Autonòmica",
@@ -82469,8 +82133,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "DE BERGA AJUNTAMENT",
-      "concessions": 3,
-      "import": 396000
+      "concessions": 1,
+      "import": 236000
     },
     {
       "administracio": "Autonòmica",
@@ -83021,8 +82685,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "Editorial Anagrama SA",
-      "concessions": 6,
-      "import": 19437.17
+      "concessions": 4,
+      "import": 7482.8
     },
     {
       "administracio": "Autonòmica",
@@ -83045,8 +82709,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "EDITORIAL CASALS, S.A.",
-      "concessions": 4,
-      "import": 5846.95
+      "concessions": 3,
+      "import": 1067.06
     },
     {
       "administracio": "Autonòmica",
@@ -83109,8 +82773,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "EDITORIAL FLANEUR,SL",
-      "concessions": 2,
-      "import": 2993.35
+      "concessions": 1,
+      "import": 1014.14
     },
     {
       "administracio": "Autonòmica",
@@ -83365,8 +83029,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "El Sostingut SCP El Sostingut SCP",
-      "concessions": 5,
-      "import": 11859.5
+      "concessions": 2,
+      "import": 5531.2
     },
     {
       "administracio": "Autonòmica",
@@ -83604,22 +83268,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "ENGRUNA PRODUCCIONS",
-      "concessions": 7,
-      "import": 7253.95
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "ENS DE COMUNICACIÓ ASSOCIATIU",
-      "concessions": 1,
-      "import": 48000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "ENT.MUN.DESCENTRAL.DE TAUS",
       "concessions": 1,
       "import": 2250
@@ -83812,22 +83460,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "ESCARLATA CIRCUS,SCCL.",
-      "concessions": 3,
-      "import": 7411.25
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "ESCENA UPART SL",
-      "concessions": 13,
-      "import": 37640.61
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "ESCENARIS ESPECIALS",
       "concessions": 2,
       "import": 6105.2
@@ -83911,14 +83543,6 @@
       "beneficiari": "Esound Music Events sl",
       "concessions": 1,
       "import": 3678.4
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "ESPACIO ARTE ZENIT SL",
-      "concessions": 12,
-      "import": 9836.92
     },
     {
       "administracio": "Autonòmica",
@@ -84341,16 +83965,16 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "FEDERACIÓ D’ASSOCIACIONS FAD",
-      "concessions": 2,
-      "import": 229034.4
+      "concessions": 1,
+      "import": 21034.4
     },
     {
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "FEDERACIO D'ATENEUS DE CATALUNYA",
-      "concessions": 10,
-      "import": 542796.93
+      "concessions": 9,
+      "import": 541276.93
     },
     {
       "administracio": "Autonòmica",
@@ -84492,14 +84116,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "FILLS DE LA RUTA SL",
-      "concessions": 5,
-      "import": 9844.56
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "FILMS S.L. MAR-MITAKO",
       "concessions": 2,
       "import": 55015.2
@@ -84557,8 +84173,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "FLOR EDICIONS, SL",
-      "concessions": 10,
-      "import": 18186
+      "concessions": 8,
+      "import": 7106
     },
     {
       "administracio": "Autonòmica",
@@ -84567,14 +84183,6 @@
       "beneficiari": "FLUENDO, S.A.",
       "concessions": 1,
       "import": 28416.8
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "FLYHARD PRODUCCIONS, SL",
-      "concessions": 20,
-      "import": 87120.61
     },
     {
       "administracio": "Autonòmica",
@@ -84788,14 +84396,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "Fund.Centre Internac.Música Antiga",
-      "concessions": 2,
-      "import": 840000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "FUND.CONGRES CULTURA CATALANA",
       "concessions": 1,
       "import": 881.4
@@ -84965,8 +84565,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "FUND.SALA BECKETT,OBRADOR INTERNAC.",
-      "concessions": 4,
-      "import": 453842.47
+      "concessions": 3,
+      "import": 13842.47
     },
     {
       "administracio": "Autonòmica",
@@ -84975,14 +84575,6 @@
       "beneficiari": "FUND.SOCIETAT I CULT.(FUSIC)",
       "concessions": 1,
       "import": 5501.4
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "FUND.TEATRE LLIURE PUBL.BARCELONA",
-      "concessions": 6,
-      "import": 44800.25
     },
     {
       "administracio": "Autonòmica",
@@ -84999,14 +84591,6 @@
       "beneficiari": "FUND.UNIVERSITÀRIA MARTI L'HUMÀ",
       "concessions": 1,
       "import": 7455.2
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "FUND.UNIVERSITAT CATALANA D'ESTIU",
-      "concessions": 1,
-      "import": 28640
     },
     {
       "administracio": "Autonòmica",
@@ -85284,14 +84868,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "FUNDACIO ESCOLA VALENCIANA",
-      "concessions": 2,
-      "import": 120000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "FUNDACIO ESPECIAL LAFACT",
       "concessions": 6,
       "import": 58573.9
@@ -85389,8 +84965,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "FUNDACIO JOAN BROSSA",
-      "concessions": 3,
-      "import": 288580.6
+      "concessions": 1,
+      "import": 580.6
     },
     {
       "administracio": "Autonòmica",
@@ -85637,8 +85213,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "FUNDACIO PRIV.APEL.LES FENOSA",
-      "concessions": 4,
-      "import": 45744
+      "concessions": 3,
+      "import": 21744
     },
     {
       "administracio": "Autonòmica",
@@ -85876,14 +85452,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "FUNDACIO REVISTA DE CATALUNYA",
-      "concessions": 1,
-      "import": 33000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "Fundació Romea Arts Escèniques",
       "concessions": 1,
       "import": 1972.1
@@ -85893,8 +85461,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "FUNDACIO SAMBORI",
-      "concessions": 3,
-      "import": 20168.8
+      "concessions": 2,
+      "import": 4168.8
     },
     {
       "administracio": "Autonòmica",
@@ -86071,14 +85639,6 @@
       "beneficiari": "FUNDACIÓN SONAR",
       "concessions": 2,
       "import": 249072
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "FundacióoCatalunya Cultura",
-      "concessions": 1,
-      "import": 68000
     },
     {
       "administracio": "Autonòmica",
@@ -86564,14 +86124,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "HAMLET PRODUCCIONS",
-      "concessions": 5,
-      "import": 6419.05
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "HERMANDAD NTRA. SRA. ROCIO CORNELLA",
       "concessions": 2,
       "import": 10334.08
@@ -86583,14 +86135,6 @@
       "beneficiari": "HIDDEN TRACK RECORDS SL",
       "concessions": 3,
       "import": 5678.94
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "HILARIA PRODUCCIONS SLU HILARIA PRO",
-      "concessions": 3,
-      "import": 5929
     },
     {
       "administracio": "Autonòmica",
@@ -86623,14 +86167,6 @@
       "beneficiari": "HOTARU SCP",
       "concessions": 2,
       "import": 10593.55
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "HUB DE HUMOR SL",
-      "concessions": 6,
-      "import": 8512.35
     },
     {
       "administracio": "Autonòmica",
@@ -86788,14 +86324,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "INSPIRA TEATRE SLU INSPIRA TEATRE S",
-      "concessions": 5,
-      "import": 12553.75
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "INSPIRA, TOT ÉS POSSIBLE, SL",
       "concessions": 4,
       "import": 4397.26
@@ -86861,16 +86389,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "INSTITUT CULTURA DE BARCELONA",
-      "concessions": 23,
-      "import": 1065575.79
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "INSTITUT D'ESTUDIS ARANESI",
-      "concessions": 1,
-      "import": 54400
+      "concessions": 22,
+      "import": 906375.79
     },
     {
       "administracio": "Autonòmica",
@@ -87044,14 +86564,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "JORDI TONIETTI, SL",
-      "concessions": 2,
-      "import": 537.76
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "JOS ESPECTACLES SLU",
       "concessions": 2,
       "import": 1787.78
@@ -87197,8 +86709,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "L'Atalante Cinema, SL",
-      "concessions": 6,
-      "import": 49072.25
+      "concessions": 5,
+      "import": 30688.8
     },
     {
       "administracio": "Autonòmica",
@@ -87524,14 +87036,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "LA VIRGUERIA, SCP",
-      "concessions": 8,
-      "import": 27244.36
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "LA VOZ AHOGADA PROJECTE ESCÈNIC",
       "concessions": 2,
       "import": 22126.8
@@ -87551,14 +87055,6 @@
       "beneficiari": "LABORATORI LIVE MEDIA",
       "concessions": 1,
       "import": 15073.6
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "LABU TEATRE SL",
-      "concessions": 7,
-      "import": 14485.74
     },
     {
       "administracio": "Autonòmica",
@@ -87940,14 +87436,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "MANAGEMENT I PRODUCCIONS CULTURALS,",
-      "concessions": 14,
-      "import": 25512.73
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "MANCOMUNITAT DE LA VALL DE LLEMENA",
       "concessions": 1,
       "import": 251.4
@@ -88004,14 +87492,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "MARFURIUS SL",
-      "concessions": 11,
-      "import": 38432.02
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "MARILIA PRODUCCIONS, SL",
       "concessions": 2,
       "import": 8509.43
@@ -88023,14 +87503,6 @@
       "beneficiari": "Markeliñe SCP",
       "concessions": 1,
       "import": 986.7
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "MAS MIRÓ FUNDACIÓ",
-      "concessions": 1,
-      "import": 40000
     },
     {
       "administracio": "Autonòmica",
@@ -88117,8 +87589,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "MIB Cultura, S.L.",
-      "concessions": 2,
-      "import": 1965.5
+      "concessions": 1,
+      "import": 1082.32
     },
     {
       "administracio": "Autonòmica",
@@ -88173,8 +87645,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "MODIBAND,SL",
-      "concessions": 6,
-      "import": 105939.17
+      "concessions": 4,
+      "import": 39229.17
     },
     {
       "administracio": "Autonòmica",
@@ -88245,16 +87717,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "MOVIE FILMS SL",
-      "concessions": 6,
-      "import": 549126.3
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "MOVIMENT CORAL CATALA",
-      "concessions": 1,
-      "import": 156400
+      "concessions": 4,
+      "import": 154513.2
     },
     {
       "administracio": "Autonòmica",
@@ -88325,8 +87789,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "MUSEU DE VILAFRANCA-MUSEU DEL VI FU",
-      "concessions": 7,
-      "import": 105379.23
+      "concessions": 6,
+      "import": 25379.23
     },
     {
       "administracio": "Autonòmica",
@@ -88367,22 +87831,6 @@
       "beneficiari": "Música Folklòrica en Viu",
       "concessions": 1,
       "import": 281.2
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "MUSICA GLOBAL DISCOGRAFICA,SL.",
-      "concessions": 5,
-      "import": 10660.1
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "MUSICS DE CATALUNYA,S.C.C.L.",
-      "concessions": 9,
-      "import": 19745.46
     },
     {
       "administracio": "Autonòmica",
@@ -88519,14 +87967,6 @@
       "beneficiari": "NEXUS DANCE COMPANY SL",
       "concessions": 1,
       "import": 4537.5
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "NGL DRN ARTS SL",
-      "concessions": 6,
-      "import": 12447.53
     },
     {
       "administracio": "Autonòmica",
@@ -88813,8 +88253,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "ORG.AUT.PATRIMONI VICTOR BALAGUER",
-      "concessions": 8,
-      "import": 171753.07
+      "concessions": 7,
+      "import": 83753.07
     },
     {
       "administracio": "Autonòmica",
@@ -88823,14 +88263,6 @@
       "beneficiari": "ORG.MUNDIAL CIUTATS I GOVERNS LOC.",
       "concessions": 1,
       "import": 18860
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "ORGANITZACIO I PROMOCIO D'ESPECTACL LA MEDITERRANEA",
-      "concessions": 12,
-      "import": 63695.63
     },
     {
       "administracio": "Autonòmica",
@@ -89189,8 +88621,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "PATRONAT MONESTIR STA.MARIA POBLET",
-      "concessions": 3,
-      "import": 51357.62
+      "concessions": 1,
+      "import": 19357.62
     },
     {
       "administracio": "Autonòmica",
@@ -89277,16 +88709,16 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "Persona fisica",
-      "concessions": 248,
-      "import": 411088.68
+      "concessions": 193,
+      "import": 338595.51
     },
     {
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "Persona física",
-      "concessions": 985,
-      "import": 3013658.42
+      "concessions": 961,
+      "import": 2990446.16
     },
     {
       "administracio": "Autonòmica",
@@ -89413,8 +88845,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "PLATAFORMA PER LA LLENG.C.ESBARZ.",
-      "concessions": 3,
-      "import": 514784.8
+      "concessions": 1,
+      "import": 2784.8
     },
     {
       "administracio": "Autonòmica",
@@ -89453,8 +88885,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "POLIFONICA DE PUIG-REIG",
-      "concessions": 3,
-      "import": 4331.5
+      "concessions": 2,
+      "import": 2335
     },
     {
       "administracio": "Autonòmica",
@@ -89701,16 +89133,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "PUJOL & AMADO AGENT SL",
-      "concessions": 7,
-      "import": 1615.21
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "Punta Taco Produccions",
-      "concessions": 1,
-      "import": 4024.1
+      "concessions": 5,
+      "import": 641.58
     },
     {
       "administracio": "Autonòmica",
@@ -89909,8 +89333,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "REIAL ACAD.BONES LLETRES BARNA",
-      "concessions": 3,
-      "import": 75000
+      "concessions": 2,
+      "import": 15000
     },
     {
       "administracio": "Autonòmica",
@@ -89949,16 +89373,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "Repban 2020 SL",
-      "concessions": 3,
-      "import": 13978.6
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "REPUBLICA DE GUERRILLA SL",
-      "concessions": 8,
-      "import": 24901.8
+      "concessions": 1,
+      "import": 10674.4
     },
     {
       "administracio": "Autonòmica",
@@ -89983,14 +89399,6 @@
       "beneficiari": "RGB MUSIC, SL",
       "concessions": 1,
       "import": 3872
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "RHYTHM AND FLOW SL",
-      "concessions": 4,
-      "import": 12584
     },
     {
       "administracio": "Autonòmica",
@@ -90268,14 +89676,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "SERVEIS DE L'ESPECTACLE FOCUS, SA",
-      "concessions": 15,
-      "import": 108509.15
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "SERVEIS PER A L'ACTIVITAT CULTURAL",
       "concessions": 7,
       "import": 14592.6
@@ -90343,14 +89743,6 @@
       "beneficiari": "SMART IBERICA DE IMPULSO EMPRESA",
       "concessions": 4,
       "import": 4484.87
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "SNATCH PICTURES S.L.",
-      "concessions": 1,
-      "import": 33631.5
     },
     {
       "administracio": "Autonòmica",
@@ -90445,8 +89837,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "SOCIETAT CORAL AMICS DE LA UNIÓ",
-      "concessions": 8,
-      "import": 38699.4
+      "concessions": 4,
+      "import": 33669.4
     },
     {
       "administracio": "Autonòmica",
@@ -91029,8 +90421,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "TIRORI, S.L.",
-      "concessions": 4,
-      "import": 2693.3
+      "concessions": 1,
+      "import": 816.75
     },
     {
       "administracio": "Autonòmica",
@@ -91143,14 +90535,6 @@
       "beneficiari": "TRESERRAS MULTIMÈDIA SL",
       "concessions": 1,
       "import": 1605
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "TRONO SERVEIS CULTURALS SL",
-      "concessions": 11,
-      "import": 16726.08
     },
     {
       "administracio": "Autonòmica",
@@ -91269,8 +90653,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "UNIVERSAL PICTURES INTERN SPAIN SL",
-      "concessions": 3,
-      "import": 153505.74
+      "concessions": 2,
+      "import": 41001.74
     },
     {
       "administracio": "Autonòmica",
@@ -91341,8 +90725,8 @@
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "Universitat Rovira i Virgili",
-      "concessions": 4,
-      "import": 34705.6
+      "concessions": 3,
+      "import": 22705.6
     },
     {
       "administracio": "Autonòmica",
@@ -91612,14 +90996,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "Xip Xap SL",
-      "concessions": 13,
-      "import": 15970.54
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "7495",
-      "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
       "beneficiari": "XIRRIQUITEULA-TEATRE, SL",
       "concessions": 5,
       "import": 6122
@@ -91740,9 +91116,9 @@
       "administracio": "Autonòmica",
       "organisme_codi": "7495",
       "organisme": "OFICINA DE SUPORT A LA INICIATIVA CULTURAL",
-      "beneficiari": "ZUM ZUM TEATRE SL",
-      "concessions": 10,
-      "import": 9116.75
+      "beneficiari": null,
+      "concessions": 1821,
+      "import": 21641299.53
     },
     {
       "administracio": "Autonòmica",
@@ -97498,6 +96874,14 @@
     },
     {
       "administracio": "Autonòmica",
+      "organisme_codi": "8390",
+      "organisme": "Consorci per a la Formació Contínua de Catalunya",
+      "beneficiari": null,
+      "concessions": 6,
+      "import": 214363.7
+    },
+    {
+      "administracio": "Autonòmica",
       "organisme_codi": "8755",
       "organisme": "AGÈNCIA CATALANA DE TURISME",
       "beneficiari": "Altres",
@@ -97533,8 +96917,8 @@
       "organisme_codi": "8755",
       "organisme": "AGÈNCIA CATALANA DE TURISME",
       "beneficiari": "Persona fisica",
-      "concessions": 127,
-      "import": 251914.44
+      "concessions": 19,
+      "import": 47734.8
     },
     {
       "administracio": "Autonòmica",
@@ -97567,6 +96951,14 @@
       "beneficiari": "SPONSORSHIP & EVENTS, S.L.",
       "concessions": 1,
       "import": 18000
+    },
+    {
+      "administracio": "Autonòmica",
+      "organisme_codi": "8755",
+      "organisme": "AGÈNCIA CATALANA DE TURISME",
+      "beneficiari": null,
+      "concessions": 108,
+      "import": 204179.64
     },
     {
       "administracio": "Autonòmica",
@@ -108436,14 +107828,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
-      "beneficiari": "AGROAVICOLA SANTIAGO, SL",
-      "concessions": 1,
-      "import": 11407.2
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "AG",
-      "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "AGROAVICULTURA FORES-JOVER, SL",
       "concessions": 11,
       "import": 46307.37
@@ -110012,14 +109396,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
-      "beneficiari": "AGROPECUARIA DE FORADADA, SL",
-      "concessions": 1,
-      "import": 55815.46
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "AG",
-      "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "AGROPECUARIA DE GUISSONA,SCL.",
       "concessions": 2,
       "import": 98279.84
@@ -110277,8 +109653,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "AGROPECUARIA JORMARC SL",
-      "concessions": 2,
-      "import": 87597.78
+      "concessions": 1,
+      "import": 22318.05
     },
     {
       "administracio": "Autonòmica",
@@ -110581,8 +109957,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "AGROPECUARIA PASCUAL GARDENES SL",
-      "concessions": 2,
-      "import": 24148.19
+      "concessions": 1,
+      "import": 18638.79
     },
     {
       "administracio": "Autonòmica",
@@ -111413,8 +110789,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "Agroramadera Les Costes SL",
-      "concessions": 2,
-      "import": 55815.86
+      "concessions": 1,
+      "import": 18596.73
     },
     {
       "administracio": "Autonòmica",
@@ -113733,8 +113109,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "Altres",
-      "concessions": 809,
-      "import": 2569351.24
+      "concessions": 807,
+      "import": 2551111.54
     },
     {
       "administracio": "Autonòmica",
@@ -115303,14 +114679,6 @@
       "beneficiari": "ASSOCIACIÓ ESPORTIVA DE CAÇA DE PAN",
       "concessions": 1,
       "import": 1244.5
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "AG",
-      "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
-      "beneficiari": "ASSOCIACIO GASTRONOMIA I TURISME",
-      "concessions": 1,
-      "import": 63889.26
     },
     {
       "administracio": "Autonòmica",
@@ -119765,8 +119133,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "CAL L'IGNASI, SCP",
-      "concessions": 11,
-      "import": 67915.53
+      "concessions": 10,
+      "import": 18594.89
     },
     {
       "administracio": "Autonòmica",
@@ -126300,14 +125668,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
-      "beneficiari": "CONFRARIA PESCADORS BARCELONA",
-      "concessions": 2,
-      "import": 36090.35
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "AG",
-      "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "CONFRARIA PESCADORS BLANES",
       "concessions": 1,
       "import": 39796.42
@@ -128404,14 +127764,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
-      "beneficiari": "DE PESCADORS CASES D'ALCA CONFRARIA",
-      "concessions": 1,
-      "import": 1122.86
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "AG",
-      "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "DE PEY S.C.P CA",
       "concessions": 7,
       "import": 24583.25
@@ -128613,8 +127965,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "DELTA AEFRA SL",
-      "concessions": 2,
-      "import": 21055.57
+      "concessions": 1,
+      "import": 11133.42
     },
     {
       "administracio": "Autonòmica",
@@ -134149,16 +133501,16 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "FED.NAC.CAT.CONFRARIES PESCAD.",
-      "concessions": 2,
-      "import": 273048.99
+      "concessions": 1,
+      "import": 123048.99
     },
     {
       "administracio": "Autonòmica",
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "FED.PROV.CONFR.PESCADORES GIR.",
-      "concessions": 3,
-      "import": 174514.69
+      "concessions": 2,
+      "import": 32016.6
     },
     {
       "administracio": "Autonòmica",
@@ -136687,14 +136039,6 @@
       "beneficiari": "FUND.ALICIA ALIMENTACIO I CIENCIA F",
       "concessions": 1,
       "import": 100000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "AG",
-      "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
-      "beneficiari": "FUND.PRIV.PROMED.CONSER.PATR.MAR.",
-      "concessions": 1,
-      "import": 14720
     },
     {
       "administracio": "Autonòmica",
@@ -140397,8 +139741,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "GRANJA ROSINACH SCCL",
-      "concessions": 6,
-      "import": 182428.67
+      "concessions": 5,
+      "import": 2691.86
     },
     {
       "administracio": "Autonòmica",
@@ -142301,8 +141645,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "IGRAMSA,S.L.",
-      "concessions": 2,
-      "import": 39695.87
+      "concessions": 1,
+      "import": 31570.87
     },
     {
       "administracio": "Autonòmica",
@@ -144295,14 +143639,6 @@
       "beneficiari": "JOVELLANET, SL",
       "concessions": 14,
       "import": 79542.13
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "AG",
-      "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
-      "beneficiari": "JOVES AGRICULTORS I RAMD.CATALUNYA",
-      "concessions": 1,
-      "import": 350699.89
     },
     {
       "administracio": "Autonòmica",
@@ -149477,8 +148813,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "MAS VIGATA SL",
-      "concessions": 2,
-      "import": 29916.75
+      "concessions": 1,
+      "import": 2275.25
     },
     {
       "administracio": "Autonòmica",
@@ -152845,8 +152181,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "OSPERGOLD SL",
-      "concessions": 6,
-      "import": 38159.1
+      "concessions": 5,
+      "import": 5981.76
     },
     {
       "administracio": "Autonòmica",
@@ -154133,16 +153469,16 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "Persona fisica",
-      "concessions": 28990,
-      "import": 114632108.02
+      "concessions": 28988,
+      "import": 114597550.81
     },
     {
       "administracio": "Autonòmica",
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "Persona física",
-      "concessions": 136626,
-      "import": 100616301.7
+      "concessions": 136600,
+      "import": 100512152.54
     },
     {
       "administracio": "Autonòmica",
@@ -154207,14 +153543,6 @@
       "beneficiari": "PESCLA,S.L.",
       "concessions": 1,
       "import": 851.27
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "AG",
-      "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
-      "beneficiari": "PESQUERA ANNA I LAIA SL",
-      "concessions": 1,
-      "import": 14559.33
     },
     {
       "administracio": "Autonòmica",
@@ -158893,8 +158221,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "RAURELL MARCE, S.L.",
-      "concessions": 7,
-      "import": 232684.76
+      "concessions": 6,
+      "import": 22684.76
     },
     {
       "administracio": "Autonòmica",
@@ -160685,8 +160013,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "SAFRUNAT, SL",
-      "concessions": 2,
-      "import": 20284.04
+      "concessions": 1,
+      "import": 13144.04
     },
     {
       "administracio": "Autonòmica",
@@ -161421,8 +160749,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "SAT 1073 CASTELL FONDO VINYES",
-      "concessions": 8,
-      "import": 15324.85
+      "concessions": 7,
+      "import": 14056.68
     },
     {
       "administracio": "Autonòmica",
@@ -162029,8 +161357,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "SAT GRANJA CASTELLAR CAT 1465",
-      "concessions": 2,
-      "import": 30201.35
+      "concessions": 1,
+      "import": 25012.43
     },
     {
       "administracio": "Autonòmica",
@@ -167540,14 +166868,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
-      "beneficiari": "UNIO PAGESOS DE CATALUNYA",
-      "concessions": 1,
-      "import": 572089.26
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "AG",
-      "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "UNIO PORCINA REMOLINS, S.L.",
       "concessions": 7,
       "import": 7404.39
@@ -167613,8 +166933,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "URGELLET, SCCL",
-      "concessions": 12,
-      "import": 63996.09
+      "concessions": 11,
+      "import": 49615.2
     },
     {
       "administracio": "Autonòmica",
@@ -169965,8 +169285,8 @@
       "organisme_codi": "AG",
       "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
       "beneficiari": "XINCO SCP",
-      "concessions": 2,
-      "import": 20785.5
+      "concessions": 1,
+      "import": 10599.25
     },
     {
       "administracio": "Autonòmica",
@@ -170114,11 +169434,19 @@
     },
     {
       "administracio": "Autonòmica",
+      "organisme_codi": "AG",
+      "organisme": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
+      "beneficiari": null,
+      "concessions": 793,
+      "import": 16740136.13
+    },
+    {
+      "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "DEPARTAMENT DE DRETS SOCIALS",
       "beneficiari": "Benef. no publicable",
-      "concessions": 4458,
-      "import": 2652913.52
+      "concessions": 4446,
+      "import": 2647861.62
     },
     {
       "administracio": "Autonòmica",
@@ -170173,8 +169501,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ABD ASOC BIENESTAR Y DESARROLLO",
-      "concessions": 21,
-      "import": 818889.46
+      "concessions": 18,
+      "import": 580464.28
     },
     {
       "administracio": "Autonòmica",
@@ -170215,14 +169543,6 @@
       "beneficiari": "ACTUA, SCCL",
       "concessions": 9,
       "import": 258507.44
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "ADEF Osona",
-      "concessions": 1,
-      "import": 538.26
     },
     {
       "administracio": "Autonòmica",
@@ -170565,8 +169885,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "AJUNTAMENT DE MATARÓ",
-      "concessions": 7,
-      "import": 350180.63
+      "concessions": 6,
+      "import": 349930.63
     },
     {
       "administracio": "Autonòmica",
@@ -170949,8 +170269,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ALZEHIMER CATALUNYA FUNDACIÓ PRIVAD",
-      "concessions": 6,
-      "import": 58898.1
+      "concessions": 5,
+      "import": 50480.4
     },
     {
       "administracio": "Autonòmica",
@@ -170981,8 +170301,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ANDI DOWN SABADELL",
-      "concessions": 5,
-      "import": 118939.23
+      "concessions": 1,
+      "import": 7425.87
     },
     {
       "administracio": "Autonòmica",
@@ -171005,8 +170325,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "APAFAC ASSOC.DE PARES DE FILLS AMB",
-      "concessions": 7,
-      "import": 177548.32
+      "concessions": 4,
+      "import": 152736.2
     },
     {
       "administracio": "Autonòmica",
@@ -171023,14 +170343,6 @@
       "beneficiari": "APRODISCA ASS.PROPERS.DISC.PSIQUIC",
       "concessions": 12,
       "import": 597661.81
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "ARAN SALUT, SERV. ASS. INT S.L",
-      "concessions": 1,
-      "import": 352355.54
     },
     {
       "administracio": "Autonòmica",
@@ -171117,8 +170429,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "AS.COORD.COLEC.DISM.HOSPITALET",
-      "concessions": 4,
-      "import": 40462.36
+      "concessions": 3,
+      "import": 32056
     },
     {
       "administracio": "Autonòmica",
@@ -171333,8 +170645,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASOCIACIÓN LA MERIENDA INTEGRA",
-      "concessions": 9,
-      "import": 131100.77
+      "concessions": 7,
+      "import": 124151.46
     },
     {
       "administracio": "Autonòmica",
@@ -171469,8 +170781,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "Ass Mixité. Territori Art i Comunit",
-      "concessions": 3,
-      "import": 21969.59
+      "concessions": 2,
+      "import": 14404.41
     },
     {
       "administracio": "Autonòmica",
@@ -171772,14 +171084,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "Assoc Fam amb Discap Baix Montseny",
-      "concessions": 3,
-      "import": 43375.82
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOC JOVENT DE BELLCAIRE",
       "concessions": 1,
       "import": 16905.74
@@ -171909,8 +171213,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOC.AJUDA MUT.D'INMIGRANTS A CAT.",
-      "concessions": 2,
-      "import": 101522.71
+      "concessions": 1,
+      "import": 37417.85
     },
     {
       "administracio": "Autonòmica",
@@ -172108,14 +171412,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "ASSOC.CONTRA L'ANOREXIA I LA BULIM.",
-      "concessions": 3,
-      "import": 60232.2
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOC.COORD.MEM.ENT.LLEURE RUR.C.",
       "concessions": 3,
       "import": 143744.64
@@ -172167,14 +171463,6 @@
       "beneficiari": "ASSOC.EDAI PERSONA I ENTORN SOCIAL",
       "concessions": 3,
       "import": 147935.28
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "ASSOC.EDUC.PER A JOVES BETANIA",
-      "concessions": 1,
-      "import": 6449.65
     },
     {
       "administracio": "Autonòmica",
@@ -172253,8 +171541,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOC.FAMILIARS DE MALALTS DARUMA",
-      "concessions": 5,
-      "import": 34163.25
+      "concessions": 4,
+      "import": 32475.94
     },
     {
       "administracio": "Autonòmica",
@@ -172317,8 +171605,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOC.JOV.IGUA.SOL.HOSP.",
-      "concessions": 3,
-      "import": 12362.57
+      "concessions": 2,
+      "import": 10930.13
     },
     {
       "administracio": "Autonòmica",
@@ -172407,14 +171695,6 @@
       "beneficiari": "Assoc.per la Inserció Social i Labo",
       "concessions": 5,
       "import": 37025.84
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "ASSOC.PER LA RECERCA I L'ACCIO SOCI",
-      "concessions": 3,
-      "import": 170990.67
     },
     {
       "administracio": "Autonòmica",
@@ -172637,8 +171917,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOCIACIO AREP PER LA SALUT MENTAL",
-      "concessions": 7,
-      "import": 89008.89
+      "concessions": 6,
+      "import": 80252.66
     },
     {
       "administracio": "Autonòmica",
@@ -172741,8 +172021,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOCIACIO CASAL CLARET DE VIC",
-      "concessions": 7,
-      "import": 60258.16
+      "concessions": 6,
+      "import": 55101.92
     },
     {
       "administracio": "Autonòmica",
@@ -172765,8 +172045,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOCIACIO CATALANA DE TRAUMATICS C",
-      "concessions": 5,
-      "import": 140143.49
+      "concessions": 4,
+      "import": 51815.37
     },
     {
       "administracio": "Autonòmica",
@@ -172805,8 +172085,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOCIACIO CLAUERS",
-      "concessions": 2,
-      "import": 7224.56
+      "concessions": 1,
+      "import": 3007.44
     },
     {
       "administracio": "Autonòmica",
@@ -172957,16 +172237,16 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOCIACIO DE PARALISI CEREBRAL ASP",
-      "concessions": 7,
-      "import": 541397.61
+      "concessions": 3,
+      "import": 155156.98
     },
     {
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOCIACIO DE PARAPLEGICS I DISCAPA",
-      "concessions": 24,
-      "import": 1119175.69
+      "concessions": 23,
+      "import": 1109825.32
     },
     {
       "administracio": "Autonòmica",
@@ -173077,8 +172357,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOCIACIO ESPORTIVA CAN DEU",
-      "concessions": 5,
-      "import": 28990.01
+      "concessions": 3,
+      "import": 21682.08
     },
     {
       "administracio": "Autonòmica",
@@ -173196,17 +172476,9 @@
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "ASSOCIACIÓ IDENTITATS",
-      "concessions": 1,
-      "import": 17135.74
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOCIACIO IN VIA",
-      "concessions": 19,
-      "import": 759797.32
+      "concessions": 14,
+      "import": 532221.2
     },
     {
       "administracio": "Autonòmica",
@@ -173375,14 +172647,6 @@
       "beneficiari": "Associació MiRu",
       "concessions": 2,
       "import": 9879.2
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "ASSOCIACIÓ MON BANYOLES",
-      "concessions": 1,
-      "import": 3139.97
     },
     {
       "administracio": "Autonòmica",
@@ -173557,8 +172821,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOCIACIÓ PROMOTORA DEL CENTRE DE",
-      "concessions": 2,
-      "import": 14253.43
+      "concessions": 1,
+      "import": 7283.93
     },
     {
       "administracio": "Autonòmica",
@@ -173589,8 +172853,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOCIACIÓ QUILÒMETRE ZERO",
-      "concessions": 5,
-      "import": 93567.46
+      "concessions": 4,
+      "import": 48087.65
     },
     {
       "administracio": "Autonòmica",
@@ -173668,17 +172932,9 @@
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "ASSOCIACIO SALESIANS-CENTRES JUV...",
-      "concessions": 1,
-      "import": 4000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOCIACIO SALUT I FAMILIA",
-      "concessions": 3,
-      "import": 25608.12
+      "concessions": 2,
+      "import": 18630.22
     },
     {
       "administracio": "Autonòmica",
@@ -173797,8 +173053,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ASSOCIACIÓ SOM LLAR",
-      "concessions": 15,
-      "import": 1349434.4
+      "concessions": 9,
+      "import": 996842.84
     },
     {
       "administracio": "Autonòmica",
@@ -173925,8 +173181,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ATRA ASSOCIACIO",
-      "concessions": 8,
-      "import": 226483.52
+      "concessions": 6,
+      "import": 79709.41
     },
     {
       "administracio": "Autonòmica",
@@ -174012,14 +173268,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "B-SWIM SCCL",
-      "concessions": 1,
-      "import": 22557.07
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "BALMES-UNIV.VIC FUND.UNIVERSITARIA",
       "concessions": 2,
       "import": 19553.19
@@ -174077,8 +173325,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "Benef. no publicable",
-      "concessions": 3259706,
-      "import": 1148975228.28
+      "concessions": 2162427,
+      "import": 595527093.86
     },
     {
       "administracio": "Autonòmica",
@@ -174093,8 +173341,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "BONA VOLUNTAT EN ACCIO",
-      "concessions": 8,
-      "import": 47122.69
+      "concessions": 7,
+      "import": 32146.69
     },
     {
       "administracio": "Autonòmica",
@@ -174197,16 +173445,16 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "CARITAS DIOCESANA DE BARCELONA",
-      "concessions": 23,
-      "import": 1530018.95
+      "concessions": 20,
+      "import": 1402733.75
     },
     {
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "CARITAS DIOCESANA DE GIRONA",
-      "concessions": 24,
-      "import": 2648320.16
+      "concessions": 19,
+      "import": 2518871.27
     },
     {
       "administracio": "Autonòmica",
@@ -174245,8 +173493,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "CARITAS DIOCESANA DE TERRASSA",
-      "concessions": 13,
-      "import": 351997.21
+      "concessions": 7,
+      "import": 77727.44
     },
     {
       "administracio": "Autonòmica",
@@ -174261,8 +173509,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "CÀRITAS DIOCESANA DE VIC",
-      "concessions": 11,
-      "import": 331965.18
+      "concessions": 6,
+      "import": 96150.71
     },
     {
       "administracio": "Autonòmica",
@@ -174413,8 +173661,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "CENTRE D'INTERVENCIÓ PSICOLÒGICA, A",
-      "concessions": 2,
-      "import": 27625.39
+      "concessions": 1,
+      "import": 23788.41
     },
     {
       "administracio": "Autonòmica",
@@ -174645,8 +173893,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "CONFEDERACIO ASSOC.VEÏNALS CAT.",
-      "concessions": 6,
-      "import": 334157.23
+      "concessions": 5,
+      "import": 150892.35
     },
     {
       "administracio": "Autonòmica",
@@ -174949,8 +174197,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "CONSELL COMARCAL PALLARS JUSSA",
-      "concessions": 8,
-      "import": 236563.48
+      "concessions": 7,
+      "import": 236313.48
     },
     {
       "administracio": "Autonòmica",
@@ -175173,8 +174421,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "COS COOPERACIÓ I SALUT, SCCL",
-      "concessions": 2,
-      "import": 40144.9
+      "concessions": 1,
+      "import": 14403.88
     },
     {
       "administracio": "Autonòmica",
@@ -175205,8 +174453,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "CRUZ ROJA ESPAÑOLA",
-      "concessions": 25,
-      "import": 4332207.19
+      "concessions": 22,
+      "import": 3531540.38
     },
     {
       "administracio": "Autonòmica",
@@ -175324,17 +174572,9 @@
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "DELEG.DIOCESANA APOSTOLAT DEL MAR A",
-      "concessions": 1,
-      "import": 11690.97
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "DELTA COL.PROF.DESENV.INF.SCCL",
-      "concessions": 3,
-      "import": 161451.07
+      "concessions": 2,
+      "import": 39877.8
     },
     {
       "administracio": "Autonòmica",
@@ -175445,8 +174685,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "E.I. L'EINA SCCL",
-      "concessions": 8,
-      "import": 72677.78
+      "concessions": 7,
+      "import": 68000.31
     },
     {
       "administracio": "Autonòmica",
@@ -175628,14 +174868,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "ESGLESIA EVANGELICA CECMAVI",
-      "concessions": 3,
-      "import": 14439.63
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "ESGLESIA EVANGELICA UNIDA DE BARCEL",
       "concessions": 3,
       "import": 13091.99
@@ -175741,8 +174973,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "F.PRIV.LLUITA CONTRA L'ESCLEROSI M.",
-      "concessions": 5,
-      "import": 132883.43
+      "concessions": 4,
+      "import": 52884
     },
     {
       "administracio": "Autonòmica",
@@ -175933,8 +175165,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FED.ENTID.LATINOAMERICANAS DE CAT.",
-      "concessions": 4,
-      "import": 25746.11
+      "concessions": 2,
+      "import": 9275.39
     },
     {
       "administracio": "Autonòmica",
@@ -176085,8 +175317,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FEDERACIÓ SALUT MENTAL CATALUNYA",
-      "concessions": 14,
-      "import": 816480.7
+      "concessions": 9,
+      "import": 639883.85
     },
     {
       "administracio": "Autonòmica",
@@ -176268,14 +175500,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "FUND. PRIV. LLEGAT ROCA I PI",
-      "concessions": 1,
-      "import": 12360
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUND. PRIV. PER A L'ATENCIÓ SOCIAL",
       "concessions": 3,
       "import": 162223.39
@@ -176373,8 +175597,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUND.CAT.ESCOLTA JOSEP CAROL",
-      "concessions": 3,
-      "import": 78631.89
+      "concessions": 2,
+      "import": 68163.2
     },
     {
       "administracio": "Autonòmica",
@@ -176445,8 +175669,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUND.INT. MIQUEL VALLS CONTRA L'ELA",
-      "concessions": 6,
-      "import": 428804.95
+      "concessions": 2,
+      "import": 9668.75
     },
     {
       "administracio": "Autonòmica",
@@ -176477,8 +175701,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUND.PRIV. SALUT MENTAL CATALUNYA",
-      "concessions": 13,
-      "import": 460715
+      "concessions": 11,
+      "import": 436288.02
     },
     {
       "administracio": "Autonòmica",
@@ -176773,8 +175997,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIO AMPANS",
-      "concessions": 14,
-      "import": 2292380.44
+      "concessions": 13,
+      "import": 2284433.63
     },
     {
       "administracio": "Autonòmica",
@@ -176933,8 +176157,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIO CHAMPAGNAT",
-      "concessions": 20,
-      "import": 427146.04
+      "concessions": 16,
+      "import": 317139.28
     },
     {
       "administracio": "Autonòmica",
@@ -177077,8 +176301,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIO ESPORTSALUS",
-      "concessions": 6,
-      "import": 37980.52
+      "concessions": 5,
+      "import": 36328.12
     },
     {
       "administracio": "Autonòmica",
@@ -177125,8 +176349,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIO GENTIS",
-      "concessions": 11,
-      "import": 456746.08
+      "concessions": 8,
+      "import": 442250.96
     },
     {
       "administracio": "Autonòmica",
@@ -177205,8 +176429,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIO INFÀNCIA I FAMÍLIA",
-      "concessions": 3,
-      "import": 72515.17
+      "concessions": 2,
+      "import": 43773.49
     },
     {
       "administracio": "Autonòmica",
@@ -177437,8 +176661,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIO NOU CAMI",
-      "concessions": 6,
-      "import": 137351.68
+      "concessions": 3,
+      "import": 68861.15
     },
     {
       "administracio": "Autonòmica",
@@ -177469,8 +176693,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIÓ PAGESOS SOLIDARIS",
-      "concessions": 8,
-      "import": 144676.71
+      "concessions": 7,
+      "import": 108325.38
     },
     {
       "administracio": "Autonòmica",
@@ -177605,8 +176829,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIÓ PRIVADA ASPROSEAT ATENCIÓ",
-      "concessions": 7,
-      "import": 243494.2
+      "concessions": 5,
+      "import": 42830.11
     },
     {
       "administracio": "Autonòmica",
@@ -177660,14 +176884,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "FUNDACIÓ PRIVADA BONANIT",
-      "concessions": 3,
-      "import": 60989.66
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIÓ PRIVADA CENTRE EDUCATIU I",
       "concessions": 2,
       "import": 78870
@@ -177693,8 +176909,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIO PRIVADA DEL MARESME PRO PE",
-      "concessions": 11,
-      "import": 292676.76
+      "concessions": 8,
+      "import": 196231.27
     },
     {
       "administracio": "Autonòmica",
@@ -177941,8 +177157,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "Fundació privada la Salut Alta",
-      "concessions": 3,
-      "import": 33327.64
+      "concessions": 2,
+      "import": 25038
     },
     {
       "administracio": "Autonòmica",
@@ -178005,8 +177221,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIO PRIVADA MARIANAO (CASAL IN",
-      "concessions": 18,
-      "import": 212793.53
+      "concessions": 14,
+      "import": 124559.56
     },
     {
       "administracio": "Autonòmica",
@@ -178021,8 +177237,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIO PRIVADA MAS ALBORNA",
-      "concessions": 10,
-      "import": 445856.25
+      "concessions": 5,
+      "import": 277571.45
     },
     {
       "administracio": "Autonòmica",
@@ -178125,8 +177341,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIO PRIVADA PROJECTE AURA",
-      "concessions": 9,
-      "import": 217003.42
+      "concessions": 7,
+      "import": 77074.9
     },
     {
       "administracio": "Autonòmica",
@@ -178165,8 +177381,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIO PRIVADA SIQUE",
-      "concessions": 3,
-      "import": 18434.55
+      "concessions": 1,
+      "import": 15072
     },
     {
       "administracio": "Autonòmica",
@@ -178396,14 +177612,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "FUNDACIO SANT TOMAS",
-      "concessions": 4,
-      "import": 234364.66
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIÓ SANT TOMÀS",
       "concessions": 4,
       "import": 141011.68
@@ -178517,8 +177725,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIO TRESC",
-      "concessions": 7,
-      "import": 77394.99
+      "concessions": 5,
+      "import": 64014.99
     },
     {
       "administracio": "Autonòmica",
@@ -178596,14 +177804,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "FUNDACIO VIVER DE BELL-LLOC",
-      "concessions": 3,
-      "import": 27131
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "FUNDACIÓ VIVER DE BELL-LLOC",
       "concessions": 6,
       "import": 85641.29
@@ -178623,14 +177823,6 @@
       "beneficiari": "FUNDACIO YOUNG LIFE",
       "concessions": 3,
       "import": 16588.8
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "FUNDACIÓN ACCIÓN BIENESTAR Y DESARR",
-      "concessions": 3,
-      "import": 82970.82
     },
     {
       "administracio": "Autonòmica",
@@ -178703,14 +177895,6 @@
       "beneficiari": "FUNDACIÓN CIBERVOLUNTARIOS",
       "concessions": 2,
       "import": 72578.48
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "FUNDACIÓN CRUZ BLANCA",
-      "concessions": 1,
-      "import": 18764.04
     },
     {
       "administracio": "Autonòmica",
@@ -178855,14 +178039,6 @@
       "beneficiari": "FUNDACIÓN SECRETARIADO GITANO",
       "concessions": 2,
       "import": 119734.86
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "FUNDACION SOCIAL AUREA",
-      "concessions": 1,
-      "import": 26851.5
     },
     {
       "administracio": "Autonòmica",
@@ -179076,14 +178252,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "IACTA SOCIOJURIDICA SCCLP",
-      "concessions": 1,
-      "import": 9685.6
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "IBERAMERIK CONCERT ASSOCIACIO",
       "concessions": 1,
       "import": 8912.5
@@ -179284,14 +178452,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
-      "beneficiari": "L'HORA DE DEU",
-      "concessions": 1,
-      "import": 15504
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "BE",
-      "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "L'ONADA GOLDEN BEACH, S.L.",
       "concessions": 1,
       "import": 146264.5
@@ -179325,8 +178485,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "LA FERA FEROTGE SCCL",
-      "concessions": 6,
-      "import": 120104.21
+      "concessions": 5,
+      "import": 99844.5
     },
     {
       "administracio": "Autonòmica",
@@ -179557,24 +178717,24 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "NEXE FUNDACIO PRIVADA",
-      "concessions": 10,
-      "import": 500802.84
+      "concessions": 7,
+      "import": 67099.35
     },
     {
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "NOU VERD, SCCL",
-      "concessions": 3,
-      "import": 37674.31
+      "concessions": 2,
+      "import": 16714.03
     },
     {
       "administracio": "Autonòmica",
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "OBERTAMENT ASOC.CAT.LLUITA E.S.MENT",
-      "concessions": 4,
-      "import": 235240
+      "concessions": 3,
+      "import": 217041.6
     },
     {
       "administracio": "Autonòmica",
@@ -179589,8 +178749,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "OBLATAS SANTISIMO REDENTOR PROV. CR",
-      "concessions": 3,
-      "import": 39160.69
+      "concessions": 2,
+      "import": 35385.8
     },
     {
       "administracio": "Autonòmica",
@@ -179653,8 +178813,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "OPEN CULTURAL CENTER",
-      "concessions": 7,
-      "import": 76310.91
+      "concessions": 6,
+      "import": 59935.39
     },
     {
       "administracio": "Autonòmica",
@@ -179869,8 +179029,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "PRODISCAPACITATS F.PRIV.TERRASSENCA",
-      "concessions": 12,
-      "import": 266769.9
+      "concessions": 5,
+      "import": 56400
     },
     {
       "administracio": "Autonòmica",
@@ -180221,8 +179381,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "SOM -FUND.PRIV. CATALANA TUTELAR AS",
-      "concessions": 6,
-      "import": 105239.12
+      "concessions": 5,
+      "import": 78564.56
     },
     {
       "administracio": "Autonòmica",
@@ -180277,8 +179437,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "SUARA SERVEIS,S.C.C.L.",
-      "concessions": 13,
-      "import": 302559.31
+      "concessions": 12,
+      "import": 270749.59
     },
     {
       "administracio": "Autonòmica",
@@ -180301,8 +179461,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "SURT FUND. DE DONES,FUND. PRIVADA",
-      "concessions": 17,
-      "import": 521696.6
+      "concessions": 16,
+      "import": 508488.36
     },
     {
       "administracio": "Autonòmica",
@@ -180365,8 +179525,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "TOT RAVAL FUNDACIO PRIVADA",
-      "concessions": 5,
-      "import": 160361.74
+      "concessions": 3,
+      "import": 150579.2
     },
     {
       "administracio": "Autonòmica",
@@ -180501,8 +179661,8 @@
       "organisme_codi": "BE",
       "organisme": "Departament de Drets Socials i Inclusió",
       "beneficiari": "YMCA",
-      "concessions": 13,
-      "import": 98741.35
+      "concessions": 11,
+      "import": 92432.57
     },
     {
       "administracio": "Autonòmica",
@@ -180511,6 +179671,14 @@
       "beneficiari": "YOUTH PARLIAMENT ESPAÑA EUROPEAN",
       "concessions": 1,
       "import": 3344
+    },
+    {
+      "administracio": "Autonòmica",
+      "organisme_codi": "BE",
+      "organisme": "Departament de Drets Socials i Inclusió",
+      "beneficiari": null,
+      "concessions": 1217628,
+      "import": 622727091.94
     },
     {
       "administracio": "Autonòmica",
@@ -208044,14 +207212,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "JU",
       "organisme": "Departament de Justícia i Qualitat Democràtica",
-      "beneficiari": "CONSELL COMARCAL DE L'ANOIA",
-      "concessions": 1,
-      "import": 1500
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "JU",
-      "organisme": "Departament de Justícia i Qualitat Democràtica",
       "beneficiari": "CONSELL COMARCAL DE L'URGELL",
       "concessions": 1,
       "import": 20000
@@ -208079,14 +207239,6 @@
       "beneficiari": "CONSELL PROCURADORS CATALUNYA",
       "concessions": 11,
       "import": 9603865.02
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "JU",
-      "organisme": "Departament de Justícia i Qualitat Democràtica",
-      "beneficiari": "Consorci d'Acció Social de la Garro",
-      "concessions": 1,
-      "import": 1500
     },
     {
       "administracio": "Autonòmica",
@@ -208164,14 +207316,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "JU",
       "organisme": "Departament de Justícia i Qualitat Democràtica",
-      "beneficiari": "INSTA - Serveis Jurídics Ambientals",
-      "concessions": 1,
-      "import": 1500
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "JU",
-      "organisme": "Departament de Justícia i Qualitat Democràtica",
       "beneficiari": "INSTITUT D'ESTUDIS ARANESI",
       "concessions": 1,
       "import": 8000
@@ -208207,14 +207351,6 @@
       "beneficiari": "PARTIT DELS SOCIALISTES DE CATALUNY",
       "concessions": 10,
       "import": 2486482.68
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "JU",
-      "organisme": "Departament de Justícia i Qualitat Democràtica",
-      "beneficiari": "Persona física",
-      "concessions": 1,
-      "import": 1500
     },
     {
       "administracio": "Autonòmica",
@@ -208290,6 +207426,14 @@
     },
     {
       "administracio": "Autonòmica",
+      "organisme_codi": "JU",
+      "organisme": "Departament de Justícia i Qualitat Democràtica",
+      "beneficiari": null,
+      "concessions": 4,
+      "import": 6000
+    },
+    {
+      "administracio": "Autonòmica",
       "organisme_codi": "PO",
       "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
       "beneficiari": "AGENCIA ESTATAL CONSEJO SUPERIOR DE",
@@ -208332,14 +207476,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "PO",
       "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT D'AMPOSTA",
-      "concessions": 1,
-      "import": 1125000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
       "beneficiari": "AJUNTAMENT D'ESTERRI D'ANEU",
       "concessions": 1,
       "import": 7340.5
@@ -208356,57 +207492,9 @@
       "administracio": "Autonòmica",
       "organisme_codi": "PO",
       "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT D'OLOT",
-      "concessions": 1,
-      "import": 1125000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "Ajuntament de Barcelona",
-      "concessions": 1,
-      "import": 937500
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT DE CALAFELL",
-      "concessions": 1,
-      "import": 924675.98
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT DE FIGUERES",
-      "concessions": 1,
-      "import": 1119456
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT DE GIRONA",
-      "concessions": 1,
-      "import": 928018.57
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
       "beneficiari": "AJUNTAMENT DE GIRONELLA",
       "concessions": 1,
       "import": 150000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT DE LA SEU D'URGELL",
-      "concessions": 1,
-      "import": 651787.5
     },
     {
       "administracio": "Autonòmica",
@@ -208428,38 +207516,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "PO",
       "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT DE LLEIDA",
-      "concessions": 1,
-      "import": 937500
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT DE MANRESA",
-      "concessions": 1,
-      "import": 937500
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT DE MATARÓ",
-      "concessions": 1,
-      "import": 937500
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT DE REUS",
-      "concessions": 1,
-      "import": 937493.17
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
       "beneficiari": "AJUNTAMENT DE RIALP",
       "concessions": 1,
       "import": 14174.51
@@ -208476,22 +207532,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "PO",
       "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT DE SANT JOAN DESPÍ",
-      "concessions": 1,
-      "import": 652415.25
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT DE SOLSONA",
-      "concessions": 1,
-      "import": 644999.47
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
       "beneficiari": "AJUNTAMENT DE TIVISSA AJUNTAMENT DE TIVISSA",
       "concessions": 1,
       "import": 57310.33
@@ -208500,33 +207540,9 @@
       "administracio": "Autonòmica",
       "organisme_codi": "PO",
       "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT DE TORRELAMEU",
-      "concessions": 1,
-      "import": 366681.34
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT DE TORTOSA",
-      "concessions": 1,
-      "import": 1123980
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
       "beneficiari": "AJUNTAMENT DE TREMP",
       "concessions": 1,
       "import": 10649.35
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT DE VIC",
-      "concessions": 1,
-      "import": 1125000
     },
     {
       "administracio": "Autonòmica",
@@ -208575,22 +207591,6 @@
       "beneficiari": "AJUNTAMENT MAÇANET DE CABRENYS",
       "concessions": 1,
       "import": 12269.69
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT POBLA DE SEGUR",
-      "concessions": 1,
-      "import": 703125
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PO",
-      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
-      "beneficiari": "AJUNTAMENT STA.PERPETUA MOGODA",
-      "concessions": 1,
-      "import": 401306.2
     },
     {
       "administracio": "Autonòmica",
@@ -209279,6 +208279,14 @@
       "beneficiari": "Universitat Autònoma de Barcelona",
       "concessions": 1,
       "import": 31020.61
+    },
+    {
+      "administracio": "Autonòmica",
+      "organisme_codi": "PO",
+      "organisme": "Departament de Territori, Habitatge i Transició Ecològica",
+      "beneficiari": null,
+      "concessions": 23,
+      "import": 15612401.68
     },
     {
       "administracio": "Autonòmica",
@@ -218845,8 +217853,8 @@
       "organisme_codi": "UR",
       "organisme": "DEPARTAMENT DE RECERCA I UNIVERSITATS",
       "beneficiari": "Fun.Universitat Oberta de Catalunya",
-      "concessions": 6,
-      "import": 5070171.27
+      "concessions": 2,
+      "import": 522906.27
     },
     {
       "administracio": "Autonòmica",
@@ -218885,8 +217893,8 @@
       "organisme_codi": "UR",
       "organisme": "DEPARTAMENT DE RECERCA I UNIVERSITATS",
       "beneficiari": "FUND.PER A LA UNIV.OBERTA CATALUNYA",
-      "concessions": 15,
-      "import": 51108098
+      "concessions": 2,
+      "import": 12410000
     },
     {
       "administracio": "Autonòmica",
@@ -219121,6 +218129,14 @@
       "import": 20000
     },
     {
+      "administracio": "Autonòmica",
+      "organisme_codi": "UR",
+      "organisme": "DEPARTAMENT DE RECERCA I UNIVERSITATS",
+      "beneficiari": null,
+      "concessions": 17,
+      "import": 43245363
+    },
+    {
       "administracio": "Local / Comarca",
       "organisme_codi": "CC001",
       "organisme": "Consell Comarcal de l'Alt Camp",
@@ -219237,8 +218253,8 @@
       "organisme_codi": "CC002",
       "organisme": "Consell Comarcal de l'Alt Empordà",
       "beneficiari": null,
-      "concessions": 10,
-      "import": 3558.61
+      "concessions": 85,
+      "import": 29391.86
     },
     {
       "administracio": "Local / Comarca",
@@ -219661,8 +218677,8 @@
       "organisme_codi": "CC010",
       "organisme": "Consell Comarcal del Baix Empordà",
       "beneficiari": null,
-      "concessions": 247,
-      "import": 141467.34
+      "concessions": 248,
+      "import": 142063.41
     },
     {
       "administracio": "Local / Comarca",
@@ -219813,8 +218829,8 @@
       "organisme_codi": "CC028",
       "organisme": "Consell Comarcal del Pla de l'Estany",
       "beneficiari": null,
-      "concessions": 2,
-      "import": 990.8
+      "concessions": 4,
+      "import": 2331.24
     },
     {
       "administracio": "Local / Comarca",
@@ -219861,8 +218877,8 @@
       "organisme_codi": "CC031",
       "organisme": "Consell Comarcal del Ripollès",
       "beneficiari": null,
-      "concessions": 6,
-      "import": 6473.98
+      "concessions": 7,
+      "import": 7482.3
     },
     {
       "administracio": "Local / Comarca",
@@ -220945,6 +219961,14 @@
       "import": 522722.87
     },
     {
+      "administracio": "Local / Entitat Metropolitana",
+      "organisme_codi": "CO165",
+      "organisme": "Consorci de l'Habitage de l'Àrea Metropolitana de Barcelona",
+      "beneficiari": null,
+      "concessions": 2,
+      "import": 8584.9
+    },
+    {
       "administracio": "Local / Mancomunitat",
       "organisme_codi": "MC044",
       "organisme": "Mancomunitat Intermunicipal Voluntària La Plana",
@@ -220959,6 +219983,14 @@
       "beneficiari": "Benef. no publicable",
       "concessions": 49,
       "import": 8741.97
+    },
+    {
+      "administracio": "Local / Mancomunitat",
+      "organisme_codi": "MC044",
+      "organisme": "Mancomunitat Intermunicipal Voluntària La Plana",
+      "beneficiari": null,
+      "concessions": 31,
+      "import": 9893.56
     },
     {
       "administracio": "Local / Municipi",
@@ -222322,6 +221354,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ072",
+      "organisme": "Ajuntament d'Ascó",
+      "beneficiari": null,
+      "concessions": 2,
+      "import": 18000
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ076",
       "organisme": "Ajuntament d'Avinyó",
       "beneficiari": "ADF QUERCUS",
@@ -223012,14 +222052,6 @@
       "administracio": "Local / Municipi",
       "organisme_codi": "AJ085",
       "organisme": "Ajuntament de Balsareny",
-      "beneficiari": "CENTRE EXCURSIONISTA BALSARENY",
-      "concessions": 1,
-      "import": 996
-    },
-    {
-      "administracio": "Local / Municipi",
-      "organisme_codi": "AJ085",
-      "organisme": "Ajuntament de Balsareny",
       "beneficiari": "CERCLE CULTURAL DE BALSARENY",
       "concessions": 1,
       "import": 2000
@@ -223031,22 +222063,6 @@
       "beneficiari": "CLUB D`ESCACS BALSARENY",
       "concessions": 1,
       "import": 421
-    },
-    {
-      "administracio": "Local / Municipi",
-      "organisme_codi": "AJ085",
-      "organisme": "Ajuntament de Balsareny",
-      "beneficiari": "CLUB DE NATACIO BALSARENY",
-      "concessions": 1,
-      "import": 900
-    },
-    {
-      "administracio": "Local / Municipi",
-      "organisme_codi": "AJ085",
-      "organisme": "Ajuntament de Balsareny",
-      "beneficiari": "COLLA DE GEGANTERS I GRALLERS DE BALSARENY",
-      "concessions": 1,
-      "import": 1889
     },
     {
       "administracio": "Local / Municipi",
@@ -223071,6 +222087,14 @@
       "beneficiari": "UNIO DEPORTIVA BALSARENY",
       "concessions": 1,
       "import": 1574
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ085",
+      "organisme": "Ajuntament de Balsareny",
+      "beneficiari": null,
+      "concessions": 3,
+      "import": 1855.11
     },
     {
       "administracio": "Local / Municipi",
@@ -225109,8 +224133,8 @@
       "organisme_codi": "AJ156",
       "organisme": "Ajuntament de Calafell",
       "beneficiari": null,
-      "concessions": 68,
-      "import": 90680
+      "concessions": 81,
+      "import": 101000
     },
     {
       "administracio": "Local / Municipi",
@@ -225677,8 +224701,8 @@
       "organisme_codi": "AJ185",
       "organisme": "Ajuntament de Capellades",
       "beneficiari": null,
-      "concessions": 1,
-      "import": 4500
+      "concessions": 7,
+      "import": 21500
     },
     {
       "administracio": "Local / Municipi",
@@ -225869,8 +224893,8 @@
       "organisme_codi": "AJ188",
       "organisme": "Ajuntament de Cardedeu",
       "beneficiari": "ASSOCIACIO MEDICA PER A LA INFANCIA DE CATALUNYA",
-      "concessions": 2,
-      "import": 6938.46
+      "concessions": 1,
+      "import": 6215.28
     },
     {
       "administracio": "Local / Municipi",
@@ -226087,6 +225111,14 @@
       "beneficiari": "XARXA COMERC CARDEDEU",
       "concessions": 1,
       "import": 15000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ188",
+      "organisme": "Ajuntament de Cardedeu",
+      "beneficiari": null,
+      "concessions": 2,
+      "import": 2922.48
     },
     {
       "administracio": "Local / Municipi",
@@ -227239,6 +226271,14 @@
       "beneficiari": "UNIO ESPORTIVA CASTELLBISBAL",
       "concessions": 1,
       "import": 12665.17
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ201",
+      "organisme": "Ajuntament de Castellbisbal",
+      "beneficiari": null,
+      "concessions": 9,
+      "import": 13500
     },
     {
       "administracio": "Local / Municipi",
@@ -228466,6 +227506,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ228",
+      "organisme": "Ajuntament de Cervelló",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 4000
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ238",
       "organisme": "Ajuntament de Collbató",
       "beneficiari": "4000 PEUS ASSOCIACIO EXCURSIONISTA DE COLLBATO",
@@ -228877,8 +227925,8 @@
       "organisme_codi": "AJ257",
       "organisme": "Ajuntament de Cubelles",
       "beneficiari": null,
-      "concessions": 4,
-      "import": 1000
+      "concessions": 5,
+      "import": 8524.41
     },
     {
       "administracio": "Local / Municipi",
@@ -229082,6 +228130,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ265",
+      "organisme": "Ajuntament de l'Escala",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 1500
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ266",
       "organisme": "Ajuntament d'Esparreguera",
       "beneficiari": "A.F.A, BAIX LLOBREGAT (ASSOC DE FAMILIARS D'ALZHEI",
@@ -229135,14 +228191,6 @@
       "beneficiari": "AMPA CEIP LES ROQUES BLAVES",
       "concessions": 2,
       "import": 1162.7
-    },
-    {
-      "administracio": "Local / Municipi",
-      "organisme_codi": "AJ266",
-      "organisme": "Ajuntament d'Esparreguera",
-      "beneficiari": "AMPA COL.LEGI ESTEL",
-      "concessions": 1,
-      "import": 904.8
     },
     {
       "administracio": "Local / Municipi",
@@ -229396,14 +228444,6 @@
       "administracio": "Local / Municipi",
       "organisme_codi": "AJ266",
       "organisme": "Ajuntament d'Esparreguera",
-      "beneficiari": "ESPARREGUERA RUGBY CLUB",
-      "concessions": 1,
-      "import": 2236.7
-    },
-    {
-      "administracio": "Local / Municipi",
-      "organisme_codi": "AJ266",
-      "organisme": "Ajuntament d'Esparreguera",
       "beneficiari": "FEDERACIO D`ENTITATS DE CULTURA TRADICIONAL CATALANA D`ESPARREGUERA",
       "concessions": 1,
       "import": 726
@@ -229511,6 +228551,14 @@
       "beneficiari": "SOCIETAT DE PESCADORS D`ESPARREGUERA",
       "concessions": 1,
       "import": 6018
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ266",
+      "organisme": "Ajuntament d'Esparreguera",
+      "beneficiari": null,
+      "concessions": 8,
+      "import": 14203.07
     },
     {
       "administracio": "Local / Municipi",
@@ -231085,8 +230133,8 @@
       "organisme_codi": "AJ320",
       "organisme": "Ajuntament de la Garriga",
       "beneficiari": null,
-      "concessions": 1,
-      "import": 2000
+      "concessions": 7,
+      "import": 5156.59
     },
     {
       "administracio": "Local / Municipi",
@@ -234586,6 +233634,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ387",
+      "organisme": "Ajuntament de Llers",
+      "beneficiari": null,
+      "concessions": 6,
+      "import": 11500
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ392",
       "organisme": "Ajuntament de Llinars del Vallès",
       "beneficiari": "AFADIS BAIX MONTSENY",
@@ -235626,6 +234682,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ409",
+      "organisme": "Ajuntament de Manlleu",
+      "beneficiari": null,
+      "concessions": 87,
+      "import": 10503.59
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ410",
       "organisme": "Ajuntament de Manresa",
       "beneficiari": "AGRUPACIO DE DEFENSA FORESTAL DEL PLA DE BAGES",
@@ -235743,6 +234807,14 @@
       "beneficiari": "ROTARY CLUB MANRESA BAGES FUNDACIO PRIVADA",
       "concessions": 1,
       "import": 3000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ410",
+      "organisme": "Ajuntament de Manresa",
+      "beneficiari": null,
+      "concessions": 3,
+      "import": 152500
     },
     {
       "administracio": "Local / Municipi",
@@ -237029,8 +236101,8 @@
       "organisme_codi": "AJ439",
       "organisme": "Ajuntament de Moià",
       "beneficiari": null,
-      "concessions": 1,
-      "import": 254.02
+      "concessions": 4,
+      "import": 1266.18
     },
     {
       "administracio": "Local / Municipi",
@@ -242922,6 +241994,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ522",
+      "organisme": "Ajuntament de Pallejà",
+      "beneficiari": null,
+      "concessions": 8,
+      "import": 8932.18
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ526",
       "organisme": "Ajuntament de Pals",
       "beneficiari": "AFA QUERMANY PALS",
@@ -244970,6 +244050,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ581",
+      "organisme": "Ajuntament del Prat de Llobregat",
+      "beneficiari": null,
+      "concessions": 3,
+      "import": 57821
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ589",
       "organisme": "Ajuntament de Premià de Mar",
       "beneficiari": "AGRUPACIO BASQUET PREMIA",
@@ -246645,8 +245733,8 @@
       "organisme_codi": "AJ630",
       "organisme": "Ajuntament de la Roca del Vallès",
       "beneficiari": null,
-      "concessions": 7,
-      "import": 7000
+      "concessions": 32,
+      "import": 33000
     },
     {
       "administracio": "Local / Municipi",
@@ -248135,6 +247223,14 @@
       "beneficiari": "UNIO ESPORTIVA DE RUBI",
       "concessions": 2,
       "import": 42000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ639",
+      "organisme": "Ajuntament de Rubí",
+      "beneficiari": null,
+      "concessions": 3,
+      "import": 8054
     },
     {
       "administracio": "Local / Municipi",
@@ -251533,8 +250629,8 @@
       "organisme_codi": "AJ663",
       "organisme": "Ajuntament de Sant Carles de la Ràpita",
       "beneficiari": null,
-      "concessions": 1,
-      "import": 60000
+      "concessions": 32,
+      "import": 298371.62
     },
     {
       "administracio": "Local / Municipi",
@@ -251837,8 +250933,8 @@
       "organisme_codi": "AJ665",
       "organisme": "Ajuntament de Sant Celoni",
       "beneficiari": "CEIP MONTNEGRE DE LA BATLLORIA",
-      "concessions": 2,
-      "import": 10033.93
+      "concessions": 1,
+      "import": 2123.93
     },
     {
       "administracio": "Local / Municipi",
@@ -252111,6 +251207,14 @@
       "beneficiari": "VOLEI SANT CELONI",
       "concessions": 1,
       "import": 6771.69
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ665",
+      "organisme": "Ajuntament de Sant Celoni",
+      "beneficiari": null,
+      "concessions": 2,
+      "import": 12373
     },
     {
       "administracio": "Local / Municipi",
@@ -255170,6 +254274,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ720",
+      "organisme": "Ajuntament de Sant Pere de Ribes",
+      "beneficiari": null,
+      "concessions": 2,
+      "import": 4500
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ721",
       "organisme": "Ajuntament de Sant Pere de Riudebitlles",
       "beneficiari": "A.M.P.A. ESCOLA ST.JERONI",
@@ -255223,6 +254335,14 @@
       "beneficiari": "Persona física",
       "concessions": 42,
       "import": 4858.38
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ721",
+      "organisme": "Ajuntament de Sant Pere de Riudebitlles",
+      "beneficiari": null,
+      "concessions": 42,
+      "import": 3603.88
     },
     {
       "administracio": "Local / Municipi",
@@ -255567,6 +254687,14 @@
       "beneficiari": "TESTORI IBERIA SL",
       "concessions": 1,
       "import": 6000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ729",
+      "organisme": "Ajuntament de Sant Quirze del Vallès",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 40942.45
     },
     {
       "administracio": "Local / Municipi",
@@ -257333,8 +256461,8 @@
       "organisme_codi": "AJ743",
       "organisme": "Ajuntament de Santa Coloma de Gramenet",
       "beneficiari": null,
-      "concessions": 5,
-      "import": 250579.16
+      "concessions": 9,
+      "import": 548858.5
     },
     {
       "administracio": "Local / Municipi",
@@ -259413,8 +258541,8 @@
       "organisme_codi": "AJ786",
       "organisme": "Ajuntament de Sitges",
       "beneficiari": null,
-      "concessions": 9,
-      "import": 161760
+      "concessions": 21,
+      "import": 687650.67
     },
     {
       "administracio": "Local / Municipi",
@@ -260559,6 +259687,14 @@
       "beneficiari": "TARRAGONA LITERARIA",
       "concessions": 1,
       "import": 997.59
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ807",
+      "organisme": "Ajuntament de Tarragona",
+      "beneficiari": null,
+      "concessions": 5,
+      "import": 6945.8
     },
     {
       "administracio": "Local / Municipi",
@@ -262890,6 +262026,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ822",
+      "organisme": "Ajuntament de Tona",
+      "beneficiari": null,
+      "concessions": 105,
+      "import": 14130.6
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ825",
       "organisme": "Ajuntament de Torelló",
       "beneficiari": "AGRUPACIO FOTOGRAFICA DE TORELLO",
@@ -264069,8 +263213,8 @@
       "organisme_codi": "AJ877",
       "organisme": "Ajuntament de Valls",
       "beneficiari": null,
-      "concessions": 10,
-      "import": 65037.04
+      "concessions": 26,
+      "import": 91537.04
     },
     {
       "administracio": "Local / Municipi",
@@ -267370,6 +266514,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ903",
+      "organisme": "Ajuntament de Vilafranca del Penedès",
+      "beneficiari": null,
+      "concessions": 3,
+      "import": 16000
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ905",
       "organisme": "Ajuntament de Vilajuïga",
       "beneficiari": null,
@@ -267573,8 +266725,8 @@
       "organisme_codi": "AJ931",
       "organisme": "Ajuntament de Vila-seca",
       "beneficiari": null,
-      "concessions": 18,
-      "import": 64067.19
+      "concessions": 22,
+      "import": 73435.49
     },
     {
       "administracio": "Local / Municipi",
@@ -267911,6 +267063,14 @@
       "beneficiari": "FUNDACIO EURECAT",
       "concessions": 1,
       "import": 9360
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "OA045",
+      "organisme": "Institut Municipal de Desenvolupament Local - Vallsgenera",
+      "beneficiari": null,
+      "concessions": 11,
+      "import": 9498.96
     },
     {
       "administracio": "Local / Municipi",
@@ -269605,8 +268765,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. BALENYA",
-      "concessions": 22,
-      "import": 516616.28
+      "concessions": 21,
+      "import": 450756.28
     },
     {
       "administracio": "Local / Província",
@@ -269813,8 +268973,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. CANYELLES",
-      "concessions": 32,
-      "import": 1010680.08
+      "concessions": 31,
+      "import": 813521.85
     },
     {
       "administracio": "Local / Província",
@@ -270061,8 +269221,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. CORBERA DE LLOBREGAT",
-      "concessions": 33,
-      "import": 1392027.53
+      "concessions": 32,
+      "import": 1360689.39
     },
     {
       "administracio": "Local / Província",
@@ -270357,16 +269517,16 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. LLICA DE VALL",
-      "concessions": 30,
-      "import": 937359.88
+      "concessions": 29,
+      "import": 917359.88
     },
     {
       "administracio": "Local / Província",
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. LLINARS DEL VALLES",
-      "concessions": 33,
-      "import": 1606342.76
+      "concessions": 32,
+      "import": 1603602.26
     },
     {
       "administracio": "Local / Província",
@@ -270525,8 +269685,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. MONISTROL DE MONTSERRAT",
-      "concessions": 31,
-      "import": 882528.67
+      "concessions": 30,
+      "import": 821268.67
     },
     {
       "administracio": "Local / Província",
@@ -270837,8 +269997,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": "AJ. POLINYA",
-      "concessions": 36,
-      "import": 513306.41
+      "concessions": 35,
+      "import": 501344.42
     },
     {
       "administracio": "Local / Província",
@@ -286309,8 +285469,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": null,
-      "concessions": 55,
-      "import": 8457704.7
+      "concessions": 114,
+      "import": 17031929.12
     },
     {
       "administracio": "Local / Província",
@@ -294877,8 +294037,8 @@
       "organisme_codi": "DPGIR",
       "organisme": "Diputació de Girona",
       "beneficiari": null,
-      "concessions": 1,
-      "import": 131988.38
+      "concessions": 3,
+      "import": 358638.38
     },
     {
       "administracio": "Local / Província",
@@ -297253,8 +296413,8 @@
       "organisme_codi": "DPTGN",
       "organisme": "Diputació de Tarragona",
       "beneficiari": null,
-      "concessions": 6,
-      "import": 301559.25
+      "concessions": 595,
+      "import": 1717078.43
     },
     {
       "administracio": "Local / Província",
