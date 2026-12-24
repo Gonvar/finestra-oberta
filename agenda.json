@@ -7366,7 +7366,7 @@
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-23",
+    "data_consulta": "2026-12-24",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [
@@ -10887,6 +10887,10 @@
         ],
         "enllacos": [
           {
+            "text": "Video",
+            "url": "https://www.parlament.cat/ext/f?p=CP19:DETALL_VIDEO:0:::15:P15_ID_VIDEO:17956968"
+          },
+          {
             "text": "Ordre del dia",
             "url": "https://www.parlament.cat/web/actualitat/ordre-dia/index.html?p_od0=0131815044"
           }
@@ -10895,7 +10899,73 @@
         "categoria": "Sessions dels òrgans"
       },
       {
-        "data": "2027-01-15",
+        "data": "2026-12-23",
+        "hora": "10:00",
+        "titol": "El president, Josep Rull, rep en audiència el cònsol general de Polònia",
+        "detalls": [
+          "Despatx d'audiències"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-23",
+        "categoria": "Actes institucionals"
+      },
+      {
+        "data": "2026-12-23",
+        "hora": "11:00",
+        "titol": "El president, Josep Rull, rep en audiència els membres de la junta de la Federació Catalana dels Tres Tombs",
+        "detalls": [
+          "Despatx d'audiències"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-23",
+        "categoria": "Actes institucionals"
+      },
+      {
+        "data": "2026-12-23",
+        "hora": "12:30",
+        "titol": "El president, Josep Rull, rep un grup d'estudiants ucraïnesos, acompanyats de la cònsol general d'Ucraïna",
+        "detalls": [
+          "Saló de Sessions"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-23",
+        "categoria": "Actes institucionals"
+      },
+      {
+        "data": "2026-12-23",
+        "hora": "13:00",
+        "titol": "El president, Josep Rull, rep en audiència membres de la junta directiva del Club Natació Terrassa",
+        "detalls": [
+          "Despatx d'audiències"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-23",
+        "categoria": "Actes institucionals"
+      },
+      {
+        "data": "2026-12-23",
+        "hora": "19:00",
+        "titol": "El president, Josep Rull, assisteix al concert \"L'última gran festa de l'any\", amb motiu del cent vintè aniversari del Reial Automòbil Club de Catalunya",
+        "detalls": [
+          "Barcelona"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-23",
+        "categoria": "Actes institucionals"
+      },
+      {
+        "data": "2026-12-25",
+        "hora": "10:15",
+        "titol": "Ofrena floral de la Mesa davant la tomba del president Macià",
+        "detalls": [
+          "Barcelona"
+        ],
+        "enllacos": [],
+        "publicat": "2026-12-23",
+        "categoria": "Actes institucionals"
+      },
+      {
+        "data": "2027-01-18",
         "hora": "10:00",
         "titol": "Ponència: Projecte de llei de drets culturals de Catalunya",
         "detalls": [

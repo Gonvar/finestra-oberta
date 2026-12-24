@@ -1,8 +1,8 @@
 {
   "font": "Dades obertes de Catalunya: Convocatòries del RAISC (Registre de subvencions i ajuts de Catalunya) (Departament d'Economia i Finances)",
   "url": "https://analisi.transparenciacatalunya.cat/d/khxn-nv6a",
-  "data_dades": "2026-12-22",
-  "data_consulta": "2026-12-23",
+  "data_dades": "2026-12-23",
+  "data_consulta": "2026-12-24",
   "nota": "Les convocatòries del RAISC que el dia de la consulta encara no han acabat el termini de presentació de sol·licituds, de totes les administracions. Les que la font no dona amb un final de termini que sigui una data no hi són: finals_no_llegibles en diu els valors i quantes convocatòries en tenen cadascun. Les dates es passen a la forma AAAA-MM-DD; les originals són a inici_font i fi_font, i si la font n’escriu una que no és una data, inici és null. Van ordenades per final de termini i, després, pel codi RAISC. Un camp que la font no dona és null, igual per a totes.",
   "finals_no_llegibles": [
     {
@@ -13059,60 +13059,6 @@
     }
   ],
   "convocatories": [
-    {
-      "codi_raisc": "AJ479-26-003",
-      "codi_bdns": "946899",
-      "titol": "CONVOCATORIA DELS AJUTS ECONOMICS PER ACTIVITATS EXTRAESCOLARS DELS INFANTS I JOVES EMPADRONATS I RESIDENTS AL MUNICIPI DE NAUT ARAN, ANY 2026",
-      "organisme": "Ajuntament de Naut Aran",
-      "administracio": "Local / Municipi",
-      "tipus": "Subvenció amb concurrència",
-      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
-      "finalitat": "Educació",
-      "beneficiaris": "Persones físiques que no desenvolupen activitat econòmica",
-      "import_total": 65000,
-      "inici": "2026-12-04",
-      "fi": "2026-12-23",
-      "inici_font": "04/12/2026",
-      "fi_font": "23/12/2026",
-      "seu_electronica": "https://seu.nautaran.org/catala/VisorITs/C2FFC14F6BA849C28517F9729353E7D8.asp?procedencia=Consulta",
-      "bases_reguladores": "https://www.nautaran.org/es/docs/extraescolares/"
-    },
-    {
-      "codi_raisc": "AJ479-26-004",
-      "codi_bdns": "947036",
-      "titol": "Concessio de subvencions de lliure concurrencia de l'Ajuntament de Naut Aran per a l'exercici 2026",
-      "organisme": "Ajuntament de Naut Aran",
-      "administracio": "Local / Municipi",
-      "tipus": "Subvenció amb concurrència",
-      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
-      "finalitat": "Educació",
-      "beneficiaris": "Persones físiques que no desenvolupen activitat econòmica; Persones jurídiques que no desenvolupen activitat econòmica",
-      "import_total": 7000,
-      "inici": "2026-12-04",
-      "fi": "2026-12-23",
-      "inici_font": "04/12/2026",
-      "fi_font": "23/12/2026",
-      "seu_electronica": "https://seu.nautaran.org/catala/Tramites/10FAC0EDE0794DD59C621E04A3697F61.asp",
-      "bases_reguladores": "https://www.nautaran.org/es/doc/ayudas-y-subvenciones-naut-aran-y-emds/ayudas-y-subvenciones-naut-aran/libre-concurrencia/subvenciones-de-libre-concurrencia-ejercicio-2026/"
-    },
-    {
-      "codi_raisc": "AJ514-26-119",
-      "codi_bdns": "941088",
-      "titol": "Convocatoria de subvencions a entitats municipals per activitats esportives i/o extraescolars",
-      "organisme": "Ajuntament de Palafrugell",
-      "administracio": "Local / Municipi",
-      "tipus": "Subvenció amb concurrència",
-      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
-      "finalitat": "Altres Prestacions econòmiques",
-      "beneficiaris": "Persones jurídiques que no desenvolupen activitat econòmica",
-      "import_total": 84000,
-      "inici": "2026-10-15",
-      "fi": "2026-12-23",
-      "inici_font": "15/10/2026",
-      "fi_font": "23/12/2026",
-      "seu_electronica": null,
-      "bases_reguladores": "https://seu.palafrugell.cat/informacio-municipal/normativa-municipal/ordenances-i-reglaments/bases-generals-reguladores-de-la-concessio-i-justificacio-de-subvencions-municipals-2026"
-    },
     {
       "codi_raisc": "AJ829-26-012",
       "codi_bdns": "903840",

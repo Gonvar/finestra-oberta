@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Càrrecs i llocs inclosos en les obligacions de transparència (Direcció General de Serveis Digitals i Experiència Ciutadana)",
   "url": "https://analisi.transparenciacatalunya.cat/d/37y5-gzur",
-  "data_dades": "2026-12-22",
+  "data_dades": "2026-12-24",
   "nota": "Els càrrecs i llocs de la Generalitat que han de publicar l’agenda, els obsequis i els viatges, amb qui els ocupa, sense retribució. tipologia és la de la font: «ALT CARREC» o «SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA». Quan la font escriu el text «null», aquí és null.",
   "carrecs": [
     {
@@ -572,15 +572,6 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
-      "codi": "15543",
-      "departament": "Departament de Justícia i Qualitat Democràtica",
-      "unitat": "Gerència Territorial de Barcelona Ciutat i l'Hospitalet de Llobregat",
-      "responsable": "Judit Monje San (e.f.)",
-      "tractament": "Sra.",
-      "carrec": "Gerent de la Gerència Territorial de Barcelona Ciutat i l'Hospitalet de Llobregat (e.f.)",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
       "codi": "15731",
       "departament": "Departament d'Empresa i Treball",
       "unitat": "Gabinet del Conseller d'Empresa i Treball",
@@ -794,6 +785,15 @@
       "responsable": "Francesc Santiago Camps",
       "tractament": "Sr.",
       "carrec": "Cap de l'Oficina de Comunicació",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "19109",
+      "departament": "Departament de Justícia i Qualitat Democràtica",
+      "unitat": "Subdirecció General d'Afers Religiosos",
+      "responsable": "Víctor Álvarez López",
+      "tractament": "Sr.",
+      "carrec": "subdirector general d'Afers Religiosos",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -2144,15 +2144,6 @@
       "responsable": "Andrea Costafreda Quesada",
       "tractament": "Sra.",
       "carrec": "Directora general de Cooperació al Desenvolupament",
-      "tipologia": "ALT CARREC"
-    },
-    {
-      "codi": "15771",
-      "departament": "Departament de Justícia i Qualitat Democràtica",
-      "unitat": "Secretaria per a l'Administració de Justícia",
-      "responsable": "Iolanda M. Aguilar i Juncosa",
-      "tractament": "Sra.",
-      "carrec": "secretària per a l'Administració de Justícia",
       "tipologia": "ALT CARREC"
     },
     {
@@ -4730,15 +4721,6 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
-      "codi": "23018",
-      "departament": "Departament d'Economia i Finances",
-      "unitat": "PROGRAMA C.SUP.ADMO/E.SUP.ADMO.GRAL",
-      "responsable": "Gemma Jané Viñas",
-      "tractament": "Sra.",
-      "carrec": "PROGRAMA C.SUP.ADMO/E.SUP.ADMO.GRAL",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
       "codi": "11",
       "departament": "Departament de la Presidència",
       "unitat": "Delegació del Govern de la Generalitat a Madrid",
@@ -7016,15 +6998,6 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
-      "codi": "19109",
-      "departament": "Departament de Justícia i Qualitat Democràtica",
-      "unitat": "Subdirecció General d'Afers Religiosos",
-      "responsable": "Víctor Álvarez López",
-      "tractament": "Sr.",
-      "carrec": "subdirector general d'Afers Religiosos (e.f.)",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
       "codi": "19340",
       "departament": "Departament de Justícia i Qualitat Democràtica",
       "unitat": "Centre Penitenciari Puig de les Basses",
@@ -8256,6 +8229,15 @@
       "tractament": "Sra.",
       "carrec": "Advocada en cap de la Generalitat",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "15771",
+      "departament": "Departament de Justícia i Qualitat Democràtica",
+      "unitat": "Secretaria per a l'Administració de Justícia",
+      "responsable": "Judith Monje San",
+      "tractament": "Sra.",
+      "carrec": "secretària per a l'Administració de Justícia",
+      "tipologia": "ALT CARREC"
     },
     {
       "codi": "15777",
