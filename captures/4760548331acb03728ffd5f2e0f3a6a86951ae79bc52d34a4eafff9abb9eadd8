@@ -1,0 +1,2804 @@
+{
+  "id" : "hb6v-jcbf",
+  "name" : "Contractació pública a Catalunya: inscripcions al Registre públic de contractes",
+  "assetType" : "dataset",
+  "attribution" : "Departament d'Economia i Finances",
+  "attributionLink" : "https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
+  "averageRating" : 0,
+  "category" : "Economia",
+  "createdAt" : 1467285151,
+  "description" : "Inscripcions al Registre públic de contractes de l’activitat contractual de tots els òrgans de contractació de Catalunya. Inclou informació sobre les adjudicacions contractuals, modificacions, pròrrogues i liquidacions. Cada fila representa: \n- Un expedient\n- Un lot de l’expedient, per als expedients amb lots",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 53964,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "licenseId" : "SEE_TERMS_OF_USE",
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 3082342,
+  "provenance" : "official",
+  "publicationAppendEnabled" : true,
+  "publicationDate" : 1765876590,
+  "publicationGroup" : 47842,
+  "publicationStage" : "published",
+  "rowClass" : "",
+  "rowsUpdatedAt" : 1798109719,
+  "rowsUpdatedBy" : "a4b5-gx6v",
+  "tableId" : 2071617,
+  "totalTimesRated" : 0,
+  "viewCount" : 45190,
+  "viewLastModified" : 1798107669,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1519221455,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 1536495,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1519221455,
+    "targetAudience" : "public",
+    "workflowId" : 182,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "failureCount" : 0,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "a4b5-gx6v",
+      "displayName" : "Dades Obertes Catalunya"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 27142298,
+    "name" : "Situació contractual",
+    "dataTypeName" : "text",
+    "description" : "Identificació de la font d'informació (adjudicacions / pròrrogues / modificacions / liquidacions)",
+    "fieldName" : "situaci_contractual",
+    "position" : 1,
+    "renderTypeName" : "text",
+    "tableColumnId" : 2393045,
+    "width" : 100,
+    "cachedContents" : {
+      "non_null" : "3601146",
+      "largest" : "pròrroga",
+      "null" : "0",
+      "top" : [ {
+        "item" : "menor",
+        "count" : "1924826"
+      }, {
+        "item" : "liquidació",
+        "count" : "1251255"
+      }, {
+        "item" : "adjudicació",
+        "count" : "328887"
+      }, {
+        "item" : "pròrroga",
+        "count" : "78366"
+      }, {
+        "item" : "modificació",
+        "count" : "17812"
+      } ],
+      "smallest" : "adjudicació",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142299,
+    "name" : "Exercici",
+    "dataTypeName" : "number",
+    "description" : "Any de l’inici d’execució del contracte",
+    "fieldName" : "exercici",
+    "position" : 2,
+    "renderTypeName" : "number",
+    "tableColumnId" : 500683,
+    "width" : 196,
+    "cachedContents" : {
+      "non_null" : "3601146",
+      "largest" : "2035",
+      "null" : "0",
+      "top" : [ {
+        "item" : "2023",
+        "count" : "825960"
+      }, {
+        "item" : "2022",
+        "count" : "813030"
+      }, {
+        "item" : "2025",
+        "count" : "725243"
+      }, {
+        "item" : "2024",
+        "count" : "709913"
+      }, {
+        "item" : "2026",
+        "count" : "463571"
+      }, {
+        "item" : "2021",
+        "count" : "36782"
+      }, {
+        "item" : "2020",
+        "count" : "9473"
+      }, {
+        "item" : "2019",
+        "count" : "6302"
+      }, {
+        "item" : "2027",
+        "count" : "3576"
+      }, {
+        "item" : "2018",
+        "count" : "2980"
+      }, {
+        "item" : "2017",
+        "count" : "1228"
+      }, {
+        "item" : "2016",
+        "count" : "683"
+      }, {
+        "item" : "2015",
+        "count" : "425"
+      }, {
+        "item" : "2012",
+        "count" : "335"
+      }, {
+        "item" : "2013",
+        "count" : "292"
+      }, {
+        "item" : "2014",
+        "count" : "276"
+      }, {
+        "item" : "2028",
+        "count" : "243"
+      }, {
+        "item" : "2010",
+        "count" : "232"
+      }, {
+        "item" : "2011",
+        "count" : "145"
+      }, {
+        "item" : "2009",
+        "count" : "70"
+      } ],
+      "smallest" : "24",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "true",
+      "align" : "right"
+    }
+  }, {
+    "id" : 27142300,
+    "name" : "Àmbit organitzatiu",
+    "dataTypeName" : "text",
+    "description" : "Àmbit organitzatiu (Generalitat / àmbit local / universitats / ens estatutaris /altre ens)",
+    "fieldName" : "subjecte_ambit",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 500684,
+    "width" : 268,
+    "cachedContents" : {
+      "non_null" : "3601146",
+      "largest" : "Universitats",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Entitats de l'Administració Local",
+        "count" : "1803099"
+      }, {
+        "item" : "Departaments i Sector Públic de la Generalitat de Catalunya",
+        "count" : "1339479"
+      }, {
+        "item" : "Universitats",
+        "count" : "458568"
+      } ],
+      "smallest" : "Departaments i Sector Públic de la Generalitat de Catalunya",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142301,
+    "name" : "Identificador agrupació organisme",
+    "dataTypeName" : "text",
+    "description" : "Codi identificador del departament o entitat d'adscripció de l’organisme contractant de cada contracte",
+    "fieldName" : "id_agrupacio_organisme",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 11213398,
+    "width" : 364,
+    "cachedContents" : {
+      "non_null" : "3601146",
+      "largest" : "L01251749",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1500",
+        "count" : "582695"
+      }, {
+        "item" : "8000",
+        "count" : "457982"
+      }, {
+        "item" : "9612260004",
+        "count" : "137371"
+      }, {
+        "item" : "0801930008",
+        "count" : "136049"
+      }, {
+        "item" : "1400",
+        "count" : "114313"
+      }, {
+        "item" : "8000840003",
+        "count" : "106812"
+      }, {
+        "item" : "9610930008",
+        "count" : "102532"
+      }, {
+        "item" : "9611070005",
+        "count" : "100447"
+      }, {
+        "item" : "9610210007",
+        "count" : "84452"
+      }, {
+        "item" : "9610680001",
+        "count" : "71914"
+      }, {
+        "item" : "4312330008",
+        "count" : "63284"
+      }, {
+        "item" : "8004330008",
+        "count" : "54952"
+      }, {
+        "item" : "0000000011",
+        "count" : "49705"
+      }, {
+        "item" : "9656610007",
+        "count" : "41437"
+      }, {
+        "item" : "1707920002",
+        "count" : "33823"
+      }, {
+        "item" : "0000000003",
+        "count" : "32410"
+      }, {
+        "item" : "4316280001",
+        "count" : "29397"
+      }, {
+        "item" : "2523470005",
+        "count" : "27888"
+      }, {
+        "item" : "4314820002",
+        "count" : "27056"
+      }, {
+        "item" : "0811360009",
+        "count" : "26494"
+      } ],
+      "smallest" : "0000000002",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "true",
+      "align" : "right"
+    }
+  }, {
+    "id" : 27142302,
+    "name" : "Agrupació organisme",
+    "dataTypeName" : "text",
+    "description" : "Nom del departament o entitat d'adscripció de l’organisme contractant de cada contracte",
+    "fieldName" : "agrupacio_organisme",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 500686,
+    "width" : 328,
+    "cachedContents" : {
+      "non_null" : "3601146",
+      "largest" : "Xarxa Local de Municipis Gironins (XALOC)",
+      "null" : "0",
+      "top" : [ {
+        "item" : "DEPARTAMENT DE SALUT",
+        "count" : "582695"
+      }, {
+        "item" : "UNIVERSITATS",
+        "count" : "457982"
+      }, {
+        "item" : "DEPARTAMENT DE RECERCA I UNIVERSITATS",
+        "count" : "137371"
+      }, {
+        "item" : "Ajuntament de Barcelona",
+        "count" : "136049"
+      }, {
+        "item" : "DEPARTAMENT DE CULTURA",
+        "count" : "114313"
+      }, {
+        "item" : "Diputació de Barcelona",
+        "count" : "106812"
+      }, {
+        "item" : "DEPARTAMENT DE TERRITORI, HABITATGE I TRANSICIÓ ECOLÒGICA",
+        "count" : "102532"
+      }, {
+        "item" : "DEPARTAMENT D'AGRICULTURA, RAMADERIA, PESCA I ALIMENTACIÓ",
+        "count" : "100447"
+      }, {
+        "item" : "DEPARTAMENT D'EDUCACIÓ I FORMACIÓ PROFESSIONAL",
+        "count" : "71914"
+      }, {
+        "item" : "DEPARTAMENT DE LA PRESIDÈNCIA",
+        "count" : "65255"
+      }, {
+        "item" : "Ajuntament de Reus",
+        "count" : "63284"
+      }, {
+        "item" : "Diputació de Tarragona",
+        "count" : "54952"
+      }, {
+        "item" : "DEPARTAMENT DE DRETS SOCIALS I INCLUSIÓ",
+        "count" : "49705"
+      }, {
+        "item" : "Fundació Politècnica de Catalunya",
+        "count" : "41437"
+      }, {
+        "item" : "Ajuntament de Girona",
+        "count" : "33823"
+      }, {
+        "item" : "DEPARTAMENT D'EMPRESA I TREBALL",
+        "count" : "32410"
+      }, {
+        "item" : "Ajuntament de Vandellòs i l'Hospitalet de l'Infant",
+        "count" : "29397"
+      }, {
+        "item" : "Ajuntament de Tremp",
+        "count" : "27888"
+      }, {
+        "item" : "Ajuntament de Tarragona",
+        "count" : "27056"
+      }, {
+        "item" : "Ajuntament de Manresa",
+        "count" : "26494"
+      } ],
+      "smallest" : "Agència de Desenvolupament del Berguedà",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142303,
+    "name" : "Identificador organisme contractant",
+    "dataTypeName" : "text",
+    "description" : "Codi identificador de l’organisme contractant de cada contracte",
+    "fieldName" : "id_organisme_contractant",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 11213397,
+    "width" : 388,
+    "cachedContents" : {
+      "non_null" : "3601146",
+      "largest" : "L01251749",
+      "null" : "0",
+      "top" : [ {
+        "item" : "7515090392",
+        "count" : "286824"
+      }, {
+        "item" : "0000000022",
+        "count" : "170075"
+      }, {
+        "item" : "8000840003",
+        "count" : "97586"
+      }, {
+        "item" : "0000000013",
+        "count" : "86406"
+      }, {
+        "item" : "0000000015",
+        "count" : "77540"
+      }, {
+        "item" : "9610680001",
+        "count" : "60238"
+      }, {
+        "item" : "7515090354",
+        "count" : "54608"
+      }, {
+        "item" : "8004330008",
+        "count" : "52450"
+      }, {
+        "item" : "0000000011",
+        "count" : "46617"
+      }, {
+        "item" : "0000000012",
+        "count" : "43407"
+      }, {
+        "item" : "9656610007",
+        "count" : "41437"
+      }, {
+        "item" : "7515091176",
+        "count" : "40834"
+      }, {
+        "item" : "7996100022",
+        "count" : "40520"
+      }, {
+        "item" : "7973100017",
+        "count" : "37142"
+      }, {
+        "item" : "9612050006",
+        "count" : "35075"
+      }, {
+        "item" : "1707920002",
+        "count" : "33196"
+      }, {
+        "item" : "1531",
+        "count" : "32752"
+      }, {
+        "item" : "9610930818",
+        "count" : "31307"
+      }, {
+        "item" : "0801930008",
+        "count" : "31151"
+      }, {
+        "item" : "7973100039",
+        "count" : "30979"
+      } ],
+      "smallest" : "0000000000",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "noCommas" : "true",
+      "align" : "right"
+    }
+  }, {
+    "id" : 27142304,
+    "name" : "Organisme contractant",
+    "dataTypeName" : "text",
+    "description" : "Nom de l’organisme contractant de cada contracte",
+    "fieldName" : "organisme_contractant",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 500688,
+    "width" : 352,
+    "cachedContents" : {
+      "non_null" : "3601146",
+      "largest" : "Xarxa Local de Municipis Gironins (XALOC)",
+      "null" : "0",
+      "top" : [ {
+        "item" : "Universitat de Barcelona",
+        "count" : "170073"
+      }, {
+        "item" : "Diputació de Barcelona",
+        "count" : "97586"
+      }, {
+        "item" : "Universitat Pompeu Fabra",
+        "count" : "86405"
+      }, {
+        "item" : "Universitat de Girona",
+        "count" : "77539"
+      }, {
+        "item" : "ICS -  Hospital Universitari Germans Trias i Pujol",
+        "count" : "64365"
+      }, {
+        "item" : "ICS -  Hospital Universitari Joan XXIII de Tarragona i GAPiC Àmbit Camp de Tarra",
+        "count" : "56785"
+      }, {
+        "item" : "Departament d'Educació i Formació Professional",
+        "count" : "54832"
+      }, {
+        "item" : "Institut de Recerca i Tecnologia Agroalimentàries (IRTA)",
+        "count" : "54607"
+      }, {
+        "item" : "Diputació de Tarragona",
+        "count" : "52450"
+      }, {
+        "item" : "Universitat Autònoma de Barcelona",
+        "count" : "46617"
+      }, {
+        "item" : "Universitat Politècnica de Catalunya",
+        "count" : "43370"
+      }, {
+        "item" : "Fundació Politècnica de Catalunya",
+        "count" : "41437"
+      }, {
+        "item" : "Corporació Catalana de Mitjans Audiovisuals, SA",
+        "count" : "40834"
+      }, {
+        "item" : "Fundació Privada Institut de Bioenginyeria de Catalunya (IBEC)",
+        "count" : "40520"
+      }, {
+        "item" : "ICS - Hospital de Tortosa Verge de la Cinta i GAPiC Àmbit Terres de l'Ebre",
+        "count" : "38469"
+      }, {
+        "item" : "Fundació Privada Institut de Ciències Fotòniques",
+        "count" : "37141"
+      }, {
+        "item" : "Departament de Drets Socials i Inclusió",
+        "count" : "35075"
+      }, {
+        "item" : "Ajuntament de Girona",
+        "count" : "33196"
+      }, {
+        "item" : "Institut Català de la Salut (ICS) Lleida Hospitalària",
+        "count" : "32752"
+      }, {
+        "item" : "Ferrocarrils de la Generalitat de Catalunya",
+        "count" : "31307"
+      } ],
+      "smallest" : "ABRILIAN SL",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142305,
+    "name" : "Codi de l’expedient",
+    "dataTypeName" : "text",
+    "description" : "Codi de l'expedient de contractació",
+    "fieldName" : "codi_expedient",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 500689,
+    "width" : 268,
+    "cachedContents" : {
+      "non_null" : "3601138",
+      "largest" : "·         X2019001247_2023",
+      "null" : "8",
+      "top" : [ {
+        "item" : "PN CSAP CHC1/10",
+        "count" : "314"
+      }, {
+        "item" : "RH/12",
+        "count" : "310"
+      }, {
+        "item" : "JU-2018-248",
+        "count" : "287"
+      }, {
+        "item" : "23/02",
+        "count" : "284"
+      }, {
+        "item" : "1101267498",
+        "count" : "234"
+      }, {
+        "item" : "ED-2021-228",
+        "count" : "219"
+      }, {
+        "item" : "1101252602B2022",
+        "count" : "187"
+      }, {
+        "item" : "26FAR015",
+        "count" : "177"
+      }, {
+        "item" : "HD/14PN",
+        "count" : "175"
+      }, {
+        "item" : "2020/61",
+        "count" : "174"
+      }, {
+        "item" : "BE-2017-2989",
+        "count" : "165"
+      }, {
+        "item" : "18HBS294 AMUP",
+        "count" : "159"
+      }, {
+        "item" : "CB BSA CSC F 2/22",
+        "count" : "154"
+      }, {
+        "item" : "GSSV-SU-B-23-0040",
+        "count" : "153"
+      }, {
+        "item" : "24FAR007P",
+        "count" : "153"
+      }, {
+        "item" : "1100294042/PA",
+        "count" : "150"
+      }, {
+        "item" : "1",
+        "count" : "149"
+      }, {
+        "item" : "1101298092B2022",
+        "count" : "145"
+      }, {
+        "item" : "2020/33",
+        "count" : "136"
+      }, {
+        "item" : "JU-2018-468",
+        "count" : "136"
+      } ],
+      "smallest" : "-",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142306,
+    "name" : "Procediment d’adjudicació",
+    "dataTypeName" : "text",
+    "description" : "Procediment d'adjudicació del contracte (menor, obert, basats en acord marc, específic de sistema dinàmic, etc.)",
+    "fieldName" : "procediment_adjudicacio",
+    "position" : 9,
+    "renderTypeName" : "text",
+    "tableColumnId" : 500690,
+    "width" : 376,
+    "cachedContents" : {
+      "non_null" : "3600592",
+      "largest" : "Restringit",
+      "null" : "554",
+      "top" : [ {
+        "item" : "Menor",
+        "count" : "3119964"
+      }, {
+        "item" : "Obert",
+        "count" : "185743"
+      }, {
+        "item" : "Basat en acord marc",
+        "count" : "137606"
+      }, {
+        "item" : "Específic de sistema dinàmic de contractació",
+        "count" : "116889"
+      }, {
+        "item" : "Negociat sense publicitat",
+        "count" : "25193"
+      }, {
+        "item" : "Adjudicacions directes no menors",
+        "count" : "11448"
+      }, {
+        "item" : "Contractes d'emergències",
+        "count" : "1850"
+      }, {
+        "item" : "Restringit",
+        "count" : "571"
+      }, {
+        "item" : "Negociat",
+        "count" : "434"
+      }, {
+        "item" : "Altres adjudicacions segons instruccions internes aprovades",
+        "count" : "395"
+      }, {
+        "item" : "Concurs de projectes",
+        "count" : "260"
+      }, {
+        "item" : "Licitació amb negociació",
+        "count" : "102"
+      }, {
+        "item" : "Negociat amb publicitat",
+        "count" : "74"
+      }, {
+        "item" : "Diàleg Competitiu",
+        "count" : "25"
+      }, {
+        "item" : "18/03/2022",
+        "count" : "1"
+      }, {
+        "item" : "17/06/2022",
+        "count" : "1"
+      }, {
+        "item" : "08/09/2025",
+        "count" : "1"
+      }, {
+        "item" : "15/03/2023",
+        "count" : "1"
+      }, {
+        "item" : "14/04/2023",
+        "count" : "1"
+      }, {
+        "item" : "08/06/2025",
+        "count" : "1"
+      } ],
+      "smallest" : "01/09/2023",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142307,
+    "name" : "Tipus de contracte",
+    "dataTypeName" : "text",
+    "description" : "Tipus de contracte (obres, serveis, subministraments, etc.)",
+    "fieldName" : "tipus_contracte",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 500691,
+    "width" : 280,
+    "cachedContents" : {
+      "non_null" : "3601146",
+      "largest" : "Xerrada ilustració PAE",
+      "null" : "0",
+      "top" : [ {
+        "item" : "5. SERVEIS",
+        "count" : "1926554"
+      }, {
+        "item" : "3. SUBMINISTRAMENTS",
+        "count" : "1547084"
+      }, {
+        "item" : "1. OBRES",
+        "count" : "117660"
+      }, {
+        "item" : "GESTIÓ DE SERVEI PÚBLIC",
+        "count" : "2911"
+      }, {
+        "item" : "10. PRIVAT D'ADMINISTRACIO PUBLICA",
+        "count" : "2246"
+      }, {
+        "item" : "8. CONCESSIÓ DE SERVEIS",
+        "count" : "1434"
+      }, {
+        "item" : "SUBMINISTRAMENTS",
+        "count" : "1130"
+      }, {
+        "item" : "SERVEIS",
+        "count" : "967"
+      }, {
+        "item" : "6. ADMINISTRATIU ESPECIAL",
+        "count" : "624"
+      }, {
+        "item" : "2. GESTIÓ DE SERVEI PÚBLIC",
+        "count" : "375"
+      }, {
+        "item" : "ADMINISTRATIU ESPECIAL",
+        "count" : "31"
+      }, {
+        "item" : "COL·LABORACIÓ PÚBLIC- PRIVAT",
+        "count" : "24"
+      }, {
+        "item" : "OBRES",
+        "count" : "23"
+      }, {
+        "item" : "CONCESSIÓ D'OBRA PÚBLICA",
+        "count" : "21"
+      }, {
+        "item" : "9. CONCESSIÓ D'OBRES",
+        "count" : "11"
+      }, {
+        "item" : "Pintura",
+        "count" : "2"
+      }, {
+        "item" : "5. SERVEÈR\u000BÃÂ^ÿÿ\u0006\u0001$c5e4a74e-d039-431c-8d7f-94dde82266afóhtÿaissió facturacions",
+        "count" : "1"
+      }, {
+        "item" : "5. SERÈR\u000BÃÂ^ÿÿ\u0006\u0001$c5e4a74e-d039-431c-8d7f-94dde82266afóhtÿaneumàtics vehicle",
+        "count" : "1"
+      }, {
+        "item" : "5. SERÈR\u000BÃÂ^ÿÿ\u0006\u0001$c5e4a74e-d039-431c-8d7f-94dde82266afóhtÿaCATERINGS DIRECCIO",
+        "count" : "1"
+      }, {
+        "item" : "5. SEÈR\u000BÃÂ^ÿÿ\u0006\u0001$c5e4a74e-d039-431c-8d7f-94dde82266afóhtÿaB+DEA",
+        "count" : "1"
+      } ],
+      "smallest" : "10. PRIVAT D'ADMINISTRACIO PUBLICA",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142308,
+    "name" : "Descripció de l’expedient",
+    "dataTypeName" : "text",
+    "description" : "Objecte del contracte",
+    "fieldName" : "descripcio_expedient",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 500692,
+    "width" : 340,
+    "cachedContents" : {
+      "non_null" : "3601100",
+      "largest" : "¿  Wall&Peace ¿ (Espai Carrer)",
+      "null" : "46",
+      "top" : [ {
+        "item" : "COMPRA DE FARMACIA",
+        "count" : "72982"
+      }, {
+        "item" : "Espectacle - PROGRAMA.CAT",
+        "count" : "17204"
+      }, {
+        "item" : "Materials de Laboratori Científic (Varis:Óptica/Fotònica)",
+        "count" : "12000"
+      }, {
+        "item" : "Compra de material fungible de laboratori",
+        "count" : "9880"
+      }, {
+        "item" : "Productes químics",
+        "count" : "9369"
+      }, {
+        "item" : "23/02: Sistema Dinàmic d'Adquisició pel subministrament de material de laboratori",
+        "count" : "9194"
+      }, {
+        "item" : "Contractació específic SDA Subministrament de productes químics, reactius i productes i accessoris de biologia, geologia, medicina, química i medi ambient, lot 1",
+        "count" : "6295"
+      }, {
+        "item" : "REACTIUS",
+        "count" : "4723"
+      }, {
+        "item" : "Adquisició de novetats editorials en català o occità destinades a les biblioteques públiques.",
+        "count" : "4655"
+      }, {
+        "item" : "MATERIAL",
+        "count" : "4633"
+      }, {
+        "item" : "MATERIAL LABORATORI TRANSFERENCIA",
+        "count" : "4127"
+      }, {
+        "item" : "SUBMINISTRAMENT",
+        "count" : "4119"
+      }, {
+        "item" : "Servei de desplaçament i allotjament",
+        "count" : "3770"
+      }, {
+        "item" : "AD. Adquisició",
+        "count" : "3425"
+      }, {
+        "item" : "Serveis científics",
+        "count" : "3252"
+      }, {
+        "item" : "Sessió - Club_Lectura",
+        "count" : "3048"
+      }, {
+        "item" : "Altres despeses",
+        "count" : "3039"
+      }, {
+        "item" : "Adquisició llibres",
+        "count" : "2999"
+      }, {
+        "item" : "Material general de laboratori",
+        "count" : "2812"
+      }, {
+        "item" : "Viatges (avió,tren, cotxe lloguer)",
+        "count" : "2617"
+      } ],
+      "smallest" : "-",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142309,
+    "name" : "Número de lot",
+    "dataTypeName" : "number",
+    "description" : "Número de lot",
+    "fieldName" : "numero_lot",
+    "position" : 12,
+    "renderTypeName" : "number",
+    "tableColumnId" : 500693,
+    "width" : 220,
+    "cachedContents" : {
+      "non_null" : "3601146",
+      "largest" : "99",
+      "null" : "0",
+      "top" : [ {
+        "item" : "1",
+        "count" : "3507426"
+      }, {
+        "item" : "2",
+        "count" : "29188"
+      }, {
+        "item" : "3",
+        "count" : "14769"
+      }, {
+        "item" : "4",
+        "count" : "9399"
+      }, {
+        "item" : "5",
+        "count" : "6522"
+      }, {
+        "item" : "6",
+        "count" : "4880"
+      }, {
+        "item" : "7",
+        "count" : "3727"
+      }, {
+        "item" : "8",
+        "count" : "3018"
+      }, {
+        "item" : "9",
+        "count" : "2398"
+      }, {
+        "item" : "10",
+        "count" : "2069"
+      }, {
+        "item" : "11",
+        "count" : "1765"
+      }, {
+        "item" : "12",
+        "count" : "1523"
+      }, {
+        "item" : "13",
+        "count" : "1343"
+      }, {
+        "item" : "14",
+        "count" : "1159"
+      }, {
+        "item" : "15",
+        "count" : "987"
+      }, {
+        "item" : "16",
+        "count" : "908"
+      }, {
+        "item" : "17",
+        "count" : "790"
+      }, {
+        "item" : "18",
+        "count" : "734"
+      }, {
+        "item" : "19",
+        "count" : "688"
+      }, {
+        "item" : "20",
+        "count" : "625"
+      } ],
+      "smallest" : "0",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 27142310,
+    "name" : "Codi CPV",
+    "dataTypeName" : "text",
+    "description" : "Codi de Producte (CPV)",
+    "fieldName" : "codi_cpv",
+    "position" : 13,
+    "renderTypeName" : "text",
+    "tableColumnId" : 500694,
+    "width" : 196,
+    "cachedContents" : {
+      "non_null" : "1888641",
+      "largest" : "ÈR\u000BÃÂ^ÿÿ\u0006\u0001$c5e4a74e-d039-431c-8d7f-94dde82266afóhtÿa\"0\"",
+      "null" : "1712505",
+      "top" : [ {
+        "item" : "33600000-6",
+        "count" : "85742"
+      }, {
+        "item" : "33696500-0",
+        "count" : "84052"
+      }, {
+        "item" : "50000000-5",
+        "count" : "68133"
+      }, {
+        "item" : "33000000-0",
+        "count" : "58632"
+      }, {
+        "item" : "80510000-2",
+        "count" : "38360"
+      }, {
+        "item" : "24000000-4",
+        "count" : "29930"
+      }, {
+        "item" : "98390000-3",
+        "count" : "28235"
+      }, {
+        "item" : "33184100-4",
+        "count" : "26457"
+      }, {
+        "item" : "80500000-9",
+        "count" : "24523"
+      }, {
+        "item" : "80000000-4",
+        "count" : "22999"
+      }, {
+        "item" : "38000000-5",
+        "count" : "22679"
+      }, {
+        "item" : "79000000-4",
+        "count" : "17615"
+      }, {
+        "item" : "34913000-0",
+        "count" : "17585"
+      }, {
+        "item" : "30000000-9",
+        "count" : "17062"
+      }, {
+        "item" : "63500000-4",
+        "count" : "16840"
+      }, {
+        "item" : "33140000-3",
+        "count" : "15405"
+      }, {
+        "item" : "44316400-2",
+        "count" : "14865"
+      }, {
+        "item" : "92312000-1",
+        "count" : "14834"
+      }, {
+        "item" : "44316000-8",
+        "count" : "14547"
+      }, {
+        "item" : "45259000-7",
+        "count" : "12688"
+      } ],
+      "smallest" : "0",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142311,
+    "name" : "Adjudicatari",
+    "dataTypeName" : "text",
+    "description" : "Nom de l'adjudicatari",
+    "fieldName" : "adjudicatari",
+    "position" : 14,
+    "renderTypeName" : "text",
+    "tableColumnId" : 500695,
+    "width" : 244,
+    "cachedContents" : {
+      "non_null" : "3601133",
+      "largest" : "ZYTEC EUROPA, SL",
+      "null" : "13",
+      "top" : [ {
+        "item" : "ENDESA ENERGíA, SA Unipersonal",
+        "count" : "22887"
+      }, {
+        "item" : "MERCK LIFE SCIENCE SLU",
+        "count" : "20937"
+      }, {
+        "item" : "Fisher Scientific, S.L.",
+        "count" : "18869"
+      }, {
+        "item" : "LIFE  TECHNOLOGIES",
+        "count" : "13497"
+      }, {
+        "item" : "LYRECO ESPAÑA, SA Unipersonal",
+        "count" : "12987"
+      }, {
+        "item" : "ATLANTIDA TOURS VIATGES, SA",
+        "count" : "12360"
+      }, {
+        "item" : "SERVICIOS MICROINFORMÁTICA, SA",
+        "count" : "10293"
+      }, {
+        "item" : "VWR INTERNATIONAL EUROLAB, S.L., SOCIETAT UNIPERSONAL",
+        "count" : "9260"
+      }, {
+        "item" : "PALEX MEDICAL, SA, SOCIETAT UNIPERSONAL",
+        "count" : "8385"
+      }, {
+        "item" : "Lot desert",
+        "count" : "8356"
+      }, {
+        "item" : "Integración Agencia de Viajes, SA",
+        "count" : "7364"
+      }, {
+        "item" : "FRESENIUS KABI ESPAÑA, S.A. Societat Unipersonal",
+        "count" : "7190"
+      }, {
+        "item" : "AVORIS RETAIL DIVISION, S.L.",
+        "count" : "6981"
+      }, {
+        "item" : "FUNDACIÓ PARC CIENTÍFIC DE BARCELONA",
+        "count" : "6841"
+      }, {
+        "item" : "CAIXABANK, SA",
+        "count" : "6699"
+      }, {
+        "item" : "STRYKER IBERIA, SL, Societat Unipersonal",
+        "count" : "6408"
+      }, {
+        "item" : "WERFEN ESPAÑA SAU",
+        "count" : "6360"
+      }, {
+        "item" : "PMC GRUP 1985, S.A.",
+        "count" : "6257"
+      }, {
+        "item" : "JOHNSON & JOHNSON, SA",
+        "count" : "6220"
+      }, {
+        "item" : "AME MATERIAL ELECTRICO,SAU",
+        "count" : "5964"
+      } ],
+      "smallest" : "0",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142312,
+    "name" : "Import d’adjudicació",
+    "dataTypeName" : "number",
+    "description" : "Import d'adjudicació del contracte o la pròrroga",
+    "fieldName" : "import_adjudicacio",
+    "position" : 15,
+    "renderTypeName" : "number",
+    "tableColumnId" : 500696,
+    "width" : 316,
+    "cachedContents" : {
+      "non_null" : "3600974",
+      "largest" : "1335635120.96",
+      "null" : "172",
+      "top" : [ {
+        "item" : "300",
+        "count" : "22925"
+      }, {
+        "item" : "200",
+        "count" : "17733"
+      }, {
+        "item" : "500",
+        "count" : "17699"
+      }, {
+        "item" : "0",
+        "count" : "16492"
+      }, {
+        "item" : "600",
+        "count" : "16324"
+      }, {
+        "item" : "400",
+        "count" : "16084"
+      }, {
+        "item" : "150",
+        "count" : "15333"
+      }, {
+        "item" : "1000",
+        "count" : "14966"
+      }, {
+        "item" : "250",
+        "count" : "13941"
+      }, {
+        "item" : "1500",
+        "count" : "13536"
+      }, {
+        "item" : "1200",
+        "count" : "13144"
+      }, {
+        "item" : "2000",
+        "count" : "11876"
+      }, {
+        "item" : "3000",
+        "count" : "11624"
+      }, {
+        "item" : "450",
+        "count" : "10244"
+      }, {
+        "item" : "800",
+        "count" : "10076"
+      }, {
+        "item" : "100",
+        "count" : "9734"
+      }, {
+        "item" : "900",
+        "count" : "9473"
+      }, {
+        "item" : "350",
+        "count" : "9458"
+      }, {
+        "item" : "120",
+        "count" : "9113"
+      }, {
+        "item" : "180",
+        "count" : "8868"
+      } ],
+      "smallest" : "-4140",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : {
+      "precisionStyle" : "standard",
+      "decimalSeparator" : ",",
+      "noCommas" : "false",
+      "precision" : "2",
+      "groupSeparator" : ".",
+      "align" : "right",
+      "aggregate" : "sum"
+    }
+  }, {
+    "id" : 27142313,
+    "name" : "Data d’adjudicació",
+    "dataTypeName" : "calendar_date",
+    "description" : "Data d'adjudicació",
+    "fieldName" : "data_adjudicacio",
+    "position" : 16,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 500697,
+    "width" : 292,
+    "cachedContents" : {
+      "non_null" : "3600917",
+      "largest" : "2029-09-18T00:00:00.000",
+      "null" : "229",
+      "top" : [ {
+        "item" : "2021-12-31T00:00:00.000",
+        "count" : "9013"
+      }, {
+        "item" : "2023-12-31T00:00:00.000",
+        "count" : "8311"
+      }, {
+        "item" : "2024-12-31T00:00:00.000",
+        "count" : "7792"
+      }, {
+        "item" : "2022-01-01T00:00:00.000",
+        "count" : "7505"
+      }, {
+        "item" : "2022-12-31T00:00:00.000",
+        "count" : "7321"
+      }, {
+        "item" : "2025-07-01T00:00:00.000",
+        "count" : "7116"
+      }, {
+        "item" : "2025-12-31T00:00:00.000",
+        "count" : "7090"
+      }, {
+        "item" : "2023-11-30T00:00:00.000",
+        "count" : "6408"
+      }, {
+        "item" : "2022-12-30T00:00:00.000",
+        "count" : "6050"
+      }, {
+        "item" : "2023-01-01T00:00:00.000",
+        "count" : "5547"
+      }, {
+        "item" : "2022-12-22T00:00:00.000",
+        "count" : "5412"
+      }, {
+        "item" : "2025-10-01T00:00:00.000",
+        "count" : "5259"
+      }, {
+        "item" : "2022-11-30T00:00:00.000",
+        "count" : "5180"
+      }, {
+        "item" : "2025-09-30T00:00:00.000",
+        "count" : "5147"
+      }, {
+        "item" : "2023-10-31T00:00:00.000",
+        "count" : "5002"
+      }, {
+        "item" : "2023-12-14T00:00:00.000",
+        "count" : "5000"
+      }, {
+        "item" : "2022-05-31T00:00:00.000",
+        "count" : "4980"
+      }, {
+        "item" : "2023-11-22T00:00:00.000",
+        "count" : "4939"
+      }, {
+        "item" : "2022-06-30T00:00:00.000",
+        "count" : "4907"
+      }, {
+        "item" : "2022-12-01T00:00:00.000",
+        "count" : "4805"
+      } ],
+      "smallest" : "0024-12-23T00:00:00.000",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : {
+      "view" : "date_dmy",
+      "align" : "left"
+    }
+  }, {
+    "id" : 27142314,
+    "name" : "Descripció del lot",
+    "dataTypeName" : "text",
+    "description" : "Descripció del lot ",
+    "fieldName" : "contracte",
+    "position" : 17,
+    "renderTypeName" : "text",
+    "tableColumnId" : 500698,
+    "width" : 208,
+    "cachedContents" : {
+      "non_null" : "3600875",
+      "largest" : "¿  Wall&Peace ¿ (Espai Carrer)",
+      "null" : "271",
+      "top" : [ {
+        "item" : "COMPRA DE FARMACIA",
+        "count" : "72966"
+      }, {
+        "item" : "Espectacle - PROGRAMA.CAT",
+        "count" : "16901"
+      }, {
+        "item" : "Materials de Laboratori Científic (Varis:Óptica/Fotònica)",
+        "count" : "11990"
+      }, {
+        "item" : "Compra de material fungible de laboratori",
+        "count" : "9878"
+      }, {
+        "item" : "Productes químics",
+        "count" : "9371"
+      }, {
+        "item" : "23/02: Sistema Dinàmic d'Adquisició pel subministrament de material de laboratori",
+        "count" : "9354"
+      }, {
+        "item" : "Contractació específic SDA Subministrament de productes químics, reactius i productes i accessoris de biologia, geologia, medicina, química i medi ambient, lot 1",
+        "count" : "6297"
+      }, {
+        "item" : "REACTIUS",
+        "count" : "4723"
+      }, {
+        "item" : "Adquisició de novetats editorials en català o occità destinades a les biblioteques públiques.",
+        "count" : "4652"
+      }, {
+        "item" : "MATERIAL",
+        "count" : "4630"
+      }, {
+        "item" : "MATERIAL LABORATORI TRANSFERENCIA",
+        "count" : "4124"
+      }, {
+        "item" : "SUBMINISTRAMENT",
+        "count" : "4054"
+      }, {
+        "item" : "Servei de desplaçament i allotjament",
+        "count" : "3769"
+      }, {
+        "item" : "AD. Adquisició",
+        "count" : "3422"
+      }, {
+        "item" : "Serveis científics",
+        "count" : "3251"
+      }, {
+        "item" : "Sessió - Club_Lectura",
+        "count" : "3048"
+      }, {
+        "item" : "Altres despeses",
+        "count" : "3039"
+      }, {
+        "item" : "Adquisició llibres",
+        "count" : "2999"
+      }, {
+        "item" : "Material general de laboratori",
+        "count" : "2812"
+      }, {
+        "item" : "Viatges (avió,tren, cotxe lloguer)",
+        "count" : "2616"
+      } ],
+      "smallest" : "-",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142315,
+    "name" : "Lot desert",
+    "dataTypeName" : "text",
+    "description" : "Indicador de lot desert (Si / No)",
+    "fieldName" : "lot_desert",
+    "position" : 18,
+    "renderTypeName" : "text",
+    "tableColumnId" : 500699,
+    "width" : 220,
+    "cachedContents" : {
+      "non_null" : "3600272",
+      "largest" : "Si",
+      "null" : "874",
+      "top" : [ {
+        "item" : "No",
+        "count" : "3591141"
+      }, {
+        "item" : "Si",
+        "count" : "8354"
+      }, {
+        "item" : "0",
+        "count" : "136"
+      }, {
+        "item" : "ÈR\u000BÃÂ^ÿÿ\u0006\u0001$c5e4a74e-d039-431c-8d7f-94dde82266afóhtÿa\"",
+        "count" : "22"
+      }, {
+        "item" : "1",
+        "count" : "14"
+      }, {
+        "item" : "31/12/2022",
+        "count" : "7"
+      }, {
+        "item" : "31/12/2021",
+        "count" : "5"
+      }, {
+        "item" : "31/12/2023",
+        "count" : "5"
+      }, {
+        "item" : "07/06/2022",
+        "count" : "5"
+      }, {
+        "item" : "28/11/2022",
+        "count" : "4"
+      }, {
+        "item" : "30/09/2022",
+        "count" : "4"
+      }, {
+        "item" : "06/03/2024",
+        "count" : "4"
+      }, {
+        "item" : "31/12/2025",
+        "count" : "4"
+      }, {
+        "item" : "ÈR\u000BÃÂ^ÿÿ\u0006\u0001$c5e4a74e-d039-431c-8d7f-94dde82266afóhtÿa",
+        "count" : "4"
+      }, {
+        "item" : "30/11/2023",
+        "count" : "3"
+      }, {
+        "item" : "30/12/2022",
+        "count" : "3"
+      }, {
+        "item" : "28/01/2022",
+        "count" : "3"
+      }, {
+        "item" : "21/03/2024",
+        "count" : "3"
+      }, {
+        "item" : "20/07/2023",
+        "count" : "3"
+      }, {
+        "item" : "23/12/2024",
+        "count" : "3"
+      } ],
+      "smallest" : "0",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142316,
+    "name" : "Durada dies",
+    "dataTypeName" : "number",
+    "description" : "Duració del contracte en dies",
+    "fieldName" : "dies_durada",
+    "position" : 19,
+    "renderTypeName" : "number",
+    "tableColumnId" : 500700,
+    "width" : 232,
+    "cachedContents" : {
+      "non_null" : "3599850",
+      "largest" : "201539",
+      "null" : "1296",
+      "top" : [ {
+        "item" : "0",
+        "count" : "2360238"
+      }, {
+        "item" : "1",
+        "count" : "380209"
+      }, {
+        "item" : "2",
+        "count" : "57836"
+      }, {
+        "item" : "30",
+        "count" : "49951"
+      }, {
+        "item" : "3",
+        "count" : "44017"
+      }, {
+        "item" : "15",
+        "count" : "43495"
+      }, {
+        "item" : "5",
+        "count" : "43031"
+      }, {
+        "item" : "8",
+        "count" : "42223"
+      }, {
+        "item" : "29",
+        "count" : "41769"
+      }, {
+        "item" : "4",
+        "count" : "39858"
+      }, {
+        "item" : "7",
+        "count" : "33716"
+      }, {
+        "item" : "6",
+        "count" : "31032"
+      }, {
+        "item" : "10",
+        "count" : "28329"
+      }, {
+        "item" : "28",
+        "count" : "25028"
+      }, {
+        "item" : "27",
+        "count" : "24179"
+      }, {
+        "item" : "31",
+        "count" : "24085"
+      }, {
+        "item" : "9",
+        "count" : "23154"
+      }, {
+        "item" : "16",
+        "count" : "22975"
+      }, {
+        "item" : "11",
+        "count" : "22579"
+      }, {
+        "item" : "26",
+        "count" : "22382"
+      } ],
+      "smallest" : "-21",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 27142317,
+    "name" : "Durada mesos",
+    "dataTypeName" : "number",
+    "description" : "Duració del contracte en mesos",
+    "fieldName" : "mesos_durada",
+    "position" : 20,
+    "renderTypeName" : "number",
+    "tableColumnId" : 500701,
+    "width" : 244,
+    "cachedContents" : {
+      "non_null" : "3600002",
+      "largest" : "276422.16",
+      "null" : "1144",
+      "top" : [ {
+        "item" : "0",
+        "count" : "2896619"
+      }, {
+        "item" : "1",
+        "count" : "176641"
+      }, {
+        "item" : "2",
+        "count" : "87863"
+      }, {
+        "item" : "3",
+        "count" : "71974"
+      }, {
+        "item" : "11",
+        "count" : "68349"
+      }, {
+        "item" : "6",
+        "count" : "50123"
+      }, {
+        "item" : "5",
+        "count" : "44375"
+      }, {
+        "item" : "10",
+        "count" : "40641"
+      }, {
+        "item" : "9",
+        "count" : "40409"
+      }, {
+        "item" : "4",
+        "count" : "38591"
+      }, {
+        "item" : "7",
+        "count" : "35192"
+      }, {
+        "item" : "8",
+        "count" : "34696"
+      }, {
+        "item" : "12",
+        "count" : "8408"
+      }, {
+        "item" : "24",
+        "count" : "1391"
+      }, {
+        "item" : "18",
+        "count" : "739"
+      }, {
+        "item" : "14",
+        "count" : "483"
+      }, {
+        "item" : "48",
+        "count" : "481"
+      }, {
+        "item" : "15",
+        "count" : "364"
+      }, {
+        "item" : "16",
+        "count" : "324"
+      }, {
+        "item" : "36",
+        "count" : "226"
+      } ],
+      "smallest" : "0",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 27142318,
+    "name" : "Durada anys",
+    "dataTypeName" : "number",
+    "description" : "Duració del contracte en anys",
+    "fieldName" : "anys_durada",
+    "position" : 21,
+    "renderTypeName" : "number",
+    "tableColumnId" : 500702,
+    "width" : 232,
+    "cachedContents" : {
+      "non_null" : "3599494",
+      "largest" : "177",
+      "null" : "1652",
+      "top" : [ {
+        "item" : "0",
+        "count" : "3358960"
+      }, {
+        "item" : "1",
+        "count" : "175502"
+      }, {
+        "item" : "2",
+        "count" : "44405"
+      }, {
+        "item" : "3",
+        "count" : "10813"
+      }, {
+        "item" : "4",
+        "count" : "7357"
+      }, {
+        "item" : "5",
+        "count" : "1643"
+      }, {
+        "item" : "6",
+        "count" : "343"
+      }, {
+        "item" : "10",
+        "count" : "138"
+      }, {
+        "item" : "8",
+        "count" : "121"
+      }, {
+        "item" : "7",
+        "count" : "41"
+      }, {
+        "item" : "15",
+        "count" : "31"
+      }, {
+        "item" : "9",
+        "count" : "22"
+      }, {
+        "item" : "28",
+        "count" : "20"
+      }, {
+        "item" : "20",
+        "count" : "16"
+      }, {
+        "item" : "25",
+        "count" : "14"
+      }, {
+        "item" : "12",
+        "count" : "13"
+      }, {
+        "item" : "33",
+        "count" : "8"
+      }, {
+        "item" : "30",
+        "count" : "6"
+      }, {
+        "item" : "11",
+        "count" : "6"
+      }, {
+        "item" : "14",
+        "count" : "6"
+      } ],
+      "smallest" : "0",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : {
+      "decimalSeparator" : ",",
+      "groupSeparator" : "."
+    }
+  }, {
+    "id" : 27142319,
+    "name" : "Número de pròrroga",
+    "dataTypeName" : "number",
+    "description" : "Número de pròrroga, en cas de pròrroga",
+    "fieldName" : "numero_prorroga",
+    "position" : 22,
+    "renderTypeName" : "number",
+    "tableColumnId" : 500703,
+    "width" : 280,
+    "cachedContents" : {
+      "non_null" : "78323",
+      "largest" : "26",
+      "null" : "3522823",
+      "top" : [ {
+        "item" : "1",
+        "count" : "44255"
+      }, {
+        "item" : "2",
+        "count" : "20243"
+      }, {
+        "item" : "3",
+        "count" : "7454"
+      }, {
+        "item" : "4",
+        "count" : "2669"
+      }, {
+        "item" : "5",
+        "count" : "1038"
+      }, {
+        "item" : "6",
+        "count" : "580"
+      }, {
+        "item" : "7",
+        "count" : "410"
+      }, {
+        "item" : "8",
+        "count" : "311"
+      }, {
+        "item" : "9",
+        "count" : "259"
+      }, {
+        "item" : "10",
+        "count" : "222"
+      }, {
+        "item" : "11",
+        "count" : "174"
+      }, {
+        "item" : "0",
+        "count" : "144"
+      }, {
+        "item" : "12",
+        "count" : "128"
+      }, {
+        "item" : "13",
+        "count" : "90"
+      }, {
+        "item" : "14",
+        "count" : "62"
+      }, {
+        "item" : "15",
+        "count" : "50"
+      }, {
+        "item" : "16",
+        "count" : "38"
+      }, {
+        "item" : "17",
+        "count" : "26"
+      }, {
+        "item" : "18",
+        "count" : "23"
+      }, {
+        "item" : "19",
+        "count" : "21"
+      } ],
+      "smallest" : "0",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142320,
+    "name" : "Data inici pròrroga",
+    "dataTypeName" : "calendar_date",
+    "description" : "Data inici de la pròrroga, en cas de pròrroga",
+    "fieldName" : "data_inici_prorroga",
+    "position" : 23,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 500704,
+    "width" : 328,
+    "cachedContents" : {
+      "non_null" : "78323",
+      "largest" : "2035-01-30T00:00:00.000",
+      "null" : "3522823",
+      "top" : [ {
+        "item" : "2026-01-01T00:00:00.000",
+        "count" : "5296"
+      }, {
+        "item" : "2025-01-01T00:00:00.000",
+        "count" : "5024"
+      }, {
+        "item" : "2024-01-01T00:00:00.000",
+        "count" : "4577"
+      }, {
+        "item" : "2023-01-01T00:00:00.000",
+        "count" : "3995"
+      }, {
+        "item" : "2022-01-01T00:00:00.000",
+        "count" : "3608"
+      }, {
+        "item" : "2027-01-01T00:00:00.000",
+        "count" : "2709"
+      }, {
+        "item" : "2021-01-01T00:00:00.000",
+        "count" : "2655"
+      }, {
+        "item" : "2020-01-01T00:00:00.000",
+        "count" : "1343"
+      }, {
+        "item" : "2019-01-01T00:00:00.000",
+        "count" : "589"
+      }, {
+        "item" : "2025-09-01T00:00:00.000",
+        "count" : "514"
+      }, {
+        "item" : "2026-07-01T00:00:00.000",
+        "count" : "428"
+      }, {
+        "item" : "2023-07-01T00:00:00.000",
+        "count" : "422"
+      }, {
+        "item" : "2026-09-01T00:00:00.000",
+        "count" : "421"
+      }, {
+        "item" : "2023-09-01T00:00:00.000",
+        "count" : "419"
+      }, {
+        "item" : "2025-04-01T00:00:00.000",
+        "count" : "415"
+      }, {
+        "item" : "2024-09-01T00:00:00.000",
+        "count" : "413"
+      }, {
+        "item" : "2024-07-01T00:00:00.000",
+        "count" : "407"
+      }, {
+        "item" : "2022-09-01T00:00:00.000",
+        "count" : "358"
+      }, {
+        "item" : "2022-07-01T00:00:00.000",
+        "count" : "355"
+      }, {
+        "item" : "2024-04-01T00:00:00.000",
+        "count" : "313"
+      } ],
+      "smallest" : "1999-01-01T00:00:00.000",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : {
+      "view" : "date_dmy",
+      "align" : "left"
+    }
+  }, {
+    "id" : 27142321,
+    "name" : "Data fi pròrroga",
+    "dataTypeName" : "calendar_date",
+    "description" : "Data fi de la pròrroga, en cas de pròrroga",
+    "fieldName" : "data_fi_prorroga",
+    "position" : 24,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 500705,
+    "width" : 292,
+    "cachedContents" : {
+      "non_null" : "78323",
+      "largest" : "5202-12-31T00:00:00.000",
+      "null" : "3522823",
+      "top" : [ {
+        "item" : "2026-12-31T00:00:00.000",
+        "count" : "5234"
+      }, {
+        "item" : "2025-12-31T00:00:00.000",
+        "count" : "5105"
+      }, {
+        "item" : "2024-12-31T00:00:00.000",
+        "count" : "4680"
+      }, {
+        "item" : "2023-12-31T00:00:00.000",
+        "count" : "4093"
+      }, {
+        "item" : "2022-12-31T00:00:00.000",
+        "count" : "3299"
+      }, {
+        "item" : "2021-12-31T00:00:00.000",
+        "count" : "2770"
+      }, {
+        "item" : "2027-12-31T00:00:00.000",
+        "count" : "2628"
+      }, {
+        "item" : "2020-12-31T00:00:00.000",
+        "count" : "1310"
+      }, {
+        "item" : "2019-12-31T00:00:00.000",
+        "count" : "636"
+      }, {
+        "item" : "2024-06-30T00:00:00.000",
+        "count" : "493"
+      }, {
+        "item" : "2026-08-31T00:00:00.000",
+        "count" : "485"
+      }, {
+        "item" : "2026-06-30T00:00:00.000",
+        "count" : "476"
+      }, {
+        "item" : "2023-06-30T00:00:00.000",
+        "count" : "469"
+      }, {
+        "item" : "2022-09-30T00:00:00.000",
+        "count" : "425"
+      }, {
+        "item" : "2025-06-30T00:00:00.000",
+        "count" : "400"
+      }, {
+        "item" : "2026-09-30T00:00:00.000",
+        "count" : "391"
+      }, {
+        "item" : "2022-06-30T00:00:00.000",
+        "count" : "360"
+      }, {
+        "item" : "2018-12-31T00:00:00.000",
+        "count" : "345"
+      }, {
+        "item" : "2026-03-31T00:00:00.000",
+        "count" : "342"
+      }, {
+        "item" : "2025-08-31T00:00:00.000",
+        "count" : "338"
+      } ],
+      "smallest" : "1999-12-31T00:00:00.000",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : {
+      "view" : "date_dmy",
+      "align" : "left"
+    }
+  }, {
+    "id" : 27142322,
+    "name" : "Número de modificació",
+    "dataTypeName" : "text",
+    "description" : "Número de modificació, en cas de modificació",
+    "fieldName" : "numero_modificacio",
+    "position" : 25,
+    "renderTypeName" : "text",
+    "tableColumnId" : 16402423,
+    "cachedContents" : {
+      "non_null" : "17807",
+      "largest" : "9",
+      "null" : "3583339",
+      "top" : [ {
+        "item" : "1",
+        "count" : "11734"
+      }, {
+        "item" : "2",
+        "count" : "3281"
+      }, {
+        "item" : "3",
+        "count" : "1265"
+      }, {
+        "item" : "4",
+        "count" : "596"
+      }, {
+        "item" : "5",
+        "count" : "319"
+      }, {
+        "item" : "6",
+        "count" : "193"
+      }, {
+        "item" : "7",
+        "count" : "124"
+      }, {
+        "item" : "8",
+        "count" : "95"
+      }, {
+        "item" : "9",
+        "count" : "66"
+      }, {
+        "item" : "10",
+        "count" : "43"
+      }, {
+        "item" : "11",
+        "count" : "33"
+      }, {
+        "item" : "12",
+        "count" : "24"
+      }, {
+        "item" : "13",
+        "count" : "14"
+      }, {
+        "item" : "14",
+        "count" : "7"
+      }, {
+        "item" : "15",
+        "count" : "6"
+      }, {
+        "item" : "18",
+        "count" : "2"
+      }, {
+        "item" : "16",
+        "count" : "2"
+      }, {
+        "item" : "17",
+        "count" : "2"
+      }, {
+        "item" : "19",
+        "count" : "1"
+      } ],
+      "smallest" : "1",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142323,
+    "name" : "Tipus de modificació",
+    "dataTypeName" : "text",
+    "description" : "Tipus de modificació, en cas de modificació (variació del termini d’execució, variacions en les prestacions dels objectes, sense efectes econòmics, altres modificacions, etc.)",
+    "fieldName" : "tipus_modificacio",
+    "position" : 26,
+    "renderTypeName" : "text",
+    "tableColumnId" : 16402424,
+    "cachedContents" : {
+      "non_null" : "17807",
+      "largest" : "Variació en les prestacions de l'objecte",
+      "null" : "3583339",
+      "top" : [ {
+        "item" : "Altres modificacions",
+        "count" : "7800"
+      }, {
+        "item" : "Variació del nombre d'unitats",
+        "count" : "2871"
+      }, {
+        "item" : "Variació del termini d'execució",
+        "count" : "2738"
+      }, {
+        "item" : "Amb modificació de projecte",
+        "count" : "1916"
+      }, {
+        "item" : "Sense efectes econòmics",
+        "count" : "1461"
+      }, {
+        "item" : "Variació en les prestacions de l'objecte",
+        "count" : "886"
+      }, {
+        "item" : "Successió del contractista",
+        "count" : "68"
+      }, {
+        "item" : "Suspensió del contracte",
+        "count" : "66"
+      }, {
+        "item" : "ÈR\u000BÃÂ^ÿÿ\u0006\u0001$c5e4a74e-d039-431c-8d7f-94dde82266afóhtÿa\"\"",
+        "count" : "1"
+      } ],
+      "smallest" : "Altres modificacions",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142324,
+    "name" : "Import de la modificació",
+    "dataTypeName" : "text",
+    "description" : "Import de la modificació, en cas de modificació",
+    "fieldName" : "import_modificacio",
+    "position" : 27,
+    "renderTypeName" : "text",
+    "tableColumnId" : 16402425,
+    "cachedContents" : {
+      "non_null" : "17812",
+      "largest" : "COMPLIMENT",
+      "null" : "3583334",
+      "top" : [ {
+        "item" : "0",
+        "count" : "5047"
+      }, {
+        "item" : "7200",
+        "count" : "32"
+      }, {
+        "item" : "4000",
+        "count" : "22"
+      }, {
+        "item" : "10000",
+        "count" : "19"
+      }, {
+        "item" : "10200",
+        "count" : "19"
+      }, {
+        "item" : "30000",
+        "count" : "18"
+      }, {
+        "item" : "13200",
+        "count" : "17"
+      }, {
+        "item" : "20000",
+        "count" : "17"
+      }, {
+        "item" : "6000",
+        "count" : "16"
+      }, {
+        "item" : "3000",
+        "count" : "16"
+      }, {
+        "item" : "8700",
+        "count" : "16"
+      }, {
+        "item" : "5000",
+        "count" : "15"
+      }, {
+        "item" : "12000",
+        "count" : "15"
+      }, {
+        "item" : "60000",
+        "count" : "13"
+      }, {
+        "item" : "2000",
+        "count" : "13"
+      }, {
+        "item" : "8000",
+        "count" : "12"
+      }, {
+        "item" : "18000",
+        "count" : "12"
+      }, {
+        "item" : "5500",
+        "count" : "12"
+      }, {
+        "item" : "7000",
+        "count" : "11"
+      }, {
+        "item" : "1000",
+        "count" : "11"
+      } ],
+      "smallest" : "0",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142331,
+    "name" : "Data aprovació modificació",
+    "dataTypeName" : "calendar_date",
+    "description" : "Data d’aprovació de la modificació, en cas de modificació",
+    "fieldName" : "data_aprovacio_modificacio",
+    "position" : 28,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 16402432,
+    "cachedContents" : {
+      "non_null" : "17812",
+      "largest" : "2202-02-14T00:00:00.000",
+      "null" : "3583334",
+      "top" : [ {
+        "item" : "2023-05-22T00:00:00.000",
+        "count" : "73"
+      }, {
+        "item" : "2021-06-18T00:00:00.000",
+        "count" : "58"
+      }, {
+        "item" : "2025-12-16T00:00:00.000",
+        "count" : "56"
+      }, {
+        "item" : "2024-12-17T00:00:00.000",
+        "count" : "56"
+      }, {
+        "item" : "2024-01-26T00:00:00.000",
+        "count" : "53"
+      }, {
+        "item" : "2023-12-21T00:00:00.000",
+        "count" : "53"
+      }, {
+        "item" : "2023-12-22T00:00:00.000",
+        "count" : "52"
+      }, {
+        "item" : "2024-01-17T00:00:00.000",
+        "count" : "50"
+      }, {
+        "item" : "2025-12-19T00:00:00.000",
+        "count" : "50"
+      }, {
+        "item" : "2024-06-28T00:00:00.000",
+        "count" : "48"
+      }, {
+        "item" : "2025-02-27T00:00:00.000",
+        "count" : "47"
+      }, {
+        "item" : "2025-12-05T00:00:00.000",
+        "count" : "45"
+      }, {
+        "item" : "2025-11-27T00:00:00.000",
+        "count" : "45"
+      }, {
+        "item" : "2026-03-17T00:00:00.000",
+        "count" : "43"
+      }, {
+        "item" : "2023-12-20T00:00:00.000",
+        "count" : "43"
+      }, {
+        "item" : "2023-04-26T00:00:00.000",
+        "count" : "43"
+      }, {
+        "item" : "2025-12-18T00:00:00.000",
+        "count" : "41"
+      }, {
+        "item" : "2025-12-23T00:00:00.000",
+        "count" : "41"
+      }, {
+        "item" : "2025-12-02T00:00:00.000",
+        "count" : "40"
+      }, {
+        "item" : "2026-06-30T00:00:00.000",
+        "count" : "40"
+      } ],
+      "smallest" : "2005-11-08T00:00:00.000",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : {
+      "view" : "date_dmy"
+    }
+  }, {
+    "id" : 27142325,
+    "name" : "Termini modificació anys",
+    "dataTypeName" : "text",
+    "description" : "Anys de modificació del termini, en cas de modificació",
+    "fieldName" : "anys_termini_modificacio",
+    "position" : 29,
+    "renderTypeName" : "text",
+    "tableColumnId" : 16402426,
+    "cachedContents" : {
+      "non_null" : "17830",
+      "largest" : "COMPLIMENT",
+      "null" : "3583316",
+      "top" : [ {
+        "item" : "0",
+        "count" : "14279"
+      }, {
+        "item" : "30",
+        "count" : "291"
+      }, {
+        "item" : "15",
+        "count" : "288"
+      }, {
+        "item" : "1",
+        "count" : "227"
+      }, {
+        "item" : "29",
+        "count" : "167"
+      }, {
+        "item" : "26",
+        "count" : "131"
+      }, {
+        "item" : "21",
+        "count" : "125"
+      }, {
+        "item" : "2",
+        "count" : "123"
+      }, {
+        "item" : "28",
+        "count" : "119"
+      }, {
+        "item" : "17",
+        "count" : "115"
+      }, {
+        "item" : "27",
+        "count" : "104"
+      }, {
+        "item" : "25",
+        "count" : "103"
+      }, {
+        "item" : "14",
+        "count" : "99"
+      }, {
+        "item" : "10",
+        "count" : "94"
+      }, {
+        "item" : "11",
+        "count" : "94"
+      }, {
+        "item" : "4",
+        "count" : "91"
+      }, {
+        "item" : "7",
+        "count" : "89"
+      }, {
+        "item" : "18",
+        "count" : "80"
+      }, {
+        "item" : "20",
+        "count" : "76"
+      }, {
+        "item" : "12",
+        "count" : "74"
+      } ],
+      "smallest" : "0",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142326,
+    "name" : "Termini modificació mesos",
+    "dataTypeName" : "text",
+    "description" : "Mesos de modificació del termini, en cas de modificació",
+    "fieldName" : "mesos_termini_modificacio",
+    "position" : 30,
+    "renderTypeName" : "text",
+    "tableColumnId" : 16402427,
+    "cachedContents" : {
+      "non_null" : "17836",
+      "largest" : "9",
+      "null" : "3583310",
+      "top" : [ {
+        "item" : "0",
+        "count" : "12153"
+      }, {
+        "item" : "2",
+        "count" : "831"
+      }, {
+        "item" : "1",
+        "count" : "831"
+      }, {
+        "item" : "3",
+        "count" : "802"
+      }, {
+        "item" : "6",
+        "count" : "588"
+      }, {
+        "item" : "4",
+        "count" : "474"
+      }, {
+        "item" : "5",
+        "count" : "467"
+      }, {
+        "item" : "7",
+        "count" : "376"
+      }, {
+        "item" : "11",
+        "count" : "334"
+      }, {
+        "item" : "8",
+        "count" : "283"
+      }, {
+        "item" : "9",
+        "count" : "267"
+      }, {
+        "item" : "10",
+        "count" : "208"
+      }, {
+        "item" : "12",
+        "count" : "54"
+      }, {
+        "item" : "24",
+        "count" : "28"
+      }, {
+        "item" : "48",
+        "count" : "11"
+      }, {
+        "item" : "21",
+        "count" : "10"
+      }, {
+        "item" : "14",
+        "count" : "9"
+      }, {
+        "item" : "13",
+        "count" : "8"
+      }, {
+        "item" : "15",
+        "count" : "7"
+      }, {
+        "item" : "25",
+        "count" : "7"
+      } ],
+      "smallest" : "0",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142327,
+    "name" : "Termini modificació dies",
+    "dataTypeName" : "text",
+    "description" : "Dies de modificació del termini, en cas de modificació",
+    "fieldName" : "dies_termini_modificacio",
+    "position" : 31,
+    "renderTypeName" : "text",
+    "tableColumnId" : 16402428,
+    "cachedContents" : {
+      "non_null" : "17806",
+      "largest" : "7",
+      "null" : "3583340",
+      "top" : [ {
+        "item" : "0",
+        "count" : "15497"
+      }, {
+        "item" : "1",
+        "count" : "1535"
+      }, {
+        "item" : "2",
+        "count" : "479"
+      }, {
+        "item" : "3",
+        "count" : "171"
+      }, {
+        "item" : "4",
+        "count" : "79"
+      }, {
+        "item" : "5",
+        "count" : "32"
+      }, {
+        "item" : "7",
+        "count" : "6"
+      }, {
+        "item" : "6",
+        "count" : "5"
+      }, {
+        "item" : "14",
+        "count" : "2"
+      } ],
+      "smallest" : "0",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142328,
+    "name" : "Tipus de liquidació",
+    "dataTypeName" : "text",
+    "description" : "Tipus de liquidació, en cas que s’hagi liquidat (liquidació per compliment o liquidació per resolució)",
+    "fieldName" : "tipus_liquidacio",
+    "position" : 32,
+    "renderTypeName" : "text",
+    "tableColumnId" : 16402429,
+    "cachedContents" : {
+      "non_null" : "1250430",
+      "largest" : "RESOLUCIÓ",
+      "null" : "2350716",
+      "top" : [ {
+        "item" : "COMPLIMENT",
+        "count" : "1249406"
+      }, {
+        "item" : "RESOLUCIÓ",
+        "count" : "1000"
+      }, {
+        "item" : "12079.8",
+        "count" : "1"
+      }, {
+        "item" : "14",
+        "count" : "1"
+      }, {
+        "item" : "1686",
+        "count" : "1"
+      }, {
+        "item" : "175",
+        "count" : "1"
+      }, {
+        "item" : "178",
+        "count" : "1"
+      }, {
+        "item" : "1920",
+        "count" : "1"
+      }, {
+        "item" : "200",
+        "count" : "1"
+      }, {
+        "item" : "204.35",
+        "count" : "1"
+      }, {
+        "item" : "2150",
+        "count" : "1"
+      }, {
+        "item" : "2224.95",
+        "count" : "1"
+      }, {
+        "item" : "259.2",
+        "count" : "1"
+      }, {
+        "item" : "105.97",
+        "count" : "1"
+      }, {
+        "item" : "269.23",
+        "count" : "1"
+      }, {
+        "item" : "3390.4",
+        "count" : "1"
+      }, {
+        "item" : "4600",
+        "count" : "1"
+      }, {
+        "item" : "4800",
+        "count" : "1"
+      }, {
+        "item" : "485.52",
+        "count" : "1"
+      }, {
+        "item" : "5",
+        "count" : "1"
+      } ],
+      "smallest" : "105.97",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142332,
+    "name" : "Data de liquidació",
+    "dataTypeName" : "calendar_date",
+    "description" : "Data de la liquidació, en cas que s’hagi liquidat",
+    "fieldName" : "data_liquidacio",
+    "position" : 33,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 16402433,
+    "cachedContents" : {
+      "non_null" : "1250406",
+      "largest" : "2323-10-04T00:00:00.000",
+      "null" : "2350740",
+      "top" : [ {
+        "item" : "2023-12-31T00:00:00.000",
+        "count" : "17811"
+      }, {
+        "item" : "2022-12-31T00:00:00.000",
+        "count" : "16292"
+      }, {
+        "item" : "2024-12-31T00:00:00.000",
+        "count" : "15434"
+      }, {
+        "item" : "2025-12-31T00:00:00.000",
+        "count" : "12620"
+      }, {
+        "item" : "2022-12-30T00:00:00.000",
+        "count" : "4542"
+      }, {
+        "item" : "2025-06-30T00:00:00.000",
+        "count" : "4051"
+      }, {
+        "item" : "2022-09-30T00:00:00.000",
+        "count" : "3597"
+      }, {
+        "item" : "2021-12-31T00:00:00.000",
+        "count" : "3594"
+      }, {
+        "item" : "2023-06-30T00:00:00.000",
+        "count" : "3545"
+      }, {
+        "item" : "2025-09-30T00:00:00.000",
+        "count" : "3529"
+      }, {
+        "item" : "2023-11-30T00:00:00.000",
+        "count" : "3255"
+      }, {
+        "item" : "2026-07-15T00:00:00.000",
+        "count" : "3253"
+      }, {
+        "item" : "2022-06-30T00:00:00.000",
+        "count" : "2832"
+      }, {
+        "item" : "2022-11-30T00:00:00.000",
+        "count" : "2729"
+      }, {
+        "item" : "2022-12-22T00:00:00.000",
+        "count" : "2659"
+      }, {
+        "item" : "2026-03-31T00:00:00.000",
+        "count" : "2609"
+      }, {
+        "item" : "2023-12-21T00:00:00.000",
+        "count" : "2517"
+      }, {
+        "item" : "2026-06-30T00:00:00.000",
+        "count" : "2455"
+      }, {
+        "item" : "2023-12-14T00:00:00.000",
+        "count" : "2311"
+      }, {
+        "item" : "2022-12-29T00:00:00.000",
+        "count" : "2298"
+      } ],
+      "smallest" : "0001-01-01T00:00:00.000",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : {
+      "view" : "date_dmy"
+    }
+  }, {
+    "id" : 27142329,
+    "name" : "Causa de resolució",
+    "dataTypeName" : "text",
+    "description" : "Causa de la liquidació, en cas que s’hagi liquidat per resolució",
+    "fieldName" : "causa_resolucio",
+    "position" : 34,
+    "renderTypeName" : "text",
+    "tableColumnId" : 16402430,
+    "cachedContents" : {
+      "non_null" : "1168",
+      "largest" : "Suspensió de l'inici del subministrament per  termini superior a sis mesos",
+      "null" : "3599978",
+      "top" : [ {
+        "item" : "Comú acord entre l'Administració i el contractista",
+        "count" : "395"
+      }, {
+        "item" : "Lincompliment de l'obligació principal i/o les obligacions essencials",
+        "count" : "123"
+      }, {
+        "item" : "impossibilitat d'executar la prestació en els termes inicialment pactats",
+        "count" : "110"
+      }, {
+        "item" : "206 c) Comú acord entre l'Administració i el contractista",
+        "count" : "94"
+      }, {
+        "item" : "Desistiment abans diniciar la prestació del servei",
+        "count" : "44"
+      }, {
+        "item" : "La demora en el compliment dels terminis per part del contractista",
+        "count" : "41"
+      }, {
+        "item" : "Qualsevol altres causes expressament previstes en la Llei o el contracte",
+        "count" : "26"
+      }, {
+        "item" : "Declaració de concurs o d'insolvència en qualsevol altre procediment",
+        "count" : "21"
+      }, {
+        "item" : "Desistiment o suspensió del contracte per termini superior a 1 any",
+        "count" : "20"
+      }, {
+        "item" : "Desistiment abans de la iniciació del subministrament",
+        "count" : "19"
+      }, {
+        "item" : "Desistiment una vegada iniciada la prestació del servei",
+        "count" : "18"
+      }, {
+        "item" : "Les establertes expressament en el contracte",
+        "count" : "17"
+      }, {
+        "item" : "Desistiment",
+        "count" : "15"
+      }, {
+        "item" : "ÈR\u000BÃÂ^ÿÿ\u0006\u0001$c5e4a74e-d039-431c-8d7f-94dde82266afóhtÿaalunya\"",
+        "count" : "12"
+      }, {
+        "item" : "El comú acord entre el concedent i el concessionari",
+        "count" : "11"
+      }, {
+        "item" : "ÈR\u000BÃÂ^ÿÿ\u0006\u0001$c5e4a74e-d039-431c-8d7f-94dde82266afóhtÿalunya",
+        "count" : "11"
+      }, {
+        "item" : "ÈR\u000BÃÂ^ÿÿ\u0006\u0001$c5e4a74e-d039-431c-8d7f-94dde82266afóhtÿaunya\"",
+        "count" : "10"
+      }, {
+        "item" : "Mort o incapacitat sobrevinguda del contractista",
+        "count" : "9"
+      }, {
+        "item" : "ÈR\u000BÃÂ^ÿÿ\u0006\u0001$c5e4a74e-d039-431c-8d7f-94dde82266afóhtÿaat de Catalunya\"",
+        "count" : "7"
+      }, {
+        "item" : "Suspensió del contracte per termini superior a vuit mesos",
+        "count" : "7"
+      } ],
+      "smallest" : "111.c) Mutu acord entre Administració i contractista",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  }, {
+    "id" : 27142330,
+    "name" : "Import de la liquidació",
+    "dataTypeName" : "text",
+    "description" : "Import de la liquidació, en cas que s’hagi liquidat",
+    "fieldName" : "import_liquidacio",
+    "position" : 35,
+    "renderTypeName" : "text",
+    "tableColumnId" : 16402431,
+    "cachedContents" : {
+      "non_null" : "1250620",
+      "largest" : "Universitat Pompeu Fabra",
+      "null" : "2350526",
+      "top" : [ {
+        "item" : "300",
+        "count" : "8900"
+      }, {
+        "item" : "200",
+        "count" : "6962"
+      }, {
+        "item" : "500",
+        "count" : "6603"
+      }, {
+        "item" : "400",
+        "count" : "6397"
+      }, {
+        "item" : "600",
+        "count" : "6272"
+      }, {
+        "item" : "150",
+        "count" : "5975"
+      }, {
+        "item" : "1000",
+        "count" : "5468"
+      }, {
+        "item" : "250",
+        "count" : "5389"
+      }, {
+        "item" : "1200",
+        "count" : "5005"
+      }, {
+        "item" : "1500",
+        "count" : "4986"
+      }, {
+        "item" : "2000",
+        "count" : "4155"
+      }, {
+        "item" : "450",
+        "count" : "3935"
+      }, {
+        "item" : "800",
+        "count" : "3875"
+      }, {
+        "item" : "100",
+        "count" : "3747"
+      }, {
+        "item" : "3000",
+        "count" : "3660"
+      }, {
+        "item" : "900",
+        "count" : "3658"
+      }, {
+        "item" : "120",
+        "count" : "3643"
+      }, {
+        "item" : "350",
+        "count" : "3600"
+      }, {
+        "item" : "180",
+        "count" : "3432"
+      }, {
+        "item" : "240",
+        "count" : "3004"
+      } ],
+      "smallest" : "0",
+      "count" : "3601146",
+      "cardinality" : "3601146"
+    },
+    "format" : { }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "license" : {
+    "name" : "See Terms of Use"
+  },
+  "metadata" : {
+    "rdfSubject" : "0",
+    "rdfClass" : "",
+    "custom_fields" : {
+      "Freqüència d'actualització" : {
+        "Freqüència d'actualització" : "Diària"
+      },
+      "Idioma" : {
+        "Idioma" : "Català",
+        "Dataset name (EN)" : "Public procurement in Catalonia: contracts registered in the Public Register of Contracts",
+        "Nombre del conjunto de datos (ES)" : "Contratación pública en Cataluña: contratos inscritos en el Registro público de contratos"
+      },
+      "Informació de gènere o sexe" : {
+        "Informació de gènere o sexe" : "No aplicable"
+      },
+      "Dades d'Alt Valor" : {
+        "Categoria" : "No són dades d’alt valor"
+      },
+      "Actors" : {
+        "Departament" : "Economia i Finances",
+        "Tipus actor" : "Generalitat de Catalunya"
+      },
+      "Àmbit geogràfic" : {
+        "Informació geogràfica" : "Sense informació geogràfica",
+        "Àmbit geogràfic" : "Catalunya"
+      }
+    },
+    "filterCondition" : {
+      "metadata" : {
+        "advanced" : false,
+        "unifiedVersion" : 2
+      },
+      "type" : "operator",
+      "value" : "AND"
+    },
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ],
+    "renderTypeConfig" : {
+      "visible" : {
+        "table" : true
+      }
+    }
+  },
+  "owner" : {
+    "id" : "a4b5-gx6v",
+    "displayName" : "Dades Obertes Catalunya",
+    "profileImageUrlLarge" : "/api/users/a4b5-gx6v/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/a4b5-gx6v/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/a4b5-gx6v/profile_images/TINY",
+    "screenName" : "Dades Obertes Catalunya",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "a4b5-gx6v",
+    "displayName" : "Dades Obertes Catalunya",
+    "profileImageUrlLarge" : "/api/users/a4b5-gx6v/profile_images/LARGE",
+    "profileImageUrlMedium" : "/api/users/a4b5-gx6v/profile_images/THUMB",
+    "profileImageUrlSmall" : "/api/users/a4b5-gx6v/profile_images/TINY",
+    "screenName" : "Dades Obertes Catalunya",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula" ]
+  },
+  "tags" : [ "contractes", "contractació pública", "empreses", "registre públic de contractes", "adjudicació", "òrgan de contractació", "ods16_pau justícies i institucions sòlides", "ods5_igualtat de gènere" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

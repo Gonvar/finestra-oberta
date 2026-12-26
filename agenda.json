@@ -2,7 +2,7 @@
   "govern": {
     "font": "Dades obertes de Catalunya: Actes del Govern (Direcció General de Comunicació)",
     "url": "https://analisi.transparenciacatalunya.cat/d/wf87-e34n",
-    "data_dades": "2026-12-25",
+    "data_dades": "2026-12-26",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "autoritats": [
@@ -7481,13 +7481,24 @@
         "municipi": "Sant Joan de Vilatorrada",
         "autoritat": "Consellers",
         "departament": "Justícia i Qualitat Democràtica"
+      },
+      {
+        "id": "1039228",
+        "data": "2026-12-25",
+        "hora": "10:00",
+        "titol": "Ofrena floral davant la tomba del president Macià",
+        "descripcio": "El president de la Generalitat, Salvador Illa, encapçalarà l'ofrena floral que el Govern farà davant la tomba del que fou president de la Generalitat, Francesc Macià, amb motiu del 93è aniversari del seu traspàs. Després de dipositar l'ofrena, el president Illa farà un parlament institucional.La intervenció es podrà seguir en directe a les webs govern.cat i president.cat, així com a les xarxes socials del Govern.",
+        "adreca": "Plaça de la Fe. Cementiri de Montjuïc",
+        "municipi": "Barcelona",
+        "autoritat": "President",
+        "departament": "President"
       }
     ]
   },
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-25",
+    "data_consulta": "2026-12-26",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [
