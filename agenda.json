@@ -2,7 +2,7 @@
   "govern": {
     "font": "Dades obertes de Catalunya: Actes del Govern (Direcció General de Comunicació)",
     "url": "https://analisi.transparenciacatalunya.cat/d/wf87-e34n",
-    "data_dades": "2026-12-26",
+    "data_dades": "2026-12-27",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "autoritats": [
@@ -7492,13 +7492,35 @@
         "municipi": "Barcelona",
         "autoritat": "President",
         "departament": "President"
+      },
+      {
+        "id": "1038988",
+        "data": "2026-12-26",
+        "hora": "19:00",
+        "titol": "La consellera Hernández i el conseller Vila assisteixen al Concert de Sant Esteve",
+        "descripcio": "La consellera de Cultura, Sònia Hernández Almodóvar, i el conseller de Política Lingüística, F. Xavier Vila, assistiran al Concert de Sant Esteve al Palau de la Música Catalana.",
+        "adreca": "Palau de la Música (c. Palau de la Música, 4-6)",
+        "municipi": "Barcelona",
+        "autoritat": "Consellers",
+        "departament": "Cultura"
+      },
+      {
+        "id": "1039280",
+        "data": "2026-12-26",
+        "hora": "21:00",
+        "titol": "Missatge institucional amb motiu de les festes de Nadal i Sant Esteve",
+        "descripcio": "El president de la Generalitat, Salvador Illa, farà el tradicional missatge institucional amb motiu de les festes de Nadal i Sant Esteve. El discurs es retransmetrà per TV3, Catalunya Ràdio i la plataforma 3Cat.3Cat enregistrarà el discurs i el distribuirà a totes les televisions a través del repetidor de Collserola i de FORTA. Enviarà el missatge dues vegades, a les 17.00 i a les 17.15 hores, però estarà embargat fins que s'hagi retransmès.El missatge (àudio i vídeo) també es penjarà a l'FTP 3Cat, a partir de les 17.00 hores. Les claus d'accés són les següents:FTP: intercanvis.tv3.catUsuari: missatge_presidentPassword: P45W4xSZDes del Gabinet de comunicació del president es distribuirà el text i les fotografies de la gravació a partir de les 17 hores de dissabte 26. També estaran disponibles al Telegram del president.En tots els casos, el missatge romandrà embargat fins a la finalització de l'emissió, cap a les 21.05 hores.",
+        "adreca": "Palau de la Generalitat",
+        "municipi": "Barcelona",
+        "autoritat": "President",
+        "departament": "President"
       }
     ]
   },
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-26",
+    "data_consulta": "2026-12-27",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [

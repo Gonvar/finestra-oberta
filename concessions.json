@@ -1,8 +1,8 @@
 {
   "font": "Dades obertes de Catalunya: Concessions del RAISC (Registre de subvencions i ajuts de Catalunya) (Departament d'Economia i Finances)",
   "url": "https://analisi.transparenciacatalunya.cat/d/s9xt-n979",
-  "data_dades": "2026-12-24",
-  "data_consulta": "2026-12-25",
+  "data_dades": "2026-12-26",
+  "data_consulta": "2026-12-27",
   "nota": "Les subvencions, els préstecs i els ajuts concedits des de l’1 de gener fins al dia de la consulta, inscrits al RAISC per totes les administracions de Catalunya, comptats i sumats per administració, organisme convocant i beneficiari. La font suma cada mes, i aquí se sumen els mesos. Els imports són els reconeguts en la concessió, en euros. El beneficiari és la raó social tal com l’escriu la font, que no publica les persones físiques que no fan activitat econòmica: surten totes juntes com a «Benef. no publicable». Una mateixa entitat escrita de dues maneres surt en dues files, i si un organisme canvia de nom durant l’any, surt amb cada nom. Les files sense beneficiari tenen beneficiari a null i van al final del seu organisme. L’ordre és el de l’administració, el codi de l’organisme (com a text), el nom i el beneficiari. Les concessions amb una data posterior a la de la consulta, o sense data, no hi són: es compten a concessions_posteriors i concessions_sense_data.",
   "any": 2026,
   "concessions_posteriors": 0,
@@ -213173,8 +213173,8 @@
       "organisme_codi": "CO165",
       "organisme": "Consorci de l'Habitage de l'Àrea Metropolitana de Barcelona",
       "beneficiari": null,
-      "concessions": 110,
-      "import": 321785.7
+      "concessions": 113,
+      "import": 470162.93
     },
     {
       "administracio": "Local / Mancomunitat",
@@ -220773,8 +220773,8 @@
       "organisme_codi": "AJ228",
       "organisme": "Ajuntament de Cervelló",
       "beneficiari": null,
-      "concessions": 1,
-      "import": 4000
+      "concessions": 2,
+      "import": 6000
     },
     {
       "administracio": "Local / Municipi",
@@ -221837,8 +221837,8 @@
       "organisme_codi": "AJ266",
       "organisme": "Ajuntament d'Esparreguera",
       "beneficiari": null,
-      "concessions": 8,
-      "import": 14203.07
+      "concessions": 18,
+      "import": 19994.19
     },
     {
       "administracio": "Local / Municipi",
@@ -235293,8 +235293,8 @@
       "organisme_codi": "AJ522",
       "organisme": "Ajuntament de Pallejà",
       "beneficiari": null,
-      "concessions": 14,
-      "import": 22932.18
+      "concessions": 15,
+      "import": 23779.18
     },
     {
       "administracio": "Local / Municipi",
@@ -241589,8 +241589,8 @@
       "organisme_codi": "AJ643",
       "organisme": "Ajuntament de Sabadell",
       "beneficiari": null,
-      "concessions": 1,
-      "import": 30000
+      "concessions": 2,
+      "import": 1605333
     },
     {
       "administracio": "Local / Municipi",
@@ -248034,6 +248034,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ732",
+      "organisme": "Ajuntament de Sant Sadurní d'Anoia",
+      "beneficiari": null,
+      "concessions": 40,
+      "import": 245150
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ734",
       "organisme": "Ajuntament de Sant Salvador de Guardiola",
       "beneficiari": "AMPA ESCOLA MONTSERRAT",
@@ -249805,8 +249813,8 @@
       "organisme_codi": "AJ743",
       "organisme": "Ajuntament de Santa Coloma de Gramenet",
       "beneficiari": null,
-      "concessions": 35,
-      "import": 709471.64
+      "concessions": 415,
+      "import": 774710.14
     },
     {
       "administracio": "Local / Municipi",
@@ -251909,8 +251917,8 @@
       "organisme_codi": "AJ786",
       "organisme": "Ajuntament de Sitges",
       "beneficiari": null,
-      "concessions": 29,
-      "import": 841547.05
+      "concessions": 36,
+      "import": 893597.82
     },
     {
       "administracio": "Local / Municipi",
@@ -259293,8 +259301,8 @@
       "organisme_codi": "AJ898",
       "organisme": "Ajuntament de Viladecans",
       "beneficiari": null,
-      "concessions": 396,
-      "import": 85930.54
+      "concessions": 476,
+      "import": 95030.41
     },
     {
       "administracio": "Local / Municipi",
@@ -278869,8 +278877,8 @@
       "organisme_codi": "DPBCN",
       "organisme": "Diputació de Barcelona",
       "beneficiari": null,
-      "concessions": 121,
-      "import": 17602015.75
+      "concessions": 122,
+      "import": 17870757.04
     },
     {
       "administracio": "Local / Província",
@@ -289797,8 +289805,8 @@
       "organisme_codi": "DPLLD",
       "organisme": "Diputació de Lleida",
       "beneficiari": null,
-      "concessions": 2,
-      "import": 128000
+      "concessions": 4,
+      "import": 152790.97
     },
     {
       "administracio": "Local / Província",
