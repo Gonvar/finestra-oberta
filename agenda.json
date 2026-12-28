@@ -2,7 +2,7 @@
   "govern": {
     "font": "Dades obertes de Catalunya: Actes del Govern (Direcció General de Comunicació)",
     "url": "https://analisi.transparenciacatalunya.cat/d/wf87-e34n",
-    "data_dades": "2026-12-27",
+    "data_dades": "2026-12-28",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "autoritats": [
@@ -7514,13 +7514,35 @@
         "municipi": "Barcelona",
         "autoritat": "President",
         "departament": "President"
+      },
+      {
+        "id": "1038224",
+        "data": "2026-12-27",
+        "hora": "11:00",
+        "titol": "El conseller Espadaler assisteix a la missa de Nadal al Centre Penitenciari de Dones",
+        "descripcio": "El conseller de Justícia i Qualitat Democràtica, Ramon Espadaler, assistirà a la missa de Nadal que presidirà l'arquebisbe de Barcelona, fra Octavi Vilà, al Centre Penitenciari de Dones de Barcelona. També hi assistiran la secretària general del Departament, Maite Casado; la secretària de Mesures Penals i Reinserció, Elena Pérez, i la directora del centre penitenciari, Eleuteria Pérez.",
+        "adreca": "Centre Penitenciari de Dones de Barcelona (c. del Doctor Trueta, 56)",
+        "municipi": "Barcelona",
+        "autoritat": "Consellers",
+        "departament": "Justícia i Qualitat Democràtica"
+      },
+      {
+        "id": "1038092",
+        "data": "2026-12-27",
+        "hora": "21:00",
+        "titol": "El conseller Álvarez assisteix al partit de la lliga ACB de bàsquet entre el FC Barcelona i el Reial Madrid",
+        "descripcio": "El conseller d'Esports, Berni Álvarez, assistirà al partit de la lliga ACB de bàsquet entre el FC Barcelona i el Reial Madrid.",
+        "adreca": "Palau Blaugrana (av. Aristides Maillol, s/n)",
+        "municipi": "Barcelona",
+        "autoritat": "Consellers",
+        "departament": "Esports"
       }
     ]
   },
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-27",
+    "data_consulta": "2026-12-28",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [
