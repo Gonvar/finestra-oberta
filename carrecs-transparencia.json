@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Càrrecs i llocs inclosos en les obligacions de transparència (Direcció General de Serveis Digitals i Experiència Ciutadana)",
   "url": "https://analisi.transparenciacatalunya.cat/d/37y5-gzur",
-  "data_dades": "2026-12-28",
+  "data_dades": "2026-12-29",
   "nota": "Els càrrecs i llocs de la Generalitat que han de publicar l’agenda, els obsequis i els viatges, amb qui els ocupa, sense retribució. tipologia és la de la font: «ALT CARREC» o «SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA». Quan la font escriu el text «null», aquí és null.",
   "carrecs": [
     {
@@ -3344,6 +3344,15 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
+      "codi": "2572",
+      "departament": "Departament d'Esports",
+      "unitat": "Subdirecció General d'Activitats i Infraestructures Esportives",
+      "responsable": "Josep Oriol Marcé i Puig",
+      "tractament": "Sr.",
+      "carrec": "Subdirector general d'Activitats Esportives i Infraestructures",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
       "codi": "2619",
       "departament": "Departament d'Esports",
       "unitat": "Gerència (INEFC)",
@@ -6464,15 +6473,6 @@
       "responsable": "Violant Segura Torà",
       "tractament": "Sra.",
       "carrec": "subdirectora general de Joventut",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
-      "codi": "2572",
-      "departament": "Departament d'Esports",
-      "unitat": "Subdirecció General d'Activitats Esportives i Infraestructures",
-      "responsable": "Josep Oriol Marcé i Puig",
-      "tractament": "Sr.",
-      "carrec": "Subdirector general d'Activitats Esportives i Infraestructures",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {

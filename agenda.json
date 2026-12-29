@@ -2,7 +2,7 @@
   "govern": {
     "font": "Dades obertes de Catalunya: Actes del Govern (Direcció General de Comunicació)",
     "url": "https://analisi.transparenciacatalunya.cat/d/wf87-e34n",
-    "data_dades": "2026-12-28",
+    "data_dades": "2026-12-29",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "autoritats": [
@@ -7536,13 +7536,35 @@
         "municipi": "Barcelona",
         "autoritat": "Consellers",
         "departament": "Esports"
+      },
+      {
+        "id": "1039333",
+        "data": "2026-12-28",
+        "hora": "11:00",
+        "titol": "Reunió amb el president d'Òmnium Cultural",
+        "descripcio": "El president de la Generalitat, Salvador Illa, es reunirà amb el president d'Òmnium Cultural, Xavier Antich. Aquest gabinet en distribuirà imatges posteriorment.",
+        "adreca": "Palau de la Generalitat",
+        "municipi": "Barcelona",
+        "autoritat": "President",
+        "departament": "President"
+      },
+      {
+        "id": "1039332",
+        "data": "2026-12-28",
+        "hora": "17:00",
+        "titol": "Reunió amb l'alcalde de Santa Eugènia de Berga",
+        "descripcio": "El president de la Generalitat, Salvador Illa, es reunirà amb l'alcalde de Santa Eugènia de Berga, Josep Sallent. Aquest gabinet en distribuirà imatges posteriorment.",
+        "adreca": "Palau de la Generalitat",
+        "municipi": "Barcelona",
+        "autoritat": "President",
+        "departament": "President"
       }
     ]
   },
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-28",
+    "data_consulta": "2026-12-29",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [

@@ -1,8 +1,8 @@
 {
   "font": "Dades obertes de Catalunya: Convocatòries del RAISC (Registre de subvencions i ajuts de Catalunya) (Departament d'Economia i Finances)",
   "url": "https://analisi.transparenciacatalunya.cat/d/khxn-nv6a",
-  "data_dades": "2026-12-27",
-  "data_consulta": "2026-12-28",
+  "data_dades": "2026-12-28",
+  "data_consulta": "2026-12-29",
   "nota": "Les convocatòries del RAISC que el dia de la consulta encara no han acabat el termini de presentació de sol·licituds, de totes les administracions. Les que la font no dona amb un final de termini que sigui una data no hi són: finals_no_llegibles en diu els valors i quantes convocatòries en tenen cadascun. Les dates es passen a la forma AAAA-MM-DD; les originals són a inici_font i fi_font, i si la font n’escriu una que no és una data, inici és null. Van ordenades per final de termini i, després, pel codi RAISC. Un camp que la font no dona és null, igual per a totes.",
   "finals_no_llegibles": [
     {
@@ -13059,24 +13059,6 @@
     }
   ],
   "convocatories": [
-    {
-      "codi_raisc": "AJ563-26-015",
-      "codi_bdns": "936151",
-      "titol": "APROBACION DE LA ADENDA DE 2026 DEL CONVENIO MARCO DE COLABORACION ENTRE EL AYUNTAMIENTO DE POLINYA Y CRUZ ROJA ESPANOLA, ASAMBLEA LOCAL DE SENTMENAT, PARA EL DESARROLLO DEL PROYECTO DESTINADO A LA COBERTURA DE NECESIDADES BASICAS 2024-2027",
-      "organisme": "Ajuntament de Polinyà",
-      "administracio": "Local / Municipi",
-      "tipus": "Subvenció sense concurrència (directa, nominativa)",
-      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
-      "finalitat": "Serveis Socials i Promoció Social",
-      "beneficiaris": "Persones jurídiques que no desenvolupen activitat econòmica",
-      "import_total": 55000,
-      "inici": "2026-09-01",
-      "fi": "2026-12-28",
-      "inici_font": "01/09/2026",
-      "fi_font": "28/12/2026",
-      "seu_electronica": null,
-      "bases_reguladores": "https://bop.diba.cat/temp/07_022020010406.pdf"
-    },
     {
       "codi_raisc": "7940-26-006",
       "codi_bdns": "945034",
