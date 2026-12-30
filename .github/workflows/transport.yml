@@ -115,6 +115,7 @@ jobs:
         env:
           TMB_APP_ID: ${{ secrets.TMB_APP_ID }}
           TMB_APP_KEY: ${{ secrets.TMB_APP_KEY }}
+          REFES: ${{ inputs.refes }}
         run: |
           node src/foto-transport.ts foto
           # La clau de TMB no ha d'anar enlloc del que es publica, tampoc dins d'una resposta.
@@ -125,6 +126,11 @@ jobs:
             fi
           done
           jq -r '"feta=\(.feta)", "estat=\(.estat)"' foto/estat.json >> "$GITHUB_OUTPUT"
+          # Les execucions següents no refan res: si acabés bé, qui ho ha demanat es pensaria que ja està.
+          if [ "$REFES" = true ] && [ "$(jq .feta foto/estat.json)" != true ]; then
+            echo "::error::Sense foto no s'ha refet res. Torna a llançar l'execució amb «refes»."
+            exit 1
+          fi
       - name: Comprova que la foto surt de les còpies
         if: steps.foto.outputs.feta == 'true'
         working-directory: foto/sortida

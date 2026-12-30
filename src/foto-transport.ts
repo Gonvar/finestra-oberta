@@ -27,7 +27,7 @@ import {
   FONTS,
   FONTS_FGC,
   horariRodalies,
-  json,
+  llegeixFgc,
   type Buit,
   type Captura,
   type DiaDesat,
@@ -98,24 +98,30 @@ async function acaba(buits: Buit[], consultat: string, feta: boolean, greu: bool
 // En una sola línia: Actions llegeix com una ordre cada línia que comença per «::».
 const enUnaLinia = (text: string) => text.replace(/\s+/g, ' ');
 
-try {
+/**
+ * La foto, a partir de les fonts. Els errors de font d'aquí són un buit. Els de després, en afegir la
+ * foto al que ja hi ha publicat, són nostres i fan fallar l'execució.
+ */
+async function fesFoto() {
   const totes = Object.keys(FONTS) as Font[];
   const baixaFont = (f: Font) => baixaAmbReintents(fetch, FONTS[f], f.startsWith('tmb') ? tmb : {});
   const esFgc = (f: Font) => (FONTS_FGC as readonly Font[]).includes(f);
   const [altres, deFgc] = await Promise.all([
     Promise.all(totes.filter((f) => !esFgc(f)).map(async (f) => [f, await baixaFont(f)] as const)),
     // Moltes nits, FGC respon un 400 en lloc dels trens, i algun cop, una cosa que no és JSON. Si no
-    // torna, com quan canvia una adreça, el buit s'allarga i acaba avisant.
-    Promise.all(
-      FONTS_FGC.map(async (f) => {
-        const bytes = await baixaFont(f);
-        json(decodifica(bytes, f), f);
-        return [f, bytes] as const;
+    // torna, com quan canvia una adreça o el format, el buit s'allarga i acaba avisant.
+    Promise.all(FONTS_FGC.map(baixaFont))
+      .then(([trens, metadades]) => {
+        llegeixFgc(decodifica(trens!, 'fgc'), decodifica(metadades!, 'fgc-metadades'));
+        return [
+          ['fgc', trens!],
+          ['fgc-metadades', metadades!],
+        ] as [Font, Uint8Array][];
+      })
+      .catch((error: unknown) => {
+        if (!(error instanceof SourceError)) throw error;
+        return error.message;
       }),
-    ).catch((error: unknown) => {
-      if (!(error instanceof SourceError)) throw error;
-      return error.message;
-    }),
   ]);
   // L'hora de la foto és la de quan han arribat totes les respostes: amb els reintents, pot passar
   // més d'un minut des que es demana la primera.
@@ -155,7 +161,24 @@ try {
     captures,
     horari_rodalies: { fitxer: fitxerHorari, sha256: empremta(bytesHorari) },
   };
+  const copies = captures.map((c) => [c.fitxer, gzipSync(cos(c.font))] as [string, Uint8Array]);
+  // El ZIP ja va comprimit.
+  if (gtfs !== null) copies.push([fitxerGtfs, gtfs]);
+  // L'horari es torna a escriure cada cop, tal com és al bucket, perquè la sortida tingui tot el que cal
+  // per comprovar la foto.
+  copies.push([fitxerHorari, bytesHorari]);
+  return { foto, copies, prefix, hora, horariNou: gtfs !== null, fgcNoHaRespost };
+}
 
+async function publica({
+  foto,
+  copies,
+  prefix,
+  hora,
+  horariNou,
+  fgcNoHaRespost,
+}: Awaited<ReturnType<typeof fesFoto>>) {
+  const { dia, consultat } = foto;
   const desats = await llegeixDies(join(entrada, 'dies'));
   const diaNou = afegeixFoto(desats.find((d) => d.dia === dia) ?? null, foto);
   const resumDesat = await llegeixSiHiEs(join(entrada, 'resum.json'));
@@ -173,11 +196,7 @@ try {
     foto,
   );
 
-  for (const c of captures) await escriu(join(sortida, c.fitxer), gzipSync(cos(c.font)));
-  // El ZIP ja va comprimit. L'horari es torna a escriure cada cop, tal com és al bucket, perquè la
-  // sortida tingui tot el que cal per comprovar la foto.
-  if (gtfs !== null) await escriu(join(sortida, fitxerGtfs), gtfs);
-  await escriu(join(sortida, fitxerHorari), bytesHorari);
+  for (const [fitxer, bytes] of copies) await escriu(join(sortida, fitxer), bytes);
   await escriu(join(sortida, 'fotos', `${prefix}.json`), JSON.stringify(foto));
   await escriu(join(sortida, 'dies', `${dia}.json`), JSON.stringify(diaNou));
   await escriu(join(sortida, 'resum.json'), JSON.stringify(resum));
@@ -188,7 +207,7 @@ try {
   const linies = Object.values(foto.rodalies.linies);
   console.log(
     `Foto del ${dia} a les ${hora}: ${linies.reduce((n, l) => n + Object.keys(l.retards).length, 0)} trens de Rodalies ` +
-      `(${foto.rodalies.per_sortir.length} més per sortir, segons l'horari ${gtfs === null ? 'desat' : 'baixat ara'}), ` +
+      `(${foto.rodalies.per_sortir.length} més per sortir, segons l'horari ${horariNou ? 'baixat ara' : 'desat'}), ` +
       ('linies' in foto.fgc
         ? `${Object.values(foto.fgc.linies).reduce((n, l) => n + Object.keys(l).length, 0)} d'FGC i `
         : "cap d'FGC, que no ha respost, i ") +
@@ -197,6 +216,11 @@ try {
         ? ` El resum i els CSV s'han refet amb ${altresDies.length + 1} dies.`
         : ''),
   );
+}
+
+let feta: Awaited<ReturnType<typeof fesFoto>> | null = null;
+try {
+  feta = await fesFoto();
 } catch (error) {
   if (!(error instanceof SourceError)) throw error;
   console.log(`::warning::No s'ha fet la foto: ${enUnaLinia(error.message)}`);
@@ -206,3 +230,4 @@ try {
   const buits = apuntaBuit(buitsDesats, 'foto', consultat, error.message);
   await acaba(buits, consultat, false, !(error instanceof FontNoRespon));
 }
+if (feta !== null) await publica(feta);

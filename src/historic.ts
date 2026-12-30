@@ -79,13 +79,36 @@ export function diaHora(consultat: Date) {
   };
 }
 
-export const json = <T>(text: string, font: Font) => {
+const json = <T>(text: string, font: Font) => {
   try {
     return JSON.parse(text) as T;
   } catch {
     throw new SourceError(`La resposta de ${font} no és JSON.`);
   }
 };
+
+/**
+ * Els trens d'FGC i la data de les dades. Comprova la forma perquè una resposta que no s'entén sigui
+ * una foto sense FGC, i no una foto perduda.
+ */
+export function llegeixFgc(respostaTrens: string, respostaMetadades: string) {
+  const trens = json<unknown>(respostaTrens, 'fgc');
+  if (!Array.isArray(trens)) throw new SourceError('La resposta de fgc no és una llista de trens.');
+  const linies: Record<string, Record<string, boolean | null>> = {};
+  for (const t of trens as (Partial<Tren> | null)[]) {
+    if (typeof t?.id !== 'string' || typeof t.lin !== 'string' || t.en_hora === undefined)
+      throw new SourceError('Un tren de fgc no té els camps esperats.');
+    (linies[t.lin] ??= {})[t.id] = enHora(t as Tren);
+  }
+  const meta = json<{ metas?: { default?: { data_processed?: unknown } } } | null>(
+    respostaMetadades,
+    'fgc-metadades',
+  );
+  const dades_de = meta?.metas?.default?.data_processed;
+  if (typeof dades_de !== 'string')
+    throw new SourceError('La resposta de fgc-metadades no diu de quan són les dades.');
+  return { dades_de, linies };
+}
 
 /**
  * La foto que surt de les respostes i de l'horari de Rodalies del dia. Només depèn dels bytes i de
@@ -141,13 +164,7 @@ export function construeixFoto(
       throw new SourceError('La foto diu que FGC no ha respost, però en té la resposta.');
     fgc = { no_ha_respost: fgcNoHaRespost };
   } else {
-    const linies: Record<string, Record<string, boolean | null>> = {};
-    for (const t of json<Tren[]>(resposta('fgc'), 'fgc')) (linies[t.lin] ??= {})[t.id] = enHora(t);
-    const meta = json<{ metas: { default: { data_processed: string } } }>(
-      resposta('fgc-metadades'),
-      'fgc-metadades',
-    );
-    fgc = { dades_de: meta.metas.default.data_processed, linies };
+    fgc = llegeixFgc(resposta('fgc'), resposta('fgc-metadades'));
   }
   return {
     consultat,

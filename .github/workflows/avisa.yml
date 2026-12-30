@@ -37,6 +37,7 @@ jobs:
           RESULTAT: ${{ inputs.resultat }}
           EXECUCIO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          case "$RESULTAT" in success | failure) ;; *) exit 0 ;; esac
           # L'API REST i no la cerca, que triga a veure una issue acabada de crear.
           # Es torna a provar: dos cops GitHub ha respost 503 i una foto ben feta ha sortit com a fallada.
           for intent in 1 2 3; do

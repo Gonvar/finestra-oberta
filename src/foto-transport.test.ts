@@ -34,11 +34,17 @@ const faMinuts = (minuts: number) => new Date(Date.now() - minuts * 60_000).toIS
 /** `talla` dona la capçalera i esgota el temps a mig cos. Les pauses dels reintents no esperen. */
 function executa(
   canvis: Partial<Record<Font, Resposta>>,
-  { buits, horari = true, clau = true }: { buits?: Buit[]; horari?: boolean; clau?: boolean } = {},
+  {
+    buits,
+    horari = true,
+    clau = true,
+    csv,
+  }: { buits?: Buit[]; horari?: boolean; clau?: boolean; csv?: string } = {},
 ) {
   const carpeta = mkdtempSync(join(tmpdir(), 'foto-transport-'));
   mkdirSync(join(carpeta, 'entrada/horaris'), { recursive: true });
   if (buits) writeFileSync(join(carpeta, 'entrada/buits.json'), JSON.stringify(buits));
+  if (csv) writeFileSync(join(carpeta, 'entrada/rodalies.csv'), csv);
   if (horari) {
     // Els dos dies, per si la prova passa la mitjanit.
     for (const minuts of [0, -5]) {
@@ -128,6 +134,9 @@ for (const [nom, resposta, motiu] of [
   ['un 400', { estat: 400 }, /ha respost 400/],
   ['una cosa que no és JSON', { cos: '<html>' }, /no és JSON/],
   ['mitja resposta', { talla: true }, /no respon/],
+  ['un error en JSON', { cos: '{"error_code":"x"}' }, /no és una llista/],
+  ['un valor desconegut', { cos: '[{"id":"a","lin":"S1","en_hora":"Sí"}]' }, /inesperat a en_hora/],
+  ['trens sense línia', { cos: '[{"id":"a","en_hora":"True"}]' }, /no té els camps/],
 ] as const)
   test(`si FGC dona ${nom}, la foto es fa sense FGC i el buit s'apunta sense avisar`, async () => {
     const e = executa({ fgc: resposta });
@@ -145,6 +154,23 @@ for (const [nom, resposta, motiu] of [
     assert.equal(buit!.fins, null);
     assert.match(buit!.motiu, motiu);
   });
+
+test('si les metadades d’FGC no diuen de quan són les dades, el buit d’FGC no es tanca', () => {
+  const buits: Buit[] = [
+    { que: 'fgc', des_de: faMinuts(30), fins: null, execucions: 3, motiu: 'x' },
+  ];
+  const e = executa({ 'fgc-metadades': { cos: '{"metas":{"default":{}}}' } }, { buits });
+  assert.equal(e.status, 0, e.stderr);
+  assert.equal(e.buits()[0]!.fins, null);
+  assert.equal(e.buits()[0]!.execucions, 4);
+});
+
+test('si el que hi ha publicat no quadra, l’execució falla: no és cap buit d’una font', () => {
+  const e = executa({}, { csv: 'dia,linia\n' });
+  assert.equal(e.status, 1);
+  assert.match(e.stderr, /rodalies\.csv no té les columnes/);
+  assert.deepEqual(e.fitxers, []);
+});
 
 test('si FGC falta més hores que cap nit, avisa, i la foto es continua fent', () => {
   const buits: Buit[] = [
@@ -194,11 +220,17 @@ test('sense la clau de TMB, l’execució falla: no és cap buit d’una font', 
   assert.deepEqual(e.fitxers, []);
 });
 
-test('la clau de TMB no surt enlloc quan TMB la rebutja', () => {
-  const e = executa({ 'tmb-metro': { estat: 401, cos: 'app_key=clau-de-prova' } });
-  assert.deepEqual(e.estat(), { feta: false, estat: 'failure' });
-  const tot = e.stdout + e.stderr + JSON.stringify(e.buits());
-  assert.doesNotMatch(tot, /clau-de-prova|id-de-prova/);
+test('la clau de TMB no surt enlloc quan TMB la rebutja o la repeteix a la resposta', () => {
+  for (const resposta of [
+    { estat: 401, cos: 'app_key=clau-de-prova' },
+    { cos: 'app_key=clau-de-prova' },
+    { cos: '{"status":"app_id=id-de-prova&app_key=clau-de-prova"}' },
+  ]) {
+    const e = executa({ 'tmb-metro': resposta });
+    assert.deepEqual(e.estat(), { feta: false, estat: 'failure' });
+    const tot = e.stdout + e.stderr + JSON.stringify(e.buits());
+    assert.doesNotMatch(tot, /clau-de-prova|id-de-prova/);
+  }
 });
 
 test('els buits de cada cosa van a part, i un de tancat no es torna a obrir', () => {
