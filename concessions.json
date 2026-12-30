@@ -1,8 +1,8 @@
 {
   "font": "Dades obertes de Catalunya: Concessions del RAISC (Registre de subvencions i ajuts de Catalunya) (Departament d'Economia i Finances)",
   "url": "https://analisi.transparenciacatalunya.cat/d/s9xt-n979",
-  "data_dades": "2026-12-27",
-  "data_consulta": "2026-12-28",
+  "data_dades": "2026-12-29",
+  "data_consulta": "2026-12-30",
   "nota": "Les subvencions, els préstecs i els ajuts concedits des de l’1 de gener fins al dia de la consulta, inscrits al RAISC per totes les administracions de Catalunya, comptats i sumats per administració, organisme convocant i beneficiari. La font suma cada mes, i aquí se sumen els mesos. Els imports són els reconeguts en la concessió, en euros. El beneficiari és la raó social tal com l’escriu la font, que no publica les persones físiques que no fan activitat econòmica: surten totes juntes com a «Benef. no publicable». Una mateixa entitat escrita de dues maneres surt en dues files, i si un organisme canvia de nom durant l’any, surt amb cada nom. Les files sense beneficiari tenen beneficiari a null i van al final del seu organisme. L’ordre és el de l’administració, el codi de l’organisme (com a text), el nom i el beneficiari. Les concessions amb una data posterior a la de la consulta, o sense data, no hi són: es compten a concessions_posteriors i concessions_sense_data.",
   "any": 2026,
   "concessions_posteriors": 0,
@@ -182557,8 +182557,8 @@
       "organisme_codi": "EN",
       "organisme": "Departament d'Educació i Formació Professional",
       "beneficiari": null,
-      "concessions": 143,
-      "import": 805030.93
+      "concessions": 152,
+      "import": 836712.26
     },
     {
       "administracio": "Autonòmica",
@@ -182620,14 +182620,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "EX",
       "organisme": "Departament d'Unió Europea i Acció Exterior",
-      "beneficiari": "F.Centre Inf. i Doc.Int.a Barcelona",
-      "concessions": 3,
-      "import": 850000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "EX",
-      "organisme": "Departament d'Unió Europea i Acció Exterior",
       "beneficiari": "Fundació Casa Amèrica Catalunya",
       "concessions": 1,
       "import": 250000
@@ -182661,8 +182653,8 @@
       "organisme_codi": "EX",
       "organisme": "Departament d'Unió Europea i Acció Exterior",
       "beneficiari": null,
-      "concessions": 30,
-      "import": 3384254.24
+      "concessions": 57,
+      "import": 4366693.35
     },
     {
       "administracio": "Autonòmica",
@@ -184341,8 +184333,8 @@
       "organisme_codi": "IF",
       "organisme": "Departament d'Igualtat i Feminisme",
       "beneficiari": "CASAL INFANTS PER A L'ACC.SOC.BARR.",
-      "concessions": 7,
-      "import": 104206.99
+      "concessions": 6,
+      "import": 92750.36
     },
     {
       "administracio": "Autonòmica",
@@ -184541,8 +184533,8 @@
       "organisme_codi": "IF",
       "organisme": "Departament d'Igualtat i Feminisme",
       "beneficiari": "CRUZ ROJA ESPAÑOLA",
-      "concessions": 5,
-      "import": 139877.31
+      "concessions": 4,
+      "import": 126840.47
     },
     {
       "administracio": "Autonòmica",
@@ -184709,8 +184701,8 @@
       "organisme_codi": "IF",
       "organisme": "Departament d'Igualtat i Feminisme",
       "beneficiari": "FED.ASS.DE VEïNS I VEÏNES DE BARNA.",
-      "concessions": 2,
-      "import": 20192.5
+      "concessions": 1,
+      "import": 15721.6
     },
     {
       "administracio": "Autonòmica",
@@ -184941,8 +184933,8 @@
       "organisme_codi": "IF",
       "organisme": "Departament d'Igualtat i Feminisme",
       "beneficiari": "FUNDACIO CATALANA DE L'ESPLAI",
-      "concessions": 5,
-      "import": 95061.06
+      "concessions": 4,
+      "import": 77355.47
     },
     {
       "administracio": "Autonòmica",
@@ -185941,8 +185933,8 @@
       "organisme_codi": "IF",
       "organisme": "Departament d'Igualtat i Feminisme",
       "beneficiari": null,
-      "concessions": 15,
-      "import": 157310.08
+      "concessions": 63,
+      "import": 792506.78
     },
     {
       "administracio": "Autonòmica",
@@ -187935,14 +187927,6 @@
       "beneficiari": "Associació AEI INNOVI",
       "concessions": 3,
       "import": 66538.5
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "IU",
-      "organisme": "DEPARTAMENT D'EMPRESA I TREBALL",
-      "beneficiari": "ASSOCIACIO AGILS FORMACIO DE LA LLE DE SIGNES",
-      "concessions": 1,
-      "import": 11820.11
     },
     {
       "administracio": "Autonòmica",
@@ -192884,14 +192868,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "IU",
       "organisme": "DEPARTAMENT D'EMPRESA I TREBALL",
-      "beneficiari": "FUND.UNIV.GIRONA INNOV.FORMAC.",
-      "concessions": 1,
-      "import": 18000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "IU",
-      "organisme": "DEPARTAMENT D'EMPRESA I TREBALL",
       "beneficiari": "FUND.UNIVERSITARIA BALMES-UNIV.VIC",
       "concessions": 1,
       "import": 3422.05
@@ -193149,8 +193125,8 @@
       "organisme_codi": "IU",
       "organisme": "DEPARTAMENT D'EMPRESA I TREBALL",
       "beneficiari": "FUNDACIO INTERMEDIA",
-      "concessions": 3,
-      "import": 268861.13
+      "concessions": 1,
+      "import": 152249.34
     },
     {
       "administracio": "Autonòmica",
@@ -194724,14 +194700,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "IU",
       "organisme": "DEPARTAMENT D'EMPRESA I TREBALL",
-      "beneficiari": "ILUNION RETAIL Y COMERCIALIZACIÓN,S",
-      "concessions": 1,
-      "import": 2485.47
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "IU",
-      "organisme": "DEPARTAMENT D'EMPRESA I TREBALL",
       "beneficiari": "ILUNION SERVICIOS IND CAT SLU",
       "concessions": 4,
       "import": 725821.98
@@ -195109,8 +195077,8 @@
       "organisme_codi": "IU",
       "organisme": "DEPARTAMENT D'EMPRESA I TREBALL",
       "beneficiari": "INTEGRACION SOC. MINUSVALIDOS S.L.",
-      "concessions": 5,
-      "import": 1409991.95
+      "concessions": 4,
+      "import": 1383266.34
     },
     {
       "administracio": "Autonòmica",
@@ -196645,8 +196613,8 @@
       "organisme_codi": "IU",
       "organisme": "DEPARTAMENT D'EMPRESA I TREBALL",
       "beneficiari": "MIFASCET SLU",
-      "concessions": 7,
-      "import": 1284580.26
+      "concessions": 6,
+      "import": 1269192.65
     },
     {
       "administracio": "Autonòmica",
@@ -196965,8 +196933,8 @@
       "organisme_codi": "IU",
       "organisme": "DEPARTAMENT D'EMPRESA I TREBALL",
       "beneficiari": "NOU VERD, SCCL",
-      "concessions": 8,
-      "import": 742464.19
+      "concessions": 7,
+      "import": 733392.19
     },
     {
       "administracio": "Autonòmica",
@@ -197373,8 +197341,8 @@
       "organisme_codi": "IU",
       "organisme": "DEPARTAMENT D'EMPRESA I TREBALL",
       "beneficiari": "PIMEC-SEFES, PET. I MITJ.EMP.CAT.",
-      "concessions": 3,
-      "import": 1442763.37
+      "concessions": 2,
+      "import": 229583.75
     },
     {
       "administracio": "Autonòmica",
@@ -199325,8 +199293,8 @@
       "organisme_codi": "IU",
       "organisme": "DEPARTAMENT D'EMPRESA I TREBALL",
       "beneficiari": "UNIO GRAL.TREBALLADORS CATALUNYA",
-      "concessions": 6,
-      "import": 543176.61
+      "concessions": 5,
+      "import": 519176.61
     },
     {
       "administracio": "Autonòmica",
@@ -199797,8 +199765,8 @@
       "organisme_codi": "IU",
       "organisme": "DEPARTAMENT D'EMPRESA I TREBALL",
       "beneficiari": null,
-      "concessions": 425,
-      "import": 26995646.25
+      "concessions": 1706,
+      "import": 54221837.97
     },
     {
       "administracio": "Autonòmica",
@@ -199836,14 +199804,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "JU",
       "organisme": "Departament de Justícia i Qualitat Democràtica",
-      "beneficiari": "ALIANÇA CATALANA",
-      "concessions": 10,
-      "import": 223535.51
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "JU",
-      "organisme": "Departament de Justícia i Qualitat Democràtica",
       "beneficiari": "ASS. SUPERACIÓ",
       "concessions": 1,
       "import": 9582.91
@@ -199863,22 +199823,6 @@
       "beneficiari": "Benef. no publicable",
       "concessions": 4,
       "import": 158000
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "JU",
-      "organisme": "Departament de Justícia i Qualitat Democràtica",
-      "beneficiari": "CANDIDATURA D'UNITAT POPULAR",
-      "concessions": 10,
-      "import": 298155.99
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "JU",
-      "organisme": "Departament de Justícia i Qualitat Democràtica",
-      "beneficiari": "CATALUNYA EN COMÚ",
-      "concessions": 10,
-      "import": 434567.76
     },
     {
       "administracio": "Autonòmica",
@@ -200004,14 +199948,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "JU",
       "organisme": "Departament de Justícia i Qualitat Democràtica",
-      "beneficiari": "ESQUERRA REPUBL.CATALUNYA(ERC)",
-      "concessions": 10,
-      "import": 1198826.75
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "JU",
-      "organisme": "Departament de Justícia i Qualitat Democràtica",
       "beneficiari": "FEDERACIO CATALANA DE RUGBY",
       "concessions": 1,
       "import": 1080
@@ -200084,30 +200020,6 @@
       "administracio": "Autonòmica",
       "organisme_codi": "JU",
       "organisme": "Departament de Justícia i Qualitat Democràtica",
-      "beneficiari": "JUNTS PER CATALUNYA",
-      "concessions": 10,
-      "import": 1998427.42
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "JU",
-      "organisme": "Departament de Justícia i Qualitat Democràtica",
-      "beneficiari": "PARTIDO POPULAR DE CATALUNYA",
-      "concessions": 10,
-      "import": 931597.04
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "JU",
-      "organisme": "Departament de Justícia i Qualitat Democràtica",
-      "beneficiari": "PARTIT DELS SOCIALISTES DE CATALUNY",
-      "concessions": 10,
-      "import": 2486482.68
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "JU",
-      "organisme": "Departament de Justícia i Qualitat Democràtica",
       "beneficiari": "R.ACAD.CAT.BELLES ARTS S.JORDI",
       "concessions": 1,
       "import": 8000
@@ -200172,17 +200084,9 @@
       "administracio": "Autonòmica",
       "organisme_codi": "JU",
       "organisme": "Departament de Justícia i Qualitat Democràtica",
-      "beneficiari": "VOX",
-      "concessions": 10,
-      "import": 678406.3
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "JU",
-      "organisme": "Departament de Justícia i Qualitat Democràtica",
       "beneficiari": null,
-      "concessions": 10,
-      "import": 127234
+      "concessions": 98,
+      "import": 9127234
     },
     {
       "administracio": "Autonòmica",
@@ -202743,14 +202647,6 @@
       "beneficiari": "AJUNTAMENT DE FOIXÀ",
       "concessions": 2,
       "import": 320339.4
-    },
-    {
-      "administracio": "Autonòmica",
-      "organisme_codi": "PR",
-      "organisme": "DEPARTAMENT DE LA PRESIDÈNCIA",
-      "beneficiari": "AJUNTAMENT DE FOLGUEROLES",
-      "concessions": 1,
-      "import": 25150.93
     },
     {
       "administracio": "Autonòmica",
@@ -208621,8 +208517,8 @@
       "organisme_codi": "PR",
       "organisme": "DEPARTAMENT DE LA PRESIDÈNCIA",
       "beneficiari": null,
-      "concessions": 183,
-      "import": 17858567.87
+      "concessions": 513,
+      "import": 31780811.71
     },
     {
       "administracio": "Autonòmica",
@@ -210509,8 +210405,8 @@
       "organisme_codi": "SA",
       "organisme": "DEPARTAMENT DE SALUT",
       "beneficiari": null,
-      "concessions": 12,
-      "import": 2078740.41
+      "concessions": 55,
+      "import": 5716308.49
     },
     {
       "administracio": "Autonòmica",
@@ -210869,8 +210765,8 @@
       "organisme_codi": "UR",
       "organisme": "DEPARTAMENT DE RECERCA I UNIVERSITATS",
       "beneficiari": null,
-      "concessions": 68,
-      "import": 99800202.76
+      "concessions": 81,
+      "import": 107205574.5
     },
     {
       "administracio": "Local / Comarca",
@@ -216917,8 +216813,8 @@
       "organisme_codi": "AJ157",
       "organisme": "Ajuntament de Calders",
       "beneficiari": null,
-      "concessions": 5,
-      "import": 1619.57
+      "concessions": 13,
+      "import": 4453.82
     },
     {
       "administracio": "Local / Municipi",
@@ -220154,6 +220050,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ227",
+      "organisme": "Ajuntament de Cerdanyola del Vallès",
+      "beneficiari": null,
+      "concessions": 50,
+      "import": 9952.68
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ228",
       "organisme": "Ajuntament de Cervelló",
       "beneficiari": "AMPA CEIP DE CERVELLO",
@@ -220357,8 +220261,8 @@
       "organisme_codi": "AJ238",
       "organisme": "Ajuntament de Collbató",
       "beneficiari": null,
-      "concessions": 2,
-      "import": 4500
+      "concessions": 8,
+      "import": 5340
     },
     {
       "administracio": "Local / Municipi",
@@ -222426,6 +222330,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ315",
+      "organisme": "Ajuntament de la Galera",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 500
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ320",
       "organisme": "Ajuntament de la Garriga",
       "beneficiari": "AEE INSTITUT BLANCAFORT",
@@ -222941,8 +222853,8 @@
       "organisme_codi": "AJ320",
       "organisme": "Ajuntament de la Garriga",
       "beneficiari": null,
-      "concessions": 40,
-      "import": 18538.13
+      "concessions": 41,
+      "import": 18553.88
     },
     {
       "administracio": "Local / Municipi",
@@ -233749,8 +233661,8 @@
       "organisme_codi": "AJ514",
       "organisme": "Ajuntament de Palafrugell",
       "beneficiari": null,
-      "concessions": 11,
-      "import": 6921.49
+      "concessions": 24,
+      "import": 8797.8
     },
     {
       "administracio": "Local / Municipi",
@@ -234821,8 +234733,8 @@
       "organisme_codi": "AJ522",
       "organisme": "Ajuntament de Pallejà",
       "beneficiari": null,
-      "concessions": 15,
-      "import": 23779.18
+      "concessions": 17,
+      "import": 26779.18
     },
     {
       "administracio": "Local / Municipi",
@@ -234919,6 +234831,14 @@
       "beneficiari": "Benef. no publicable",
       "concessions": 17,
       "import": 2047.4
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ527",
+      "organisme": "Ajuntament del Papiol",
+      "beneficiari": null,
+      "concessions": 16,
+      "import": 42119.74
     },
     {
       "administracio": "Local / Municipi",
@@ -236095,6 +236015,14 @@
       "beneficiari": "SALVE LOGISTICA, S.L.",
       "concessions": 1,
       "import": 2200
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ563",
+      "organisme": "Ajuntament de Polinyà",
+      "beneficiari": null,
+      "concessions": 2,
+      "import": 9081
     },
     {
       "administracio": "Local / Municipi",
@@ -244818,6 +244746,14 @@
     },
     {
       "administracio": "Local / Municipi",
+      "organisme_codi": "AJ673",
+      "organisme": "Ajuntament de Sant Feliu de Buixalleu",
+      "beneficiari": null,
+      "concessions": 1,
+      "import": 500
+    },
+    {
+      "administracio": "Local / Municipi",
       "organisme_codi": "AJ674",
       "organisme": "Ajuntament de Sant Feliu de Codines",
       "beneficiari": "AGRUPACIO DEFENSA FORESTAL EL PINYO",
@@ -246909,8 +246845,8 @@
       "organisme_codi": "AJ694",
       "organisme": "Ajuntament de Sant Joan de Vilatorrada",
       "beneficiari": null,
-      "concessions": 3,
-      "import": 7855.42
+      "concessions": 5,
+      "import": 8749.21
     },
     {
       "administracio": "Local / Municipi",
@@ -247959,6 +247895,14 @@
       "beneficiari": "U. E. SANT VICENC DE TORELLO",
       "concessions": 1,
       "import": 6000
+    },
+    {
+      "administracio": "Local / Municipi",
+      "organisme_codi": "AJ737",
+      "organisme": "Ajuntament de Sant Vicenç de Torelló",
+      "beneficiari": null,
+      "concessions": 10,
+      "import": 13372.5
     },
     {
       "administracio": "Local / Municipi",
@@ -256117,8 +256061,8 @@
       "organisme_codi": "AJ877",
       "organisme": "Ajuntament de Valls",
       "beneficiari": null,
-      "concessions": 30,
-      "import": 125337.04
+      "concessions": 31,
+      "import": 137337.04
     },
     {
       "administracio": "Local / Municipi",
@@ -259645,8 +259589,8 @@
       "organisme_codi": "AJ931",
       "organisme": "Ajuntament de Vila-seca",
       "beneficiari": null,
-      "concessions": 56,
-      "import": 376638.01
+      "concessions": 60,
+      "import": 379626.01
     },
     {
       "administracio": "Local / Municipi",
@@ -289333,24 +289277,24 @@
       "organisme_codi": "DPLLD",
       "organisme": "Diputació de Lleida",
       "beneficiari": null,
-      "concessions": 4,
-      "import": 152790.97
+      "concessions": 5,
+      "import": 244101.18
     },
     {
       "administracio": "Local / Província",
       "organisme_codi": "DPTGN",
       "organisme": "Diputació de Tarragona",
       "beneficiari": "Benef. no publicable",
-      "concessions": 2943,
-      "import": 48369163.64
+      "concessions": 2941,
+      "import": 48316754.5
     },
     {
       "administracio": "Local / Província",
       "organisme_codi": "DPTGN",
       "organisme": "Diputació de Tarragona",
       "beneficiari": null,
-      "concessions": 619,
-      "import": 2576758.3
+      "concessions": 632,
+      "import": 3391473.51
     },
     {
       "administracio": "Local / Província",

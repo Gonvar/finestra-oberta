@@ -1,8 +1,8 @@
 {
   "font": "Dades obertes de Catalunya: Convocatòries del RAISC (Registre de subvencions i ajuts de Catalunya) (Departament d'Economia i Finances)",
   "url": "https://analisi.transparenciacatalunya.cat/d/khxn-nv6a",
-  "data_dades": "2026-12-28",
-  "data_consulta": "2026-12-29",
+  "data_dades": "2026-12-29",
+  "data_consulta": "2026-12-30",
   "nota": "Les convocatòries del RAISC que el dia de la consulta encara no han acabat el termini de presentació de sol·licituds, de totes les administracions. Les que la font no dona amb un final de termini que sigui una data no hi són: finals_no_llegibles en diu els valors i quantes convocatòries en tenen cadascun. Les dates es passen a la forma AAAA-MM-DD; les originals són a inici_font i fi_font, i si la font n’escriu una que no és una data, inici és null. Van ordenades per final de termini i, després, pel codi RAISC. Un camp que la font no dona és null, igual per a totes.",
   "finals_no_llegibles": [
     {
@@ -13059,42 +13059,6 @@
     }
   ],
   "convocatories": [
-    {
-      "codi_raisc": "7940-26-006",
-      "codi_bdns": "945034",
-      "titol": "Resolucio DSI/ /2026, per la qual sobre la convocatoria anticipada corresponent a lany 2027 derivada de la Resolucio DSI/260/2026, de 2 de febrer, per la qual saproven les bases reguladores per a la concessio de lajut Carnet Jove de comic",
-      "organisme": "AGÈNCIA CATALANA DE LA JOVENTUT",
-      "administracio": "Autonòmica",
-      "tipus": "Subvenció amb concurrència",
-      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
-      "finalitat": "Educació",
-      "beneficiaris": "Persones físiques que no desenvolupen activitat econòmica",
-      "import_total": 12000,
-      "inici": null,
-      "fi": "2026-12-29",
-      "inici_font": "Des de l’endemà de la publicació en el diari oficial de la convocatòria inicial",
-      "fi_font": "29/12/2026",
-      "seu_electronica": null,
-      "bases_reguladores": "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1036031"
-    },
-    {
-      "codi_raisc": "AJ888-26-011",
-      "codi_bdns": "885045",
-      "titol": "CONVOCATORIA DE AYUDAS DE URGENCIA SOCIAL EN FORMATO TARGETA MONEDERO 2026",
-      "organisme": "Ajuntament de Vic",
-      "administracio": "Local / Municipi",
-      "tipus": "Subvenció amb concurrència",
-      "instrument": "Subvenció i lliurament dinerari sense contraprest.",
-      "finalitat": "Serveis Socials i Promoció Social",
-      "beneficiaris": "Persones físiques que no desenvolupen activitat econòmica; Persones jurídiques que no desenvolupen activitat econòmica; PYME i Pers. físiques que desenvolupen activitat econòmica",
-      "import_total": 5000,
-      "inici": "2026-01-16",
-      "fi": "2026-12-29",
-      "inici_font": "16/01/2026",
-      "fi_font": "29/12/2026",
-      "seu_electronica": null,
-      "bases_reguladores": "https://bop.diba.cat/scripts/ftpisa.aspx?fnew?bop2014&01/022014001104.pdf&1"
-    },
     {
       "codi_raisc": "7215-26-015",
       "codi_bdns": "903505",

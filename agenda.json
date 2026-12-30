@@ -2,7 +2,7 @@
   "govern": {
     "font": "Dades obertes de Catalunya: Actes del Govern (Direcció General de Comunicació)",
     "url": "https://analisi.transparenciacatalunya.cat/d/wf87-e34n",
-    "data_dades": "2026-12-29",
+    "data_dades": "2026-12-30",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "autoritats": [
@@ -7558,13 +7558,57 @@
         "municipi": "Barcelona",
         "autoritat": "President",
         "departament": "President"
+      },
+      {
+        "id": "1039436",
+        "data": "2026-12-29",
+        "hora": "12:00",
+        "titol": "Reunió amb el president delegat de la Junta Constructora de la Sagrada Família",
+        "descripcio": "El president de la Generalitat, Salvador Illa, acompanyat del conseller de Justícia i Qualitat Democràtica, Ramon Espadaler, rebrà el president delegat de la Junta Constructora de la Sagrada Família, Esteve Camps, que li farà lliurament d'una reproducció de la façana del Naixement, en agraïment pel seu suport i col·laboració durant la visita del Papa Lleó XIV. Aquest gabinet en distribuirà imatges posteriorment.",
+        "adreca": "Palau de la Generalitat",
+        "municipi": "Barcelona",
+        "autoritat": "President",
+        "departament": "President"
+      },
+      {
+        "id": "1039488",
+        "data": "2026-12-29",
+        "hora": "12:00",
+        "titol": "El conseller Espadaler assisteix al lliurament de la maqueta de la façana del Naixement al President de la Generalitat",
+        "descripcio": "El conseller de Justícia i Qualitat Democràtica, Ramon Espadaler, assistirà a l'acte de lliurament al president de la Generalitat, Salvador Illa, d'una maqueta tridimensional de la façana del Naixement de la Sagrada Família, a càrrec del president delegat de la Junta Constructora de la Sagrada Família, Esteve Camps, i del director general, Xavier Martínez. El lliurament és una mostra d'agraïment pel suport i la col·laboració del Govern de la Generalitat amb motiu de la visita del papa Lleó XIV a Barcelona.",
+        "adreca": "Palau de la Generalitat (plaça Sant Jaume, 4)",
+        "municipi": "Barcelona - Palau de la Generalitat",
+        "autoritat": "President",
+        "departament": "Justícia i Qualitat Democràtica"
+      },
+      {
+        "id": "1038264",
+        "data": "2026-12-29",
+        "hora": "19:45",
+        "titol": "El conseller Álvarez assisteix a la 14a Gala Estrelles del futbol català",
+        "descripcio": "El conseller d'Esports, Berni Álvarez, assistirà a la 14a Gala Estrelles del futbol català.",
+        "adreca": "Antiga Fàbrica Estrella Damm (c. Rosselló, 515)",
+        "municipi": "Barcelona",
+        "autoritat": "Consellers",
+        "departament": "Esports"
+      },
+      {
+        "id": "1039592",
+        "data": "2026-12-29",
+        "hora": "20:15",
+        "titol": "El Conseller Duch assisteix a la commemoració dels 150 anys del naixement de Pau Casals",
+        "descripcio": "El conseller d'Unió Europea i Acció Exterior, Jaume Duch, assistirà al concert de commemoració dels 150 anys del naixement de Pau Casals.",
+        "adreca": "Església Parroquial",
+        "municipi": "El Vendrell",
+        "autoritat": "Consellers",
+        "departament": "Unió Europea i Acció Exterior"
       }
     ]
   },
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-29",
+    "data_consulta": "2026-12-30",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [

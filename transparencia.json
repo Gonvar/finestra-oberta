@@ -7,12 +7,12 @@
   "agenda": {
     "font": "Dades obertes de Catalunya: Agenda pública amb grups d’interès dels alts càrrecs i personal directiu; subdirectors/es i llocs assimilats de la Generalitat de Catalunya (Direcció General de Govern Obert)",
     "url": "https://analisi.transparenciacatalunya.cat/d/hd8k-y28e",
-    "data_dades": "2026-12-28"
+    "data_dades": "2026-12-29"
   },
   "viatges": {
     "font": "Dades obertes de Catalunya: Viatges a l’estranger dels alts càrrecs i personal directiu de la Generalitat de Catalunya (Direcció General de Govern Obert)",
     "url": "https://analisi.transparenciacatalunya.cat/d/5kte-hque",
-    "data_dades": "2026-12-22"
+    "data_dades": "2026-12-29"
   },
   "nota": "L’agenda i els viatges compten des del nomenament de cada persona en el càrrec actual. Les despeses dels viatges es publiquen quan s’han validat, i sense_despeses diu quants viatges encara no en tenen. Segons la relació, l’import d’un viatge pot incloure el de la comitiva. Qui encara no surt a l’agenda, que es publica per trimestres, no té el camp agenda. darrera_entrada és el dia de la fila més recent de cada persona, també si és «-».",
   "persones": [
@@ -1334,9 +1334,9 @@
         ]
       },
       "viatges": {
-        "viatges": 11,
+        "viatges": 12,
         "sense_despeses": 0,
-        "despeses": 16402.93,
+        "despeses": 17896,
         "darrers": [
           {
             "inici": "2026-11-14",
@@ -1344,6 +1344,13 @@
             "destinacio": "Ceret (França)",
             "motiu": "Visita institucional a Ceret amb motiu del commemoració de l'Any Josep Irla, que recorda el 150è aniversari del naixement de qui va ser president de Generalitat de Catalunya a l'exili entre 1940 i 1954.",
             "despeses": 0
+          },
+          {
+            "inici": "2026-11-10",
+            "fi": "2026-11-12",
+            "destinacio": "Lausana (Suïssa)",
+            "motiu": "Funeral del Sr. Josep Tarradellas Macià, fill del president Tarradellas",
+            "despeses": 1493.07
           },
           {
             "inici": "2026-09-04",
@@ -1365,13 +1372,6 @@
             "destinacio": "Marseille (França)",
             "motiu": "Visita institucional a Marsella",
             "despeses": 978.71
-          },
-          {
-            "inici": "2025-09-30",
-            "fi": "2025-10-02",
-            "destinacio": "Roma (Itàlia)",
-            "motiu": "Viatge oficial",
-            "despeses": 3432.78
           }
         ]
       }
