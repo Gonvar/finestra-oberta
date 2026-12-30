@@ -1,12 +1,1030 @@
 {
   "font": "Dades obertes de Catalunya: Acords del Govern (Departament de la Presidència)",
   "url": "https://analisi.transparenciacatalunya.cat/d/ub8p-uqwj",
-  "data_dades": "2026-12-22",
+  "data_dades": "2026-12-30",
   "font_inici": "Dades obertes de Catalunya: Declaracions d'activitats públiques i privades d’alts càrrecs i directius públics de la Generalitat de Catalunya (Secretaria d'Administració i Funció Pública)",
   "url_inici": "https://analisi.transparenciacatalunya.cat/d/vdss-2ppz",
   "inici": "2024-08-10",
   "nota": "Els acords del Govern de les sessions des del nomenament de qui presideix ara la Generalitat (inici), segons la seva declaració d’activitats. Una sessió és un dia de la font, de la més recent a la més antiga; dins de cada sessió, els acords van pel codi. El títol i el departament són tal com els escriu la font, i documents són els enllaços que en dona (al DOGC o al PDF de l’acord). creat i modificat són els moments en què la font va crear i modificar la fila, no els de l’acord: la font publica cada sessió uns dies després, i no diu què s’ha modificat. tipus és «nomenament o cessament» si el títol, just després de «Acord del Govern» o del número GOV, diu «de nomenament», «de cessament», «de designació», «pel qual es nomena» o «pel qual es nomenen». Si és null, el títol no comença així, però l’acord pot tractar igualment de càrrecs: per exemple, els que diuen «pel qual es designa» o «pel qual es proposa el nomenament».",
   "sessions": [
+    {
+      "data": "2026-12-22",
+      "acords": [
+        {
+          "codi": "SIG26ARP1843",
+          "titol": "Acord del Govern pel qual s'aprova la subscripció del Contracte programa entre l'Administració de la Generalitat de Catalunya, mitjançant el Departament d'Agricultura, Ramaderia, Pesca i Alimentació, el Departament de Recerca i Universitats i el Departament de Salut i l'Institut de Recerca i Tecnologia Agroalimentàries (IRTA), per al període 2027-2030, i se n'autoritza la signatura",
+          "departament": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ARP1843.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ARP1987",
+          "titol": "Acord del Govern pel qual s'aprova la subscripció del Conveni entre l'Agència Estatal Consell Superior d'Investigacions Científiques, MP (CSIC), a través de l'Institut de Química Avançada de Catalunya (IQAC), i la Generalitat de Catalunya, a través del Departament d'Agricultura, Ramaderia, Pesca i Alimentació (DARPA), per dur a terme conjuntament el projecte d'R+D+I per al \"Desenvolupament de sistemes de control integrat de diferents plagues forestals”, i se n'autoritza la signatura\"",
+          "departament": "Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ARP1987.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26CLT1865",
+          "titol": "Acord GOV/335/2026, de 22 de desembre, per a l'impuls de mesures per afavorir i potenciar l'arrelament de les empreses culturals catalanes i dels seus centres de decisió a Catalunya",
+          "departament": "Departament de Cultura",
+          "tipus": null,
+          "documents": [
+            "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1062546"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26CLT1901",
+          "titol": "Acord del Govern pel qual s'autoritza l'Oficina de Suport a la Iniciativa Cultural a concedir una subvenció directa a l'Ajuntament d'Arenys de Mar, per un import d'1.500.000 euros, per a la rehabilitació de l'edifici de les Clarisses d'Arenys de Mar per al seu ús com a biblioteca municipal, durant el període 2026-2028",
+          "departament": "Departament de Cultura",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26CLT1901.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26CLT1902",
+          "titol": "Acord del Govern pel qual s'autoritza l'Oficina de Suport a la Iniciativa Cultural a concedir una subvenció directa a l'Ajuntament de la Bisbal d'Empordà, per un import d'1.200.000 euros, per al projecte d'ampliació de la biblioteca municipal de la Bisbal d'Empordà, durant el període 2026-2029",
+          "departament": "Departament de Cultura",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26CLT1902.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26CLT1903",
+          "titol": "Acord del Govern pel qual s'autoritza l'Oficina de Suport a la Iniciativa Cultural a concedir una subvenció directa a l'Ajuntament de Callús, per un import de 540.236,46 euros, per al projecte Viver d'Entitats de Callús, durant el trienni 2026-2028",
+          "departament": "Departament de Cultura",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26CLT1903.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26CLT1904",
+          "titol": "Acord del Govern pel qual s'autoritza l'Oficina de Suport a la Iniciativa Cultural a concedir una subvenció directa a l'Ajuntament de Camarles, per un import de 850.000 euros, per al finançament del projecte de reforma i ampliació de l'antic baixador del ferrocarril per destinar-lo a biblioteca municipal, durant el període 2026-2028",
+          "departament": "Departament de Cultura",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26CLT1904.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26CLT1905",
+          "titol": "Acord del Govern pel qual s'autoritza l'Oficina de Suport a la Iniciativa Cultural a concedir una subvenció directa a l'Ajuntament de Lleida, per un import de 2.000.000 d'euros, destinada al finançament del projecte «Biblioteca Joc de la Bola – Camp d'Esports», durant el període 2026-2030",
+          "departament": "Departament de Cultura",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26CLT1905.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26DSI1650",
+          "titol": "Acord GOV/329/2026, de 22 de desembre, pel qual s'aproven els complements econòmics dels acolliments en família aliena d'infants i adolescents tutelats o sota la guarda protectora de la Generalitat de Catalunya",
+          "departament": "Departament de Drets Socials i Inclusió",
+          "tipus": null,
+          "documents": [
+            "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1062479"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1662",
+          "titol": "Acord del Govern pel qual s'aprova la subscripció del conveni de col·laboració entre el Departament d'Economia i Finances i l'Institut Català de Finances (ICF) per al cofinançament de la línia de préstecs \"ICF Autònoms i Pimes”, i se n'autoritza la signatura\"",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1662.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1928",
+          "titol": "Acord del Govern pel qual s'autoritza els representants de la Generalitat de Catalunya en els òrgans de govern del Consorci Centre de Ciència i Tecnologia Forestal de Catalunya a aprovar la renovació d'una operació d'endeutament a curt termini per un import màxim de 300.000,00 (tres-cents mil) euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1928.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1941",
+          "titol": "Acord del Govern pel qual s'aprova la generació de crèdits amb ingrés al capítol 1 del Departament de Territori, Habitatge i Transició Ecològica, del pressupost per al 2026, per finançar el cost de la requalificació de quaranta-tres llocs de treball del cos de titulació superior, escala d'enginyeria de camins, canals i ports de la Generalitat de Catalunya, i dels seus superiors jeràrquics immediats, per un import de 468.969,60 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1941.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1942",
+          "titol": "Acord del Govern pel qual s'aprova la transferència de crèdit entre els diferents conceptes pressupostaris dels capítols 2 i 4 del servei pressupostari DD04 \"Despeses diversos departaments. Secretaria de Mitjans de Comunicació i Difusió\"\" i del Departament d'Esports, del pressupost 2026, amb la finalitat de contribuir al finançament de l'adquisició de drets de competicions i esdeveniments de l'esport català a través de la Corporació Catalana de Mitjans Audiovisuals (CCMA), per un import d'1.000.000,00 d'euros\"",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1942.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1943",
+          "titol": "Acord del Govern pel qual s'aprova la transferència de crèdit entre els diferents conceptes pressupostaris dels capítols 4 i 5 del Departament de Territori, Habitatge i Transició Ecològica i del Fons de Contingència, del pressupost 2026, per atendre el finançament de l'Autoritat del Transport Metropolità de l'Àrea de Barcelona (ATM), per un import de 77.738.550,91 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1943.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1944",
+          "titol": "Acord del Govern pel qual s'aprova la transferència de crèdit entre els diferents conceptes pressupostaris dels capítols 4 i 5 del Departament de la Presidència i del Fons de Contingència, corresponent al pressupost de 2026, a la Corporació Catalana de Mitjans Audiovisuals (CCMA) per fer front a les dificultats de tresoreria generades per la manca de devolució, per part de l'Agència Estatal d'Administració Tributària, de les quotes d'IVA corresponents a l'exercici 2025, per un import de 19.268.499,00 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1944.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1948",
+          "titol": "Acord del Govern pel qual s'aprova la modificació de les despeses amb càrrec a pressupostos d'exercicis futurs de la partida de transferència a l'Agència de Gestió d'Ajuts Universitaris i de Recerca (AGAUR) del Departament de Recerca i Universitats, per atendre la convocatòria 2024 del programa de suport a l'estabilització de personal investigador post doctoral (ESTAB), per un import total resultant de 3.600.000,00 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1948.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1951",
+          "titol": "Acord del Govern pel qual s'aprova la transferència de crèdit entre els diferents conceptes pressupostaris dels capítols 1,2, 5 i 6 del Departament d'Interior i Seguretat Pública i del Fons de Contingència, del pressupost 2026, crèdits no executats de les transferències autoritzades per finançar les despeses extraordinàries derivades de les actuacions de contenció, vigilància i control del brot de pesta porcina africana a Catalunya, per un import de 4.422.170,84 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1951.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1952",
+          "titol": "Acord del Govern pel qual s'aprova la transferència de crèdit entre els diferents conceptes pressupostaris dels capítols 2, 4, 5, 6 i 7 del Departament d'Agricultura, Ramaderia, Pesca i Alimentació i del Fons de Contingència, del pressupost 2026, per retornar els crèdits no disposats procedents del Fons de Contingència transferits per pal·liar diferents crisis sanitàries ramaderes, per un import de 5.446.507,60 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1952.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1954",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament d'Agricultura, Ramaderia, Pesca i Alimentació, per al finançament, mitjançant el Centre de Telecomunicacions i Tecnologies de la Informació de la Generalitat de Catalunya (CTTI), del projecte \"INDEXIA – Gestió intel·ligent de processos”, per un import total de 725.000,00 euros\"",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1954.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1955",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament d'Agricultura, Ramaderia, Pesca i Alimentació, per al finançament, mitjançant el Centre de Telecomunicacions i Tecnologies de la Informació de la Generalitat de Catalunya (CTTI), del projecte \"Evolució de la gestió de les dades d'explotacions agràries de Catalunya – RuralData 2027-2029”, per un import total d'1.100.000,00 euros\"",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1955.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1956",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament d'Agricultura, Ramaderia, Pesca i Alimentació, per al finançament mitjançant el Centre de Telecomunicacions i Tecnologies de la Informació de la Generalitat de Catalunya (CTTI), del projecte \"Evolució de l'Observatori Agroalimentari, Rural i Ambiental de Catalunya 2027 - 2029”, per un import total d'1.100.000,00 euros\"",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1956.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1957",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament d'Agricultura, Ramaderia, Pesca i Alimentació, per al finançament mitjançant el Centre de Telecomunicacions i Tecnologies de la Informació de la Generalitat de Catalunya (CTTI), de l'actuació \"Model de gestió d'iniciatives” del Departament d'Agricultura, Ramaderia, Pesca i Alimentació, per un import total de 434.436,69 euros\"",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1957.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1958",
+          "titol": "Acord del Govern pel qual s'aprova el Programa d'Encàrrecs d'Actuacions 2027-2032 del Departament d'Agricultura, Ramaderia, Pesca i Alimentació a Forestal Catalana, SA, per un import total de 12.979.401,90 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1958.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1959",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament d'Agricultura, Ramaderia, Pesca i Alimentació, per atendre l'encàrrec a Forestal Catalana, SA per la realització de diversos treballs i serveis relatius a l'anàlisi, adequació i condicionament dels eixos de confinament estratègics, definits al Pla anual per a la prevenció, vigilància i extinció dels incendis forestals de la Generalitat de Catalunya, per un import total de 3.498.955,98 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1959.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1960",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament d'Agricultura, Ramaderia, Pesca i Alimentació, del Departament de Recerca i Universitats i del Departament de Salut, per atendre les despeses derivades de la signatura del Contracte programa entre l'Administració de la Generalitat i l'Institut de Recerca i Tecnologia Agroalimentària (IRTA) per al període 2027-2030, per un import total de 169.452.574,92 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1960.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1961",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs de la partida de transferència a la Corporació Catalana de Mitjans Audiovisuals, SA (CCMA) de l'Institut Català de la Vinya i el Vi (Incavi), adscrit al Departament d'Agricultura, Ramaderia, Pesca i Alimentació, per a finançar la producció del programa enogastronòmic docureality de 3Cat \"Gent amb DO” T2, per un import total de 320.000,24 euros\"",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1961.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1962",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament de Drets Socials i Inclusió, per a l'execució de les obres de redistribució de l'interior del Casal Cívic i Comunitari de Sabadell Centre, per un import total de 2.709.200,74 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1962.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1963",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament de Drets Socials i Inclusió, per a l'execució de les obres de construcció d'una nova residència per a gent gran i centre de dia a la Seu d'Urgell, per un import total de 17.047.615,30 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1963.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1964",
+          "titol": "Acord del Govern pel qual s'aproven les despeses d'abast pluriennal corresponents al Conveni de Corresponsabilitat Social amb el món local (CCS) i s'acorda la delegació de competències del Servei Especialitzat d'Atenció a la Infància i l'Adolescència (SEAIA) als ens locals",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1964.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1965",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs de la secció pressupostària DD \"Despeses de Diversos Departaments”, adscrita al Departament d'Economia i Finances, per a la contractació del servei de transport destinat al personal del complex del Districte Administratiu de la Generalitat de Catalunya, ubicat al carrer Foc, 57, de Barcelona, per un import total de 967.310,61 euros\"",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1965.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1966",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament d'Interior i Seguretat Pública, per al lloguer, instal·lació, manteniment i desmuntatge de mòduls prefabricats destinats a vestidors en diverses dependències del Cos de Mossos d'Esquadra, per un import total d'1.823.889,46 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1966.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1967",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament d'Empresa i Treball, per a la contractació dels serveis professionals de la campanya de mesures control de la concentració de radó en habitatges de Catalunya, per un import total de 220.462,00 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1967.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1968",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament d'Empresa i Treball, per atendre la convocatòria 2027 per al finançament del Programa per promoure l'emprenedoria territorial especialitzada \"Programa Primer de preacceleració”, per un import total de 2.110.000,00 euros\"",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1968.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1969",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament de Territori, Habitatge i Transició Ecològica, per atendre la convocatòria de subvencions per a actuacions de millora ambiental del medi nocturn i de contribució a la mitigació del canvi climàtic en la il·luminació exterior existent de titularitat pública, per un import total de 3.600.000,00 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1969.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1970",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament de Territori, Habitatge i Transició Ecològica, per atendre les despeses derivades de la signatura del contracte programa entre l'Administració de la Generalitat de Catalunya, mitjançant el Departament de Territori, Habitatge i Transició Ecològica, i les empreses concessionàries de serveis públics regulars, per a la prestació dels serveis regulars de transport de viatgers per carretera per a l'any 2027, per un import total de 63.622.185,52 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1970.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1971",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament de Territori, Habitatge i Transició Ecològica, per atendre el Conveni de constitució, conjuntament amb l'Ajuntament de Barcelona de la societat anònima IMPULSEM FUTUR BESÒS-MARESME, SA, per un import total de 45.000.000,00 d'euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1971.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1972",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament de Territori, Habitatge i Transició Ecològica, per atendre el Conveni amb la Societat Barcelona Sagrera Alta Velocitat, SA, pel finançament de l'Estació d'Autobusos de la Sagrera, per un import total de 5.703.126,92 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1972.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1973",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament de Territori, Habitatge i Transició Ecològica, per a concedir una subvenció directa a l'Ajuntament de Portbou per a la rehabilitació de l'antiga casa de la vila i de les antigues escoles per a la creació de l'Espai Memorial Walter Benjamin, per import de 4.250.000,00 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1973.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1974",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament de Territori, Habitatge i Transició Ecològica, per atendre les despeses derivades de la signatura del contracte programa entre l'Administració de la Generalitat de Catalunya, mitjançant els departaments de Territori, Habitatge i Transició Ecològica, i d'Economia i Finances, i el grup FGC per al període 2027-2031, per un import total de 1.419.462.234,18 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1974.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1975",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament de Salut, per a la signatura del Conveni de col·laboració amb l'Ajuntament de Barcelona i l'Agència de Salut Pública de Barcelona (ASPB) per a la construcció i el finançament del nou edifici destinat a la seu de l'Agència de Salut Pública de Barcelona, per un import total de 14.000.00,00 d'euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1975.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1976",
+          "titol": "Acord del Govern pel qual s'aprova la modificació de les despeses amb càrrec a pressupostos d'exercicis futurs del Departament d'Agricultura, Ramaderia, Pesca i Alimentació, per al finançament, mitjançant el Centre de Telecomunicacions i Tecnologies de la Informació de la Generalitat de Catalunya (CTTI), del Pla de Transformació Digital de la Direcció General de Boscos i Gestió del Medi (DGBGM), per un import total resultant de 799.968,51 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1976.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1977",
+          "titol": "Acord del Govern pel qual s'aprova el Programa d'Encàrrec d'Actuacions de la societat Infraestructures de la Generalitat de Catalunya, SAU, en relació amb les actuacions del Departament d'Agricultura, Ramaderia, Pesca i Alimentació en les que aquesta societat actua com a mitjà propi personificat de l'Administració de la Generalitat de Catalunya i les aportacions d'aquest Departament del període 2025-2041 per un import total de 487.889.246,14 euros i aportacions addicionals de tercers per import de 4.506.346,79 euros, i el Pla Economicofinancer de dita societat en relació amb les actuacions del Segarra-Garrigues en les que actua per compte propi i les aportacions del Departament d'Agricultura, Ramaderia, Pesca i Alimentació del període 2025-2041 per un import total de 462.097.299,08 euros i aportacions addicionals de tercers per import de 41.014.409,90 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1977.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1978",
+          "titol": "Acord del Govern pel qual s'aprova la modificació de les despeses amb càrrec a pressupostos d'exercicis futurs del Departament d'Agricultura, Ramaderia, Pesca i Alimentació, per a l'encàrrec de gestió a l'empresa de Transformació Agrària, SA (TRAGSA) per a la realització de les obres del projecte constructiu de nova captació al regadiu de la Comunitat General de Regants d'Aigües del Riu Montsant des del regadiu del Garrigues Sud (Fase 1). Termes municipals Flix i Palma d'Ebre (Ribera d'Ebre), per un import total resultant de 2.683.847,19 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1978.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1979",
+          "titol": "Acord del Govern pel qual s'aprova la modificació de les despeses amb càrrec a pressupostos d'exercicis futurs de la partida de transferència a l'Institut Català de Finances (ICF) del Departament de Drets Socials i Inclusió, per atendre les despeses derivades de la signatura d'un conveni per a la creació d'una línia de préstecs bonificats per a l'adquisició, construcció, rehabilitació o adaptació a normativa d'equipaments per a la prestació de serveis socials, per un import total resultant de 48.355.149,00 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1979.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1980",
+          "titol": "Acord del Govern d'aprovació del Programa d'Encàrrec d'Actuacions de la societat Infraestructures de la Generalitat de Catalunya, SAU en relació amb les actuacions d'inversió i les aportacions del Departament d'Economia i Finances, per un import total de 278.600.633,15 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1980.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1981",
+          "titol": "Acord del Govern pel qual s'aprova la modificació de les despeses amb càrrec a pressupostos d'exercicis futurs del Departament d'Educació i Formació Professional, per atendre les despeses derivades de la signatura d'un conveni amb l'Ajuntament de Castellar del Vallès per a l'execució de les obres d'ampliació de l'Escola Sant Esteve per acollir l'Institut Escola Sant Esteve a aquest municipi, per un import total resultant de 3.660.320,80 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1981.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1982",
+          "titol": "Acord del Govern pel qual s'aprova la modificació de les despeses amb càrrec a pressupostos d'exercicis futurs del Departament d'Igualtat i Feminisme, per atendre la convocatòria per a la provisió del servei d'intervenció especialitzada per a dones en situació de violència i les seves filles i fills a càrrec (SIE), de l'Alt Pirineu i Aran, i del servei d'acolliment i recuperació (SAR) per a dones en situació de violència masclista que a més presenten consum de drogues i/o problemàtica de salut mental i els seus fills i filles a càrrec (Espai Ariadna), en règim de concert social, per un import total resultant de 4.589.511,84 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1982.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1983",
+          "titol": "Acord del Govern pel qual s'aprova la modificació de les despeses amb càrrec a pressupostos d'exercicis futurs del Departament de Recerca i Universitats, per atendre les despeses derivades de la signatura del conveni programa amb la Fundació Universitària Balmes per al finançament de la Universitat de Vic-Universitat Central de Catalunya, per un import total resultant de 78.250.000,00 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1983.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1993",
+          "titol": "Acord del Govern pel qual s'aprova la transferència de crèdit entre els diferents conceptes pressupostaris dels capítols 2, 4 i 6 del Departament d'Educació i Formació Professional, del pressupost 2026, per fer front a la despesa corresponent a les cotitzacions a la Seguretat Social del mes d'octubre de 2026, així com un avançament parcial de la corresponent al mes de novembre de 2026, per un import de 21.489.436,27 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1993.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1995",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament d'Agricultura, Ramaderia, Pesca i Alimentació, per a la subscripció d'un Conveni entre l'Agència Estatal Consell Superior d'Investigacions Científiques, MP, a través de l'Institut de Química Avançada de Catalunya, i el Departament d'Agricultura, Ramaderia, Pesca i Alimentació (DARPA) de la Generalitat de Catalunya, per dur a terme conjuntament el projecte d'R+D+I per al \"Desenvolupament de sistemes de control integrat de diferents plagues forestals”, per un import total de 382.456,32 euros\"",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1995.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1996",
+          "titol": "Acord del Govern pel qual s'autoritza la concessió d'un préstec a l'entitat Acondicionamiento Tarrasense, Associació, per un import màxim de 3.500.000,00 (tres milions i mig) d'euros, amb la finalitat de garantir la viabilitat del procés de reestructuració de l'entitat i la corresponent generació de crèdit pressupostari",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1996.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1997",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament de Drets Socials i Inclusió, per atendre la convocatòria 2027-2028 de subvencions adreçades a entitats de l'àmbit de les polítiques socials impulsades pel Departament de Drets Socials i Inclusió, corresponents a línies amb justificació mitjançant mòduls, per un import total de 86.238.506,02 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1997.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1998",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament de Drets Socials i Inclusió, per atendre la convocatòria 2027-2028 de subvencions adreçades a entitats de l'àmbit de les polítiques socials impulsades pel Departament de Drets Socials i Inclusió, destinades al finançament d'inversions que contribueixin al reforç dels serveis i equipaments orientats a la inclusió social, a l'atenció de les persones amb discapacitat i en situació de dependència, i a la promoció dels drets i oportunitats de la infància, l'adolescència i la joventut, per un import total de 36.122.107,04 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1998.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF1999",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament de Drets Socials i Inclusió, per atendre la convocatòria pública de les línies de foment d'activitats de la Secretaria de Cicles de Vida i Ciutadania per als exercicis 2027 i 2028, per un import total de 50.936.440,40 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF1999.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ECF2000",
+          "titol": "Acord del Govern pel qual s'aproven les despeses amb càrrec a pressupostos d'exercicis futurs del Departament de Drets Socials i Inclusió, per atendre la convocatòria pública de les línies de foment d'activitats de la Secretaria d'Afers Socials i Inclusió per als exercicis 2027 i 2028, per un import total de 125.793.150,92 euros",
+          "departament": "Departament d'Economia i Finances",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ECF2000.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26EMT1769",
+          "titol": "Acord del Govern pel qual s'aprova la subscripció de l'Acord de col·laboració sobre el projecte NAV-AI4PERMIT, orientat a reforçar la capacitat de les administracions responsables dels permisos industrials a les valls d'acceleració de zero emissions netes, entre la Comunitat Foral de Navarra, i la resta de socis participants, entre els quals la Generalitat de Catalunya, a través de l'Oficina de Gestió Empresarial, adscrita al Departament d'Empresa i Treball; s'aprova l'adhesió del Departament d'Empresa i Treball de la Generalitat de Catalunya al contracte de subvenció per a l'execució del projecte NAV-AI4PERMIT, subscrit entre l'Agència Executiva del Consell Europeu d'Innovació i de les Pimes (EISMEA), i la Comunitat Foral de Navarra; i s'autoritza la signatura d'ambdós instruments",
+          "departament": "Departament d'Empresa i Treball",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26EMT1769.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26EMT1823",
+          "titol": "Acord GOV/330/2026, de 22 de desembre, pel qual s'autoritza l'Empresa de Promoció i Localització Industrial de Catalunya, SA (Avançsa), a participar en l'ampliació de capital social de Qilimanjaro Quantum Tech, SL",
+          "departament": "Departament d'Empresa i Treball",
+          "tipus": null,
+          "documents": [
+            "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1062490"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26EMT1824",
+          "titol": "Acord GOV/331/2026, de 22 de desembre, pel qual s'autoritza l'Empresa de Promoció i Localització Industrial de Catalunya, SA (Avançsa), a subscriure i adherir-se al pacte d'accionistes de Mercados de Abastecimientos de Barcelona, SA (Mercabarna, SA)",
+          "departament": "Departament d'Empresa i Treball",
+          "tipus": null,
+          "documents": [
+            "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1062474"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26EMT1825",
+          "titol": "Acord del Govern pel qual s'autoritza l'Agència per a la Competitivitat de l'Empresa, ACCIÓ, a atorgar una subvenció directa a Blue Box Biomedical Solutions, SL, per un import de 406.110,60 euros, als efectes de cofinançar les activitats relacionades amb el projecte BlueScan-EU en el marc del projecte europeu PRECISEU",
+          "departament": "Departament d'Empresa i Treball",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26EMT1825.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26EMT1826",
+          "titol": "Acord GOV/332/2026, de 22 de desembre, pel qual s'aprova l'Estratègia Catalunya Quàntica 2030 per impulsar l'aplicació empresarial de les tecnologies quàntiques",
+          "departament": "Departament d'Empresa i Treball",
+          "tipus": null,
+          "documents": [
+            "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1062547"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26EMT1827",
+          "titol": "Acord del Govern pel qual s'autoritza la no retenció en les partides d'aportació a Circuits de Catalunya, SL del Departament d'Empresa i Treball per un import de 4.189.124,97 euros corresponent a part del romanent de tresoreria no afectat de 2025, per garantir l'equilibri econòmic de l'exercici 2026",
+          "departament": "Departament d'Empresa i Treball",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26EMT1827.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26EMT1860",
+          "titol": "Acord del Govern pel qual s'autoritza el Consorci per a la Formació Contínua de Catalunya a atorgar una subvenció directa a UPC Formació i Mobilitat, SA, per finançar el desenvolupament d'accions de formació professional per a l'ocupació en el Centre de Formació Professional d'Automoció per a l'any 2026 per un import màxim de 609.217,75 euros",
+          "departament": "Departament d'Empresa i Treball",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26EMT1860.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ESP1819",
+          "titol": "Acord del Govern pel qual s'autoritza la subscripció del Conveni de col·laboració entre el Ministeri de Ciència, Innovació i Universitats i l'Institut Nacional d'Educació Física de Catalunya, com a entitat col·laboradora, per a la gestió dels ajuts en l'àmbit del Programa Estatal de Recursos Humans del Pla Estatal de Recerca Científica, Tècnica i d'Innovació 2024-2027",
+          "departament": "Departament d'Esports",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ESP1819.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26ESP1842",
+          "titol": "Acord del Govern pel qual s'autoritza la subscripció de l'Acord de col·laboració entre l'Institut Nacional d'Educació Física de Catalunya (INEFC) i l'Organització de les Nacions Unides per a l'Educació, la Ciència i la Cultura relatiu a la creació de la Càtedra UNESCO d'Esports i Jocs Tradicionals",
+          "departament": "Departament d'Esports",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26ESP1842.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26JUS1782",
+          "titol": "Acord del Govern pel qual s'aprova la subscripció del Conveni entre l'Administració de la Generalitat de Catalunya, mitjançant el Departament de Justícia i Qualitat Democràtica, i el Consell dels Il·lustres Col·legis de l'Advocacia de Catalunya, de delegació de funcions per a l'execució del programa específic de foment de l'ús del català en actuacions processals d'assistència jurídica gratuïta per al 2027, i se n'autoritza la signatura",
+          "departament": "Departament de Justícia i Qualitat Democràtica",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26JUS1782.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26JUS1789",
+          "titol": "Acord del Govern pel qual s'aprova la subscripció del Conveni entre l'Administració de la Generalitat de Catalunya, mitjançant el Departament de Justícia i Qualitat Democràtica, i el Consell dels Il·lustres Col·legis de Procuradors dels Tribunals de Catalunya, de delegació de funcions per a l'execució del programa específic de foment de l'ús del català en les actuacions processals de la procuradoria en l'àmbit de l'assistència jurídica gratuïta per al 2027, i se n'autoritza la signatura",
+          "departament": "Departament de Justícia i Qualitat Democràtica",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26JUS1789.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26JUS1821",
+          "titol": "Acord del Govern sobre la commemoració dels 1.000 anys de les assemblees de Pau i Treva de Déu",
+          "departament": "Departament de Justícia i Qualitat Democràtica",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26JUS1821.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26PRE1918",
+          "titol": "Acord del Govern pel qual se sol·licita a la Mesa del Parlament de Catalunya la tramitació pel procediment d'urgència del Projecte de llei de simplificació de tràmits en l'àmbit urbanístic i ambiental",
+          "departament": "Departament de la Presidència",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26PRE1918.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26PRE1984",
+          "titol": "Acord del Govern de personar-se en la qüestió d'inconstitucionalitat número 7500-2026 plantejada en relació amb l'article 7.3 del Decret llei 9/2022, de 5 de juliol, de mesures urgents en matèria de lloguer de vehicles amb conductor, per possible vulneració de l'article 38 de la Constitució espanyola",
+          "departament": "Departament de la Presidència",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26PRE1984.pdf",
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26PRE1984_1.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26REU1831",
+          "titol": "Acord del Govern pel qual s'autoritza el Consorci Parc de Recerca Biomèdica de Barcelona (PRBB) a incorporar en el pressupost de l'exercici 2026 ingressos procedents del romanent de tresoreria de l'exercici 2025, per un import de 507.872,92 euros, destinats al compliment d'obligacions financeres",
+          "departament": "Departament de Recerca i Universitats",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26REU1831.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26REU1947",
+          "titol": "Acord GOV/334/2026, de 22 de desembre, de cessament i nomenament de membres del Consell Social de la Universitat Rovira i Virgili en representació de la societat catalana, i de nomenament del president",
+          "departament": "Departament de Recerca i Universitats",
+          "tipus": "nomenament o cessament",
+          "documents": [
+            "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1062484"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26SLT1418",
+          "titol": "Acord del Govern pel qual s'autoritza el Servei Català de la Salut la subscripció d'un conveni de col·laboració amb el Laboratori Europeu de Biologia Molecular (EMBL) per a l'ordenació de l'assistència sanitària al personal al seu servei",
+          "departament": "Departament de Salut",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26SLT1418.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26SLT1791",
+          "titol": "Acord GOV/328/2026, de 22 de desembre, pel qual s'autoritza la modificació dels Estatuts d'INTERHOSPITALIA-2, AIE",
+          "departament": "Departament de Salut",
+          "tipus": null,
+          "documents": [
+            "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1062530"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26SLT1922",
+          "titol": "Acord del Govern de designació d'una vocalia del Consell d'Administració de Salut Terres de l'Ebre",
+          "departament": "Departament de Salut",
+          "tipus": "nomenament o cessament",
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26SLT1922.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26SLT1923",
+          "titol": "Acord del Govern de cessament i nomenament d'una vocalia del Consell d'Administració de l'empresa pública Gestió de Serveis Sanitaris",
+          "departament": "Departament de Salut",
+          "tipus": "nomenament o cessament",
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26SLT1923.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26SLT1930",
+          "titol": "Acord del Govern pel qual s'autoritza el Departament de Salut a concedir una subvenció directa a la Fundació de Recerca Clínic Barcelona - Institut d'Investigacions Biomèdiques August Pi i Sunyer (FRCB-IDIBAPS) per al desenvolupament del projecte «El microambient immunològic tumoral com a predictor de longevitat i salut general en supervivents de càncer de mama (TIMELY)» en el marc de la convocatòria de projectes de recerca en salut de l'AES 2025 (Acción Estratégica en Salud), per un import de 331.875,00 euros",
+          "departament": "Departament de Salut",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26SLT1930.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26SLT1932",
+          "titol": "Acord del Govern pel qual s'autoritza el Departament de Salut a concedir una subvenció directa a la Fundació Privada per a la Recerca i la Docència Sant Joan de Déu (FSJD) per al desenvolupament del projecte «Genòmica funcional i modelització de pacients amb síndromes parkinsonianes d'inici primerenc no diagnosticades - UndiagnosedPark», en el marc de la convocatòria de projectes de recerca en salut de l'AES 2025 (Acción Estratégica en Salud), per un import de 371.603,75 euros",
+          "departament": "Departament de Salut",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26SLT1932.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26SLT1933",
+          "titol": "Acord del Govern pel qual s'autoritza el Departament de Salut a concedir una subvenció directa a la Fundació Hospital Universitari Vall d'Hebron-Institut de Recerca (VHIR) per al desenvolupament del projecte «Anàlisi de la petjada epigenòmica de la deficiència de vitamina D en l'esclerosi múltiple» en el marc de la convocatòria de projectes de recerca en salut de l'AES 2025 (Acción Estratégica en Salud), per un import de 335.807,50 euros",
+          "departament": "Departament de Salut",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26SLT1933.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26SLT1935",
+          "titol": "Acord del Govern pel qual s'autoritza el Departament de Salut a concedir una subvenció directa a la Fundació Institut de Recerca de l'Hospital de la Santa Creu i Sant Pau (IR-HSCSP) per al desenvolupament del projecte «Neuroinflamació i malaltia d'Alzheimer en la síndrome de Down: noves perspectives mitjançant imatges PET», en el marc de la convocatòria de projectes de recerca en salut de l'AES 2025 (Acción Estratégica en Salud), per un import de 303.975,06 euros",
+          "departament": "Departament de Salut",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26SLT1935.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26SLT1936",
+          "titol": "Acord del Govern pel qual s'autoritza el Departament de Salut a concedir una subvenció directa a la Fundació Institut d'Investigació en Ciències de la Salut Germans Trias i Pujol (IGTP) per al desenvolupament del projecte «Dinàmiques immunològiques postquimioteràpia i recaiguda en leucèmia limfoblàstica aguda de cèl·lules B pediàtrica» en el marc de la convocatòria de projectes de recerca en salut de l'AES 2025 (Acción Estratégica en Salud), per un import de 341.875,00 euros",
+          "departament": "Departament de Salut",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26SLT1936.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26TER1328",
+          "titol": "Acord GOV/324/2026, de 22 de desembre, d'autorització de la constitució per l'Administració de la Generalitat de Catalunya, conjuntament amb l'Ajuntament de Barcelona, de la societat anònima Impulsem Futur Besòs-Maresme, SA",
+          "departament": "Departament de Territori, Habitatge i Transició Ecològica",
+          "tipus": null,
+          "documents": [
+            "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1062521"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26TER1329",
+          "titol": "Acord del Govern pel qual s'autoritza la subscripció del Conveni de col·laboració entre l'Administració de la Generalitat de Catalunya, mitjançant el Departament de Territori, Habitatge i Transició Ecològica, i l'Ajuntament de Barcelona, per garantir la viabilitat econòmica d'una societat mercantil pública per al desenvolupament d'actuacions de rehabilitació i regeneració urbana al barri del Besòs i el Maresme",
+          "departament": "Departament de Territori, Habitatge i Transició Ecològica",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26TER1329.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26TER1663",
+          "titol": "Acord GOV/325/2026, de 22 de desembre, pel qual s'aprova la subscripció del Contracte programa entre l'Administració de la Generalitat de Catalunya, mitjançant el Departament de Territori, Habitatge i Transició Ecològica i el Departament d'Economia i Finances, i el grup FGC per al període 2027-2031, i se n'autoritza la signatura",
+          "departament": "Departament de Territori, Habitatge i Transició Ecològica",
+          "tipus": null,
+          "documents": [
+            "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1062513"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26TER1722",
+          "titol": "Acord del Govern pel qual s'aprova la subscripció de l'addenda de pròrroga, per a l'exercici 2027, del Contracte programa entre l'Administració de la Generalitat de Catalunya, mitjançant el Departament de Territori, Habitatge i Transició Ecològica i el Departament d'Agricultura, Ramaderia, Pesca i Alimentació i el Servei Meteorològic de Catalunya, per al període 2023-2026, i se n'autoritza la signatura",
+          "departament": "Departament de Territori, Habitatge i Transició Ecològica",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26TER1722.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26TER1756",
+          "titol": "Acord del Govern pel qual s'autoritza el Consorci del Transport Públic de l'Àrea de Lleida, Autoritat Territorial de Mobilitat (en endavant, ATMLl) a incorporar el romanent de tresoreria no afectat a 31 de desembre de 2025, i exceptuar la seva retenció, per un import de fins a 916.157,92 euros, per atendre les necessitats de tresoreria derivades del pagament de les compensacions per l'aplicació de les bonificacions del 50 % als preus dels títols de transport",
+          "departament": "Departament de Territori, Habitatge i Transició Ecològica",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26TER1756.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26TER1790",
+          "titol": "Acord del Govern pel qual s'autoritza el Departament de Territori, Habitatge i Transició Ecològica a atorgar una subvenció directa per un import de 4.250.000,00 euros a l'Ajuntament de Portbou per a la rehabilitació de l'antiga casa de la vila i de les antigues escoles per a la creació de l'Espai Memorial Walter Benjamin, per al període 2026-2030",
+          "departament": "Departament de Territori, Habitatge i Transició Ecològica",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26TER1790.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26TER1816",
+          "titol": "Acord GOV/326/2026, de 22 de desembre, pel qual s'aprova el Pla d'acció de compra pública verda de Catalunya 2027-2030",
+          "departament": "Departament de Territori, Habitatge i Transició Ecològica",
+          "tipus": null,
+          "documents": [
+            "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1062467"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26TER1817",
+          "titol": "Acord del Govern  pel qual s'aproven les bases per a l'elaboració de l'Estratègia catalana d'infraestructura verda, connectivitat i restauració ecològiques, amb horitzó 2050",
+          "departament": "Departament de Territori, Habitatge i Transició Ecològica",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26TER1817.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26TER1938",
+          "titol": "Acord GOV/327/2026, de 22 de desembre, de renovació d'un vocal del Consell d'Administració de l'Autoritat Portuària de Tarragona",
+          "departament": "Departament de Territori, Habitatge i Transició Ecològica",
+          "tipus": null,
+          "documents": [
+            "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1062476"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26TER1946",
+          "titol": "Acord del Govern pel qual s'autoritza el Consorci del Transport Públic de l'Àrea de Girona, Autoritat Territorial de Mobilitat (ATMG) a incorporar el romanent de tresoreria no afectat a 31 de desembre de 2025, i exceptuar la seva retenció, per un import de fins a 624.469,43 euros, per atendre les necessitats de tresoreria derivades del pagament de les compensacions per l'aplicació de les bonificacions del 50% als preus dels títols de transport",
+          "departament": "Departament de Territori, Habitatge i Transició Ecològica",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26TER1946.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26TER2003",
+          "titol": "Acord del Govern pel qual s'autoritza el Departament de Territori, Habitatge i Transició Ecològica a atorgar una subvenció directa a Parc del Segre, SA, per un import de 360.000 euros, per a la preparació i la celebració de l'ICF Canoeing World Championships 2027",
+          "departament": "Departament de Territori, Habitatge i Transició Ecològica",
+          "tipus": null,
+          "documents": [
+            "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG26TER2003.pdf"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        },
+        {
+          "codi": "SIG26UEX1813",
+          "titol": "Acord GOV/333/2026, de 22 de desembre, pel qual s'estableix una aliança estratègica institucional entre la Generalitat de Catalunya i el Programa de les Nacions Unides per al desenvolupament (PNUD) per impulsar una agenda de finançament del desenvolupament i s'autoritza l'Agència Catalana de Cooperació al Desenvolupament (ACCD) a atorgar una subvenció directa al PNUD per import d'un milió d'euros per finançar el projecte «Augmentar la inversió en marcs integrats de finançament a escala nacional i local impulsats pels mateixos països»",
+          "departament": "Departament d'Unió Europea i Acció Exterior",
+          "tipus": null,
+          "documents": [
+            "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1062545"
+          ],
+          "creat": "2026-12-30T18:00:05.944Z",
+          "modificat": "2026-12-30T18:00:05.944Z"
+        }
+      ]
+    },
     {
       "data": "2026-12-15",
       "acords": [
