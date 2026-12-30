@@ -1,0 +1,43 @@
+---
+// Les subvencions que l'Administració de l'Estat concedeix a Catalunya, de la BDNS. Les persones
+// físiques només es compten: la font en limita la publicació (docs/subvencions-estat.md).
+import Pagina from '../layouts/Pagina.astro';
+import '../styles/subpagines.css';
+import '../components/diners/diners.css';
+import SubvencionsEstat from '../components/diners/SubvencionsEstat.astro';
+import { subvencions } from '../dades/subvencions-estat.ts';
+
+---
+
+<Pagina>
+  <main class="contingut" id="principal">
+    <section class="capcalera" aria-labelledby="titol">
+      <p class="avantitol c-dad entra">Diners de l'Estat</p>
+      <h1 id="titol" class="entra" style="--ordre: 1">Quines subvencions dona l'Estat a Catalunya</h1>
+      {
+        subvencions !== undefined && (
+          <p class="entradeta entra" style="--ordre: 2">
+            Els ministeris i els seus organismes donen diners a empreses, entitats, universitats i persones de
+            Catalunya. Aquí hi ha quants ajuts han concedit el {subvencions.any} i per quants diners.
+          </p>
+        )
+      }
+    </section>
+
+    {
+      subvencions === undefined ? (
+        <section class="seccio">
+          <p class="entradeta">Aquestes dades encara no s'han publicat.</p>
+        </section>
+      ) : subvencions.total.concessions === 0 ? (
+        // Els primers dies de gener encara no s'ha registrat cap concessió de l'any.
+        <section class="seccio">
+          <p class="entradeta">Encara no hi ha cap ajut registrat del {subvencions.any}.</p>
+        </section>
+      ) : (
+        <SubvencionsEstat s={subvencions} />
+      )
+    }
+  </main>
+</Pagina>
+

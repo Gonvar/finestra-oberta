@@ -43,6 +43,7 @@ export const grups: Grup[] = [
       { nom: 'Pressupost', href: '/pressupost/', color: 'dad', principal: true },
       { nom: 'Contractes', href: '/contractes/', color: 'dad' },
       { nom: 'Subvencions concedides', href: '/subvencions/', color: 'dad' },
+      { nom: 'Subvencions de l’Estat', href: '/subvencions-estat/', color: 'dad' },
       { nom: 'Totes les dades', href: '/dades/', color: 'dad' },
     ],
   },

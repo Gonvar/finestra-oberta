@@ -1,0 +1,197 @@
+---
+// El detall de /subvencions-estat/ quan les dades ja s'han publicat.
+import { dia, eurosRodons, nombre } from '../../dades/institucions.ts';
+import { milions } from '../../dades/pressupost.ts';
+import { REPO } from '../../dades/portada.ts';
+import { alDia } from '../../dades/contractes.ts';
+import type { SubvencionsEstat } from '../../dades/subvencions-estat.ts';
+import { concessionsEnText } from '../../dades/subvencions-vista.ts';
+
+type Props = { s: SubvencionsEstat };
+const { s } = Astro.props;
+
+// El mateix criteri per a tothom: de més a menys diners.
+const PRIMERS = 10;
+const DADES = `${REPO}/blob/dades/subvencions-estat.json`;
+const amplada = (valor: number) => `width: ${valor * 100}%`;
+const fins = dia(s.data_consulta);
+const convocatories = s.convocatories.slice(0, PRIMERS);
+const entitats = s.entitats.slice(0, PRIMERS);
+// Per sota del milió, «menys d'un milió» amagaria les diferències: es dona l'import en euros.
+const importEnText = (euros: number) => (euros < 1e6 ? eurosRodons(euros) : `${milions(euros)} d'euros`);
+---
+
+  <section class="seccio entra" style="--ordre: 3" aria-labelledby="total-titol">
+    <h2 class="visualment-amagat" id="total-titol">
+      Les subvencions de l'1 de gener {alDia(fins)}
+    </h2>
+    <div class="xifres c-dad">
+      <div>
+        <p class="valor">{nombre(s.total.concessions)}</p>
+        <p class="que">ajuts concedits de l'1 de gener {alDia(fins)}</p>
+      </div>
+      <div>
+        <p class="valor">{milions(s.total.import)}</p>
+        <p class="que">d'euros en total</p>
+      </div>
+      <div>
+        <p class="valor">{nombre(s.convocatories.length)}</p>
+        <p class="que">convocatòries</p>
+      </div>
+    </div>
+    <div class="termes">
+      <details class="explica c-dad">
+        <summary>Què vol dir «convocatòria»?</summary>
+        <p>
+          L'anunci amb què un organisme diu per a què dona un ajut, qui el pot demanar i com es reparteix.
+          D'una convocatòria en surten moltes concessions.
+        </p>
+      </details>
+      <details class="explica c-dad">
+        <summary>I les de la Generalitat i els ajuntaments?</summary>
+        <p>
+          No hi són: les publica un altre registre, el de la Generalitat. Les trobaràs a
+          <a href="/subvencions/">A qui donen subvencions les administracions</a>.
+        </p>
+      </details>
+    </div>
+    <p class="font-dada">
+      Font: <a href={s.url}>Base de Dades Nacional de Subvencions</a>. Origen de les dades:
+      Intervenció General de l'Administració de l'Estat. Consultades el {fins}.
+    </p>
+  </section>
+
+  <section class="seccio" aria-labelledby="ministeris-titol">
+    <h2 class="titol-seccio" id="ministeris-titol">Quins ministeris en donen</h2>
+    <ol class="primers">
+      {s.ministeris.map((m) => (
+        <li>
+          <p class="nom-organisme">{m.ministeri}</p>
+          <span class="barra c-dad" aria-hidden="true">
+            <span style={amplada(m.import / s.ministeris[0]!.import)} />
+          </span>
+          <p class="xifra">
+            {importEnText(m.import)}{' '}
+            <span class="secundari">· {concessionsEnText(m.concessions, nombre)}</span>
+          </p>
+        </li>
+      ))}
+    </ol>
+    <p class="font-dada">De més a menys diners. Els noms són tal com els escriu la font.</p>
+  </section>
+
+  <section class="seccio" aria-labelledby="convocatories-titol">
+    <h2 class="titol-seccio" id="convocatories-titol">
+      Les {nombre(convocatories.length)} convocatòries amb més diners
+    </h2>
+    <ol class="primers">
+      {convocatories.map((c) => (
+        <li>
+          <p class="nom-organisme">{c.titol}</p>
+          <p class="secundari">{c.organisme}</p>
+          <p class="xifra">
+            {importEnText(c.import)}{' '}
+            <span class="secundari">· {concessionsEnText(c.concessions, nombre)}</span>
+          </p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="seccio" aria-labelledby="entitats-titol">
+    <h2 class="titol-seccio" id="entitats-titol">
+      Les {nombre(entitats.length)} entitats que n'han rebut més
+    </h2>
+    <ol class="primers">
+      {entitats.map((e) => (
+        <li>
+          <p class="nom-organisme">{e.nom}</p>
+          <p class="xifra">
+            {importEnText(e.import)}{' '}
+            <span class="secundari">· {concessionsEnText(e.concessions, nombre)}</span>
+          </p>
+        </li>
+      ))}
+    </ol>
+    <p class="font-dada">
+      Empreses, associacions, universitats i altres organismes. Els noms són tal com els escriu la font.
+    </p>
+    <p class="entradeta">
+      També n'han rebut persones: {concessionsEnText(s.persones_fisiques.concessions, nombre)}{' '}
+      per {importEnText(s.persones_fisiques.import)}. No se'n publica el nom.
+    </p>
+  </section>
+
+  <section class="seccio diners-notes">
+  <p>
+    Si l'ajut és un préstec o un aval, l'import és el dels diners prestats o avalats, no el que costa a l'Estat.
+    A les <a href={DADES}>dades completes</a> hi ha tots els ministeris, organismes, convocatòries i entitats,
+    amb el cost de cada ajut que calcula la font.
+  </p>
+</section>
+
+<style>
+  .xifres .valor {
+    color: var(--dad);
+  }
+
+  .termes {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  @media (min-width: 48em) {
+    .termes {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .seccio > .font-dada,
+  .seccio > .entradeta {
+    margin-top: 1.25rem;
+  }
+
+  .primers {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    max-width: 48rem;
+  }
+
+  .primers > li {
+    padding: 1rem 0;
+    box-shadow: inset 0 1px 0 var(--hair);
+  }
+
+  .nom-organisme {
+    font-weight: 500;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .barra {
+    display: block;
+  }
+
+  .primers .barra {
+    height: 0.75rem;
+    margin-top: 0.5rem;
+    background: transparent;
+  }
+
+  .barra > span {
+    min-width: 3px;
+  }
+
+  .primers .secundari,
+  .primers .xifra {
+    margin-top: 0.375rem;
+  }
+
+  .xifra {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9375rem;
+  }
+</style>
