@@ -11,7 +11,7 @@ on:
         required: true
         type: string
       resultat:
-        description: El resultat de la tasca (success, failure, cancelled o skipped).
+        description: El resultat de la tasca (success, failure, cancelled o skipped). Només success i failure fan res.
         required: true
         type: string
 
@@ -38,8 +38,15 @@ jobs:
           EXECUCIO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           # L'API REST i no la cerca, que triga a veure una issue acabada de crear.
-          obertes=$(gh api --paginate "repos/$GH_REPO/issues?state=open&per_page=100" \
-            --jq '.[] | select(.pull_request == null and .title == env.TITOL) | .number')
+          # Es torna a provar: dos cops GitHub ha respost 503 i una foto ben feta ha sortit com a fallada.
+          for intent in 1 2 3; do
+            if obertes=$(gh api --paginate "repos/$GH_REPO/issues?state=open&per_page=100" \
+              --jq '.[] | select(.pull_request == null and .title == env.TITOL) | .number'); then
+              break
+            fi
+            [ "$intent" -lt 3 ] || exit 1
+            sleep 15
+          done
           case "$RESULTAT" in
             failure)
               if [ -z "$obertes" ]; then

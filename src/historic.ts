@@ -38,8 +38,8 @@ export const FONTS = {
 export type Font = keyof typeof FONTS;
 
 /**
- * Les fonts sense les quals encara es fa la foto. L'API d'FGC no respon cada nit durant unes hores,
- * i Rodalies i TMB no han de perdre aquestes fotos. La foto diu que FGC no ha respost i per què.
+ * Les fonts sense les quals encara es fa la foto. L'API d'FGC no dona els trens moltes nits durant unes
+ * hores, i Rodalies i TMB no han de perdre aquestes fotos. La foto diu que falta FGC i per què.
  */
 export const FONTS_FGC = ['fgc', 'fgc-metadades'] as const satisfies Font[];
 
@@ -79,7 +79,7 @@ export function diaHora(consultat: Date) {
   };
 }
 
-const json = <T>(text: string, font: Font) => {
+export const json = <T>(text: string, font: Font) => {
   try {
     return JSON.parse(text) as T;
   } catch {
@@ -196,14 +196,15 @@ export async function baixa(fetchImpl: Fetch, url: string, params: Record<string
       headers: { Accept: 'application/json' },
       signal: AbortSignal.timeout(TEMPS_LIMIT_MS),
     });
+    // El cos també pot tallar-se o esgotar el temps: el GTFS de Renfe, de 16 MB, ho feia alguna nit.
+    if (resposta.ok) return new Uint8Array(await resposta.arrayBuffer());
   } catch (error) {
     if (!esTall(error)) throw error;
     throw new FontNoRespon(`${url} no respon.`);
   }
   if (resposta.status === 429 || resposta.status >= 500)
     throw new FontNoRespon(`${url} ha respost ${resposta.status}.`);
-  if (!resposta.ok) throw new SourceError(`${url} ha respost ${resposta.status}.`);
-  return new Uint8Array(await resposta.arrayBuffer());
+  throw new SourceError(`${url} ha respost ${resposta.status}.`);
 }
 
 /** Quants cops es demana una resposta abans de donar la font per caiguda, i la pausa entre intents. */
@@ -230,6 +231,51 @@ export async function baixaAmbReintents(
     }
   }
 }
+
+// --- Els buits ---
+
+/**
+ * Una estona sense foto («foto») o amb fotos sense els trens d'FGC («fgc»): de la primera execució
+ * que no ho va poder llegir a la primera que sí. `fins` és null mentre dura, i `motiu`, l'últim error.
+ */
+export type Buit = {
+  que: 'foto' | 'fgc';
+  des_de: string;
+  fins: string | null;
+  execucions: number;
+  motiu: string;
+};
+
+/**
+ * Quant pot durar un buit abans d'avisar. FGC ha arribat a passar 2 hores i 40 minuts sense donar els
+ * trens de nit (desembre del 2026). Renfe i TMB, quan fallen, tornen a respondre a l'execució següent.
+ */
+export const LIMIT_BUIT_MS = { foto: 3600_000, fgc: 6 * 3600_000 } as const;
+
+/** Obre, allarga o tanca el buit segons si aquesta execució ho ha pogut llegir (`motiu` null) o no. */
+export function apuntaBuit(
+  buits: Buit[],
+  que: Buit['que'],
+  consultat: string,
+  motiu: string | null,
+): Buit[] {
+  const obert = buits.find((b) => b.que === que && b.fins === null);
+  if (obert === undefined)
+    return motiu === null
+      ? buits
+      : [...buits, { que, des_de: consultat, fins: null, execucions: 1, motiu }];
+  const nou =
+    motiu === null
+      ? { ...obert, fins: consultat }
+      : { ...obert, execucions: obert.execucions + 1, motiu };
+  return buits.map((b) => (b === obert ? nou : b));
+}
+
+/** Els buits oberts que ja duren massa, i que algú ha de mirar. */
+export const buitsLlargs = (buits: Buit[], consultat: string) =>
+  buits.filter(
+    (b) => b.fins === null && Date.parse(consultat) - Date.parse(b.des_de) >= LIMIT_BUIT_MS[b.que],
+  );
 
 // --- L'horari de Rodalies ---
 
