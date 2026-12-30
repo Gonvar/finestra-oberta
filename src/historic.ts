@@ -105,7 +105,7 @@ export function llegeixFgc(respostaTrens: string, respostaMetadades: string) {
     'fgc-metadades',
   );
   const dades_de = meta?.metas?.default?.data_processed;
-  if (typeof dades_de !== 'string')
+  if (typeof dades_de !== 'string' || Number.isNaN(Date.parse(dades_de)))
     throw new SourceError('La resposta de fgc-metadades no diu de quan són les dades.');
   return { dades_de, linies };
 }

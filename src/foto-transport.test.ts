@@ -39,7 +39,8 @@ function executa(
     horari = true,
     clau = true,
     csv,
-  }: { buits?: Buit[]; horari?: boolean; clau?: boolean; csv?: string } = {},
+    diaHorari,
+  }: { buits?: Buit[]; horari?: boolean; clau?: boolean; csv?: string; diaHorari?: string } = {},
 ) {
   const carpeta = mkdtempSync(join(tmpdir(), 'foto-transport-'));
   mkdirSync(join(carpeta, 'entrada/horaris'), { recursive: true });
@@ -52,7 +53,7 @@ function executa(
       writeFileSync(
         join(carpeta, `entrada/horaris/${dia}.json`),
         JSON.stringify({
-          dia,
+          dia: diaHorari ?? dia,
           consultat: '',
           url: GTFS_RENFE,
           sha256: '',
@@ -155,21 +156,27 @@ for (const [nom, resposta, motiu] of [
     assert.match(buit!.motiu, motiu);
   });
 
-test('si les metadades d’FGC no diuen de quan són les dades, el buit d’FGC no es tanca', () => {
-  const buits: Buit[] = [
-    { que: 'fgc', des_de: faMinuts(30), fins: null, execucions: 3, motiu: 'x' },
-  ];
-  const e = executa({ 'fgc-metadades': { cos: '{"metas":{"default":{}}}' } }, { buits });
-  assert.equal(e.status, 0, e.stderr);
-  assert.equal(e.buits()[0]!.fins, null);
-  assert.equal(e.buits()[0]!.execucions, 4);
-});
+for (const data of ['{}', '{"data_processed":""}'])
+  test(`si les metadades d'FGC no diuen de quan són les dades (${data}), el buit no es tanca`, () => {
+    const buits: Buit[] = [
+      { que: 'fgc', des_de: faMinuts(30), fins: null, execucions: 3, motiu: 'x' },
+    ];
+    const e = executa({ 'fgc-metadades': { cos: `{"metas":{"default":${data}}}` } }, { buits });
+    assert.equal(e.status, 0, e.stderr);
+    assert.equal(e.buits()[0]!.fins, null);
+    assert.equal(e.buits()[0]!.execucions, 4);
+  });
 
 test('si el que hi ha publicat no quadra, l’execució falla: no és cap buit d’una font', () => {
   const e = executa({}, { csv: 'dia,linia\n' });
   assert.equal(e.status, 1);
   assert.match(e.stderr, /rodalies\.csv no té les columnes/);
   assert.deepEqual(e.fitxers, []);
+
+  const horari = executa({}, { diaHorari: '2026-01-01' });
+  assert.equal(horari.status, 1);
+  assert.match(horari.stderr, /és l'horari del 2026-01-01/);
+  assert.deepEqual(horari.fitxers, []);
 });
 
 test('si FGC falta més hores que cap nit, avisa, i la foto es continua fent', () => {

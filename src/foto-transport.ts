@@ -149,6 +149,8 @@ async function fesFoto() {
   const cos = (f: Font) => cossos[f] as Uint8Array;
   const respostes = Object.fromEntries(fonts.map((f) => [f, decodifica(cos(f), f)]));
   const horari = JSON.parse(decodifica(bytesHorari, fitxerHorari)) as Horari;
+  // No és un SourceError: l'horari desat és nostre, i Renfe no hi té res a veure.
+  if (horari.dia !== dia) throw new Error(`${fitxerHorari} és l'horari del ${horari.dia}.`);
   const sense = construeixFoto(respostes, horari, consultat, fgcNoHaRespost);
   const captures: Captura[] = fonts.map((font) => ({
     font,
