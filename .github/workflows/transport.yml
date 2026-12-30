@@ -6,8 +6,10 @@ name: Històric del transport públic
 # l'horari de Rodalies del dia, amb la còpia del GTFS. La foto, l'horari, el resum del dia, el resum
 # general i els CSV amb tots els dies se signen amb una atestació de GitHub. No s'esborra res: les
 # còpies, les fotos i els horaris es guarden per sempre. Vegeu docs/transport.md.
-# Si una font falla o la foto no surt de les còpies, la tasca falla, s'obre una issue (avisa.yml) i el que hi
-# ha publicat es queda com estava. L'excepció és FGC quan no respon: la foto es fa sense FGC i ho diu.
+# Si FGC falla, la foto es fa sense FGC. Si falla una altra font, no hi ha foto i el que hi ha publicat es
+# queda com estava. En tots dos casos l'execució acaba bé i el buit s'apunta a buits.json: només s'obre una
+# issue (avisa.yml) si dura massa o si no es pot resoldre sol. Si la foto no surt de les còpies, hi ha una
+# clau en un fitxer o falla la signatura o la pujada, la tasca falla i s'obre la issue de seguida.
 # El llança el cron del Worker de la web (web/wrangler.jsonc) cada 10 minuts, del minut 7 al 57 de cada hora: el
 # `schedule` de GitHub no s'ha disparat mai en aquest repositori. Si el cron no el pot llançar (per
 # exemple, perquè el token ha caducat), GitHub no ho sap: l'error només queda als registres del Worker.
@@ -37,6 +39,8 @@ jobs:
     # Les claus de TMB i d'R2 són secrets de l'entorn `dades`, que només s'obre per a main. Cada clau
     # només arriba als passos que la necessiten.
     environment: dades
+    outputs:
+      estat: ${{ steps.foto.outputs.estat }}
     permissions:
       contents: read
       id-token: write
@@ -81,6 +85,7 @@ jobs:
             fi
           }
           avui=$(TZ=Europe/Madrid date +%F)
+          baixa buits.json || echo "Encara no hi ha cap buit apuntat."
           # Amb l'horari d'avui, la foto no torna a baixar el GTFS de Renfe.
           baixa "horaris/$avui.json" || echo "Encara no hi ha l'horari d'avui: la foto el baixarà de Renfe."
           falta=""
@@ -106,9 +111,11 @@ jobs:
             echo "::notice::Es refan resum.json i els CSV a partir dels $dies dies publicats${falta:+ (faltava:$falta)}."
           fi
       - name: Fa la foto
+        id: foto
         env:
           TMB_APP_ID: ${{ secrets.TMB_APP_ID }}
           TMB_APP_KEY: ${{ secrets.TMB_APP_KEY }}
+          REFES: ${{ inputs.refes }}
         run: |
           node src/foto-transport.ts foto
           # La clau de TMB no ha d'anar enlloc del que es publica, tampoc dins d'una resposta.
@@ -118,7 +125,14 @@ jobs:
               exit 1
             fi
           done
+          jq -r '"feta=\(.feta)", "estat=\(.estat)"' foto/estat.json >> "$GITHUB_OUTPUT"
+          # Les execucions següents no refan res: si acabés bé, qui ho ha demanat es pensaria que ja està.
+          if [ "$REFES" = true ] && [ "$(jq .feta foto/estat.json)" != true ]; then
+            echo "::error::Sense foto no s'ha refet res. Torna a llançar l'execució amb «refes»."
+            exit 1
+          fi
       - name: Comprova que la foto surt de les còpies
+        if: steps.foto.outputs.feta == 'true'
         working-directory: foto/sortida
         run: |
           for f in fotos/*/*.json; do node ../../src/verifica-foto.ts . "$f"; done
@@ -127,7 +141,8 @@ jobs:
           for z in captures/*/*-rodalies-horari.zip; do
             node ../../src/verifica-foto.ts . "horaris/$(basename "$(dirname "$z")").json"
           done
-      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+      - if: steps.foto.outputs.feta == 'true'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
             foto/sortida/fotos/*/*.json
@@ -137,6 +152,7 @@ jobs:
             foto/sortida/rodalies.csv
             foto/sortida/fgc.csv
       - name: Publica
+        if: steps.foto.outputs.feta == 'true'
         working-directory: foto/sortida
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -161,6 +177,15 @@ jobs:
             aws s3 cp --no-progress "$csv" "s3://$BUCKET/$csv" \
               --content-type 'text/csv; charset=utf-8' --cache-control 'public, max-age=300'
           done
+      # Sense signar: cap còpia no permet comprovar que una font no responia.
+      - name: Publica els buits
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
+        run: |
+          aws s3 cp --no-progress foto/sortida/buits.json "s3://$BUCKET/buits.json" \
+            --content-type application/json --cache-control 'public, max-age=300'
 
   avisa:
     name: Avís
@@ -171,4 +196,5 @@ jobs:
       issues: write
     with:
       titol: La foto del transport falla
-      resultat: ${{ needs.foto.result }}
+      # «buit» no obre ni tanca la issue: no hi ha foto, però encara no cal que ningú ho miri.
+      resultat: ${{ needs.foto.result == 'success' && needs.foto.outputs.estat || needs.foto.result }}

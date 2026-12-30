@@ -175,8 +175,10 @@ export function llegeixAvisosTmb(
   metro: Estat<{ alerts: AlertaMetro[] }>,
   bus: Estat<{ alerts: AlertaBus[] }>,
 ) {
+  // El missatge no repeteix l'estat: una resposta de TMB pot portar la clau de la petició.
   for (const r of [metro, bus])
-    if (r.status !== 'success') throw new SourceError(`TMB ha respost l'estat ${r.status}.`);
+    if (r.status !== 'success')
+      throw new SourceError('TMB ha respost un estat que no és «success».');
   return {
     metro: metro.data.alerts.map((a) => ({
       id: a.id,
