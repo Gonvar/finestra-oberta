@@ -47,7 +47,7 @@ A `dades.finestraoberta.cat` passa el mateix:
 
 Al costat de cada JSON hi ha:
 
-- `captures/`: la resposta de cada font oficial tal com va arribar, sense cap canvi. Cada fitxer es diu com la seva empremta SHA-256.
+- `captures/`: la resposta de cada font oficial tal com va arribar, sense cap canvi. Cada fitxer es diu com la seva empremta SHA-256. Hi ha una excepció: si una font dona dades personals que no es poden publicar, la còpia és la resposta sense aquestes dades, i a `procedencia.json` porta `"netejada": true`. Els JSON es generen a partir de la còpia netejada, i per això es poden reproduir igual. La documentació de cada font diu què se'n treu.
 - `procedencia.json`: un grup per font (el Govern, el Parlament, l'agenda, els municipis, l'activitat i les iniciatives del Parlament, els ajuts, el pressupost de la Generalitat i dels ajuntaments, els contractes, les oposicions, els acords del Govern i els alts càrrecs). Cada grup diu el dia de la consulta, la versió de Node, l'empremta de cada JSON que en surt i, de cada resposta, l'URL demanat, l'URL que la va servir després de les redireccions, l'hora de la consulta, el codi HTTP, el tipus de contingut i l'empremta, en l'ordre en què es van demanar. Si l'última execució no en va poder publicar dades noves, perquè la font no va respondre o va respondre amb dades que no quadraven, `fallada` en diu des de quin dia i amb quin error, i el grup és el de l'última vegada que sí que es va poder publicar.
 
 L'atestació signa `procedencia.json`. Com que aquest fitxer porta l'empremta dels JSON i de cada còpia, els signa tots alhora: no es poden barrejar fitxers i còpies de dues execucions dins d'una mateixa font.
