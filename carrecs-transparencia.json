@@ -1,7 +1,7 @@
 {
   "font": "Dades obertes de Catalunya: Càrrecs i llocs inclosos en les obligacions de transparència (Direcció General de Serveis Digitals i Experiència Ciutadana)",
   "url": "https://analisi.transparenciacatalunya.cat/d/37y5-gzur",
-  "data_dades": "2026-12-30",
+  "data_dades": "2026-12-31",
   "nota": "Els càrrecs i llocs de la Generalitat que han de publicar l’agenda, els obsequis i els viatges, amb qui els ocupa, sense retribució. tipologia és la de la font: «ALT CARREC» o «SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA». Quan la font escriu el text «null», aquí és null.",
   "carrecs": [
     {
@@ -2525,15 +2525,6 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
-      "codi": "21153",
-      "departament": "Departament de la Presidència",
-      "unitat": "Subdirecció General d'Infraestructures Digitals i de Comunicacions Electròniques",
-      "responsable": null,
-      "tractament": "Sra.",
-      "carrec": null,
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
       "codi": "21293",
       "departament": "Departament de Territori, Habitatge i Transició Ecològica",
       "unitat": "Subdirecció General d'Actuacions al Litoral",
@@ -3587,15 +3578,6 @@
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
-      "codi": "11024",
-      "departament": "Departament de la Presidència",
-      "unitat": "Serveis Territorials d'Administració Local a Girona",
-      "responsable": "Moisés Tomàs Alcobé",
-      "tractament": "Sr.",
-      "carrec": "Director dels Serveis Territorials d'Administració Local a Girona",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
-    },
-    {
       "codi": "11241",
       "departament": "Departament de Salut",
       "unitat": "Assessoria Jurídica",
@@ -4178,6 +4160,15 @@
       "responsable": "Laia Pons Gimeno",
       "tractament": "Sra.",
       "carrec": "Directora Àrea TIC Salut",
+      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
+    },
+    {
+      "codi": "21153",
+      "departament": "Departament de la Presidència",
+      "unitat": "Subdirecció General d'Infraestructures Digitals i de Comunicacions Electròniques",
+      "responsable": "Marc Pérez Batlle",
+      "tractament": "Sr.",
+      "carrec": "Subdirector general d'Infraestructures Digitals i de Comunicacions Electròniques",
       "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
@@ -8328,15 +8319,6 @@
       "tractament": "Sra.",
       "carrec": "directora general d'Administració de Seguretat",
       "tipologia": "ALT CARREC"
-    },
-    {
-      "codi": "18167",
-      "departament": "Departament de la Presidència",
-      "unitat": "Responsable de l'Oficina del/de la Delegat/ada de la Delegació Territorial del Govern a la Catalunya Central",
-      "responsable": "Beatriz Moreno Martín",
-      "tractament": "Sra.",
-      "carrec": "Responsable de l'Oficina del Delegat a la Delegació Territorial del Govern a la Catalunya Central",
-      "tipologia": "SUBDIRECCIO O ASSIMILATS_AGENDA PUBLICA"
     },
     {
       "codi": "18175",

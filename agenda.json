@@ -2,7 +2,7 @@
   "govern": {
     "font": "Dades obertes de Catalunya: Actes del Govern (Direcció General de Comunicació)",
     "url": "https://analisi.transparenciacatalunya.cat/d/wf87-e34n",
-    "data_dades": "2026-12-30",
+    "data_dades": "2026-12-31",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "autoritats": [
@@ -7602,13 +7602,35 @@
         "municipi": "El Vendrell",
         "autoritat": "Consellers",
         "departament": "Unió Europea i Acció Exterior"
+      },
+      {
+        "id": "1039696",
+        "data": "2026-12-30",
+        "hora": "09:10",
+        "titol": "El conseller Duch és entrevistat a Catalunya Ràdio",
+        "descripcio": "El conseller d'Unió Europea i Acció Exterior, Jaume Duch, serà entrevistat a 'El matí de Catalunya Ràdio'.",
+        "adreca": "-",
+        "municipi": "Barcelona",
+        "autoritat": "Consellers",
+        "departament": "Unió Europea i Acció Exterior"
+      },
+      {
+        "id": "1039644",
+        "data": "2026-12-30",
+        "hora": "19:30",
+        "titol": "La consellera de Cultura assisteix a l'estrena de 'La Bohème'",
+        "descripcio": "La consellera de Cultura, Sònia Hernández Almodóvar, assistirà a l'estrena de 'La Bohème' de Puccini.",
+        "adreca": "Gran Teatre del Liceu",
+        "municipi": "Barcelona",
+        "autoritat": "Consellers",
+        "departament": "Cultura"
       }
     ]
   },
   "parlament": {
     "font": "Parlament de Catalunya: agenda parlamentària",
     "url": "https://www.parlament.cat/web/actualitat/agenda/index.html",
-    "data_consulta": "2026-12-30",
+    "data_consulta": "2026-12-31",
     "des_de": "2026-11-01",
     "fins_a": "2027-01-31",
     "categories": [
